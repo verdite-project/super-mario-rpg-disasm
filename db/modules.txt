@@ -1,8 +1,13 @@
 # <range, end exclusive>  <module>  <source file>  [run=BB] [fixed]     (docs/database.md of the toolkit)
 # A first cut: split and name the files as the subsystems become known.
-C0:0000-C0:7F90  system  system/bank_c0_lo.s
+C0:0000-C0:3C47  system  system/bank_c0_lo.s
+C0:3C47-C0:57FD  script  script/events.s
+C0:57FD-C0:6964  text  text/window.s
+C0:6964-C0:7F90  system  system/bank_c0_mid.s
 C0:7F90-C0:8000  system  system/header.s  fixed
-C0:8000-C0:F2B1  unsorted  unsorted/bank_c0_hi.s
+C0:8000-C0:B8BE  unsorted  unsorted/bank_c0_hi.s
+C0:B8BE-C0:CA45  script  script/support.s
+C0:CA45-C0:F2B1  script  script/objects.s
 C0:F2B1-C0:F5C0  sound  sound/field.s
 C0:F5C0-C1:0000  unsorted  unsorted/bank_c0_end.s
 C1:0000-C2:0000  unsorted  unsorted/bank_c1.s
@@ -48,10 +53,12 @@ DC:0000-DC:8000  unsorted  unsorted/bank_dc.s
 DC:8000-DC:EA00  sound  sound/samples_dc.s
 DC:EA00-DD:0000  unsorted  unsorted/bank_dc_end.s
 DD:0000-DE:0000  unsorted  unsorted/bank_dd.s
-DE:0000-DF:0000  unsorted  unsorted/bank_de.s
-DF:0000-E0:0000  unsorted  unsorted/bank_df.s
-E0:0000-E1:0000  unsorted  unsorted/bank_e0.s
-E1:0000-E2:0000  unsorted  unsorted/bank_e1.s
+DE:0000-DF:0000  script  script/events_de.s  fixed
+DF:0000-E0:0000  script  script/events_df.s  fixed
+E0:0000-E0:E000  script  script/events_e0.s  fixed
+E0:E000-E1:0000  unsorted  unsorted/bank_e0_end.s
+E1:0000-E1:C000  script  script/actions.s  fixed
+E1:C000-E2:0000  unsorted  unsorted/bank_e1_end.s
 E2:0000-E3:0000  unsorted  unsorted/bank_e2.s
 E3:0000-E4:0000  unsorted  unsorted/bank_e3.s
 E4:0000-E5:0000  unsorted  unsorted/bank_e4.s

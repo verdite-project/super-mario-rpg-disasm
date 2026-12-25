@@ -7,8 +7,6 @@ C0:8B9C .loword(data_DDDE00)  # xptr X holds the address, used as the index of C
 C0:8BAF .loword(data_DDDE00)  # xptr adc base, then the index of C0:8FA6
 C0:B8A0 .loword(Program_000460)  # mvn source of C0:B8A9
 C0:B8A9 Program_000460,$000000  # mvn bank of C0:B8A9
-C0:C21D .loword(data_F7A000)  # mvn source of C0:C233
-C0:C233 data_F7A000,$7E0000  # mvn bank of C0:C233
 C1:007E .loword(data_C100A6)  # mvn source of C1:0084
 C1:0084 data_C100A6,$7E0000  # mvn bank of C1:0084
 C1:0092 .loword(Program_0004F0)  # mvn source of C1:0098

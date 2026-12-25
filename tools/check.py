@@ -29,6 +29,9 @@ def parts(build):
     yield "shiftcheck", [py, "tools/dis/shiftcheck.py", "selftest"]
     yield "sound", [py, "tools/formats/sound/cli.py", "verify", "--build-dir", build + "-sound"]
     yield "sound-edits", [py, "tools/formats/sound/selftest.py", "errors"]
+    yield "script", [py, "tools/formats/script/cli.py", "verify", "--build-dir", build + "-script"]
+    yield "script-edits", [py, "tools/formats/script/selftest.py", "errors"]
+    yield "script-longer", [py, "tools/formats/script/selftest.py", "longer"]
     yield "build", [py, "tools/build.py", "--build-dir", build, "--strict-assets"]
     for name in test_classes():
         yield "unit-" + name.split(".tests.")[-1], [py, "-m", "unittest", name]
