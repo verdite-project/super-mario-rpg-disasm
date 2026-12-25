@@ -4,8 +4,8 @@ C0:0D68 head then the places, the scrolling, animation, pictures, and the entrie
 C0:0D68 head 11 of the SA-1 calls it once a frame. The order is hero, the other members, camera and layers, objects of
 C0:0D68 head the map, objects made in play. $3002 becomes 1 when the scrolling is known, so that the main processor may
 C0:0D68 head go on with it. In: the objects from 40:2000 on, $303F = members, $3100 = objects of the map, $3101 = objects
-C0:0D68 head made in play. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $3060-$308D,
-C0:0D68 head $3090-$309E, $30B2-$30F7, $70-$77, $80-$84, $86, $88-$89.
+C0:0D68 head made in play. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $3060-$309E,
+C0:0D68 head $30B2-$30F7.
 C0:0F82 head Before the scripts, for a row of objects: the way of the frame is cleared, +3C bit 7 says whether the object
 C0:0F82 head takes part, +06 bits 3, 4 that its collisions are open. One that stands on an object which is gone or no
 C0:0F82 head longer shown comes off it (+0E bit 6 tells the ground test); one that still rides is counted in $310A. In: A
@@ -14,32 +14,31 @@ C0:0F82 head Clobbers A, X, Y, $306E, $3080-$3081. SA-1.
 C0:1017 head The way of this frame for a row of objects: conveyor below it, script, motions, for the hero also the pad;
 C0:1017 head then gravity, swimming, the edges of the map, ground and other objects. One that goes with another (+0E) or
 C0:1017 head rides is tested later, when the way of the other is known. In: A = how many objects, X = the first, $309E =
-C0:1017 head its number. Out: +48, +4A, +4C of each. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X, Y,
-C0:1017 head $3060-$308B, $3094-$309E, $30B4-$30F7, $70-$77, $80-$84, $86, $88-$89. SA-1.
+C0:1017 head its number. Out: +48, +4A, +4C of each. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X,
+C0:1017 head Y, $3060-$308B, $3094-$309E, $30B4-$30F7. SA-1.
 C0:10D8 head As Actor_FindWays for the camera and the three layers: only script and motions. In: A = how many, X = the
-C0:10D8 head first, $309E = its number. Out: +48, +4A, +4C of each. 8-bit A, 16-bit index, D = 0; out the same. Clobbers
-C0:10D8 head A, X, Y, $3060, $3062-$3067, $306C-$3084, $3094-$3099, $309E, $70-$77. SA-1.
+C0:10D8 head first, $309E = its number. Out: +48, +4A, +4C of each. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.
+C0:10D8 head Clobbers A, X, Y, $3060, $3062-$3067, $306C-$3084, $3094-$3099, $309E. SA-1.
 C0:1110 head Only returns. Nothing calls it.
 C0:1111 head Goes through A objects from X on and does nothing with them. Nothing calls it.
 C0:1128 head For a row of objects those that stand on another one: the way of the one below is added to their own, then
 C0:1128 head edges, ground and objects. In: A = how many objects, X = the first, $309E = its number, $310A = riders to
 C0:1128 head do. Out: $310A less, carry set when it has come to 0. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.
-C0:1128 head Clobbers A, X, Y, $3060-$308B, $3094-$309A, $309C-$309E, $30B4-$30F7, $70-$77, $80-$84, $86, $88-$89. SA-1.
-C0:112A head Loop of Actor_FindWaysOfRiders over X, with $6E = objects left. 8-bit A, 16-bit index, D = 0, DB = 0; out
-C0:112A head the same. Clobbers A, X, Y, $3060-$308B, $3094-$309A, $309C-$309E, $30B4-$30F7, $70-$77, $80-$84, $86,
-C0:112A head $88-$89. SA-1.
+C0:1128 head Clobbers A, X, Y, $3060-$3065, $3068-$306E, $3070-$308B, $3094-$309A, $309C-$309E, $30B4-$30F7. SA-1.
+C0:112A head Loop of Actor_FindWaysOfRiders. In: X = the object, $309E = its number, $306E = objects left. 8-bit A,
+C0:112A head 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $3060-$3065, $3068-$306E, $3070-$308B,
+C0:112A head $3094-$309A, $309C-$309E, $30B4-$30F7. SA-1.
 C0:118B head A plx in front of Actor_AfterRider that nothing jumps to.
-C0:118C head End of the loop Actor_NextRider: the next object, or back with carry clear. 8-bit A, 16-bit index, D = 0, DB
-C0:118C head = 0; out the same. Clobbers A, X, Y, $3060-$308B, $3094-$309A, $309C-$309E, $30B4-$30F7, $70-$77, $80-$84,
-C0:118C head $86, $88-$89. SA-1.
+C0:118C head End of the loop Actor_NextRider: the next object, or back with carry clear. In: X, $306E, $309E as there.
+C0:118C head 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $3060-$3065, $3068-$306E, $3070-$308B,
+C0:118C head $3094-$309A, $309C-$309E, $30B4-$30F7. SA-1.
 C0:119E head Ends Actor_FindWaysOfRiders with carry set: nobody rides any more. 8-bit A, 16-bit index, D = 0; out the
 C0:119E head same. Clobbers nothing. SA-1.
 C0:11A0 head For a row of objects those that go with another one (+0E bits 0-3): its way is added to their own, then
 C0:11A0 head edges, ground and objects. 1 to 10: the object that many places before it; 12 the hero, 13 and 14 the next
 C0:11A0 head two members, 15 the object in 70AB; 11, the way of layer 1 less that of layer 2, is left to Actor_TakeWays.
 C0:11A0 head In: A = how many objects, X = the first, $309E = its number. 8-bit A, 16-bit index, D = 0, DB = 0; out the
-C0:11A0 head same. Clobbers A, X, Y, $3060-$308B, $3094-$309A, $309C-$309E, $30B4-$30F7, $70-$77, $80-$84, $86, $88-$89.
-C0:11A0 head SA-1.
+C0:11A0 head same. Clobbers A, X, Y, $3060-$3065, $3068-$306E, $3070-$308B, $3094-$309A, $309C-$309E, $30B4-$30F7. SA-1.
 C0:124F head Adds the way of the frame to the places of a row of objects, inside a map that repeats modulo $4000; a
 C0:124F head height below 0 becomes 0 and ends a jump. Then the end of a command that takes several frames is looked for.
 C0:124F head In: A = how many objects, X = the first, $309E = its number. 8-bit A, 16-bit index, D = 0, DB = 0; out the
@@ -54,7 +53,7 @@ C0:1306 head X, $306E, $3070-$3072, $3074, $3080-$3085, $309E. SA-1.
 C0:13B3 head For a row of objects: a new picture goes to the picture buffer when it belongs to the half that is sent
 C0:13B3 head next, and the object is drawn. In: A = how many objects, X = the first, $309E = its number, picturesHalf.
 C0:13B3 head 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $3060-$3066, $3068-$3069, $306E,
-C0:13B3 head $3070-$308D, $3090-$3093, $309C-$309E, $30B4-$30B9, $30BC-$30C9, $30CE-$30F4. SA-1.
+C0:13B3 head $3070-$3093, $309C-$309E, $30B4-$30B9, $30BC-$30C9, $30CE-$30F4. SA-1.
 C0:141D head The ground pushes the object: adds to the way ($3094, $3096) of the frame. In: X = the object, A = its +47:
 C0:141D head bits 0-2 direction, bits 4-5 speed: 1 $20, 2 8, else $10, 16 to a pixel. Out: $3094, $3096. 8-bit A, 16-bit
 C0:141D head index, D = 0; does not return. Clobbers A, X, Y, $3080-$3081. SA-1.
@@ -80,14 +79,15 @@ C0:14AF head What the player wants of the hero, from the buttons that the events
 C0:14AF head direction. A jump starts here: speed $6C, under water $22; from water only where it is shallow. Nothing
 C0:14AF head while the map is left, or while the picture gets dark or light, unless a page opens. In: X = the hero. Out:
 C0:14AF head $309B = direction 0 to 7, from right on over down, $FF none; heroRuns. 8-bit A, 16-bit index, D = 0, DB = 0;
-C0:14AF head out the same. Clobbers A, Y, $3060-$3062, $306E-$3071, $307A-$3084. SA-1.
+C0:14AF head out the same. Clobbers A, Y, $3060, $3062, $3068-$306D, $3070-$3079, $3080-$3089, $30B4-$30C9, $30CE-$30F4,
+C0:14AF head $30F7. SA-1.
 C0:154E head The way of the hero for a direction of the pad: his speed (+06), twice that while he runs, half of it when
 C0:154E head he walks in water, and the feet go faster or slower with it; when he climbs only up and down. Turns him and
 C0:154E head marks that his feet move. In: X = the hero, $309B = direction or $FF, heroRuns. Out: $3094, $3096, $3098,
 C0:154E head +40, +41, +08. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $3070-$3073, $3080.
 C0:154E head SA-1.
-C0:164A head Direction 0 of Actor_AddPadWay. In: Y = the hero, $3070 = way, $3072 = half of it. Out: X = the hero, $3094,
-C0:164A head $3096. 16-bit A and index, D = 0; out 8-bit A, 16-bit index. Clobbers A, X. SA-1.
+C0:164A head Direction 0 of Actor_AddPadWay. In: Y = the hero, $309B = direction, $3070 = way, $3072 = half of it. Out: X
+C0:164A head = the hero, $3094, $3096. 16-bit A and index, D = 0; out 8-bit A, 16-bit index. Clobbers A, X. SA-1.
 C0:1653 head Direction 1. In and out as Actor_GoRight. 16-bit A and index, D = 0; out 8-bit A, 16-bit index. Clobbers A,
 C0:1653 head X, $3094-$3097. SA-1.
 C0:1663 head Direction 2. In and out as Actor_GoRight. 16-bit A and index, D = 0; out 8-bit A, 16-bit index. Clobbers A,
@@ -111,13 +111,16 @@ C0:16C6 head only for maps where the camera stays inside too, and for objects wi
 C0:16C6 head $3096 = way. Out: $3094, $3096. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, $3070-$3073,
 C0:16C6 head $3080-$3081. SA-1.
 C0:1771 head As Actor_Jump, but no sound. In: X = the object, $3082 = speed, 16 to a pixel. 8-bit A, 16-bit index, D = 0,
-C0:1771 head DB = 0; out the same. Clobbers A, $3060-$3061, $306E-$3071, $307A-$3084. SA-1.
+C0:1771 head DB = 0; out the same. Clobbers A, $3060, $3068-$306D, $3070-$3079, $3080-$3089, $30B4-$30C9, $30CE-$30F4,
+C0:1771 head $30F7. SA-1.
 C0:1777 head The object leaves the ground, when it is not in the air yet. One with the pictures of the hero (+59 bits 0-2
 C0:1777 head = 7) gets that for jumping and a sound, $04, under water $6F; from water a thing of kind $0F appears at the
 C0:1777 head hero. Speed 0 is a fall: no sound. In: X = the object, $3082 = speed, 16 to a pixel. 8-bit A, 16-bit index,
-C0:1777 head D = 0, DB = 0; out the same. Clobbers A, $3060-$3061, $306E-$3071, $307A-$3084. SA-1.
+C0:1777 head D = 0, DB = 0; out the same. Clobbers A, $3060, $3068-$306D, $3070-$3079, $3080-$3089, $30B4-$30C9,
+C0:1777 head $30CE-$30F4, $30F7. SA-1.
 C0:1779 head Common part of Actor_Jump and Actor_JumpSilently. In: X = the object, $3082 = speed, $3060 not 0: no sound.
-C0:1779 head 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, $3060-$3061, $306E-$3071, $307A-$3084. SA-1.
+C0:1779 head 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, $3068-$306D, $3070-$3079, $3080-$3089,
+C0:1779 head $30B4-$30C9, $30CE-$30F4, $30F7. SA-1.
 C0:17E1 head An object in the air (+0C bit 6): adds its speed less 4 to the way, then takes 8 from the speed; under water
 C0:17E1 head it adds the whole speed and takes 1. The speed goes no lower than -$70. In: X = the object, $3098 = way in
 C0:17E1 head height. Out: $3098, +38 = speed, +50 = speed before. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A,
@@ -148,62 +151,60 @@ C0:1A0F head Wants the picture for climbing: row 7 or 8 of the seventh pictures 
 C0:1A0F head two sides. In: X = the object. Out: +10, +11. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A (low
 C0:1A0F head byte), $3070. SA-1.
 C0:1A4D head A thing of kind $0E at the hero, with sound $5D. For bank C9. 8-bit A, 16-bit index, D = 0, DB = 0; out the
-C0:1A4D head same. Clobbers A, X, $3060-$3061, $3068-$3089, $3094-$309A, $309C-$309E, $30B4-$30C9, $30CE-$30F4, $30F7,
-C0:1A4D head $80-$84, $86, $88-$89. SA-1.
+C0:1A4D head same. Clobbers A, X, $3068-$306D, $3070-$3079, $3080-$3089, $30B4-$30C9, $30CE-$30F4, $30F7. SA-1.
 C0:1A5C head A thing of kind $0F at the hero. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X,
-C0:1A5C head $3060-$3061, $306E-$306F, $307A-$3081. SA-1.
+C0:1A5C head $3068-$306D, $3070-$3079, $3080-$3089, $30B4-$30C9, $30CE-$30F4, $30F7. SA-1.
 C0:1A5E head Makes a thing of kind A at the hero, one pixel in front of him and 16 above his feet, but drawn at his feet.
 C0:1A5E head Nothing when there is no room. In: A = kind, a record at ObjectKinds. 8-bit A, 16-bit index, D = 0, DB = 0;
-C0:1A5E head out the same. Clobbers A, X, $3060-$3061, $3068-$3089, $3094-$309A, $309C-$309E, $30B4-$30C9, $30CE-$30F4,
-C0:1A5E head $30F7, $80-$84, $86, $88-$89. SA-1.
+C0:1A5E head out the same. Clobbers A, X, $3068-$306D, $3070-$3079, $3080-$3089, $30B4-$30C9, $30CE-$30F4, $30F7. SA-1.
 C0:83CE head Makes all objects ready when a map begins, after their records are read: no motions, no scripts of events,
 C0:83CE head standing on the ground, in the first picture. In: the objects from 40:2000 on, $303F = members, $3100 =
-C0:83CE head objects of the map. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $3060-$3061,
-C0:83CE head $3068-$3089, $3094-$309A, $309C-$309E, $30B4-$30C9, $30CE-$30F4, $30F7, $80-$84, $86, $88-$89. SA-1.
+C0:83CE head objects of the map. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $3060,
+C0:83CE head $3068-$306E, $3070-$307E, $3080-$3089, $3094-$309A, $309C-$309E, $30B4-$30C9, $30CE-$30F4, $30F7. SA-1.
 C0:842B head Actor_Reset for a row of objects, whose +14 keeps only bit 6. In: A = how many objects, X = the first, $309E
-C0:842B head = its number. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X, Y, $3060-$3061, $3068-$3089,
-C0:842B head $3094-$309A, $309C-$309E, $30B4-$30C9, $30CE-$30F4, $30F7, $80-$84, $86, $88-$89. SA-1.
+C0:842B head = its number. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X, Y, $3060, $3068-$306E, $3070-$307E,
+C0:842B head $3080-$3089, $3094-$309A, $309C-$309E, $30B4-$30C9, $30CE-$30F4, $30F7. SA-1.
 C0:8447 head Actor_Reset for an object that comes while the map runs. The cells of the moving object, $3094-$309A and
 C0:8447 head $309C, are kept. In: X = the object, $309E = its number, 1 to 3 or $10 and more for a picture. 8-bit A,
-C0:8447 head 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $3060-$3061, $3068-$3089, $3094-$309A,
-C0:8447 head $309C-$309D, $30B4-$30C9, $30CE-$30F4, $30F7, $80-$84, $86, $88-$89. SA-1.
+C0:8447 head 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $3060, $3068-$306D, $3070-$307E, $3080-$3089,
+C0:8447 head $30B4-$30C9, $30CE-$30F4, $30F7. SA-1.
 C0:848E head Clears what an object keeps between frames and sets its speeds, half its width and depth, height of the
 C0:848E head ground, and the picture for standing. An object of common use with kind 1 with nothing inside (+54 = $FF)
 C0:848E head gets the last row of its first pictures instead, is not touched, and its own script does not run. In: X =
-C0:848E head the object, $309E = its number. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X, Y, $3060-$3061,
-C0:848E head $3068-$3089, $3094-$309A, $309C-$309D, $30B4-$30C9, $30CE-$30F4, $30F7, $80-$84, $86, $88-$89. SA-1.
+C0:848E head the object, $309E = its number. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X, Y, $3060,
+C0:848E head $3068-$306D, $3070-$307E, $3080-$3089, $3094-$309A, $309C-$309D, $30B4-$30C9, $30CE-$30F4, $30F7. SA-1.
 C0:8554 head Clears the picture buffer, 16 KB from 40:4000 on, and puts all pictures of the map into it: the common sets,
 C0:8554 head the shadows, and each object its own. In: the objects, $31A0-$31B1 = the common sets. 8-bit A, 16-bit index,
 C0:8554 head D = 0, DB = 0; out the same. Clobbers A, X, Y, $3060-$3062, $3064-$3066, $3068-$306A, $306E, $3070-$3078,
-C0:8554 head $307A-$307D, $3080-$308D, $309E. SA-1.
+C0:8554 head $307A-$307D, $3080-$308F, $309E. SA-1.
 C0:85D5 head Loads the three common sets of pictures of the map. Out: also $31A5, $31AB, $31B1 = no place of them in use.
 C0:85D5 head 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $3060-$3062, $3064-$3066, $3068-$306A,
-C0:85D5 head $3070-$3078, $307A-$307D, $3080-$308D. SA-1.
+C0:85D5 head $3070-$3078, $307A-$307D, $3080-$308F. SA-1.
 C0:85F6 head Loads one common set by its kind: 1 or 3 moulds of one sprite, 8 or 9 blocks for coins and the like, 10
 C0:85F6 head blocks for four sprites; $FF none. In: X = $01A0, $01A6 or $01AC, $3061 = its mark, as in +17 of an object,
 C0:85F6 head $3060 = 0. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, Y, $3062, $3064-$3066,
-C0:85F6 head $3068-$306A, $3070-$3078, $307A-$307D, $3080-$308D. SA-1.
+C0:85F6 head $3068-$306A, $3070-$3078, $307A-$307D, $3080-$308F. SA-1.
 C0:861E head Loads the picture of each object that has one: hero, members, objects of the map, objects made in play.
 C0:861E head 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $306E, $3070-$3078, $307A-$307D,
-C0:861E head $3080-$308D, $309E. SA-1.
+C0:861E head $3080-$308F, $309E. SA-1.
 C0:8659 head Actor_LoadPicture for a row of objects, but not for those without a picture or without a place of their own
 C0:8659 head for it. In: A = how many objects, X = the first, $309E = its number. 8-bit A, 16-bit index, D = 0, DB = 0;
-C0:8659 head out the same. Clobbers A, X, Y, $306E, $3070-$3078, $307A-$307D, $3080-$308D, $309E. SA-1.
+C0:8659 head out the same. Clobbers A, X, Y, $306E, $3070-$3078, $307A-$307D, $3080-$308F, $309E. SA-1.
 C0:868B head Copies the pictures of the shadows from FD:F700 to six rows of the picture buffer. 8-bit A, 16-bit index, D
 C0:868B head = 0; out the same. Clobbers A, X, Y. SA-1.
-C0:86CB head Sends the whole picture buffer to VRAM $6000-$7FFF, 4 KB in each of four vblanks. 8-bit A, 16-bit index, D =
-C0:86CB head 0, DB = 0; out the same. Clobbers A (low byte), X, Y.
+C0:86CB head Sends the whole picture buffer to VRAM $6000-$7FFF, 4 KB in each of four vblanks. 8-bit A, 16-bit index, DB
+C0:86CB head = 0; out the same. Clobbers A (low byte), X, Y.
 C0:8703 head Sends 4 KB by DMA. In: X = source in bank 40, Y = VRAM address. In vblank. 8-bit A, 16-bit index, DB = 0;
 C0:8703 head out the same. Clobbers A (low byte), X.
 C0:8724 head Which half of the picture buffer goes to VRAM in the next vblank: the two take turns. Where the first place
 C0:8724 head for objects is $41, both have 4 rows of 512 bytes, else 6 rows. While the moving tiles of the map are sent
 C0:8724 head together with the second half (7E:0248 not 0), only its first two rows go. Out: $3107 = 1 for the first
-C0:8724 head half, 7E:024A-024F = bytes, source, VRAM address. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.
-C0:8724 head Clobbers A (low byte), X.
-C0:8785 head Sends the half that Actor_ChooseHalf has chosen, and the extra row. In vblank. 8-bit A, 16-bit index, D = 0,
-C0:8785 head DB = 0; out the same. Clobbers A (low byte), X, Y.
+C0:8724 head half, 7E:024A-024F = bytes, source, VRAM address. 8-bit A, 16-bit index, DB = 0; out the same. Clobbers A
+C0:8724 head (low byte), X.
+C0:8785 head Sends the half that Actor_ChooseHalf has chosen, and the extra row. In vblank. 8-bit A, 16-bit index, DB =
+C0:8785 head 0; out the same. Clobbers A (low byte), X, Y.
 C0:87A1 head Sends the parts of a picture that is larger than its place to VRAM $7E00 and $7F00, when it has any. In
-C0:87A1 head vblank. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A (low byte), X, Y.
+C0:87A1 head vblank. 8-bit A, 16-bit index, DB = 0; out the same. Clobbers A (low byte), X, Y.
 C0:87CF head Copies the rows of colours of the sprites from bank E5 into the colours of the map, 7E:2100 on; where the
 C0:87CF head map has water the first four rows once more to 7E:2180, for figures below the surface. In: $31D0 = how many
 C0:87CF head rows, $31F0 on = their addresses, 0 none. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X,
@@ -229,9 +230,9 @@ C0:8944 head $3060-$3066, $306E, $3070-$3077, $3080-$3087, $308A-$308D, $3090, $
 C0:8944 head $30BC-$30C9, $30CE-$30F4. SA-1.
 C0:89AD head Makes hero, members, camera and layers from nothing, with the hero on cell $07, $12, looking right up. SA-1,
 C0:89AD head for a game that begins with the choice of a file. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X,
-C0:89AD head Y, $3070, $3080, $3082, $3084-$3087, $84-$87.
+C0:89AD head Y, $3070, $3080, $3082, $3084-$3087.
 C0:89CC head As Actor_PlaceHeroAtStart with the hero on cell $11, $1E, looking left up. 8-bit A, 16-bit index, D = 0; out
-C0:89CC head the same. Clobbers A, X, Y, $3070, $3080, $3082, $3084-$3087, $84-$87. SA-1.
+C0:89CC head the same. Clobbers A, X, Y, $3070, $3080, $3082, $3084-$3087. SA-1.
 C0:89EB head Makes hero, members, camera and layers from nothing but the places and directions, which come from the saved
 C0:89EB head game. The members stand where the hero does. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X, Y,
 C0:89EB head $3070, $3080, $3082, $3084-$3087. SA-1.
@@ -253,21 +254,21 @@ C0:8B81 head Makes the objects of the map from its list at D4:8000: a byte for t
 C0:8B81 head head of 8 bytes and up to 16 objects of 4 bytes. In: $3030 = map, $30F0, $30F2 = the first of its objects in
 C0:8B81 head the two rows of bits. Out: the objects from 40:22A0 on, $3100 = how many; the rooms for pictures and the
 C0:8B81 head colours counted anew. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $3060-$3066,
-C0:8B81 head $3068-$3069, $306C-$308B, $30F0-$30F3, $84-$87. SA-1.
+C0:8B81 head $3068-$3069, $306C-$308B, $30F0-$30F3. SA-1.
 C0:8C48 head Reads the head of a group into the first of its objects. In: Y = the head in bank D4, X = the object, $3060
 C0:8C48 head = kind of the group in bits 4-5. Out: Y behind it, $3062 = number of the figure, $3064 = number of the
 C0:8C48 head script. 8-bit A, 16-bit index, D = 0, DB = $D4; out the same. Clobbers A, Y, $3080. SA-1.
 C0:8CDC head Reads a record of 7 bytes at Figures into an object: sprite, size, shadow, how much the map covers it. The
-C0:8CDC head sprite $3FF is none: the object is never drawn. In: Y = offset of the record, X = the object. Out: also $66
-C0:8CDC head = blocks of 2 x 2 tiles of the picture less 4, and what Actor_FindSprite leaves. 8-bit A, 16-bit index, D =
-C0:8CDC head 0; out the same. Clobbers A, $3066, $3070-$3084. SA-1.
+C0:8CDC head sprite $3FF is none: the object is never drawn. In: Y = offset of the record, X = the object. Out: also
+C0:8CDC head $3066 = blocks of 2 x 2 tiles of the picture less 4, and what Actor_FindSprite leaves. 8-bit A, 16-bit
+C0:8CDC head index, D = 0; out the same. Clobbers A, $3070-$3084. SA-1.
 C0:8DA2 head Reads one object of 4 bytes: what it adds to the head by its kind (0 figure, script and event, 1 what is
 C0:8DA2 head inside, +54, or $FF when its second bit is off, 2 and 3 script and battle), the place, height, direction,
 C0:8DA2 head and whether it is there. Gives it a place in a common set or a room for its pictures; when the room of the
 C0:8DA2 head first half does not hold it, it goes to the second. In: Y = the object in bank D4, X = its record with the
 C0:8DA2 head head, $3060 = kind, $3062, $3064 as Actor_ReadGroup leaves them, $3066 = blocks less 4, $306D = next free
 C0:8DA2 head block. Out: Y behind it, $306D. 8-bit A, 16-bit index, D = 0, DB = $D4; out the same. Clobbers A, Y, $3066,
-C0:8DA2 head $3070-$3087, $30F0-$30F3, $84-$87. SA-1.
+C0:8DA2 head $3070-$3087, $30F0-$30F3. SA-1.
 C0:8F1B head Gives an object to a common set that holds its sprite; a set that has none yet takes it. Sprites $C0-$C2 and
 C0:8F1B head $CA fit only the set of kind 10, and those of the cache places $52 to $58 share one. In: X = the object, Y =
 C0:8F1B head $01A0, $01A6 or $01AC, $3080 = its mark for +17, $3070 = sprite. Out: carry set when it fits, then +16, +17,
@@ -296,25 +297,28 @@ C0:91E9 head once. In: A = place in the cache, $3084 = table for the first part 
 C0:91E9 head block of each part, $3076 = its start, $3088 = table for the tiles of each block, 4 bytes. Out: these
 C0:91E9 head tables, $307E = how many blocks. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y,
 C0:91E9 head $3070, $3072-$3075, $307A-$307D, $3084-$3087, $308A-$308B. SA-1.
-C0:91EB head As Actor_ListBlocks, but adds to the $7E blocks that are there. 8-bit A, 16-bit index, D = 0, DB = 0; out
+C0:91EB head As Actor_ListBlocks, but adds to the $307E blocks that are there. 8-bit A, 16-bit index, D = 0, DB = 0; out
 C0:91EB head the same. Clobbers A, X, Y, $3070, $3072-$3075, $307A-$307E, $3084-$3087, $308A-$308B. SA-1.
 C0:9209 head Loop of Actor_ListBlocks over the moulds. In: X = the pointer of the mould, $3070 = moulds left, $3072 = the
-C0:9209 head poses, on the stack X and DB of the caller. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A,
-C0:9209 head X, Y, $3070, $3074-$3075, $307A-$307E, $3084-$3087, $308A-$308B. SA-1.
-C0:9221 head Goes on with the parts of a mould, behind a copy. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.
-C0:9221 head Clobbers A, X, Y, $3070, $3074-$3075, $307A-$307E, $3084-$3087, $308A-$308B. SA-1.
-C0:9225 head Loop over the parts of a mould; a copy calls it with $75 = how many parts, and then it returns. In: Y = the
-C0:9225 head part, $3075 = parts left, negative: up to the end of the mould. 8-bit A, 16-bit index, D = 0, DB = 0; out
-C0:9225 head the same. Clobbers A, X, Y, $3070, $3074-$3075, $307A-$307E, $3084-$3087, $308A-$308B. SA-1.
+C0:9209 head poses, $3076, $307E, $3084 to $3089 as Actor_ListBlocks sets them, on the stack X and DB of the caller.
+C0:9209 head 8-bit A, 16-bit index, D = 0, DB = bank of the poses; out the same. Clobbers A, X, Y, $3070, $3074-$3075,
+C0:9209 head $307A-$307E, $3084-$3087, $308A-$308B. SA-1.
+C0:9221 head Goes on with the parts of a mould, behind a copy. In: Y = the next part, the rest as Actor_ListNextMould.
+C0:9221 head 8-bit A, 16-bit index, D = 0, DB = bank of the poses; out the same. Clobbers A, X, Y, $3070, $3074-$3075,
+C0:9221 head $307A-$307E, $3084-$3087, $308A-$308B. SA-1.
+C0:9225 head Loop over the parts of a mould; a copy calls it with $3075 = how many parts, and then it returns. In: Y =
+C0:9225 head the part, $3075 = parts left, negative: up to the end of the mould, the rest as Actor_ListNextMould. 8-bit
+C0:9225 head A, 16-bit index, D = 0, DB = bank of the poses; out the same. Clobbers A, X, Y, $3070, $3074-$3075,
+C0:9225 head $307A-$307E, $3084-$3087, $308A-$308B. SA-1.
 C0:92A7 head Looks for a block of four tiles in the list and adds it when it is new; writes its number. In: $307A-$307D =
 C0:92A7 head tiles, $3088 = list, $307E = how many, $3086 = where the number goes. Out: $3086, $307E, $308A = the number.
-C0:92A7 head 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X. SA-1.
+C0:92A7 head 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X, $308B. SA-1.
 C0:92E7 head Makes an object while the map runs, from a record of 5 bytes at ObjectKinds. In: $1C = kind, $1D not 0: $1E
 C0:92E7 head = event for a touch, else it cannot be touched, $50, $52, $54 = place. Out: $1D = number of its record, $FF
 C0:92E7 head when there is no room, $1E = its row of colours and bit 7 when it is new, 0 none to load, $1F bits 3-4 =
 C0:92E7 head more rows. The main processor then loads the colours (Actor_LoadFreeColours). 8-bit A, 16-bit index, D = 0,
-C0:92E7 head DB = 0; out the same. Clobbers A, X, Y, $3060-$3061, $3068-$3089, $3094-$309A, $309C-$309E, $30B4-$30C9,
-C0:92E7 head $30CE-$30F4, $30F7, $80-$84, $86, $88-$89. SA-1.
+C0:92E7 head DB = 0; out the same. Clobbers A, X, Y, $3060, $3068-$306D, $3070-$3089, $30B4-$30C9, $30CE-$30F4, $30F7.
+C0:92E7 head SA-1.
 C0:9304 head Looks for a record for a new object: one that is free among those made in play, or a new one behind them.
 C0:9304 head In: $3100, $3101 = how many objects. Out: carry clear, X = the record, $1D = its number; carry set when all
 C0:9304 head 35 are used. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $3080-$3082. SA-1.
@@ -322,8 +326,8 @@ C0:933B head Fills the record of a new object: sprite, room for its pictures, co
 C0:933B head first picture. The kinds 0 to 7 take a place in the common set of coins and begin with the sequence of their
 C0:933B head number; the sprites $C0-$C2 are in the common set of kind 10 when the map has it. In: X = the record, $1C to
 C0:933B head $1E, $50 to $54 as Actor_MakeFree. Out: carry set when there is no room for the pictures; else $1E, $1F.
-C0:933B head 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $3060-$3061, $3068-$3089, $3094-$309A,
-C0:933B head $309C-$309E, $30B4-$30C9, $30CE-$30F4, $30F7, $80-$84, $86, $88-$89. SA-1.
+C0:933B head 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $3060, $3068-$306D, $3070-$3089,
+C0:933B head $30B4-$30C9, $30CE-$30F4, $30F7. SA-1.
 C0:9547 head Looks for free blocks of 2 x 2 tiles side by side for an object made in play, and takes them. In: $3080 =
 C0:9547 head blocks less 1, $31D7 = how many there are, $31D6 = the first, $31B2-$31B7 = bits of those in use. Out: carry
 C0:9547 head clear, A = the first block as in +19; carry set when there are none. DB = 0 inside. 8-bit A, 16-bit index, D
@@ -335,7 +339,7 @@ C0:9613 head Message $B of the SA-1: loads the colours of an object that Actor_M
 C0:9613 head colours of the map and those shown, for a map with water both copies, and marks the rows to be sent. Byte
 C0:9613 head 70A9 of the scripts = the object. In: $301D-$301F as Actor_MakeFree leaves them, $31F0 on = addresses of the
 C0:9613 head rows. The main processor runs it in its interrupt. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.
-C0:9613 head Clobbers A, X, $80-$85.
+C0:9613 head Clobbers A, X.
 C0:9725 head Takes an object made in play off the map: not shown, not active, its record free. Gives back its row of
 C0:9725 head colours when no other uses it, and its room for pictures or its place in the set of coins. In: X = the
 C0:9725 head object. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, $3074, $3080-$3083. SA-1.
@@ -347,40 +351,43 @@ C0:9870 head which objects are there (40:2D20) and puts something into all of ki
 C0:9870 head game writes over the bits afterwards. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X, Y,
 C0:9870 head $3060-$3071. SA-1.
 C0:9958 head Copies the four indexes of Actor_IndexAllMaps and of the changes of the maps from 40:4000-4FFF, which
-C0:9958 head becomes the picture buffer, to 7E:3000-3FFF, when the SA-1 has made them. 8-bit A, 16-bit index, D = 0, DB =
-C0:9958 head 0; out the same. Clobbers A, X, Y.
+C0:9958 head becomes the picture buffer, to 7E:3000-3FFF, when the SA-1 has made them. 8-bit A, 16-bit index, DB = 0; out
+C0:9958 head the same. Clobbers A, X, Y.
 C0:9993 head Gives the SA-1 the numbers of the first objects of the map in the two rows of bits. In: $3030 = map. Out:
-C0:9993 head $30F0, $30F2. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X.
+C0:9993 head $30F0, $30F2. 8-bit A, 16-bit index, DB = 0; out the same. Clobbers A, X.
 C0:99AB head Actor_SetThere on the SA-1. In: $3080 = object, 7 and more, $3082 = map, $3084 bit 7 = there. 8-bit A,
-C0:99AB head 16-bit index, D = 0; out the same. Clobbers A, X, $3080-$3081, $80-$82.
+C0:99AB head 16-bit index, D = 0; out the same. Clobbers A, X, $3080-$3082.
 C0:99B0 head Sets whether an object of any map is there, from its next loading on. In: $80 = object, 7 and more, $82 =
-C0:99B0 head map, $84 bit 7 = there. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X, $80-$81, $80-$82.
+C0:99B0 head map, $84 bit 7 = there. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X, $80-$82.
 C0:99B3 head End of the two: writes the bit $82 of the byte X. In: $84 bit 7. 8-bit A, 16-bit index, D = 0; out the same.
 C0:99B3 head Clobbers A (low byte). Both processors run it.
-C0:99C6 head Actor_FindThereBit on the SA-1, which asks the main processor for the index by message $E. 8-bit A, 16-bit
-C0:99C6 head index, D = 0; out the same. Clobbers A, X, $3080-$3081, $80-$82.
+C0:99C6 head Actor_FindThereBit on the SA-1, which asks the main processor for the index by message $E. In: $3080 =
+C0:99C6 head object, $3082 = map. Out as there. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X, $3080-$3082.
 C0:99EA head The bit that says whether an object of a map is there. In: $80 = object, 7 and more, $82 = map. Out: X =
 C0:99EA head address of its byte in the window at $6000, $82 = its bit. 8-bit A, 16-bit index, D = 0; out the same.
-C0:99EA head Clobbers A, X, $80-$81, $80-$81.
-C0:99FE head End of the two. 16-bit A = number of the first object of the map, $80 = number in the map. 16-bit A and
-C0:99FE head index, D = 0; out 8-bit A, 16-bit index. Clobbers A, X, $80-$82. Both processors run it.
+C0:99EA head Clobbers A, X, $80-$81.
+C0:99FE head End of the two. 16-bit A = number of the first object of the map, $80 = number in the map. Out: X, $82 as
+C0:99FE head Actor_FindThereBit. 16-bit A and index, D = 0; out 8-bit A, 16-bit index. Clobbers A, X, $80-$81. Both
+C0:99FE head processors run it.
 C0:9A1D head Actor_SetFilled on the SA-1. In: $3080 = object, 7 and more, $3082 = map, $3084 bit 7. 8-bit A, 16-bit
-C0:9A1D head index, D = 0; out the same. Clobbers A, X, $3081, $70-$71, $80-$82, $86-$87.
+C0:9A1D head index, D = 0; out the same. Clobbers A, X, $3070-$3071, $3080-$3082, $3086-$3087.
 C0:9A22 head Sets whether an object of kind 1 of any map still has something inside, or has something to do. In: $80 =
 C0:9A22 head object, 7 and more, $82 = map, $84 bit 7 = it has. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A,
-C0:9A22 head X, $81, $70-$71, $80-$82, $86-$87.
+C0:9A22 head X, $70-$71, $80-$82, $86-$87.
 C0:9A25 head End of the two: writes the bit $82 of the byte X. In: $84 bit 7. 8-bit A, 16-bit index, D = 0; out the same.
 C0:9A25 head Clobbers A (low byte). Both processors run it.
-C0:9A38 head Actor_FindFilledBit on the SA-1, which asks the main processor for the index by message $E. 8-bit A, 16-bit
-C0:9A38 head index, D = 0; out the same. Clobbers A, X, $3081, $70-$71, $80-$82, $86-$87.
+C0:9A38 head Actor_FindFilledBit on the SA-1, which asks the main processor for the index by message $E. In: $3080 =
+C0:9A38 head object, $3082 = map. Out as there. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X, $3070-$3071,
+C0:9A38 head $3080-$3082, $3086-$3087.
 C0:9A57 head The bit that says whether an object of kind 1 still has something inside. In: $80 = object, 7 and more, $82
 C0:9A57 head = map. Out: X = address of its byte in the window at $6000, $82 = its bit. 8-bit A, 16-bit index, D = 0; out
-C0:9A57 head the same. Clobbers A, X, $81, $70-$71, $80-$81, $86-$87.
+C0:9A57 head the same. Clobbers A, X, $70-$71, $80-$81, $86-$87.
 C0:9A66 head End of the two. 16-bit A = number of the first object of kind 1 of the map, $80 = number among those of the
-C0:9A66 head map. 16-bit A and index, D = 0; out 8-bit A, 16-bit index. Clobbers A, X, $80-$82. Both processors run it.
+C0:9A66 head map. Out: X, $82 as Actor_FindFilledBit. 16-bit A and index, D = 0; out 8-bit A, 16-bit index. Clobbers A,
+C0:9A66 head X, $80-$81. Both processors run it.
 C0:9A85 head Which of the objects of kind 1 of its map an object is, from the list at D4:8000. In: $80 = object, 7 and
 C0:9A85 head more, $82 = map. Out: $80 = its number among them, from 0 on. 8-bit A, 16-bit index, D = 0; out the same.
-C0:9A85 head Clobbers A, X, $70-$71, $86-$87. Both processors run it.
+C0:9A85 head Clobbers A, X, $70-$71, $81, $86-$87. Both processors run it.
 C0:9AE8 head Whether the next object of the map is there. In: $30F0 = its number in all maps. Out: $3086 = $80 or 0,
 C0:9AE8 head $30F0 one more. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, $3084. SA-1.
 C0:9B1B head What the next object of kind 1 has inside. In: X = the object, $3080 = what its record gives, $30F2 = its
@@ -408,25 +415,25 @@ C0:9CAA head of the entry. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. C
 C0:9CAF head Address of an entry in the cache of sprites. In: A = its place. Out: X = its address, 12 bytes: 0 sprite, 2
 C0:9CAF head poses, 4 sequences, 6 moulds, 8 pictures less $20, $A bank of the poses, $B bank of the pictures. 8-bit A,
 C0:9CAF head 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X. SA-1.
-C0:9CCC head Four sprites take the colours of another one: $5B, $3060 and $80 those of sprite 0, $30AC those of sprite
-C0:9CCC head $19. In: $3070 = sprite. Out: $307A, $307D. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A. SA-1.
+C0:9CCC head Four sprites take the colours of another one: $5B, $60 and $80 those of sprite 0, $AC those of sprite $19.
+C0:9CCC head In: $3070 = sprite. Out: $307A, $307D. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A. SA-1.
 C0:9D21 head Gives a sprite a row of colours: one that has the same address already, one that is free, or a new one. Of
 C0:9D21 head the $31D1 rows of the members only the first is compared. Then the same for each further row. In: $307A =
 C0:9D21 head colours in bank E5, $307D bits 1-3 = row of the set, $307F bits 3-4 = how many further rows, bits 0-2 =
 C0:9D21 head distance to the first of them. Out: $3080 = row, $3081 = 1 when it is new. 8-bit A, 16-bit index, D = 0; out
-C0:9D21 head the same. Clobbers A, $307A-$307B, $3083-$3084. SA-1.
+C0:9D21 head the same. Clobbers A, $307A-$307B, $3082-$3084. SA-1.
 C0:9E3F head The feet of the object do not move: goes back to the first step of the sequence. In: X = the object. 8-bit
 C0:9E3F head A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, $3072, $3074, $3080-$3085. SA-1.
 C0:9E61 head One frame of the sequence of an object: counts +21 down by the speed +41 and takes the next step when it has
 C0:9E61 head run out. At the end it begins again, or with +12 bit 4 ends: the last picture stays (bit 6), or the picture
 C0:9E61 head for standing comes. In: X = the object. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A,
 C0:9E61 head $3070-$3072, $3074, $3080-$3085. SA-1.
-C0:9EA0 head Takes the first step of the sequence. In: X = the object, DB = bank of the poses, on the stack DB and Y of
-C0:9EA0 head the caller. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A (low byte), Y, $3072,
-C0:9EA0 head $3080-$3085. SA-1.
+C0:9EA0 head Takes the first step of the sequence. In: X = the object, $3074 = which of its sprites, DB = bank of the
+C0:9EA0 head poses, on the stack DB and Y of the caller. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A (low
+C0:9EA0 head byte), Y, $3072, $3080-$3085. SA-1.
 C0:9EA5 head Takes a step: its frames x 4 to +21, its mould to be shown. In: A = frames, Y = address of the step, the
-C0:9EA5 head rest as Actor_FirstStep. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A (low byte), Y,
-C0:9EA5 head $3072, $3080-$3085. SA-1.
+C0:9EA5 head rest as Actor_FirstStep. 8-bit A, 16-bit index, D = 0, DB = bank of the poses; out the same. Clobbers A (low
+C0:9EA5 head byte), Y, $3072, $3080-$3085. SA-1.
 C0:9EBF head Shows the picture of an object for standing or walking in its direction. How many directions its sprite has
 C0:9EBF head is in +59 bits 0-2: 0 and 3 one for the front and one for the back, 1 a third for straight down, 2 a single
 C0:9EBF head one, 4 and more five for all eight directions; the right side is the left one mirrored. In: X = the object.
@@ -451,60 +458,65 @@ C0:A1C3 head 40, $3072 = pictures less $20, $3465 = their bank. Out: X behind th
 C0:A1C3 head A, 16-bit index, D = 0; out the same. Clobbers A, X, Y, $3080, $3082, $3084, $3086. SA-1.
 C0:A1FE head Loads the moulds of the sprite of a common set, seven or eight that stay and then those of the places that
 C0:A1FE head objects take in turn. In: X = the set, $3061 = its mark. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.
-C0:A1FE head Clobbers A, Y, $3062, $3064-$3066, $3068-$306A, $3070-$3078, $307A-$307D, $3080-$308D. SA-1.
+C0:A1FE head Clobbers A, Y, $3062, $3064-$3066, $3068-$306A, $3070-$3078, $307A-$307D, $3080-$308F. SA-1.
 C0:A2B5 head Loads the mould that an object wants (+12, +13) into its room in the picture buffer; from now on it is drawn
 C0:A2B5 head that way. In: X = the object. Out: +14, +15, +18, +1B. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.
-C0:A2B5 head Clobbers A, Y, $3070-$3078, $307A-$307D, $3080-$308D. SA-1.
+C0:A2B5 head Clobbers A, Y, $3070-$3078, $307A-$307D, $3080-$308F. SA-1.
 C0:A334 head Copies the pictures of a mould tile by tile into the picture buffer. In: Y = pointer of the mould, DB = bank
 C0:A334 head of the poses, $3070 = place in bank 40, $3072 = pictures less $20, $3465 = their bank, $3074 = the poses,
 C0:A334 head $3076 = 1 for a common set, $3077 = less than 2: three blocks wide, $3078 = 1: a fifth part goes to the
 C0:A334 head extra row. Out: $3070, $307C = 0 when the mould is a list of parts, $FF there is none, else a grid. 8-bit A,
-C0:A334 head 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $307A-$307B, $3080-$308D. SA-1.
-C0:A387 head Loop of Actor_LoadMould over the parts at Y, $307B = parts done. 8-bit A, 16-bit index, D = 0, DB = 0; out
-C0:A387 head the same. Clobbers A, X, Y, $3070-$3071, $307A-$307C, $3080-$308D. SA-1.
+C0:A334 head 16-bit index, D = 0; out the same. Clobbers A, X, $307A-$307B, $307D, $3080-$308F. SA-1.
+C0:A387 head Loop of Actor_LoadMould over the parts. In: Y = the part, $307B = parts done, $3070 to $3078 as
+C0:A387 head Actor_LoadMould. 8-bit A, 16-bit index, D = 0, DB = bank of the poses; out the same. Clobbers A, X, Y,
+C0:A387 head $3070-$3071, $307A-$307C, $3080-$308D. SA-1.
 C0:A3BD head Only returns. Nothing calls it.
 C0:A3BE head End of the list of parts: $307C = 0. 8-bit A, 16-bit index, D = 0; out the same. Clobbers Y, $307C. SA-1.
 C0:A3C0 head End of Actor_LoadMould: takes Y from the stack. 8-bit A, 16-bit index, D = 0; out the same. Clobbers Y.
 C0:A3C0 head SA-1.
-C0:A3C2 head A copy in the list of parts: loads the parts that it points to, then goes on behind it. 8-bit A, 16-bit
-C0:A3C2 head index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $3070-$3071, $307A-$307C, $3080-$308D. SA-1.
+C0:A3C2 head A copy in the list of parts: loads the parts that it points to, then goes on behind it. In: Y = the copy,
+C0:A3C2 head $307C = its first byte, the rest as Actor_LoadNextPart. 8-bit A, 16-bit index, D = 0, DB = bank of the
+C0:A3C2 head poses; out the same. Clobbers A, X, Y, $3070-$3071, $307A-$307C, $3080-$308D. SA-1.
 C0:A415 head Reads the tile numbers of a part, one byte each. In: Y = the part, $307C = its first byte. Out: $3080,
-C0:A415 head $3082, $3084, $3086 = the four tiles, 0 none, Y behind the part. 8-bit A, 16-bit index, D = 0, DB = 0; out
-C0:A415 head the same. Clobbers A, X, Y, $307C. SA-1.
+C0:A415 head $3082, $3084, $3086 = the four tiles, 0 none, Y behind the part. 8-bit A, 16-bit index, D = 0, DB = bank of
+C0:A415 head the poses; out the same. Clobbers A, X, Y, $307C. SA-1.
 C0:A48B head Reads the tile numbers of a part, two bytes each. In and out as Actor_ReadByteTiles. 8-bit A, 16-bit index,
-C0:A48B head D = 0, DB = 0; out the same. Clobbers A, X, Y, $3080-$3087. SA-1.
+C0:A48B head D = 0, DB = bank of the poses; out the same. Clobbers A, X, Y, $3080-$3087. SA-1.
 C0:A4F6 head Actor_CopyPart for a picture with more than four parts: the fifth and those behind it go to the extra row at
-C0:A4F6 head 40:3F00, which is sent on its own. In: $307B = number of the part, $3070, $3080-$3087. 8-bit A, 16-bit
-C0:A4F6 head index, D = 0; out the same. Clobbers A, X, $3070-$3071. SA-1.
+C0:A4F6 head 40:3F00, which is sent on its own. In: $307B = number of the part, $3070, $3072, $3080-$3087. 8-bit A,
+C0:A4F6 head 16-bit index, D = 0; out the same. Clobbers A, X, $3070-$3071. SA-1.
 C0:A530 head Copies the four tiles of a part into two rows of the picture buffer, 16 tiles wide. In: $3070 = place,
 C0:A530 head $3080-$3087 = tiles, $3072 = pictures less $20. Out: $3070 = place of the next part. 8-bit A, 16-bit index,
 C0:A530 head D = 0; out the same. Clobbers A, X. SA-1.
 C0:A564 head Copies a part of a mould of a common set, where the parts of a mould form a square: the first below on the
-C0:A564 head right, the second below on the left, the third and fourth above them; with $77 less than 2 the moulds are
-C0:A564 head three tiles wide. In: $307B = number of the part, $3070, $3077, $3080-$3087. 8-bit A, 16-bit index, D = 0;
-C0:A564 head out the same. Clobbers A, X, $3070-$3071, $3088-$308D. SA-1.
+C0:A564 head right, the second below on the left, the third and fourth above them; with $3077 less than 2 the moulds are
+C0:A564 head three tiles wide. In: $307B = number of the part, $3070, $3072, $3077, $3080-$3087, $3088, $308A = tiles
+C0:A564 head kept from the part before. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X, $3070-$3071,
+C0:A564 head $3088-$308D. SA-1.
 C0:A5EA head Copies four tiles to two rows. In: $308C = place, $3080-$3087 = tiles, $3072 = pictures less $20. 16-bit A
 C0:A5EA head and index, D = 0; out the same. Clobbers A, X. SA-1.
 C0:A60C head Copies two tiles and one kept from the part before to two rows. In: $308C = place, $3080-$3087 = tiles,
-C0:A60C head $3088, $308A = the tiles kept. 16-bit A and index, D = 0; out the same. Clobbers A, X. SA-1.
+C0:A60C head $3088, $308A = the tiles kept, $3072 = pictures less $20. 16-bit A and index, D = 0; out the same. Clobbers
+C0:A60C head A, X. SA-1.
 C0:A638 head Copies the tiles of a mould that is a grid of 3 or 4 by 3 or 4 tiles into the picture buffer; a row that it
 C0:A638 head does not have becomes empty. In: Y = the mould, $307C = its first byte, $3070, $3072, $3076. Out: $3070,
-C0:A638 head $307C bit 7 set. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $307A-$307B. SA-1.
+C0:A638 head $307C bit 7 set. 8-bit A, 16-bit index, D = 0, DB = bank of the poses; out the same. Clobbers A, X, Y,
+C0:A638 head $307A-$307B, $307D, $3080-$308F. SA-1.
 C0:A841 head Actor_LoadGrid for a mould whose tile numbers have 9 bits: two bytes with the upper bits stand in front of
-C0:A841 head them. In and out as Actor_LoadGrid. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y,
-C0:A841 head $3070-$3071, $307A-$307D, $3080-$3081. SA-1.
+C0:A841 head them. In and out as Actor_LoadGrid. 8-bit A, 16-bit index, D = 0, DB = bank of the poses; out the same.
+C0:A841 head Clobbers A, X, Y, $3070-$3071, $307A-$307D, $3080-$308F. SA-1.
 C0:AAAB head Copies tile A bits 0-7 to the picture buffer; see Actor_CopyTile. 16-bit A and index, D = 0; out the same.
 C0:AAAB head Clobbers A, X, Y, DB. SA-1.
 C0:AAAE head Copies a tile of 32 bytes into the picture buffer by the short program in I-RAM at $3460; tile 0 is empty.
 C0:AAAE head In: A = number, Y = place in bank 40, $3072 = pictures less $20. Out: Y behind it. 16-bit A and index, D =
 C0:AAAE head 0; out the same. Clobbers A, X, Y, DB. SA-1.
-C0:AABE head Copies a tile whose number is A with bit 0 of $7A as bit 8, and shifts $7A. In: A, $307A, Y = place, $3072 =
-C0:AABE head pictures less $20. Out: Y behind it. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X, Y, DB,
-C0:AABE head $307A-$307B. SA-1.
+C0:AABE head Copies a tile whose number is A with bit 0 of $307A as bit 8, and shifts $307A. In: A, $307A, Y = place,
+C0:AABE head $3072 = pictures less $20. Out: Y behind it. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X, Y,
+C0:AABE head DB, $307A-$307B. SA-1.
 C0:AADB head Writes an empty tile. In: Y = place in bank 40. Out: Y behind it. 16-bit A and index, D = 0; out the same.
 C0:AADB head Clobbers A, X, Y, DB. SA-1.
-C0:AAE5 head Tile 0 of Actor_CopyTileOf512: an empty tile. 16-bit A and index, D = 0; out 8-bit A, 16-bit index. Clobbers
-C0:AAE5 head A, X, Y, DB, $307A-$307B. SA-1.
+C0:AAE5 head Tile 0 of Actor_CopyTileOf512: an empty tile. In: Y = place, $307A. 16-bit A and index, D = 0; out 8-bit A,
+C0:AAE5 head 16-bit index. Clobbers A, X, Y, DB, $307A-$307B. SA-1.
 C0:AAF3 head Enters an object in the lists for the sprites of the picture, when it is near the picture: its place on the
 C0:AAF3 head picture, its bounds for the order of what covers what, what of the map covers it, its colours; then its
 C0:AAF3 head mould, part by part. In: X = the object, $306A, $306C = place of the camera on the picture. Its fields are
@@ -515,39 +527,42 @@ C0:ADB0 head it, $3084 = its flips, $40 and $80. 8-bit A, 16-bit index, D = 0; o
 C0:ADE7 head Goes over a part whose tile numbers have two bytes. In and out as Actor_SkipByteTiles. 8-bit A, 16-bit
 C0:ADE7 head index, D = 0; out the same. Clobbers A, Y, $3084. SA-1.
 C0:AE22 head Draws a mould that is a grid, with four sprites, 3 or 4 tiles wide. Its feet are 1 pixel lower or higher by
-C0:AE22 head bits 4, 5 of the first byte. Ends Actor_Draw. In: Y = the mould, DB = its bank, $3074 = first tile and
-C0:AE22 head attributes, $307A = $80 mirrored. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X, $3060-$3065,
-C0:AE22 head $3074, $3080-$3085, $3092-$3093. SA-1.
+C0:AE22 head bits 4, 5 of the first byte. Ends Actor_Draw. In: Y = the mould, DB = its bank, $3070, $3072 = place of the
+C0:AE22 head object on the picture, $3074 = first tile and attributes, $307A = $80 mirrored. 8-bit A, 16-bit index, D =
+C0:AE22 head 0; out the same. Clobbers A, X, $3060-$3065, $3074, $3080-$3085, $3092-$3093. SA-1.
 C0:AF2F head Draws a list of parts from a common set of moulds as one square; its height is that of the first part. Ends
-C0:AF2F head Actor_Draw. In: Y = the mould, DB = its bank, $3074, $3078 = +16, +17, $307A, $307C = number of the mould.
-C0:AF2F head 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X, Y, $3060-$3065, $3074-$3075, $307C-$307D,
-C0:AF2F head $3080-$3084, $3092-$3093. SA-1.
+C0:AF2F head Actor_Draw. In: Y = the mould, DB = its bank, $3070, $3072 = place on the picture, $3074, $3078 = +16, +17,
+C0:AF2F head $307A, $307C = number of the mould. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X, Y,
+C0:AF2F head $3060-$3065, $3074-$3075, $307C-$307D, $3080-$3084, $3092-$3093. SA-1.
 C0:AF3D head Draws a mould that is a grid from a common set. Ends Actor_Draw. In: as Actor_DrawFromSet. 8-bit A, 16-bit
-C0:AF3D head index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $3060-$3065, $3074-$3075, $307C-$307D, $3080-$3084,
-C0:AF3D head $3092-$3093. SA-1.
+C0:AF3D head index, D = 0, DB = bank of the poses; out the same. Clobbers A, X, Y, $3060-$3065, $3074-$3075, $307C-$307D,
+C0:AF3D head $3080-$3084, $3092-$3093. SA-1.
 C0:AF57 head Common part of the two: finds the place of the mould in the picture of the set, unless the object has one of
-C0:AF57 head the places taken in turn, and enters four sprites. In: $3082 = height, $3078 = +16, +17, $307A, $307C. 8-bit
-C0:AF57 head A, 16-bit index, D = 0; out the same. Clobbers A, X, Y, $3060-$3065, $3074-$3075, $307C-$307D, $3080-$3082,
-C0:AF57 head $3084, $3092-$3093. SA-1.
-C0:B0CB head Draws a mould of the set of coins block by block. Ends Actor_Draw. In: Y = the mould, DB = its bank, $3074,
-C0:B0CB head $3076, $307A, $307C = number of the mould, $307E = height of the object. 8-bit A, 16-bit index, D = 0; out
-C0:B0CB head the same. Clobbers A, X, Y, $3060-$3065, $3070-$3075, $3078-$3079, $307C-$3084, $3090-$3093. SA-1.
+C0:AF57 head the places taken in turn, and enters four sprites. In: $3082 = height, $3070, $3072, $3074, $3078 = +16,
+C0:AF57 head +17, $307A, $307C. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X, Y, $3060-$3065, $3074-$3075,
+C0:AF57 head $307C-$307D, $3080-$3082, $3084, $3092-$3093. SA-1.
+C0:B0CB head Draws a mould of the set of coins block by block. Ends Actor_Draw. In: Y = the mould, DB = its bank, $3070,
+C0:B0CB head $3072 = place on the picture, $3074, $3076, $307A, $307C = number of the mould, $307E = height of the
+C0:B0CB head object, $3066, $3068 as Actor_Draw sets them. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X, Y,
+C0:B0CB head $3060-$3065, $3074-$3075, $3078-$3079, $307C-$3084, $3090-$3093. SA-1.
 C0:B0F2 head Draws a mould of the set of kind 10 block by block. Ends Actor_Draw. In: as Actor_DrawCoins, $3082 = sprite:
-C0:B0F2 head $30C1 and $CA have the second part of the tables. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.
-C0:B0F2 head Clobbers A, X, Y, $3060-$3065, $3070-$3075, $3078-$3079, $307C-$307D, $3080-$3084, $3090-$3093. SA-1.
-C0:B11C head Common part of the two. In: X = place in the table with the block of each part, $3078 = first tile and
-C0:B11C head attributes. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $3060-$3065, $3070-$3075,
-C0:B11C head $307C-$307D, $3080-$3084, $3090-$3093. SA-1.
-C0:B11E head Goes on behind a copy. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $3060-$3065,
-C0:B11E head $3070-$3075, $307C-$307D, $3080-$3084, $3090-$3093. SA-1.
-C0:B122 head Loop over the parts of a mould; a copy calls it with $7C = how many parts, and then it returns. At the end
-C0:B122 head of the mould it ends Actor_Draw. In: Y = the part, X = place in the table, $307C negative: up to the end.
-C0:B122 head 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $3060-$3065, $3070-$3075, $307C-$307D,
-C0:B122 head $3080-$3084, $3090-$3093. SA-1.
+C0:B0F2 head $C1 and $CA have the second part of the tables. 8-bit A, 16-bit index, D = 0, DB = bank of the poses; out
+C0:B0F2 head the same. Clobbers A, X, Y, $3060-$3065, $3074-$3075, $3078-$3079, $307C-$307D, $3080-$3084, $3090-$3093.
+C0:B0F2 head SA-1.
+C0:B11C head Common part of the two. In: Y = the mould, X = place in the table with the block of each part, $3078 = first
+C0:B11C head tile and attributes, the rest as Actor_DrawCoins. 8-bit A, 16-bit index, D = 0, DB = bank of the poses; out
+C0:B11C head the same. Clobbers A, X, Y, $3060-$3065, $3074-$3075, $307C-$307D, $3080-$3084, $3090-$3093. SA-1.
+C0:B11E head Goes on behind a copy. 8-bit A, 16-bit index, D = 0, DB = bank of the poses; out the same. Clobbers A, X, Y,
+C0:B11E head $3060-$3065, $3074-$3075, $307C-$307D, $3080-$3084, $3090-$3093. SA-1.
+C0:B122 head Loop over the parts of a mould; a copy calls it with $307C = how many parts, and then it returns. At the end
+C0:B122 head of the mould it ends Actor_Draw. In: Y = the part, X = place in the table, $307C negative: up to the end,
+C0:B122 head $307D = number of the part, the rest as Actor_DrawBlocks. 8-bit A, 16-bit index, D = 0, DB = bank of the
+C0:B122 head poses; out the same. Clobbers A, X, Y, $3060-$3065, $3074-$3075, $307C-$307D, $3080-$3084, $3090-$3093.
+C0:B122 head SA-1.
 C0:B1CB head The tile of a block in the picture of the set of coins. At the fifth part the figure is split in the list,
 C0:B1CB head so that the parts behind it are ordered on their own. In: X = place in the table, $3078 = first tile and
-C0:B1CB head attributes, $307D = number of the part. Out: $3074. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A,
-C0:B1CB head $3060-$3065, $3090-$3091. SA-1.
+C0:B1CB head attributes, $307D = number of the part, $3066, $3068, $3072, $3082 for the bounds of the figure. Out: $3074.
+C0:B1CB head 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, $3060-$3065, $3090-$3091. SA-1.
 C0:B224 head The tile of a block in the picture of the set of kind 10. In: X = place in the table, $3078 = first tile and
 C0:B224 head attributes. Out: $3074. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A. SA-1.
 C0:B255 head Enters one sprite of 16 x 16 pixels when it is on the picture. In: $3070, $3072 = place of the object on the
@@ -561,17 +576,16 @@ C0:B436 head Enters the masks of the map, pieces of its picture that stand in fr
 C0:B436 head sprites. In: $3104 = how many, $3105 = 0: none are drawn, $306A, $306C, 40:7B00 on = the masks, 10 bytes
 C0:B436 head each. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $3060-$3066, $306E, $3070-$3074,
 C0:B436 head $3080-$3084, $308A-$308D, $3090, $3092-$3093. SA-1.
-C0:B45D head Enters one mask, up to four sprites, when it is near the picture. In: X = the mask, DB = $40. 8-bit A,
-C0:B45D head 16-bit index, D = 0, DB = $40; out the same. Clobbers A, Y, $3060-$3066, $3070-$3074, $3080-$3084,
-C0:B45D head $308A-$308D, $3090, $3092-$3093. SA-1.
+C0:B45D head Enters one mask, up to four sprites, when it is near the picture. In: X = the mask, DB = $40, $306A, $306C =
+C0:B45D head place of the camera on the picture. 8-bit A, 16-bit index, D = 0, DB = $40; out the same. Clobbers A, Y,
+C0:B45D head $3060-$3066, $3070-$3074, $3080-$3084, $308A-$308D, $3090, $3092-$3093. SA-1.
 C0:B568 head Enters a sprite of a mask when it is on the picture. In: $3070, $3072 = place of the mask, $3080, $3082 =
 C0:B568 head distance to it, $3074 = byte of the mask: number of the picture, flips in bits 6, 7. 8-bit A, 16-bit index,
 C0:B568 head D = 0; out the same. Clobbers A, $3060-$3065, $3084, $3092-$3093. SA-1.
 C0:B5B6 head A member joins the party: behind the others in $3033, and on the map, at the hero, when fewer than three are
 C0:B5B6 head there; its pictures are loaded where the map has room for them. In: $1C = member, $32 = members so far. Out:
 C0:B5B6 head $32, $3F, $1C = row of its colours to load, $FF none. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.
-C0:B5B6 head Clobbers A, X, $3060-$3061, $3068-$3089, $3094-$309A, $309C-$309E, $30B4-$30C9, $30CE-$30F4, $30F7, $80-$84,
-C0:B5B6 head $86, $88-$89. SA-1.
+C0:B5B6 head Clobbers A, X, $3060, $3068-$306D, $3070-$3089, $30B4-$30C9, $30CE-$30F4, $30F7. SA-1.
 C0:B65C head Loads the colours of a member that has joined from bank E5 into the colours of the map and those shown, and
 C0:B65C head marks the row to be sent. In: $301C as Actor_Join leaves it. On the main processor. 8-bit A, 16-bit index, D
 C0:B65C head = 0, DB = 0; out the same. Clobbers A, X, $80.
@@ -585,14 +599,14 @@ C0:B77D head them to be sent. In: $301D-$301F as Actor_Leave leaves them. On the
 C0:B77D head = 0, DB = 0; out the same. Clobbers A, X, $80-$83.
 C0:B7EC head Sets way per frame (+40) and speed of the animation (+41) from the speeds in bits 0-2 of +06 and +07. In: X
 C0:B7EC head = the object. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A (low byte). SA-1.
-C0:B7FD head Way per frame of a speed, 16 to a pixel: $10, $20, $30, $40, $3080, 8, 4, 4. In: A bits 0-2 = speed. Out: A.
+C0:B7FD head Way per frame of a speed, 16 to a pixel: $10, $20, $30, $40, $80, 8, 4, 4. In: A bits 0-2 = speed. Out: A.
 C0:B7FD head 8-bit A, 16-bit index, D = 0; out the same. Clobbers A (low byte). SA-1.
 C0:B830 head Adds blocks to a place in the pictures: 8 blocks to a row in bits 0-2, rows in bits 4-7. In: $3084 = place,
 C0:B830 head $3082 = blocks. Out: A = the place. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A (low byte),
 C0:B830 head $3082-$3083. SA-1.
 C0:B84F head Finds the ground below an object and stands it there (C9:802A); its cell is worked out when it is not known.
-C0:B84F head In: X = the object. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X, Y, $3060-$3061, $3068-$3089,
-C0:B84F head $3094-$309A, $309C-$309D, $30B4-$30C9, $30CE-$30F4, $30F7, $80-$84, $86, $88-$89. SA-1.
+C0:B84F head In: X = the object. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X, Y, $3060, $3068-$306D,
+C0:B84F head $3070-$307E, $3080-$3089, $3094-$309A, $309C-$309D, $30B4-$30C9, $30CE-$30F4, $30F7. SA-1.
 C0:B879 head Always returns with carry clear. Two routines take an object off its script when it is set. 8-bit A, 16-bit
 C0:B879 head index, D = 0; out the same. Clobbers nothing. SA-1.
 C0:B87B head Rest of a test of the distance to the camera. Nothing calls it.

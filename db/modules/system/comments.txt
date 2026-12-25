@@ -1,13 +1,12 @@
 # Headers of module system.
 C0:0088 head Start of the main processor, from the reset: registers, memory to 0 (work RAM below $1D00, I-RAM), the jumps
 C0:0088 head for the interrupts, the SA-1, the wait loops in work RAM, sound; then the title. The stack is at $1FFF.
-C0:0088 head 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X, Y, $309F-$30B1, $30F0-$30F3, $60-$8F, $91,
-C0:0088 head $94-$95, $98-$99, $B0-$B2, $BA, $C0-$CB, $F0-$F1, $F4-$F7, $23-$24, $26-$27, $70-$71, $74-$75, $80-$87.
+C0:0088 head 8-bit A, 16-bit index, D = 0; does not return.
 C0:013A head Sets all registers of the PPU and the CPU to a picture that is dark, mode 1, no window, no HDMA; automatic
-C0:013A head reading of the pads is on, the interrupt of the vblank off. 8-bit A, 16-bit index, DB = 0; out the same.
-C0:013A head Clobbers A (low byte), X.
+C0:013A head reading of the pads is on, the interrupt of the vblank off. 8-bit A, 16-bit index, D = 0, DB = 0; out the
+C0:013A head same. Clobbers A (low byte), X.
 C0:0208 head Gives the SA-1 its vectors, the banks C0 to FF of the ROM and the BW-RAM, writes the jumps for its
-C0:0208 head interrupts to $3004-$300E, and lets it run. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A,
+C0:0208 head interrupts to $3008-$300F, and lets it run. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A,
 C0:0208 head X.
 C0:0262 head Starts the sound processor (Sound_Boot). 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers
 C0:0262 head nothing.
@@ -24,71 +23,67 @@ C0:02BE head nothing.
 C0:02C2 head An rti that nothing reaches. 8-bit A, 16-bit index; out the same. Clobbers nothing.
 C0:02C3 head Behind the start: looks at the saved games, shows logos, title and demo, then the choice of a file. Goes on
 C0:02C3 head with a new game or a saved one. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y,
-C0:02C3 head $309F-$30B1, $30F0-$30F3, $60-$8F, $91, $94-$95, $98-$99, $B0-$B2, $BA, $C0-$CB, $F0-$F1, $F4-$F7, $23-$24,
-C0:02C3 head $26-$27, $70-$71, $74-$75, $80-$87.
+C0:02C3 head $309F-$30B1, $30F0-$30F3, $23-$24, $26-$27, $60-$8F, $91, $94-$95, $98-$99, $B0-$B2, $BA, $C0-$CB, $F0-$F1,
+C0:02C3 head $F4-$F7.
 C0:02CD head Way in after a lost battle: loads the slot that was used last, or when there is none, lets the player
 C0:02CD head choose. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $309F-$30B1, $30F0-$30F3,
-C0:02CD head $60-$8F, $91, $94-$95, $98-$99, $B2, $BA, $C0-$CB, $F0-$F1, $F4-$F7, $23-$24, $26-$27, $70-$71, $74-$75,
-C0:02CD head $80-$87.
+C0:02CD head $23-$24, $26-$27, $60-$8F, $91, $94-$95, $98-$99, $B2, $BA, $C0-$CB, $F0-$F1, $F4-$F7.
 C0:02D4 head The page with the slots; 7E:005F says whether a game was loaded. 8-bit A, 16-bit index, D = 0, DB = 0; out
-C0:02D4 head the same. Clobbers A, X, Y, $309F-$30B1, $30F0-$30F3, $60-$8F, $91, $94-$95, $98-$99, $B2, $BA, $C0-$CB,
-C0:02D4 head $F0-$F1, $F4-$F7, $23-$24, $26-$27, $70-$71, $74-$75, $80-$87.
+C0:02D4 head the same. Clobbers A, X, Y, $309F-$30B1, $30F0-$30F3, $23-$24, $26-$27, $60-$8F, $91, $94-$95, $98-$99, $B2,
+C0:02D4 head $BA, $C0-$CB, $F0-$F1, $F4-$F7.
 C0:02E0 head Runs the field as the scene of the title: the state of a new game, map $F8, the hero at the place of the
 C0:02E0 head scene, always the same chance. Returns when the scene ends. 8-bit A, 16-bit index, D = 0, DB = 0; out the
-C0:02E0 head same. Clobbers A, X, Y, $309F-$30B1, $30F0-$30F3, $60-$8F, $91, $94-$95, $98-$99, $B2, $BA, $C0-$CB,
-C0:02E0 head $F0-$F1, $F4-$F7, $23-$24, $26-$27, $70-$71, $74-$75, $80-$87.
+C0:02E0 head same. Clobbers A, X, Y, $309F-$30B1, $30F0-$30F3, $23-$24, $26-$27, $60-$8F, $91, $94-$95, $98-$99, $B2,
+C0:02E0 head $BA, $C0-$CB, $F0-$F1, $F4-$F7.
 C0:02F3 head A new game: map 2. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $309F-$30B1,
-C0:02F3 head $30F0-$30F3, $60-$8F, $91, $94-$95, $98-$99, $B2, $BA, $C0-$CB, $F0-$F1, $F4-$F7, $23-$24, $26-$27, $70-$71,
-C0:02F3 head $74-$75, $80-$87.
+C0:02F3 head $30F0-$30F3, $23-$24, $26-$27, $60-$8F, $91, $94-$95, $98-$99, $B2, $BA, $C0-$CB, $F0-$F1, $F4-$F7.
 C0:02FE head Loads the first map of a new game or of the scene of the title and goes to the main loop. In: $3000 has the
 C0:02FE head command of the SA-1 that makes the state of a new game. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.
-C0:02FE head Clobbers A, X, Y, $309F-$30B1, $30F0-$30F3, $60-$8F, $91, $94-$95, $98-$99, $B2, $BA, $C0-$CB, $F0-$F1,
-C0:02FE head $F4-$F7, $23-$24, $26-$27, $70-$71, $74-$75, $80-$87.
+C0:02FE head Clobbers A, X, Y, $309F-$30B1, $30F0-$30F3, $23-$24, $26-$27, $60-$8F, $91, $94-$95, $98-$99, $B2, $BA,
+C0:02FE head $C0-$CB, $F0-$F1, $F4-$F7.
 C0:0346 head Goes on with a saved game: the state of the field out of its image at 7F:FBC0, then the map. 8-bit A, 16-bit
-C0:0346 head index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $309F-$30B1, $30F0-$30F3, $60-$8F, $91, $94-$95,
-C0:0346 head $98-$99, $B2, $BA, $C0-$CB, $F0-$F1, $F4-$F7, $23-$24, $26-$27, $70-$71, $74-$75, $80-$87.
+C0:0346 head index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $309F-$30B1, $30F0-$30F3, $23-$24, $26-$27, $60-$8F,
+C0:0346 head $91, $94-$95, $98-$99, $B2, $BA, $C0-$CB, $F0-$F1, $F4-$F7.
 C0:0393 head Loads the pictures of the map again when a page of the menu or a battle has ended. The objects and the
 C0:0393 head scripts are as they were. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $309F-$30B1,
-C0:0393 head $30F0-$30F3, $60-$8F, $91, $94-$95, $98-$99, $B2, $BA, $C0-$CB, $F0-$F1, $F4-$F7, $23-$24, $26-$27, $70-$71,
-C0:0393 head $74-$75, $80-$87.
+C0:0393 head $30F0-$30F3, $23-$24, $26-$27, $60-$8F, $91, $94-$95, $98-$99, $B2, $BA, $C0-$CB, $F0-$F1, $F4-$F7.
 C0:03D1 head Loads the map that the hero goes to: its record, ground, layers, objects, colours. 8-bit A, 16-bit index, D
-C0:03D1 head = 0, DB = 0; out the same. Clobbers A, X, Y, $309F-$30B1, $30F0-$30F3, $60-$8F, $91, $94-$95, $98-$99, $B2,
-C0:03D1 head $BA, $C0-$CB, $F0-$F1, $F4-$F7, $23-$24, $26-$27, $70-$71, $74-$75, $80-$87.
+C0:03D1 head = 0, DB = 0; out the same. Clobbers A, X, Y, $309F-$30B1, $30F0-$30F3, $23-$24, $26-$27, $60-$8F, $91,
+C0:03D1 head $94-$95, $98-$99, $B2, $BA, $C0-$CB, $F0-$F1, $F4-$F7.
 C0:0429 head Start of the main loop without a new arrival. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers
-C0:0429 head A, X, Y, $309F-$30B1, $30F0-$30F3, $60-$8F, $91, $94-$95, $98-$99, $B2, $BA, $C0-$CB, $F0-$F1, $F4-$F7,
-C0:0429 head $23-$24, $26-$27, $70-$71, $74-$75, $80-$87.
+C0:0429 head A, X, Y, $309F-$30B1, $30F0-$30F3, $23-$24, $26-$27, $60-$8F, $91, $94-$95, $98-$99, $B2, $BA, $C0-$CB,
+C0:0429 head $F0-$F1, $F4-$F7.
 C0:042C head What comes in front of the main loop: the first picture of the objects, the lists for transfers empty, name
 C0:042C head of the map, song, then the event of the map or light. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.
-C0:042C head Clobbers A, X, Y, $309F-$30B1, $30F0-$30F3, $60-$8F, $91, $94-$95, $98-$99, $B2, $BA, $C0-$CB, $F0-$F1,
-C0:042C head $F4-$F7, $23-$24, $26-$27, $70-$71, $74-$75, $80-$87.
+C0:042C head Clobbers A, X, Y, $309F-$30B1, $30F0-$30F3, $23-$24, $26-$27, $60-$8F, $91, $94-$95, $98-$99, $B2, $BA,
+C0:042C head $C0-$CB, $F0-$F1, $F4-$F7.
 C0:05CD head One frame of the field, without the transfers: clocks of the events, the button A, command $10 of the SA-1
 C0:05CD head (what the hero touches), moving tiles and layers, the events, command $11 (all objects), text, light,
 C0:05CD head scrolling. While the SA-1 works, the main processor serves its messages and does its own part. The survey
 C0:05CD head has the order, docs/engine.md the times. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X,
-C0:05CD head Y, $60-$6E, $70-$7D, $80-$88, $8A-$8F, $94-$95, $F0-$F1, $70-$71, $74-$75, $84-$87.
+C0:05CD head Y, $60-$6E, $70-$7D, $80-$88, $8A-$8F, $94-$95, $F0-$F1.
 C0:0691 head What System_Nmi calls: nothing. 8-bit A, 16-bit index; out the same. Clobbers nothing.
 C0:0692 head Reads the number of the message from the SA-1 (SFR bits 0-3), confirms the interrupt, and jumps through
 C0:0692 head Sa1Messages. Nothing when another source gave the interrupt. 8-bit A, 16-bit index, DB = 0; out the same.
 C0:0692 head Clobbers A, X, Y.
-C0:06AD head End of a message with an answer: tells the SA-1 that it is there (messageDone). 8-bit A, 16-bit index, D =
-C0:06AD head 0, DB = 0; out the same. Clobbers nothing.
+C0:06AD head End of a message with an answer: tells the SA-1 that it is there (messageDone). 8-bit A, 16-bit index, DB =
+C0:06AD head 0; out the same. Clobbers nothing.
 C0:06B0 head End of a message without an answer. 8-bit A, 16-bit index; out the same. Clobbers nothing.
 C0:06B1 head Message 0: nothing. 8-bit A, 16-bit index; out the same. Clobbers nothing.
 C0:06B3 head Message 6: 6 bytes of the record of a cell of the ground from 7E:6000. In: $3048 = offset of the cell in
-C0:06B3 head 7F:B000. Out: messageAnswer. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X.
+C0:06B3 head 7F:B000. Out: messageAnswer. 8-bit A, 16-bit index, DB = 0; out the same. Clobbers A, X.
 C0:06E0 head Message 7: the 12 bytes of the record of a cell of the ground from 7F:8000. In: $3048 = offset of the cell
-C0:06E0 head in 7F:B000. Out: messageAnswer. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y.
-C0:0705 head Message 8: 6 bytes at 7E:6000 + X to $3080. Nothing sends it. In: $3048 = offset. 8-bit A, 16-bit index, D =
-C0:0705 head 0, DB = 0; out the same. Clobbers A, X, $3080-$3085.
+C0:06E0 head in 7F:B000. Out: messageAnswer. 8-bit A, 16-bit index, DB = 0; out the same. Clobbers A, X, Y.
+C0:0705 head Message 8: 6 bytes at 7E:6000 + X to $3080. Nothing sends it. In: $3048 = offset. 8-bit A, 16-bit index, DB
+C0:0705 head = 0; out the same. Clobbers A, X, $3080-$3085.
 C0:0724 head Message 9: a byte from 7F:D200 and one from 7F:E300. In: $3048 = offset. Out: messageAnswer. 8-bit A, 16-bit
-C0:0724 head index, D = 0, DB = 0; out the same. Clobbers A (low byte), X.
+C0:0724 head index, DB = 0; out the same. Clobbers A (low byte), X.
 C0:0738 head Message $A: C9:6FB7. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $30C1, $A0-$A8.
-C0:073F head Message $B: Actor_LoadFreeColours. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X,
-C0:073F head $80-$85.
+C0:073F head Message $B: Actor_LoadFreeColours. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X.
 C0:0745 head Message $D: FieldSound_ServeSa1, a sound for an object. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.
 C0:0745 head Clobbers A (low byte), X.
 C0:074B head Message $E: a word from work RAM. In: $3048 = address, $304A = bank. Out: messageAnswer. 8-bit A, 16-bit
-C0:074B head index, D = 0, DB = 0; out the same. Clobbers A, X.
+C0:074B head index, DB = 0; out the same. Clobbers A, X.
 C0:0762 head Messages 1 to 5, $C and $F: nothing. The SA-1 would wait for ever for an answer; it does not send them.
 C0:0762 head 8-bit A, 16-bit index; out the same. Clobbers nothing.
 C0:0765 head On the SA-1: sends message $E and waits for the answer. In: $3048 = address, $304A = bank. Out:
@@ -96,24 +91,22 @@ C0:0765 head messageAnswer = the word. 8-bit A, 16-bit index, D = 0; out the sam
 C0:0772 head Runs a battle: keeps the memory of the field, calls C2:0009, brings the field back, and lets the song of the
 C0:0772 head map go on, unless a bit of the scripts forbids it. In: the group of enemies as the battle takes it. 8-bit A,
 C0:0772 head 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $3060-$3061, $306E-$3073, $3076-$3077,
-C0:0772 head $3080-$3085, $308A-$308F, $3098-$3099, $309D-$30B3, $30B8-$30BB, $30E0-$30E3, $30F0-$30F3, $60-$95, $98-$99,
-C0:0772 head $9D-$D1, $D4, $D8-$DD, $E0-$F1, $F4-$FA, $20-$24, $26-$27, $70-$71, $74-$75, $80-$87.
+C0:0772 head $3080-$3085, $308A-$308F, $3098-$3099, $309D-$309F, $30B2-$30B3, $30B8-$30BB, $30E0-$30E3, $20-$24, $26-$27,
+C0:0772 head $60-$69, $6E-$73, $7A-$7B, $80-$87, $8A-$93, $9D-$C5, $C8-$C9, $CC-$D1, $D4, $D8-$DD, $E0-$EF, $F8-$FA.
 C0:07B4 head Has the battle write the first records of the members (C2:0000). 8-bit A, 16-bit index, D = 0, DB = 0; out
 C0:07B4 head the same. Clobbers A, X, $B0-$B1.
 C0:07BE head Calls C2:0006, which only returns, for each new map. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.
 C0:07BE head Clobbers A, X.
 C0:07C8 head Runs the parade of the end (FF:A000). 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y,
-C0:07C8 head $3060-$3061, $306E-$3073, $3076-$3077, $3080-$3085, $309F-$30B3, $30B8-$30BB, $30E0-$30E3, $30F0-$30F3,
-C0:07C8 head $60-$95, $98-$99, $A0-$AF, $B2, $BA, $C0-$CB, $DA-$DD, $E0-$E5, $EA-$ED, $F0-$F1, $F4-$F7, $20-$24, $26-$27,
-C0:07C8 head $70-$71, $74-$75, $80-$87.
+C0:07C8 head $3060-$3061, $306E-$3073, $3076-$3077, $3080-$3085, $30B2-$30B3, $30B8-$30BB, $30E0-$30E3, $20-$24, $26-$27,
+C0:07C8 head $60-$69, $6E-$6F, $80-$87, $90-$93, $A0-$AF, $DA-$DD, $E0-$E5, $EA-$ED.
 C0:07D8 head Gives the members the experience of a battle outside of one (Rules_AddFieldExperience). 8-bit A, 16-bit
 C0:07D8 head index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $70-$73, $7A-$7B, $80-$83, $8A-$8F.
 C0:07E2 head The same with the levels of the members from before set to 0, so that all levels count as new. 8-bit A,
 C0:07E2 head 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $70-$73, $7A-$7B, $80-$83, $8A-$8F.
 C0:07F5 head Runs the screen for new levels (C2:0012), then lets the song of the map go on. 8-bit A, 16-bit index, D = 0,
 C0:07F5 head DB = 0; out the same. Clobbers A, X, Y, $3060-$3061, $306E-$3073, $3076-$3077, $308A-$308D, $3098-$3099,
-C0:07F5 head $309D-$30B1, $30F0-$30F3, $60-$95, $98-$99, $9D-$9F, $B2, $BA, $C0-$CB, $DA-$DD, $E0-$E5, $EA-$ED, $F0-$F1,
-C0:07F5 head $F4-$F7, $20-$24, $26-$27, $70-$71, $74-$75, $80-$87.
+C0:07F5 head $309D-$309F, $20-$24, $26-$27, $60-$69, $6E-$6F, $80-$87, $90-$93, $9D-$9F, $DA-$DD, $E0-$E5, $EA-$ED.
 C0:0817 head Page 12 of bank C3: looks at the saved games in SRAM. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.
 C0:0817 head Clobbers A, X, Y, $60-$61, $70-$77, $7E-$7F, $91, $94, $98-$99, $B2, $BA.
 C0:0824 head Page 0 of bank C3: the choice of a saved game. Out: 7E:005F not 0: one is loaded. 8-bit A, 16-bit index, D =
@@ -131,11 +124,10 @@ C0:0883 head = 0, DB = 0; out the same. Clobbers A, X, Y, $60-$61, $70-$77, $7E-
 C0:088E head Takes the machine back from another part: D and DB, BW-RAM, the pads, the jumps of the interrupts of both
 C0:088E head processors, command 2 for the SA-1. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X.
 C0:08DC head Makes all colours white, as the battle left them, and sets lightState to 2, colourProgress full, colour 7,
-C0:08DC head so that the way back from white can begin. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A,
-C0:08DC head X.
-C0:0936 head Stops HDMA and the interrupts of the SA-1 (command 3) before another part begins. 8-bit A, 16-bit index, D =
-C0:0936 head 0, DB = 0; out the same. Clobbers A (low byte).
-C0:0939 head The same without a stop of HDMA. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A (low byte).
+C0:08DC head so that the way back from white can begin. 8-bit A, 16-bit index, DB = 0; out the same. Clobbers A, X.
+C0:0936 head Stops HDMA and the interrupts of the SA-1 (command 3) before another part begins. 8-bit A, 16-bit index, DB
+C0:0936 head = 0; out the same. Clobbers A (low byte).
+C0:0939 head The same without a stop of HDMA. 8-bit A, 16-bit index, DB = 0; out the same. Clobbers A (low byte).
 C0:094F head Copies what a battle writes over to 7F: objects, scripts and bits of the maps, 40:2000-343F and
 C0:094F head 40:3D80-3DBF, then as Part_KeepLessMemory. 8-bit A, 16-bit index; out the same. Clobbers A, X, Y.
 C0:096C head Copies what a page of the menu writes over to 7F: 7E:2000-29FF, 7E:3000-3FFF and I-RAM $3490-$36FF. 8-bit A,
@@ -166,29 +158,26 @@ C0:0B32 head Empties the lists of figures and sprites for a new picture. On the 
 C0:0B32 head the same. Clobbers X, $3090-$3093.
 C0:0B43 head Writes the state of the field into the image of a saved game at 7F:FBC0: map, members, songs, places of the
 C0:0B43 head hero, camera and layers, then from 7F:FBF0 on words, flags and bytes of the scripts and the bits of all
-C0:0B43 head maps. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y.
-C0:0C4E head Reads map, members, songs and places back from the image of a saved game. 8-bit A, 16-bit index, D = 0, DB =
-C0:0C4E head 0; out the same. Clobbers A, X.
+C0:0B43 head maps. 8-bit A, 16-bit index, DB = 0; out the same. Clobbers A, X, Y.
+C0:0C4E head Reads map, members, songs and places back from the image of a saved game. 8-bit A, 16-bit index, DB = 0; out
+C0:0C4E head the same. Clobbers A, X.
 C0:0D31 head Reads words, flags, bytes and the bits of all maps back from the image of a saved game. 8-bit A, 16-bit
 C0:0D31 head index; out the same. Clobbers A, X, Y.
 C0:6953 head Copies 40:4000-49FF, where the SA-1 has unpacked, to 00:0B00. 8-bit A, 16-bit index; out the same. Clobbers
 C0:6953 head A, X, Y.
-C0:6964 head Copies the 160 tiles at 00:0B00 to 40:5800 and makes a mask of them at 40:6200, twice: a point is set where
-C0:6964 head the tile has any colour but 0. Starts dissolveState with 1. 8-bit A, 16-bit index, D = 0, DB = 0; out the
-C0:6964 head same. Clobbers A, X, Y, $80, $82.
+C0:6964 head Copies the 80 tiles of 32 bytes at 00:0B00 to 40:5800 and makes a mask of them at 40:6200, twice: a point is
+C0:6964 head set where the tile has any colour but 0. Starts dissolveState with 1. 8-bit A, 16-bit index, D = 0, DB = 0;
+C0:6964 head out the same. Clobbers A, X, Y, $80, $82.
 C0:69C4 head Asks for the window in the form of the title (3197 = 1): the mask of the layers, and the first two lines,
-C0:69C4 head which are empty. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A.
+C0:69C4 head which are empty. 8-bit A, 16-bit index, DB = 0; out the same. Clobbers A.
 C0:69E1 head Builds the HDMA table for that window at 7F:7E30 and adds channel 4, which writes WH2 and WH3 from the lines
-C0:69E1 head at 7E:B000. In: X = $7E30. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X.
+C0:69E1 head at 7E:B000. In: X = $7E30. 8-bit A, 16-bit index, DB = 0; out the same. Clobbers A, X.
 C0:6A4C head Pad_Read for bank C9, after a short wait, so that the automatic reading has begun. 8-bit A, 16-bit index, D
-C0:6A4C head = 0, DB = 0; out the same. Clobbers A, X, Y, $309F-$30B1, $30F0-$30F3, $60-$8F, $91, $94-$95, $98-$99, $B2,
-C0:6A4C head $BA, $C0-$CB, $F0-$F1, $F4-$F7, $23-$24, $26-$27, $70-$71, $74-$75, $80-$87.
+C0:6A4C head = 0, DB = 0; out the same. Clobbers A, X.
 C0:6A56 head Reads both pads: held buttons, new buttons, and for pad 1 the new ones with repeats of the cross: again
 C0:6A56 head after $16 frames, then every 6. A pad with a wrong mark counts as none. Start, Select, L and R together,
 C0:6A56 head when Start is new, start the game anew. Bits as JOY1L: A, X, L, R in the lower byte; B, Y, Select, Start,
-C0:6A56 head up, down, left, right in the upper one. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X,
-C0:6A56 head Y, $309F-$30B1, $30F0-$30F3, $60-$8F, $91, $94-$95, $98-$99, $B2, $BA, $C0-$CB, $F0-$F1, $F4-$F7, $23-$24,
-C0:6A56 head $26-$27, $70-$71, $74-$75, $80-$87.
+C0:6A56 head up, down, left, right in the upper one. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X.
 C0:6B16 head A number by chance on the SA-1: randomSeed = (randomSeed + 1) x $3D09, and of that times X the upper word.
 C0:6B16 head In: X = limit. Out: X = 0 to the limit less 1. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers
 C0:6B16 head A, X, $3080-$3087.
@@ -196,8 +185,8 @@ C0:6B35 head Product of two words without sign, with the multiplier of the SA-1,
 C0:6B35 head $3082. Out: $3084-$3087. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A.
 C0:6B8B head Random_BelowSa1 for the main processor; both share randomSeed. In: X = limit. Out: X = 0 to the limit less
 C0:6B8B head 1. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $80-$87.
-C0:6BAC head Product of the two bytes of A. Nothing calls it. Out: A. 8-bit A, 16-bit index, DB = 0; out 16-bit A, 16-bit
-C0:6BAC head index. Clobbers A.
+C0:6BAC head Product of the two bytes of A. Nothing calls it. In: A. Out: A. 8-bit A, 16-bit index, DB = 0; out 16-bit A,
+C0:6BAC head 16-bit index. Clobbers A.
 C0:6BBC head X divided by A. Nothing calls it. Out: X. 16-bit A and index, DB = 0; out the same. Clobbers X.
 C0:6BD2 head Product of two words without sign on the main processor. In: $80, $82. Out: $84-$87. 8-bit A, 16-bit index,
 C0:6BD2 head D = 0, DB = 0; out the same. Clobbers A.
@@ -212,7 +201,7 @@ C0:6C87 head again. In: $3060 = its y on the map, $3062 = height of its foot, $3
 C0:6C87 head and right edge, all with 4 bits behind the point, $3066 bits 6-7 = priority. 8-bit A, 16-bit index, D = 0;
 C0:6C87 head out the same. Clobbers A, X, $3060, $3062, $3064, $3090. SA-1.
 C0:6CFC head Begins a further figure for the sprites that follow, which takes over the bounds of the one in front; that
-C0:6CFC head one gets the bounds in $60 to $64. When the one in front has no sprites yet, only its first sprite and
+C0:6CFC head one gets the bounds in $3060 to $3064. When the one in front has no sprites yet, only its first sprite and
 C0:6CFC head priority are set. In: $3060, $3062, $3064, $3066 bits 6-7. 8-bit A, 16-bit index, D = 0; out the same.
 C0:6CFC head Clobbers A, X, $3090-$3091. SA-1.
 C0:6D71 head Adds a sprite to the figure. In: $3060 = x, $3061 = bit 8 of x, $3062 = y, $3063 = 2 for a large one, $3064,
@@ -238,9 +227,7 @@ C0:6FCF head place, $3074 = how many less 1. 8-bit A, 16-bit index, D = 0, DB = 
 C0:6FCF head $3060-$3069, $3075, $3078-$3079, $3080-$308D. SA-1.
 C0:70BD head Sine of 256 parts of a circle, 256 to 1: 256 words with sign.
 C0:72BD head Tangent of 64 parts of a quarter of a circle, 256 to 1, 65 words; Object_GetAngle looks a quotient up in it.
-C0:7F90 head Reset of the main processor. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X, Y, $309F-$30B1,
-C0:7F90 head $30F0-$30F3, $60-$8F, $91, $94-$95, $98-$99, $B0-$B2, $BA, $C0-$CB, $F0-$F1, $F4-$F7, $23-$24, $26-$27,
-C0:7F90 head $70-$71, $74-$75, $80-$87.
+C0:7F90 head Reset of the main processor. 8-bit A, 16-bit index, D = 0; does not return.
 C0:7FA0 head Reset of the SA-1. 8-bit A and index, D = 0; does not return. Clobbers A, X, Y, DB, $3060-$3069, $3070,
 C0:7FA0 head $3072-$307B, $3080-$308D, $3090-$3093.
 C0:7FAC head Two words that are not 0: they switch off keys for testing in battle, menu and scenes, which code still has.
@@ -271,48 +258,47 @@ C0:819F head SA-1.
 C0:81A4 head Command 3: forbids its interrupts. 8-bit A, 16-bit index, D = 0, DB = 0; does not return. Clobbers A, X.
 C0:81A4 head SA-1.
 C0:81A9 head Command 4: unpacks the block with a number to 40:4000. In: as Packing_UnpackNumber, without the target.
-C0:81A9 head 8-bit A, 16-bit index, D = 0; does not return. Clobbers A, X, Y, DB, $20-$24, $26-$27. SA-1.
+C0:81A9 head 8-bit A, 16-bit index, D = 0; does not return. Clobbers A, X, Y, $3020-$3024, $3026-$3027. SA-1.
 C0:81B2 head Command 5: unpacks the block with a number. In: as Packing_UnpackNumber. 8-bit A, 16-bit index, D = 0; does
-C0:81B2 head not return. Clobbers A, X, Y, DB, $20-$24, $26-$27. SA-1.
+C0:81B2 head not return. Clobbers A, X, Y, $3020-$3024, $3026-$3027. SA-1.
 C0:81B7 head Command 6: unpacks the block at an address. In: as Packing_Unpack. 8-bit A, 16-bit index, D = 0; does not
-C0:81B7 head return. Clobbers A, X, Y, DB, $23-$24, $26-$27. SA-1.
+C0:81B7 head return. Clobbers A, X, Y, $3023-$3024, $3026-$3027. SA-1.
 C0:81BC head Command 7: state of a new game for the scene of the title, the hero at the place of that scene. 8-bit A,
-C0:81BC head 16-bit index, D = 0, DB = 0; does not return. Clobbers A, X, Y, DB, $3060-$3071, $3080-$3082, $3084-$3087,
-C0:81BC head $3090-$3093, $80-$87. SA-1.
+C0:81BC head 16-bit index, D = 0, DB = 0; does not return. Clobbers A, X, Y, DB, $3060-$3071, $3080-$3087, $3090-$3093.
+C0:81BC head SA-1.
 C0:81CD head Command 8: state of a new game, or when fieldStart says that a game was loaded, only what that does not
-C0:81CD head have. 8-bit A, 16-bit index, D = 0, DB = 0; does not return. Clobbers A, X, Y, DB, $3060-$3071, $3080-$3082,
-C0:81CD head $3084-$3087, $3090-$3093, $80-$87. SA-1.
+C0:81CD head have. 8-bit A, 16-bit index, D = 0, DB = 0; does not return. Clobbers A, X, Y, DB, $3060-$3071, $3080-$3087,
+C0:81CD head $3090-$3093. SA-1.
 C0:81E9 head End of the two: the indexes of the objects and of the changes of all maps. 8-bit A, 16-bit index, D = 0, DB
-C0:81E9 head = 0; does not return. Clobbers A, X, Y, $3060-$3071, $3080-$3081, $3085-$3087, $80-$87. SA-1.
+C0:81E9 head = 0; does not return. Clobbers A, X, Y, $3060-$3071, $3080-$3087. SA-1.
 C0:81F3 head Command 9: objects, pictures and places of the first map. 8-bit A, 16-bit index, D = 0, DB = 0; does not
-C0:81F3 head return. Clobbers A, X, Y, DB, $3060-$3066, $3068-$308D, $3094-$309A, $309C-$309E, $30B4-$30C9, $30CE-$30F4,
-C0:81F3 head $30F7, $80-$89. SA-1.
+C0:81F3 head return. Clobbers A, X, Y, $3060-$3066, $3068-$308F, $3094-$309A, $309C-$309E, $30B4-$30C9, $30CE-$30F4,
+C0:81F3 head $30F7. SA-1.
 C0:8203 head Command $A: the pictures of the objects again, after a page or a battle. 8-bit A, 16-bit index, D = 0, DB =
 C0:8203 head 0; does not return. Clobbers A, X, Y, DB, $3060-$3062, $3064-$3066, $3068-$306A, $306E, $3070-$3078,
-C0:8203 head $307A-$307E, $3080-$308D, $3090-$3093, $309E, $84-$87. SA-1.
+C0:8203 head $307A-$307E, $3080-$3093, $309E. SA-1.
 C0:8216 head Command $B: objects, pictures and places of the next map. 8-bit A, 16-bit index, D = 0, DB = 0; does not
-C0:8216 head return. Clobbers A, X, Y, DB, $3060-$3066, $3068-$308D, $3094-$309A, $309C-$309E, $30B4-$30C9, $30CE-$30F4,
-C0:8216 head $30F7, $80-$89. SA-1.
+C0:8216 head return. Clobbers A, X, Y, DB, $3060-$3066, $3068-$308F, $3094-$309A, $309C-$309E, $30B4-$30C9, $30CE-$30F4,
+C0:8216 head $30F7. SA-1.
 C0:822C head Command $C: the first picture of the objects and the list of the sprites. 8-bit A, 16-bit index, D = 0, DB =
-C0:822C head 0; does not return. Clobbers A, X, Y, DB, $3060-$306E, $3070-$308D, $3090-$3093, $309C-$309E, $30B4-$30B9,
+C0:822C head 0; does not return. Clobbers A, X, Y, $3060-$306E, $3070-$308D, $3090-$3093, $309C-$309E, $30B4-$30B9,
 C0:822C head $30BC-$30C9, $30CE-$30F4. SA-1.
 C0:8245 head Command $D: empties the lists of the sprites and copies the wait loop again. 8-bit A, 16-bit index, D = 0,
 C0:8245 head DB = 0; does not return. Clobbers A, X, Y, DB, $3090-$3093. SA-1.
 C0:824E head Command $E: hero and members at the origin, looking left up. 8-bit A, 16-bit index, D = 0, DB = 0; does not
 C0:824E head return. Clobbers A, X, Y, DB, $3070, $3080, $3082, $3084-$3087. SA-1.
 C0:8269 head Command $F: the sprites of the title (C0:7460). 8-bit A, 16-bit index, D = 0, DB = 0; does not return.
-C0:8269 head Clobbers A, X, Y, DB, $3060-$3069, $3070, $3072-$307B, $3080-$308D, $3090-$3093. SA-1.
+C0:8269 head Clobbers A, X, Y, $3060-$3069, $3070, $3072-$307B, $3080-$308D, $3090-$3093. SA-1.
 C0:826F head Command $10: what the hero touches or has in front: C9:7062 when A is new, and C9:813C for floors and ways
 C0:826F head out. Not while the map changes or the picture is not light, and while an event has the control only as
-C0:826F head touchMode allows. 8-bit A, 16-bit index, D = 0, DB = 0; does not return. Clobbers A, X, Y, DB, $3060,
-C0:826F head $3070-$3077, $307C, $307E-$308F, $309C-$309D, $30B0, $30B4-$30B9, $30BC-$30C9, $30CE-$30F4, $70-$77, $84,
-C0:826F head $86, $88-$89. SA-1.
+C0:826F head touchMode allows. 8-bit A, 16-bit index, D = 0, DB = 0; does not return. Clobbers A, X, Y, $3060,
+C0:826F head $3070-$3077, $307C, $307E-$308F, $309C-$309D, $30B4-$30B9, $30BC-$30C9, $30CE-$30F4. SA-1.
 C0:82A0 head Command $11, one frame: light, all objects and their scripts, the list of the sprites, the shapes around the
 C0:82A0 head picture, tiles that dissolve, waves, and one number by chance. While the picture goes in a zigzag
 C0:82A0 head (lightState 8) the objects stand still. 8-bit A, 16-bit index, D = 0, DB = 0; does not return. Clobbers A,
-C0:82A0 head X, Y, DB, $3060-$308D, $3090-$309E, $30B2-$30F7, $70-$77, $80-$84, $86, $88-$89. SA-1.
+C0:82A0 head X, Y, $3060-$309E, $30B2-$30F7. SA-1.
 C0:830B head Command $12: the pictures of the map (C0:2CF0). 8-bit A, 16-bit index, D = 0; does not return. Clobbers A,
-C0:830B head X, Y, DB, $3070-$3073, $20-$24, $26-$27. SA-1.
+C0:830B head X, Y, $3020-$3024, $3026-$3027, $3070-$3073. SA-1.
 C0:8311 head Command $13: spreads the records of the ground (C9:CE5D). 8-bit A, 16-bit index, D = 0, DB = 0; does not
 C0:8311 head return. Clobbers A, X, Y, $3070-$3075, $3080, $3082-$308A. SA-1.
 C0:8318 head Command $14: a step of the colours (C0:2950). 8-bit A, 16-bit index, D = 0, DB = 0; does not return.
@@ -320,11 +306,11 @@ C0:8318 head Clobbers A, X, $3070-$3077, $3080-$3083. SA-1.
 C0:831E head Command $15: the strength of the colours in this frame (C0:3B47). 8-bit A, 16-bit index, D = 0, DB = 0; does
 C0:831E head not return. Clobbers A, X, $3080-$3081, $3084-$3087. SA-1.
 C0:8324 head Command $16: Actor_Join. 8-bit A, 16-bit index, D = 0, DB = 0; does not return. Clobbers A, X, $3060,
-C0:8324 head $306A-$306D, $3070-$3087, $3094-$309A, $309C-$309E, $80-$84, $86, $88-$89. SA-1.
-C0:832A head Command $17: Actor_Leave. 8-bit A, 16-bit index, D = 0, DB = 0; does not return. Clobbers A, X, Y, DB,
-C0:832A head $3072, $3074-$3079, $3080-$3085. SA-1.
-C0:8330 head Command $18: Actor_MakeFree. 8-bit A, 16-bit index, D = 0, DB = 0; does not return. Clobbers A, X, Y,
-C0:8330 head $306A-$306D, $3070-$3088, $3094-$309A, $309C-$309E, $80-$84, $86, $88-$89. SA-1.
+C0:8324 head $3068-$306D, $3070-$3089, $30B4-$30C9, $30CE-$30F4, $30F7. SA-1.
+C0:832A head Command $17: Actor_Leave. 8-bit A, 16-bit index, D = 0, DB = 0; does not return. Clobbers A, X, Y, $3072,
+C0:832A head $3074-$3079, $3080-$3085. SA-1.
+C0:8330 head Command $18: Actor_MakeFree. 8-bit A, 16-bit index, D = 0, DB = 0; does not return. Clobbers A, X, Y, $3060,
+C0:8330 head $3068-$306D, $3070-$3089, $30B4-$30C9, $30CE-$30F4, $30F7. SA-1.
 C0:8336 head Command $19: Actor_Stand. In: $301C = address of the object. 8-bit A, 16-bit index, D = 0, DB = 0; does not
 C0:8336 head return. Clobbers A, X, $3070-$3072, $3074, $3080-$3085. SA-1.
 C0:833E head Command $1A: both tables of the waves of a layer (DD:A067). 8-bit A, 16-bit index, D = 0, DB = 0; does not

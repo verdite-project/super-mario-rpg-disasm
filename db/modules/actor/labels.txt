@@ -866,8 +866,8 @@ C0:AE00 local fourth
 C0:AE05 local flips
 C0:AE0D local all
 C0:AE22 routine Actor_DrawGrid
-C0:AE3A local lower
-C0:AE3F local higher
+C0:AE3A local higher
+C0:AE3F local lower
 C0:AE42 local heightKnown
 C0:AE50 local mirrored
 C0:AE56 local plain
@@ -877,8 +877,8 @@ C0:AEC3 local flipped
 C0:AEFE local flippedNarrow
 C0:AF2F routine Actor_DrawFromSet
 C0:AF3D routine Actor_DrawGridFromSet
-C0:AF4D local lower
-C0:AF52 local higher
+C0:AF4D local higher
+C0:AF52 local lower
 C0:AF55 local heightKnown
 C0:AF57 entry Actor_DrawSetMould
 C0:AF67 local fixed

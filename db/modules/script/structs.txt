@@ -87,7 +87,7 @@ struct MapObject size=$60
   $56 1 depth
   $57 1 height         note=in pixels
   $58 1 kind           note=bits 0-2 of the group, or 4 the camera, 5 member 2, 6 other members, 7 the hero in front; 3-5 its direction before a talk; 6-7 a chance
-  $59 1 body           note=bits 0-2 how many directions the pictures have, 7 also those of the hero for jumping; 3 its script always runs; 4-7 how it is started
+  $59 1 body           note=bits 0-2 how many directions the pictures have, 7 also those of the hero for jumping; 3 not tested by Actor_TestNothing, which finds nothing; 4-7 how it is started
   $5A 2 zOffset        note=of the picture, 16 to a pixel
   $5C 2 xOffset
   $5E 2 yOffset
