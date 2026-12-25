@@ -477,7 +477,7 @@ C3:6D29 routine Page_SetDrift
 C3:6D3E data DriftSteps
 C3:6D4E routine Page_Unpack
 C3:6D6F routine Page_SendLetters
-C3:6D98 routine Page_SendSmallLetters
+C3:6D98 routine Page_SendLettersForLayer3
 C3:6DC9 routine Page_MakeLetters
 C3:6E4B routine Bag_ClearMap
 C3:6E5F routine Members_ClearMap
@@ -533,7 +533,7 @@ C3:757B routine LessonCommand_MoveFigure
 C3:75BF routine LessonCommand_SetFlags
 C3:75D1 routine LessonCommand_ClearFlags
 C3:75E5 routine LessonCommand_AwaitText
-C3:75EF routine LessonCommand_AwaitTextOrButton
+C3:75EF routine LessonCommand_AwaitTextAndButton
 C3:7602 routine LessonCommand_End
 C3:7609 routine LessonCommand_SetLine
 C3:7616 routine Lesson_StartText
@@ -574,7 +574,7 @@ C3:79F4 routine Name_Clear
 C3:7A07 routine Item_DrawName
 C3:7A14 routine Spell_DrawName
 C3:7A1F routine Spell_GetName
-C3:7A3C routine Name_Draw14
+C3:7A3C routine NameLetters_Draw
 C3:7A7F routine Item_GetPrice
 C3:7A96 routine World_TestFlag
 C3:7B4C routine Page_LoadLast
@@ -658,7 +658,7 @@ C3:FC00 data BattleNumberColours
 FD:FF00 data LabelColours
 FD:FF20 data LabelColours2
 FD:FF40 data ArrowColoursRest
-FD:FF58 data UnreadLabelColoursRest
+FD:FF58 data UnusedZerosBehindColours
 FE:EF00 data PageText_Places
 FE:F000 data PageTexts
 FE:F700 data GreatMap_Places
