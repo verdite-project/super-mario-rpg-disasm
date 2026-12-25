@@ -7,7 +7,7 @@ says what is special in this game. The jobs: [emulator-runs.md](emulator-runs.md
 python tools/build.py --build-dir build/x --moved                                     two moved ROMs, checked without an emulator
 python tools/game/tablecheck.py --rom build/x-pad/smrpg.sfc                           every pointer of every table, followed
 make sample                                                                           59 jobs on two moved ROMs, a few minutes
-make proof                                                                            259 jobs that run all code any job runs, 15 minutes
+make proof                                                                            258 jobs that run all code any job runs, 15 minutes
 ```
 
 ## The layouts
@@ -37,6 +37,7 @@ What an even distance cannot show: code that depends on bit 0 of an address. `to
 | --- | --- | --- |
 | `C0:7F90-7FFF` | the header and the vectors | nothing can |
 | `C4:2747-C9:3FFF` | effects, songs and samples lie one behind the other over the edges of the banks | the codec `sound`: it lays out all songs and samples anew and writes the tables of addresses in C4 |
+| the last byte of E5, E6, E7 and F6 | a sprite can be given the pose `$FFFF`, and the byte there has to be 0, the end of a pose ([sprites.md](formats/sprites.md)) | nothing has to |
 | `DA:8000`, `F8:8000` | two loaders set bit 15 of the address (`ora #$8000`), so the table must begin at `8000` | the codec `packed` puts the blocks behind the table where they fit |
 | the start of each bank from CA to DC and of FB, FC, FD and FE | the table of the packed blocks of a bank stands at its start, the first block right behind it ([packing.md](formats/packing.md)) | the codec `packed`, all but the table |
 | `DE`, `DF`, `E0:0000-DFFF`, `E1:0000-BFFF` | scripts. The table of a bank is read as `$0000,x`, the banks are nearly full, and the addresses inside the scripts are known to the codec alone | the codec `script`: a longer script moves all behind it, and every address follows |
@@ -50,7 +51,7 @@ The proof for them is another one: each codec has a self-test with longer conten
 
 What would set them free:
 
-- **`Picture` and `MineCart`:** a changed game can write `clc` and `adc #.loword(Packed_PictureTable)` in place of `ora #$8000` (`C3:D110` and the like in the loader of `F8:8000`), as the loaders of the other
+- **`DA:8000` and `F8:8000`:** a changed game can write `clc` and `adc` with the address of the table in place of `ora #$8000`, at `C3:CECA` and `C3:D110` for DA and at `C3:B5F8` for F8, as the loaders of the other
   tables do. Then the two files need no `fixed`. The original cannot: its bytes are the `ora`.
 - **Pictures:** the build knows addresses of 16 and 24 bits, not one of bank and address in a single word. With such a kind of field, and an alignment of 16 for each set, they would move like the rest.
 - **Scripts and texts:** `hooks.py` of the codec would have to name every address inside (`pointer_fields`), and the readers use a name in place of `$0000`.
@@ -68,4 +69,12 @@ An address that the database takes for a number stays what it was when its targe
 | `tools/emu/samereads.py` | an instruction that reads another place, also when the picture is the same | what DMA reads |
 
 The usual form in this game is a constant that is added to a number: `asl a` some times, then `adc #$5000`, with the bank in another place of the program. `ptrimm` in `db/modules/*/trace.txt` marks it.
-@@READS@@
+
+`samereads.py` was run over the 210 jobs of `proof.txt` with up to 1,500 frames on `pad`: 1,553 instructions read 10,658,892 places of the ROM, and three things differ. None is a wrong address:
+
+- `C3:79BB` (`Name_Get`) always copies 14 letters. Behind the last name of a table with shorter names it takes what comes next.
+- `C0:429B` in `event_C91`: the event names an object that is not there. Its number, `$F0`, gives `00:BA00`, which is ROM; the address is the same number in both ROMs.
+- `long_A66`, as it was then: started on a map without its object, it sent an object to a script that is not there. It plays on the right map now.
+
+`audit.py` lists more than 300 places as "addresses with no origin", "words in data used as addresses" or "reads that reach another byte". They are addresses made of a number and a table (the scripts DE-E1, the texts E2-E4, the
+poses in E5-E7 and F6, the packed blocks). Nearly all of these instructions ran in the jobs above and read the same places. What it lists as "sent to the PPU" are the bytes left over in hidden sprites.

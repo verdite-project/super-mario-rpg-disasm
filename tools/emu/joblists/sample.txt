@@ -47,7 +47,7 @@ groups_c.jsonl group_110  # 1524 code bytes no job above runs
 events_long.jsonl long_EE1  # group long of events_long.jsonl
 skills.jsonl lost  # action formation+poke, requires lost
 skills.jsonl bags_full  # action bag+formation, requires won
-events_long.jsonl command_show_program  # 4713 code bytes no job above runs
+events_long.jsonl command_sword_scene  # 4713 code bytes no job above runs
 pages.jsonl files  # 4331 code bytes no job above runs
 skills.jsonl spell_5_3  # action formation+party+spells, group spell of skills.jsonl, option first of fight, option mash of fight, requires spent
 skills.jsonl spell_0_1  # 2722 code bytes no job above runs

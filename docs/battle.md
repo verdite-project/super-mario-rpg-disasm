@@ -155,6 +155,12 @@ A player sees this colour only where no layer has a picture. To find these place
 - In the backgrounds 6, 26, 27, 31 and 50 to 61 it fills 146 to 39,776 pixels, but no map and no `battle` command of the events uses these.
 - The other backgrounds showed none at rest.
 
+## The layers of a picture part, switched on too late
+
+Seen in formation 10B, job `group_10B`, frame 275: `Windows_SendAll` (C1:103E) sets up HDMA channel 4 for the list `LayersOfPictureParts` in line 261, sends the parts of the picture and writes `HDMAEN` last, at C1:105C.
+That is in line 1 of the next picture. The chip loads the start addresses of its lists in line 0, for the channels that are on by then. So channel 4 begins with the address that is left from power-on, $FFFF, and reads C1:FFFF twice.
+From the next picture on all is right. The byte is 0, the end of a list. In a moved ROM another one can lie there, and one picture differs.
+
 ## A choice that a script takes away
 
 In five events of a battle (37 to 41) a monster has a member under its control. The event waits until a choice begins (`BATTLE_CHOICE` in `battleFlags`), writes an action of its own

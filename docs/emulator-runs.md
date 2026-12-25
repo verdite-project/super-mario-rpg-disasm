@@ -97,9 +97,9 @@ the change. The others meet single jobs:
 | --- | --- | --- |
 | `C2:BD0D`, `C2:D053`, `C2:CAC6` | uses the number $FFFF for an action and jumps through what stands behind or in front of a table ([battle.md](battle.md#a-choice-that-a-script-takes-away)) | `group_154`, `group_158`, `event_088`, `event_096` |
 | `C4:2748` | song 0 is "no song", but its entry in the table is the address `C1:8010`. The command `song8_back` without a song before it plays code as a song | `event_C04` |
-| `E1:FFFF` | an event started by force on a map that lacks its object sends an object to a script that is not there, at the last byte of the bank | `long_A66` |
+| `C1:FFFF` | switches an HDMA channel on when the picture has begun, before the address of its list is loaded ([battle.md](battle.md#the-layers-of-a-picture-part-switched-on-too-late)) | `group_10B`: one picture on `even` |
 
-The first five prove nothing in a moved ROM, so neither `sample.txt` nor `proof.txt` has them.
+These jobs prove nothing in a moved ROM, so neither `sample.txt` nor `proof.txt` has them.
 
 ## Moved ROMs
 
@@ -109,19 +109,18 @@ Which layouts, why these, and what none of them moves: [relocation.md](relocatio
 | job list | `pad` | `even` |
 | --- | --- | --- |
 | `sample.txt`, 59 jobs, 55,000 frames | the same picture and sound in all; 57 identical in every channel | 59 identical in every channel |
-| `proof.txt`, 259 jobs, 312,000 frames | the same picture in all; 237 identical in every channel | the same picture in all; 258 identical in every channel |
+| `proof.txt`, 258 jobs, 311,000 frames | the same picture in all; 237 identical in every channel | the same picture in all; 257 identical in every channel |
 
 **A picture that differs is a fault**, of the build or of the original. The proof list found five addresses that the database had taken for numbers, which no job of the sample meets: the arrow of the answers (`C0:689D`), the colours of
 the end of the game (`FF:B042`, `B059`, `B160`) and the row of colours of the command `extra_colours_on` (`C0:56D5`).
 
-The files `sample_pad.tsv`, `proof_pad.tsv` and so on beside the lists say what else may differ; `?@N` is a channel that is not judged from frame N on. There are three reasons for a row in them:
+The files `sample_pad.tsv`, `proof_pad.tsv` and so on beside the lists say what else may differ; `?@N` is a channel that is not judged from frame N on. There are two reasons for a row in them:
 
 1. **Hidden sprites** (`ppu`). The battle empties the list of the sprites by writing y = $E0, below the picture, into each entry (`C2:6DC4`). The other three bytes stay what they were, and
    the part of the game before used this I-RAM for something else, addresses among it. In a moved ROM the addresses are others. Looked at in every frame of these jobs: only entries with y from $E0 on differ, and
    the colours and the tiles in video memory are the same.
 2. **Clocks of the main processor** (`spc`, `apu`, `ppu` for some frames in `cart`). An indexed read needs one clock more when it crosses a page, and a pointer into packed data gets its carry at another byte. So a sound command can reach the
    sound CPU a few clocks sooner or later, and a screen that is filled while the picture is dark is some cells further at the end of a frame. The random number does not depend on it, so the picture is the same.
-3. **`long_A66`**, see above.
 
 On a layout with odd distances (`rotate`, plain `shuffle=1`) a frame comes sooner or later, other random numbers are drawn, and the picture decides nothing. There `samecommands.py` compares the commands that the scripts of the battle, of the
 events and of the objects read, one script at a time, and the state at the end. With `--steady` no random number differs, so what is left is time alone.
@@ -144,7 +143,7 @@ python tools/emu/samecommands.py tools/emu/joblists/sample.txt --ids map_193,bos
 | `groups_a` to `_f` | 398 | a formation; the members attack, cast, use things and defend in turn |
 | `bosses_a`, `_b` | 60 | the monsters with long scripts, in long fights |
 | `skills` | 72 | every spell of the members, every thing for a battle, every weapon; a level gained, run away, lost, a member down and up again, a full bag |
-| `pages` | 124 | shops, menu, world map, saving, all other pages of bank C3 and the two games there (mine cart, shells) |
+| `pages` | 125 | shops, menu, world map, saving, all other pages of bank C3 and the two games there (mine cart, shells) |
 | `events_long` | 61 | the events with rare commands, 1200 frames, and fourteen commands alone |
 | `events_a` to `_f` | 624 | six events in a row on a map they belong to, each cut off after 150 frames; the long ones alone |
 
@@ -165,10 +164,10 @@ A result of the original is stored: the next run of the same job takes no time a
 | what to run | jobs | frames | time with 4 processes | code bytes run |
 | --- | --- | --- | --- | --- |
 | `sample.txt` (`make sample` plays it on the original and on moved ROMs) | 59 | 55,000 | 2 to 3 minutes for each ROM | 68 % |
-| `proof.txt` (`make proof`): the fewest jobs that run every byte of code the lists run, chosen by `proof.py` | 259 | 312,000 | 15 minutes for both moved ROMs with 6 processes, 4 more when the original has to be played | 85.9 % |
-| all lists | 1900 | 1,712,000 | 70 minutes | 85.9 % |
+| `proof.txt` (`make proof`): the fewest jobs that run every byte of code the lists run, chosen by `proof.py` | 258 | 311,000 | 15 minutes for both moved ROMs with 6 processes, 4 more when the original has to be played | 85.9 % |
+| all lists | 1901 | 1,712,000 | 70 minutes | 85.9 % |
 
-All 1900 jobs do what they say. They run 84 % of the code of the main processor, 89 % of that of the SA-1 and 93 % of what both run. Of the 4401 pieces of code with a label of their
+All 1901 jobs do what they say. They run 84 % of the code of the main processor, 89 % of that of the SA-1 and 93 % of what both run. Of the 4401 pieces of code with a label of their
 own 768 never ran, 22,542 bytes; the rest are branches inside routines that did run.
 
 ### Maps

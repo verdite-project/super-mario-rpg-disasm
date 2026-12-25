@@ -1,4 +1,4 @@
-# The jobs that together run every byte of code that all the lists run, chosen by proof.py: 259 jobs, 312007 frames per ROM, 229074 bytes.
+# The jobs that together run every byte of code that all the lists run, chosen by proof.py: 258 jobs, 310607 frames per ROM, 229001 bytes.
 bosses_a.jsonl boss_124  # 22 bytes of code that no other job runs
 bosses_a.jsonl boss_131  # 151 bytes of code that no other job runs
 bosses_a.jsonl boss_13A  # in place of several
@@ -101,7 +101,6 @@ events_long.jsonl command_words  # 100 bytes of code that no other job runs
 events_long.jsonl long_14B  # 7 bytes of code that no other job runs
 events_long.jsonl long_177  # in place of several
 events_long.jsonl long_623  # 24 bytes of code that no other job runs
-events_long.jsonl long_A66  # 73 bytes of code that no other job runs
 events_long.jsonl long_C74  # 21 bytes of code that no other job runs
 events_long.jsonl long_D1B  # 3 bytes of code that no other job runs
 events_long.jsonl long_D98  # in place of several

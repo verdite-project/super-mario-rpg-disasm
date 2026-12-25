@@ -31,14 +31,17 @@ moved:
 
 # the two layouts that keep the clocks of the SA-1 (docs/relocation.md)
 LAYOUTS = --layout pad=pad=16,data=16 --layout even=shuffle=1,keep=2
+# emulators at the same time: make sample SAMPLE_JOBS=4; without it one for each processor of the PC
+SAMPLE_JOBS ?=
+WORKERS = $(if $(SAMPLE_JOBS),--workers $(SAMPLE_JOBS))
 
 # the jobs of [emulator] sample in game.toml, on the original and on both moved ROMs
 sample:
-	$(PYTHON) tools/emu/movedcheck.py $(BUILD)-moved --sample $(LAYOUTS)
+	$(PYTHON) tools/emu/movedcheck.py $(BUILD)-moved --sample $(LAYOUTS) $(WORKERS)
 
 # the jobs that together run all code that any job runs
 proof:
-	$(PYTHON) tools/emu/movedcheck.py $(BUILD)-moved --list tools/emu/joblists/proof.txt $(LAYOUTS)
+	$(PYTHON) tools/emu/movedcheck.py $(BUILD)-moved --list tools/emu/joblists/proof.txt $(LAYOUTS) $(WORKERS)
 
 clean:
 	$(PYTHON) tools/build.py --build-dir $(BUILD) --clean -q

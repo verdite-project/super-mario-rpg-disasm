@@ -96,9 +96,12 @@ E4:9300-E4:A000  menu  menu/letters.s
 E4:A000-E5:0000  map  map/colours.s
 E5:0000-E5:3000  sprites  sprites/tables.s
 E5:3000-E5:9000  sprites  sprites/colours.s
-E5:9000-E6:0000  sprites  sprites/poses_e5.s
-E6:0000-E7:0000  sprites  sprites/poses_e6.s
-E7:0000-E8:0000  sprites  sprites/poses_e7.s
+E5:9000-E5:FFFF  sprites  sprites/poses_e5.s
+E5:FFFF-E6:0000  sprites  sprites/last_e5.s  fixed
+E6:0000-E6:FFFF  sprites  sprites/poses_e6.s
+E6:FFFF-E7:0000  sprites  sprites/last_e6.s  fixed
+E7:0000-E7:FFFF  sprites  sprites/poses_e7.s
+E7:FFFF-E8:0000  sprites  sprites/last_e7.s  fixed
 E8:0000-E9:0000  sprites  sprites/pictures_e8.s  fixed
 E9:0000-EA:0000  sprites  sprites/pictures_e9.s  fixed
 EA:0000-EB:0000  sprites  sprites/pictures_ea.s  fixed
@@ -114,7 +117,8 @@ F3:0000-F4:0000  sprites  sprites/effects_f3.s
 F4:0000-F4:D000  sprites  sprites/effects_f4.s
 F4:D000-F5:0000  battle  battle/ground_colours.s
 F5:0000-F6:0000  battle  battle/fighter_scripts.s
-F6:0000-F7:0000  sprites  sprites/poses_f6.s
+F6:0000-F6:FFFF  sprites  sprites/poses_f6.s
+F6:FFFF-F7:0000  sprites  sprites/last_f6.s  fixed
 F7:0000-F7:A000  packing  packing/bank_f7.s
 F7:A000-F7:C000  map  map/moving_colours.s
 F7:C000-F7:D800  text  text/letters.s
