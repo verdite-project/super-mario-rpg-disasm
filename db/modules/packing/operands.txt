@@ -1,0 +1,3 @@
+# The first word of the bank in DB: the length of its table
+C0:F78F $0000
+C0:F797 $0000

@@ -271,8 +271,6 @@ notcode C0:09F2-C0:0A88
 # and the distance. The calls and jumps in it use addresses of that older build, and no traced instruction loads from it, calls it or jumps to it.
 filler C0:7797-C0:7F90      # behind the `rtl` of C0:7793; it begins inside a copy of the sine table of C0:70BD
 notcode C0:7797-C0:7F90
-filler C0:FBEE-C1:0000      # behind the last jump table of the bank
-notcode C0:FBEE-C1:0000
 filler C9:FA83-CA:0000      # behind the last `rts`; zeros from C9:FF71
 notcode C9:FA83-CA:0000
 # The same inside data: a piece of code without beginning and end. Its `jsr $E163` fits its place, its `jsr $E130` goes into the data in front, and it calls

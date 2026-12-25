@@ -11,7 +11,6 @@ code 00:0800-00:0809 m16 x16 t1
 code 00:0809-00:080A m16 x16 t1
 code 7E:FA00-7E:FA07 m8 x16 t1
 code C0:F5C0-C0:F6A0 m8 x16 t1
-code C0:F6A0-C0:FBCC m16 x16 t1
-jumptable C0:FBCC-C0:FBEE site=C0:F7C8 bank=C0 m8 x16
+code C0:F6A0-C0:F782 m16 x16 t1
 code DD:A000-DD:A376 m8 x16 t1
 code DD:A37A-DD:AB68 m8 x16 t1

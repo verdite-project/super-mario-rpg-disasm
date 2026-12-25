@@ -1,6 +1,7 @@
 # <range, end exclusive>  <module>  <source file>  [run=BB] [fixed]     (docs/database.md of the toolkit)
 # A first cut: split and name the files as the subsystems become known.
-C0:0000-C0:0A88  system  system/start.s
+C0:0000-C0:0088  packing  packing/gateway.s
+C0:0088-C0:0A88  system  system/start.s
 C0:0A88-C0:0D68  system  system/state.s
 C0:0D68-C0:1AE0  actor  actor/movement.s
 C0:1AE0-C0:3C47  map  map/map.s
@@ -14,7 +15,8 @@ C0:83CE-C0:B88B  actor  actor/objects.s
 C0:B88B-C0:CA45  script  script/common.s
 C0:CA45-C0:F2B1  actor  actor/scripts.s
 C0:F2B1-C0:F5C0  sound  sound/field.s
-C0:F5C0-C1:0000  unsorted  unsorted/bank_c0.s
+C0:F5C0-C0:F782  unsorted  unsorted/bank_c0_f5c0.s
+C0:F782-C1:0000  packing  packing/unpack.s
 C1:0000-C2:0000  battle  battle/commands.s
 C2:0000-C2:9EA5  battle  battle/battle.s
 C2:9EA5-C2:9FCA  sound  sound/battle.s
@@ -41,34 +43,36 @@ C8:0000-C9:0000  sound  sound/samples_c8.s
 C9:0000-C9:4000  sound  sound/samples_c9.s
 C9:4000-C9:E02E  map  map/layers.s
 C9:E02E-CA:0000  title  title/title.s
-CA:0000-CB:0000  unsorted  unsorted/bank_ca.s
-CB:0000-CC:0000  unsorted  unsorted/bank_cb.s
-CC:0000-CD:0000  unsorted  unsorted/bank_cc.s
-CD:0000-CE:0000  unsorted  unsorted/bank_cd.s
-CE:0000-CF:0000  unsorted  unsorted/bank_ce.s
-CF:0000-D0:0000  unsorted  unsorted/bank_cf.s
-D0:0000-D1:0000  unsorted  unsorted/bank_d0.s
-D1:0000-D2:0000  unsorted  unsorted/bank_d1.s
-D2:0000-D3:0000  unsorted  unsorted/bank_d2.s
-D3:0000-D4:0000  unsorted  unsorted/bank_d3.s
-D4:0000-D4:6000  unsorted  unsorted/bank_d4.s
+CA:0000-CB:0000  packing  packing/bank_ca.s
+CB:0000-CC:0000  packing  packing/bank_cb.s
+CC:0000-CD:0000  packing  packing/bank_cc.s
+CD:0000-CE:0000  packing  packing/bank_cd.s
+CE:0000-CF:0000  packing  packing/bank_ce.s
+CF:0000-D0:0000  packing  packing/bank_cf.s
+D0:0000-D1:0000  packing  packing/bank_d0.s
+D1:0000-D2:0000  packing  packing/bank_d1.s
+D2:0000-D3:0000  packing  packing/bank_d2.s
+D3:0000-D4:0000  packing  packing/bank_d3.s
+D4:0000-D4:6000  packing  packing/bank_d4.s
 D4:6000-D4:8000  sound  sound/samples_d4.s
 D4:8000-D5:0000  unsorted  unsorted/bank_d4_8000.s
-D5:0000-D6:0000  unsorted  unsorted/bank_d5.s
-D6:0000-D7:0000  unsorted  unsorted/bank_d6.s
-D7:0000-D8:0000  unsorted  unsorted/bank_d7.s
-D8:0000-D9:0000  unsorted  unsorted/bank_d8.s
-D9:0000-DA:0000  unsorted  unsorted/bank_d9.s
-DA:0000-DB:0000  unsorted  unsorted/bank_da.s
-DB:0000-DC:0000  unsorted  unsorted/bank_db.s
-DC:0000-DC:8000  unsorted  unsorted/bank_dc.s
+D5:0000-D6:0000  packing  packing/bank_d5.s
+D6:0000-D7:0000  packing  packing/bank_d6.s
+D7:0000-D8:0000  packing  packing/bank_d7.s
+D8:0000-D9:0000  packing  packing/bank_d8.s
+D9:0000-DA:0000  packing  packing/bank_d9.s
+DA:0000-DA:8000  packing  packing/bank_da.s
+DA:8000-DB:0000  packing  packing/bank_da_end.s  fixed
+DB:0000-DC:0000  packing  packing/bank_db.s
+DC:0000-DC:8000  packing  packing/bank_dc.s
 DC:8000-DC:EA00  sound  sound/samples_dc.s
 DC:EA00-DD:0000  unsorted  unsorted/bank_dc_ea00.s
 DD:0000-DE:0000  unsorted  unsorted/bank_dd.s
 DE:0000-DF:0000  unsorted  unsorted/bank_de.s
 DF:0000-E0:0000  unsorted  unsorted/bank_df.s
 E0:0000-E1:0000  unsorted  unsorted/bank_e0.s
-E1:0000-E2:0000  unsorted  unsorted/bank_e1.s
+E1:0000-E1:C000  unsorted  unsorted/bank_e1.s
+E1:C000-E2:0000  packing  packing/bank_e1_end.s
 E2:0000-E3:0000  unsorted  unsorted/bank_e2.s
 E3:0000-E4:0000  unsorted  unsorted/bank_e3.s
 E4:0000-E5:0000  unsorted  unsorted/bank_e4.s
@@ -90,16 +94,23 @@ F3:0000-F4:0000  unsorted  unsorted/bank_f3.s
 F4:0000-F5:0000  unsorted  unsorted/bank_f4.s
 F5:0000-F6:0000  unsorted  unsorted/bank_f5.s
 F6:0000-F7:0000  unsorted  unsorted/bank_f6.s
-F7:0000-F8:0000  unsorted  unsorted/bank_f7.s
-F8:0000-F9:0000  unsorted  unsorted/bank_f8.s
+F7:0000-F7:A000  packing  packing/bank_f7.s
+F7:A000-F8:0000  unsorted  unsorted/bank_f7_a000.s
+F8:0000-F8:8000  packing  packing/bank_f8.s
+F8:8000-F9:0000  packing  packing/bank_f8_end.s  fixed
 F9:0000-FA:0000  unsorted  unsorted/bank_f9.s
 FA:0000-FB:0000  unsorted  unsorted/bank_fa.s
-FB:0000-FC:0000  unsorted  unsorted/bank_fb.s
-FC:0000-FD:0000  unsorted  unsorted/bank_fc.s
-FD:0000-FE:0000  unsorted  unsorted/bank_fd.s
-FE:0000-FF:0000  unsorted  unsorted/bank_fe.s
-FF:0000-FF:A000  unsorted  unsorted/bank_ff.s
-FF:A000-FF:BBFF  scene  scene/parade.s
+FB:0000-FC:0000  packing  packing/bank_fb.s
+FC:0000-FD:0000  packing  packing/bank_fc.s
+FD:0000-FD:C000  packing  packing/bank_fd.s
+FD:C000-FE:0000  unsorted  unsorted/bank_fd_c000.s
+FE:0000-FE:EF00  packing  packing/bank_fe.s
+FE:EF00-FF:0000  unsorted  unsorted/bank_fe_ef00.s
+FF:0000-FF:0248  unsorted  unsorted/bank_ff.s
+FF:0248-FF:A000  packing  packing/bank_ff_packed.s
+FF:A000-FF:A57A  scene  scene/parade.s
+FF:A57A-FF:A638  packing  packing/unpack_parade.s
+FF:A638-FF:BBFF  scene  scene/parade_loop.s
 FF:BBFF-100:0000  unsorted  unsorted/bank_ff_bbff.s
 # Programs that run from RAM
 7F:F760-7F:F7F6  system  system/wait_7F.s  image=wait7f
