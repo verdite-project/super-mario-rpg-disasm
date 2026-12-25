@@ -1,0 +1,4 @@
+{"id": "power_on_start", "frames": 4934, "set": "legit", "inputs": "inputs/start.inp", "require": [{"control": "003"}]}
+{"id": "power_on_keys", "frames": 6000, "set": "legit", "inputs": "inputs/power_on.inp", "require": [{"map": "003"}]}
+{"id": "power_on_load", "frames": 1372, "set": "legit", "sram": "build/shop.srm", "inputs": "inputs/load.inp", "require": [{"control": true}]}
+{"id": "power_on_shop", "frames": 2049, "set": "legit", "sram": "build/shop.srm", "inputs": "inputs/shop.inp", "require": [{"page": 3}]}
