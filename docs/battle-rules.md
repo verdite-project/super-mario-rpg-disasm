@@ -131,15 +131,15 @@ number is a percentage. For the capture, the things of a battle and the bonus it
 
 ## Bonus
 
-`Bonus_Draw`, table F9:[$22], a byte for each monster: a member's weapon that beats it draws with the upper half (0-10 times 10 of 101, 0 = always)
-one bonus: 1 both boosts of attack, 2 both boosts of defence, 3 all HP, 4 another turn. Routine 5 sets 7E:FA1F; no monster has
-it. No bonus comes when the last monster falls.
+`Bonus_Draw`, table F9:[$22], a byte for each monster: a member's weapon that beats it draws with the upper half (0-10, times 10 of 101)
+one bonus: 1 both boosts of attack, 2 both boosts of defence, 3 all HP, 4 another turn, 5 sets 7E:FA1F, which the engine passes to the
+job that shows what was won (C2:4E62). No bonus comes when the last monster falls.
 
 ## Presses
 
-The NMI (C2:9049-906D) writes the buttons that were newly pressed in each frame into a ring of 128 words at 40:3E00; `$304C` is the place in it. The SA-1 judges
+The NMI (C2:9049-906D) writes the buttons that were newly pressed in each frame into a ring of 128 words, `padRing` (40:3E00); `padRingPosition` is the place in it. The SA-1 judges
 (`Timing_JudgePress`): there must be exactly one frame with A, B, X or Y between two outer limits; it is better when the press lies between two inner ones.
-In a demonstration (`$304E`) every press is good.
+In a demonstration (`pressAlwaysGood`) every press is good.
 
 | | Limits | Good | Better |
 |---|---|---|---|
@@ -201,6 +201,7 @@ Proved by the code; whether they show in the game is said for each.
 
 ## Work of the SA-1
 
-C2:D237-DC49 runs on the SA-1, with its direct page at $3000: `Timing_JudgePress` and `Timing_CountRecent`, `BattleText_Build` (makes a queue of
-letters at 40:7E00 out of a message) and `BattleText_Draw` (draws some of them in each frame into a picture with one byte for each point at bank $61 of BW-RAM). The main
+C2:D237-DC49 runs on the SA-1, with its direct page at $3000 (`python tools/snesdis.py cpu` lists the ranges): `Timing_JudgePress` and
+`Timing_CountRecent`, `BattleText_Build` (makes `battleTextQueue`, 40:7E00, out of a message: letter, font and place, 4 bytes each) and `BattleText_Draw`
+(draws some of them in each frame into `battleTextPicture`, 40:6800, through its view with one byte for each point, 61:A000). The main
 processor puts the address into `$306E`, clears `$3060`, sets bit 0 of `$3000` and waits in RAM until `$3060` is 1.

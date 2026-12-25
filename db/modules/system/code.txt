@@ -12,19 +12,19 @@ code C0:0000-C0:0002 m16 x16 t1
 code C0:0002-C0:006D m8 x16 t1
 code C0:006D-C0:0087 m8 x16 t1
 code C0:0087-C0:0138 m8 x16 t1
-immptr C0:010A C0:0283
-immptr C0:010F C0:02A2
+immptr C0:010A C0:0283 cpu=main
+immptr C0:010F C0:02A2 cpu=main
 code C0:013A-C0:0283 m8 x16 t1
-immptr C0:0210 C0:7FA0
-immptr C0:021F C0:808F
-immptr C0:0225 C0:80AB
+immptr C0:0210 C0:7FA0 cpu=sa1
+immptr C0:021F C0:808F cpu=sa1
+immptr C0:0225 C0:80AB cpu=sa1
 code C0:0283-C0:02C2 m16 x16 t1
 code C0:02C2-C0:02C3 m8 x16 t2
 code C0:02C3-C0:096C m8 x16 t1
-immptr C0:08A8 C0:0283
-immptr C0:08AD C0:02A2
-immptr C0:08B2 C0:808F
-immptr C0:08B8 C0:80AB
+immptr C0:08A8 C0:0283 cpu=main
+immptr C0:08AD C0:02A2 cpu=main
+immptr C0:08B2 C0:808F cpu=sa1
+immptr C0:08B8 C0:80AB cpu=sa1
 code C0:096C-C0:09B4 m8 x16 t1
 code C0:09B4-C0:09F2 m8 x16 t1
 code C0:0A88-C0:0D68 m8 x16 t1

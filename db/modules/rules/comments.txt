@@ -579,7 +579,8 @@ C2:C72E head Clobbers A.
 C2:C73A head Bonus 2: both boosts of defence. In, out, clobbers: as Bonus_Attack.
 C2:C746 head Bonus 3: all HP. In, out, clobbers: as Bonus_Attack.
 C2:C75B head Bonus 4: TURN_ANOTHER. In, out, clobbers: as Bonus_Attack.
-C2:C767 head Bonus 5: sets battleBonusFlag, which the engine reads. No monster has it. In: 8-bit A; out the same. Clobbers A.
+C2:C767 head Bonus 5: sets battleBonusFlag; behind the battle the engine passes it to the job that shows what was won
+C2:C767 head (C2:4E62). In: 8-bit A; out the same. Clobbers A.
 C2:C76E head Per cent for the upper half of the byte of a monster.
 C2:C779 head Ends the defence of a fighter and counts its states, unless it is out of the battle. In: X = the fighter; 16-bit
 C2:C779 head A and index, D = DB = 0. Out: 16-bit A and index. Clobbers A, X, Y, target, targetIsMember, $E0-$E3.
