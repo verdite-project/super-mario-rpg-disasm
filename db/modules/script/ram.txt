@@ -34,7 +34,7 @@
 00:3066 2 motionAt            in=C0:EB2F-C0:EE35
 
 # BW-RAM; both processors see 40:2000-3FFF at $6000
-40:2000 3840 mapObjects       of=MapObject note=hero, two members, camera, three layers, then the things of the map: 40 in all
+40:2000 3360 mapObjects       of=MapObject note=hero, two members, camera, three layers, then the things of the map: 35 in all, C0:932C
 40:2F58 168 eventPlaces       of=EventPlace
 40:3000 12 scriptWords        note=the words of the scripts begin here, two bytes each; the names below are parts of them
 40:300C 2 actionResult        note=word `result` of the scripts of objects

@@ -99,5 +99,5 @@ Found by following every offset (`verify`) and all readers of these banks (`pyth
 
 - `E2:FCDD-FFFF`, `E3:F2D5-FFFF`, `E4:8FE8-8FFF` behind the last texts and `E4:9140-927F` behind the last word. No text and no word begins there but for the numbers without a text, which lead
   to the first byte.
-- 755 texts are named by no command. `$000-$07E` can be names of maps (byte 1 of the record of a map, `C0:1BDE`), others come by the commands that
-  take the number from `result`.
+- 755 of the 3,210 numbers with a text are named by no command. Most of them share their text with a number that is named; 223 texts are left.
+  `$000-$07E` can be names of maps (byte 1 of the record of a map, `C0:1BDE`), others come by the commands that take the number from `result`.

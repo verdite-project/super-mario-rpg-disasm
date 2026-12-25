@@ -84,7 +84,7 @@ An event runs until a command gives the processor back: a wait, a text with `wai
 
 ## Scripts of objects
 
-40 objects of `$60` bytes stand from `40:2000` on (struct `MapObject`): the hero, two members, the camera, three layers, then up to 33 things of the map. For each of them the SA-1 runs in every
+35 objects of `$60` bytes stand from `40:2000` on (struct `MapObject`): the hero, two members, the camera, three layers, then up to 28 things of the map (`C0:932C` makes no more). For each of them the SA-1 runs in every
 frame `C0:CA45` (commands, start of a movement), the movement itself, and `C0:CD09` (what is left of it).
 
 - The commands run until one of them starts a movement or waits: 31 kinds, tables `ObjectMoveStarts` and `ObjectMoveSteps`. A wait is one of them.
@@ -148,5 +148,7 @@ The piece at `DF:DAD9` is run by an event, too: its two commands are the same in
 - `verify`: 5,120 scripts, 236,020 bytes, the same as in the ROM. `selftest.py`: wrong edits are refused; longer scripts leave every other command, jump and start as it was.
 - `playcheck.py --maps --events` plays maps and events in the emulator and notes each address at which the interpreters fetch a command. Each one has to be the start of a command in the files, and
   the command before has to lead there.
-- `playcheck.py --forced` plays each of the 566 commands alone, also those that no script uses: the next fetch has to be the byte behind the command, or the place of its label.
+- `playcheck.py --forced` plays each of the 566 commands alone, also those that no script uses, and looks where the next command is fetched. 497 go on to the byte behind them, 29 jump to their
+  label, 9 go to another script or back, and `tiles_drop` goes wrong as described above. Behind the other 30 nothing is fetched, because they start a battle, a page or a map, wait for something
+  that does not come in the test (a button, the end of a way, a song) or end the script: this test shows that they run, but not their length.
 - `playedit.py` changes a script and texts, and looks for them in the running game. The start states: `python tools/emu/mkstate.py --states build/states/base`, with `--rom` for the changed ROM.
