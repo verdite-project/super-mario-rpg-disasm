@@ -1,0 +1,3 @@
+{"id": "opening", "frames": 23216, "set": "legit", "inputs": "inputs/opening.inp", "require": [{"won": true}, {"page": 1}, {"page": 4}]}
+{"id": "title_show", "frames": 16000, "set": "legit", "require": [{"page": 14}, {"page": 11}, {"map": "0F9"}]}
+{"id": "credits", "state": "party.mss", "action": {"script": "FD67"}, "frames": 20000, "set": "forced", "require": [{"runs": true}]}

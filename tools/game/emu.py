@@ -1,13 +1,13 @@
 """Super Mario RPG for the emulator tools (docs/emulator-runs.md; game.toml [plugins] emulator).
 
 **How an action is started** -- by the game's own interpreter of the event scripts (C0:3E93), at the first frame end where the player has control (`ready`). A short
-script is written into work RAM that the game does not use (7E:1000) and the first of the seven script places (40:2F58) is set to it, as C0:B8E6 does it for an event with
+script is written into work RAM that the game does not use (7F:A000) and the first of the seven script places (40:2F58) is set to it, as C0:B8E6 does it for an event with
 a number. So members, things, shops, battles and the way to another map come about as in the game. Command FE ends the script.
 
 Parts of an action; they are done in this order, each when the player has control again. All numbers in quotes are hexadecimal:
 
     {"poke": {"7FF8AF": "E703"}}     bytes in work RAM, I-RAM (003000-0037FF) or BW-RAM (400000-407FFF)
-    {"party": [0, 1, 2, 3, 4]}       who is there (0 is the hero and always first), by command 36
+    {"party": [0, 1, 2, 3, 4]}       who is there, in this order (0 is the hero and always first; three fight), by command 36
     {"level": {"0": 20}}             a member's level (1-30): what the growing of the game gives, with the spells learnt, without the bonus (romdata.grown); "all" for the five
     {"spells": "all"}                every spell a member can learn; else {"0": "3F000000"}, the four bytes of the record
     {"wear": {"0": ["05", "41"]}}    command 54: a thing goes into the place for its kind (weapon, armor, accessory), the old one into the bag
@@ -25,8 +25,11 @@ Parts of an action; they are done in this order, each when the player has contro
     {"menu": 1}                      command 4F: a page of bank C3 (C3:00BD): 1 the menu of the X button, 4 saving
     {"world": "05"}                  command 4B: a point of the world map
     {"event": "0E17"}                the event with this number (000-FFF)
+    {"events": ["0E17", ...], "each": 240}    these events one after the other. One that has not ended after so many frames of the field part is cut off, and when the map is
+                                     another one or an event was cut off, the hero goes back to the square of "warp" first (so "warp" and "at" are needed). A battle ends after
+                                     300 frames, as if it were won
 
-**Input profiles**: `walk`, `fight`, `keys` (the functions profile_...). They read the RAM and press buttons, nothing else.
+**Input profiles**: `walk`, `visit`, `scene`, `fight`, `keys` (the functions profile_...). They read the RAM and press buttons, nothing else.
 
 **Requirements** beside the generic ones:
 
@@ -38,6 +41,8 @@ Parts of an action; they are done in this order, each when the player has contro
     {"command": 3}                   members got the choice of a command so many times
     {"hurt": 1}                      the monsters lost that much life, together
     {"struck": 1}                    the members did
+    {"lost": true}                   all members were beaten
+    {"revived": true}                a member was beaten and has life again, in one battle
     {"won": true}                    all monsters were beaten and the player has control again
     {"member": 2}                    the member is there
     {"level": [2, 20]}               the record of the member has this level
@@ -45,6 +50,9 @@ Parts of an action; they are done in this order, each when the player has contro
     {"flag": "70442"}                the flag is set ("-70442": it is clear)
     {"page": 3}                      a page of bank C3 is on (3 shop, 1 menu, 2 world map, 4 saving)
     {"event": "0E17"}                this event was run
+    {"started": 12}                  so many events of "events" were started
+    {"spent": 8}                     so many points for spells were spent, in one battle
+    {"used": 2}                      so many things went out of the bags
     {"runs": true}                   the game did not start anew
 """
 import json
@@ -63,13 +71,14 @@ W, IRAM, BWRAM = 0x7E0000, 0x3000, 0x400000
 VECTOR = 0x09                                           # where the interrupt goes: it tells which part of the game runs
 FIELD, MENU, BATTLE = 0xC00283, 0xC300DF, 0xC20656      # C0:010A, C3:0050, C2:8C88
 PAGE = 0x58                                             # of bank C3
-ROOM = 0x1000                                           # no instruction names 7E:0BA0-1CFF except the clearing at the start (C0:00C8), and it stayed zero in all runs
+ROOM = 0x7FA000                                         # nothing writes 7F:9800-AFFF: watched on all maps, in 15 battles, in the shop and in the menus
 RECORDS, RECORD, HEROES = 0x1F800, 0x14, 5              # 7F:F800, what a save holds
 COINS, FLOWER, FLOWERS, FROGS = 0x1F8AF, 0x1F8B1, 0x1F8B2, 0x1F8B3
 WORN, THINGS, KEYS = (0x1F864, 30), (0x1F882, 30), (0x1F8A0, 15)
 FIGHTERS, FOES, FIGHTER = (0xFA80, 0xFB00, 0xFB80), tuple(range(0xFC00, 0x10000, 0x80)), 0x80   # C2:0127, C2:012D
 CHOICE, NEXT_FORMATION = 0x4A, 0x0B82                   # which of the three of a pack (C2:90E7); not 0: the battle goes on with the formation in 7E:FA0E (C2:8EA8)
 TARGET = 0x0730                                         # the fighters aimed at (addresses of records, 0 ends them)
+FLOWER_NOW = 0xFA0C                                     # the points for spells in a battle
 STATE, FORMATION = 0x0700, 0xFA0E                       # bit 0 over, 1 all monsters beaten, 12 a member chooses a command
 # ---- I-RAM, seen by both processors
 MAP, PARTY, MEMBERS = 0x3030, 0x3032, 0x3033
@@ -82,7 +91,7 @@ PACKS, GROUPS = 0xF9000A, 0xF9C000                      # the word with the addr
 SCRIPT_BANKS = 0xDE0000                                 # and the next two
 
 PARTS = ("poke", "party", "level", "spells", "wear", "bag", "coins", "frogs", "flower", "flags", "script",
-         "warp", "at", "z", "face", "half", "map event", "battle", "formation", "ground", "shop", "menu", "world", "event")
+         "warp", "at", "z", "face", "half", "map event", "battle", "formation", "ground", "shop", "menu", "world", "event", "events", "each")
 SPELLS = {0: "3F000000", 1: "C00F0000", 2: "00F00000", 3: "00001F00", 4: "0000E007"}      # the numbers of FA:0020, six for the first three members and so on
 FULL = {"party": [0, 4, 3, 2, 1], "level": {"all": 20}, "spells": "all", "coins": 999, "frogs": 99, "flower": 99}
 
@@ -159,6 +168,11 @@ def plan(action):
         out.append(("script", b"\x4B" + le(int(action["world"], 16)) + b"\x00"))
     if "event" in action:
         out.append(("event", number(action["event"], 0x1000)))
+    if "events" in action:
+        way = [i for i in out if i[0] == "script" and i[1][:1] == b"\x68"]
+        if not way:
+            raise ValueError("events need a place: warp and at")
+        out.append(("events", [number(e, 0x1000) for e in action["events"]], int(action.get("each", 240)), way[-1][1], number(action["warp"], 0x200)))
     return out
 
 
@@ -250,14 +264,47 @@ def profile_walk(rng, ctx, opt):
         yield 0
 
 
+def profile_visit(rng, ctx, opt):
+    """On the map where the player gets control: to the objects one after the other, A and B before each; between them some steps by chance. Fights are fought, talk is gone
+    through, a dark or still place gets A, B and the pad. It goes on wherever the ways lead."""
+    from snesdis.emu.inputs import _hold, parse_buttons
+    m, places, on = ctx.m, [], None
+    while True:
+        w = m.ram()
+        if fighting(w):
+            yield from fight(rng, m, opt)
+        elif not GAME.ready(w):
+            yield from press("A" if rng.random() < 0.8 else rng.choice(("B", "Up", "Down", "Left", "Right", "X", "Y")), 3, 9)
+        else:
+            if on != get(w, MAP, 2):
+                on = get(w, MAP, 2)
+                places = [romdata.square(t.x, t.y)[:2] for t in romdata.objects(GAME.rom, on) if t.there] if on < 0x1FF else []
+                rng.shuffle(places)
+            if places and rng.random() < 0.7:
+                x, y = places.pop()
+                yield from walk_to(m, x, y, 0x80, 150)
+                yield from press("A", 4, 10)
+                yield from press("B", 4, 14)
+            else:
+                b = parse_buttons(rng.choice(("Up+Right", "Up+Left", "Down+Right", "Down+Left", "Up", "Down", "Left", "Right")))
+                yield from _hold(b, rng.randrange(10, 60))
+                if rng.random() < 0.5:
+                    yield from _hold(b | parse_buttons("B"), 12)
+                    yield from _hold(b, 12)
+
+
+CHOICES = {"attack": "A", "special": "Y", "item": "X", "defend": "B"}         # the buttons of the four commands
+
+
 def fight(rng, m, opt):
-    """One step of a battle: a command when a member has the choice, else a press of A by chance (blows and blocks that are timed)"""
+    """One step of a battle: a command when a member has the choice, else presses by chance (blows and blocks that are timed). opt["choices"]: the commands in turn, "attack",
+    "special", "item", "defend" or "run"; without it by chance"""
     from snesdis.emu.inputs import _hold
     if not chooses(m.ram()):
         yield from _hold(0, rng.randrange(1, 30))
-        yield from press("A", 3, 5)
+        b = "A" if "mash" not in opt or rng.random() < 0.6 else rng.choice(opt["mash"].split())
+        yield from press(b, rng.choice((3, 3, 12)), 5)
         return
-    k = rng.random()
     if opt.get("aim"):
         yield from press("A", 4, 24)
         for b in ("Right", "Right", "Up", "Up", "Left", "Left", "Down", "Down"):
@@ -267,36 +314,68 @@ def fight(rng, m, opt):
                 break
             yield from press(b, 4, 12)
         yield from press("A", 4, 8)
-    elif opt.get("attack") or k < 0.55:
-        yield from _twice("A")
-    elif k < 0.8:
-        yield from press("Y", 4, 24)
-        for _ in range(rng.randrange(0, 4)):
-            yield from press(rng.choice(("Down", "Up")), 4, 10)
-        yield from _twice("Y" if rng.random() < 0.5 else "A")
-    elif k < 0.92:
-        yield from press("X", 4, 24)
-        for _ in range(rng.randrange(0, 4)):
-            yield from press(rng.choice(("Down", "Up")), 4, 10)
-        yield from _twice("X" if rng.random() < 0.5 else "A")
+        kind = ""
+    elif opt.get("choices"):
+        GAME.turn += 1
+        kind = opt["choices"].split()[(GAME.turn - 1) % len(opt["choices"].split())]
+    elif opt.get("attack"):
+        kind = "attack"
     else:
-        yield from _twice("B")
-    yield from _hold(0, rng.randrange(20, 60))
-    yield from press("A", 3, 5)
-
-
-def _twice(b):
-    yield from press(b, 4, 24)
-    yield from press(b, 4, 8)
+        kind = rng.choices(("attack", "special", "item", "defend"), (55, 25, 12, 8))[0]
+    if any(m.ram()[TARGET:TARGET + 2]) and not opt.get("aim"):    # a press by chance has opened the aim already
+        yield from press("B", 4, 20)
+    if kind == "attack":
+        yield from press("A", 4, 30)
+    elif kind in ("special", "item"):
+        yield from press(CHOICES[kind], 4, 42)          # the list needs that long to open
+        for _ in range(rng.randrange(0, 5) if not opt.get("first") else 0):
+            yield from press(rng.choice(("Down", "Down", "Up")), 4, 10)
+        yield from press(CHOICES[kind], 4, 36)          # its own button takes an entry too: A would change to a blow
+    elif kind == "defend":
+        yield from press("B", 4, 30)
+        yield from press("B", 4, 16)
+    elif kind == "run":
+        yield from press("B", 4, 30)
+        yield from press("Down", 4, 12)
+        yield from press("B", 4, 16)
+    if kind in ("attack", "special", "item"):           # the one it is for: the first, now and then the next
+        if rng.random() < 0.25:
+            yield from press(rng.choice(("Up", "Down", "Left", "Right")), 4, 12)
+        for _ in range(3):
+            if not chooses(m.ram()):
+                break
+            yield from press(CHOICES[kind], 4, 24)
+    for _ in range(3):                                  # an empty list, or no points: out of it
+        if not chooses(m.ram()):
+            return
+        yield from press("B", 4, 24)
+        yield from press("A", 4, 30)
+        yield from press("A", 4, 16)
 
 
 def profile_fight(rng, ctx, opt):
-    """Fights to the end; opt["attack"]: only with blows; opt["aim"]: only at the monster with this number. Behind the battle A."""
+    """Fights to the end; opt["attack"]: only with blows; opt["choices"], opt["mash"], opt["first"] (always the first entry of a list): see
+    fight; opt["aim"]: only at the monster with this number. Behind the battle A."""
     while True:
         if fighting(ctx.m.ram()):
             yield from fight(rng, ctx.m, opt)
         else:
             yield from press("A", 3, 9)
+
+
+def profile_scene(rng, ctx, opt):
+    """Through whatever an event brings: talk with A, the answers and pages by chance and out of them with B, fights as in `fight`, steps where the player has control"""
+    from snesdis.emu.inputs import _hold, parse_buttons
+    while True:
+        w = ctx.m.ram()
+        if fighting(w):
+            yield from fight(rng, ctx.m, opt)
+        elif part(w) == MENU:
+            yield from press(rng.choice(("A", "A", "B", "B", "B", "Down", "Right")), 4, 24)
+        elif GAME.ready(w):
+            yield from _hold(parse_buttons(rng.choice(("Up", "Down", "Left", "Right", "Up+Right", "Down+Left"))), rng.randrange(4, 20))
+        else:
+            yield from press(rng.choice(("A", "A", "A", "A", "B", "Down", "Up", "Left", "Right")), 3, 7)
 
 
 def profile_keys(rng, ctx, opt):
@@ -393,6 +472,27 @@ class Struck(Hurt):
     places = FIGHTERS
 
 
+class Revived(Requirement):
+    """A member without life has some again, in the same battle"""
+    def prepare(self, value, rom, image):
+        return {"value": value, "down": set()}
+
+    def frame(self, it, w):
+        if not fighting(w) or not w[STATE + 1] & 0x80:
+            it["down"] = set()
+            return False
+        up = {a for a in FIGHTERS if life(w, a)}
+        again = it["down"] & up
+        it["down"] |= set(FIGHTERS) - up
+        return bool(again)
+
+
+class Lost(Requirement):
+    """All members were beaten"""
+    def frame(self, it, w):
+        return fighting(w) and bool(w[STATE + 1] & 0x80) and not any(life(w, a) for a in FIGHTERS)
+
+
 class Won(Requirement):
     def prepare(self, value, rom, image):
         return {"value": value, "beaten": False}
@@ -444,6 +544,34 @@ class Event(Requirement):
         return GAME.last_event == it["value"]
 
 
+class Spent(Requirement):
+    """Points for spells"""
+    def prepare(self, value, rom, image):
+        return {"value": int(value), "most": 0}
+
+    def frame(self, it, w):
+        if not fighting(w) or not w[STATE + 1] & 0x80:
+            return False
+        it["most"] = max(it["most"], w[FLOWER_NOW])         # a battle has its own copy, which goes back at its end
+        return it["most"] - w[FLOWER_NOW] >= it["value"]
+
+
+class Used(Requirement):
+    """Things that were in the bags and are not there any more"""
+    def prepare(self, value, rom, image):
+        return {"value": int(value), "most": 0}
+
+    def frame(self, it, w):
+        n = len(bags(w))
+        it["most"] = max(it["most"], n)
+        return it["most"] - n >= it["value"]
+
+
+class Started(Requirement):
+    def frame(self, it, w):
+        return len(GAME.done) + bool(GAME.row and isinstance(GAME.row[4], int)) >= it["value"]
+
+
 class Runs(Requirement):
     """A start of the program clears the memory both processors share (C0:00E6) and shows no part of the game"""
     def prepare(self, value, rom, image):
@@ -458,13 +586,13 @@ class Runs(Requirement):
 
 
 class MarioRpg(EmuGame):
-    profiles = {"walk": profile_walk, "fight": profile_fight, "keys": profile_keys}
-    reactive = ("walk", "fight", "keys")
+    profiles = {"walk": profile_walk, "fight": profile_fight, "keys": profile_keys, "visit": profile_visit, "scene": profile_scene}
+    reactive = ("walk", "fight", "keys", "visit", "scene")
     boot = (("inputs/start.inp", ("control",)),)
     confirm = ("",)
     recipes = (("party", "control", ("do:" + json.dumps(FULL, sort_keys=True), "frames:30")),)
     requirements = {"map": InMap(), "control": Control(), "moved": Moved(), "formation": Formation(), "fight": Fight(), "command": Command(), "hurt": Hurt(), "struck": Struck(),
-                    "won": Won(), "member": Member(), "level": Level(), "has": Has(), "flag": FlagSet(), "page": Page(), "event": Event(), "runs": Runs()}
+                    "won": Won(), "lost": Lost(), "revived": Revived(), "member": Member(), "level": Level(), "has": Has(), "flag": FlagSet(), "page": Page(), "event": Event(), "started": Started(), "spent": Spent(), "used": Used(), "runs": Runs()}
     rom, last_event = b"", None
 
     def __init__(self):
@@ -472,6 +600,7 @@ class MarioRpg(EmuGame):
 
     def clear(self):
         self.m, self.stages, self.since, self.dark, self.formation = None, [], 0, 0, None
+        self.row, self.done, self.turn, self.battle = None, [], 0, 0
 
     def use_rom(self, rom_path, shift_map):
         with open(rom_path, "rb") as f:
@@ -519,12 +648,18 @@ class MarioRpg(EmuGame):
                 pass
             elif s[0] == "party":
                 there = members(w)
-                script = b"".join(bytes((0x36, n)) for n in there if n not in s[1]) + b"".join(bytes((0x36, 0x80 | n)) for n in s[1] if n not in there)
+                same = 0                                    # so many are in their places; the others go, and come again in the order that is wanted
+                while same < min(len(there), len(s[1])) and there[same] == s[1][same]:
+                    same += 1
+                script = b"".join(bytes((0x36, n)) for n in there[same:]) + b"".join(bytes((0x36, 0x80 | n)) for n in s[1][same:])
                 if script:
                     self.run_script(m, script)
                     return
             elif s[0] == "event":
                 self.run_event(m, s[1])
+                return
+            elif s[0] == "events":
+                self.row = list(s[1:]) + [None, 0]
                 return
             else:
                 self.run_script(m, s[1])
@@ -545,8 +680,8 @@ class MarioRpg(EmuGame):
         put(m, W + a, romdata.grown(self.rom, n, w[a:a + RECORD], level, at=self.image))
 
     def run_script(self, m, script):
-        put(m, W + ROOM, script + b"\xFE")
-        self.set_place(m, W + ROOM, 0xFFFF)
+        put(m, ROOM, script + b"\xFE")
+        self.set_place(m, ROOM, 0xFFFF)
 
     def run_event(self, m, n):
         """The three banks with events begin with a table; its first word is its length, and so says how many there are (C0:B94C)"""
@@ -579,10 +714,42 @@ class MarioRpg(EmuGame):
             else:
                 self.formation = None
         self.dark = self.dark + 1 if still(w) and get(w, LIGHT) == 0 and self.since > 2 else 0
+        if self.row:
+            self.next_event(m, w)
         if self.dark == 60:
             self.run_script(m, b"\x70")
         elif self.stages and self.since > 2 and self.ready(w):
             self.next_stage(m)
+
+    def next_event(self, m, w):
+        """The row of events: what runs now is an event, "back" on the way to its map, or None. self.done keeps [event, frames until it ended or -1 when it was cut off]"""
+        events, each, way, home, now, frames = self.row
+        if fighting(w):
+            self.battle += 1
+            if self.battle > 300 and w[STATE + 1] & 0x80:   # long enough: over, and won
+                put(m, W + STATE, bytes((w[STATE] | 3,)))
+        else:
+            self.battle = 0
+        if part(w) != FIELD:
+            return
+        self.row[5] = frames = frames + 1
+        if frames < 3 or not self.ready(w) and frames < each:
+            return
+        cut = not self.ready(w)
+        if isinstance(now, int):
+            self.done.append([now, -1 if cut else frames])
+        if now != "back" and (cut or get(w, MAP, 2) != home):
+            for a in (LEAVE, SCRIPT_NOW, WAY_OUT, MENU_ON, SCRIPTS_ON):
+                put(m, a, b"\0")
+            self.run_script(m, way)
+            self.row[4:] = "back", 0
+        elif events and not cut:
+            self.row[4:] = events.pop(0), 0
+            self.run_event(m, self.row[4])
+        elif not cut:
+            self.row = None
+        else:
+            self.row[5] = 0
 
     def job_frame(self, m, st, job, w, rel):
         if job.get("action") and self.m is m:
@@ -599,7 +766,7 @@ class MarioRpg(EmuGame):
     def new_run(self, job):
         self.clear()
         self.last_event = None
-        return {"maps": [], "last": None, "ready": 0, "formations": [], "events": [], "pages": []}
+        return {"maps": [], "last": None, "ready": 0, "formations": [], "events": [], "pages": [], "busy": 0}
 
     def watch(self, st, w, f):
         p = part(w)
@@ -612,6 +779,8 @@ class MarioRpg(EmuGame):
             e = self.last_event = get(w, EVENT, 2)
             if e < 0x1000 and e not in st["events"]:
                 st["events"].append(e)
+        if fighting(w) or self.row:
+            st["busy"] = f
         if chooses(w) and get(w, W + FORMATION, 2) not in st["formations"]:
             st["formations"].append(get(w, W + FORMATION, 2))
         if p == MENU and w[PAGE] not in st["pages"]:
@@ -619,7 +788,8 @@ class MarioRpg(EmuGame):
 
     def result(self, st, w):
         return {"maps": st["maps"][:64], "end_map": "%03X" % get(w, MAP, 2), "ready_frames": st["ready"], "ready_end": self.ready(w),
-                "formations": ["%03X" % n for n in st["formations"][:16]], "events": ["%03X" % n for n in st["events"][:64]], "pages": st["pages"]}
+                "formations": ["%03X" % n for n in st["formations"][:16]], "events": ["%03X" % n for n in st["events"][:64]], "pages": st["pages"],
+                "busy": st["busy"], "done": ["%03X:%d" % tuple(d) for d in self.done], "turns": self.turn}
 
 
 GAME = MarioRpg()

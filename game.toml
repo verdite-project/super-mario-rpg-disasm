@@ -19,6 +19,9 @@ size = 0x8000
 # opcodes that only stop the game, if unused table entries turn out to point at them
 trap = []
 
+[emulator]
+sample = "tools/emu/joblists/sample.txt"   # the jobs of `make sample`
+
 [plugins]
 overlays = "tools/game/programs.py"      # the programs that run from RAM
 emulator = "tools/game/emu.py"
