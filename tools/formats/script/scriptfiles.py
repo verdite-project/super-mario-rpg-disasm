@@ -156,7 +156,7 @@ def write(path, lines):
 
 def lines_of(path):
     try:
-        with open(path, encoding="utf-8") as f:
+        with open(path, encoding="utf-8-sig") as f:
             return f.read().split("\n")
     except UnicodeDecodeError:
         raise FileError("%s: no UTF-8 text" % path) from None
@@ -185,8 +185,21 @@ def names_of(top):
     return names
 
 
+def refuse_strangers(top):
+    """A script file that nobody reads would silently do nothing."""
+    known = {FOLDER[language]: set() for language in FOLDER}
+    for _bank, language, first, count, _end, _most in BANKS:
+        known[FOLDER[language]] |= {"%03X.txt" % n for n in range(first, first + count, IN_FILE)}
+    for folder, names in sorted(known.items()):
+        path = os.path.join(top, folder)
+        for name in sorted(os.listdir(path)) if os.path.isdir(path) else ():
+            if name.endswith(".txt") and name not in names:
+                raise FileError("%s: no file of this name is read" % os.path.join(path, name))
+
+
 def build(top):
     """{bank: (bytes from the start of the bank, [(offset, offset it leads to)])}: the table of words, then the scripts"""
+    refuse_strangers(top)
     names, out = names_of(top), {}
     for bank, language, first, count, _end, most in BANKS:
         folder, items = os.path.join(top, FOLDER[language]), []

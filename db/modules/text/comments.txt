@@ -11,23 +11,26 @@ C0:57FD head processor.
 C0:5988 head Shows the name of the map (text 7E:03D0, $7F: none) when bit 3 of $3116 asks for it: the window is made and
 C0:5988 head the whole text drawn at once, while the picture is dark. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.
 C0:5988 head Clobbers A, X, Y, $60-$63, $66-$67, $6A, $70-$74, $76, $80-$86. On the main processor.
-C0:59EF head Builds the window again after another program has had the picture (a page, a battle): the maps, the letters of
-C0:59EF head the three lines from their copies at 7F:7C00, 7C80 and 7D00, and the arrows. 8-bit A, 16-bit index, D = 0, DB
-C0:59EF head = 0; out the same. Clobbers A, X, Y, $60-$64, $66-$67, $70-$74, $76, $80-$83. On the main processor.
+C0:59EF head Builds the window again after another program has had the picture (a page, a battle): the maps, the
+C0:59EF head letters of the three lines from their copies at 7F:7C00, 7C80 and 7D00, and the arrows. It clears textSend
+C0:59EF head first and then takes its low bits off the scroll, so a window that was scrolling stays shifted by the
+C0:59EF head pixels it has gone (fault of the original). 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers
+C0:59EF head A, X, Y, $60-$64, $66-$67, $70-$74, $76, $80-$83. On the main processor.
 C0:5AE5 head One line of a window from its copy. In: X = the copy in bank 7F, Y = where its tiles go in bank 7E, $62 =
 C0:5AE5 head first tile less the first of the window, $63 = first place in the map. At most 128 bytes. 8-bit A, 16-bit
 C0:5AE5 head index, D = 0, any DB; out the same. Clobbers A, X, Y, $60-$61, $64, $66-$67, $70-$74, $76, $80-$83. On the
 C0:5AE5 head main processor.
 C0:5B41 head All letters of a text without a wait, up to code 00 or 06, and a copy of them at 7F:7C00. Only spaces and
-C0:5B41 head letters are allowed: other codes below $20 are taken as letters of another page. In: X = text in bank 7E:021E,
-C0:5B41 head Y = where the tiles go in bank 7E. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y,
-C0:5B41 head $60-$61, $66-$67, $6A, $70-$74, $76, $80-$83. On the main processor.
-C0:5C06 head Puts one letter into a line that is drawn as a whole. In: $60 = letter, $66 = column, $67 = pixel in it, $62,
-C0:5C06 head $63 as in Text_RedrawLine, Y = where the tiles go. Out: Y further when columns were finished, $66 and $67
-C0:5C06 head behind the letter. 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A, X, $66-$67, $70-$74, $76,
-C0:5C06 head $80-$83. On the main processor.
+C0:5B41 head letters are allowed: other codes below $20 are taken as letters of another page. In: X = text in bank
+C0:5B41 head 7E:021E, Y = where the tiles go in bank 7E, $62, $63 as in Text_RedrawLine. 8-bit A, 16-bit index, D = 0,
+C0:5B41 head DB = 0; out the same. Clobbers A, X, Y, $60-$61, $66-$67, $6A, $70-$74, $76, $80-$83. On the main
+C0:5B41 head processor.
+C0:5C06 head Puts one letter into a line that is drawn as a whole. In: $60 = letter, $61 = its page (0), $66 = column,
+C0:5C06 head $67 = pixel in it, $62, $63 as in Text_RedrawLine, Y = where the tiles go. Out: Y further when columns
+C0:5C06 head were finished, $66 and $67 behind the letter. 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers
+C0:5C06 head A, X, $66-$67, $70-$74, $76, $80-$83. On the main processor.
 C0:5CA7 head When a window is on the picture (bit 7 of 7E:0210), it goes at once, and the event that waits for its text
-C0:5CA7 head goes on. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $80. On the main processor.
+C0:5CA7 head goes on. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X. On the main processor.
 C0:5CC2 head The window for one frame, by the state in bits 0 to 2 of 7E:0210: 0 nothing, or a text that is wanted opens; 1
 C0:5CC2 head it has closed, 30 frames; 2 it opens; 3 the letters run; 4 it closes after a time; 5 it closes. In state 3 one
 C0:5CC2 head letter is drawn unless a line scrolls, a pause runs, or the text waits for the button (bit 7 of $3014) or for
@@ -39,20 +42,23 @@ C0:5E2B head main processor.
 C0:5E75 head State 3, with the window on the picture (bit 7). 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers
 C0:5E75 head A. On the main processor.
 C0:5E7B head A text is at its end: its event goes on, and the window stays (state 0), closes, or closes after 90 frames
-C0:5E7B head (state 4), by bits 0 and 1 of 7E:0211. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $80.
+C0:5E7B head (state 4), by bits 0 and 1 of 7E:0211. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X.
 C0:5E7B head On the main processor.
 C0:5EA3 head State 5: the window leaves the picture in this frame. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.
 C0:5EA3 head Clobbers A. On the main processor.
 C0:5EC0 head State 1: the window is closed; 30 frames are counted in 7E:0216 before the next one, unless a text is waiting.
 C0:5EC0 head 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A. On the main processor.
-C0:5ED6 head The event that waits for the text (bit 4 of 7E:0211, place and 1 in 7E:0215) goes on: bit 7 of its flags is
-C0:5ED6 head cleared. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $80. On the main processor.
+C0:5ED6 head The event that waits for the text (bit 4 of 7E:0211, its place plus 1 in 7E:0215) goes on: bit 7 of its
+C0:5ED6 head flags is cleared. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X. On the main
+C0:5ED6 head processor.
 C0:5EFD head Draws the next letter, or runs the codes in front of it. While 7E:0221 is not 0, the letters come from the
-C0:5EFD head inserted piece at 7E:021C. 8-bit A, 16-bit index, D = 0, DB = 0. On the main processor.
-C0:5F0A head The same from the inserted piece. Codes below $1D go through TextCodes; $1D to $1F are letters of the pages 1
-C0:5F0A head to 3 with their number in the next byte. For all routines TextCode_: 8-bit A, 16-bit index, D = 0, DB = bank
-C0:5F0A head of the text, Y = address behind the code, $80 = code, on the stack the bank of the caller. 8-bit A, 16-bit
-C0:5F0A head index, D = 0, DB = 0. On the main processor.
+C0:5EFD head inserted piece at 7E:021C. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $60-$61,
+C0:5EFD head $67, $70-$74, $76, $80-$83. On the main processor.
+C0:5F0A head The same from the inserted piece. Codes below $1D go through TextCodes; $1D to $1F are letters of the
+C0:5F0A head pages 1 to 3 with their number in the next byte. For all routines TextCode_: 8-bit A, 16-bit index, D = 0,
+C0:5F0A head DB = bank of the text, Y = address behind the code, $80 = code, on the stack the bank of the caller. The
+C0:5F0A head routine itself: 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $60-$61, $67,
+C0:5F0A head $70-$74, $76, $80-$83. On the main processor.
 C0:5F67 head Y becomes the place where the text goes on.
 C0:5F72 head Code 00: the end of an inserted piece, after which the text goes on; else the text waits for the button and is
 C0:5F72 head at its end. On the main processor.
@@ -84,16 +90,17 @@ C0:613B head processor.
 C0:6141 head 1C 01: the word 7024 as it was then, as a number of up to three digits. On the main processor.
 C0:619E head 1C 02: the word `result` as a time in 60ths of a second: minutes, seconds and hundredths, two digits each. On
 C0:619E head the main processor.
-C0:6240 head 1C 03: the name at 7F:F8B5, up to eight letters. On the main processor.
+C0:6240 head 1C 03: the name at 7F:F8B5, eight letters. The page for a name (C3:438B) always fills all eight, short
+C0:6240 head names with spaces. On the main processor.
 C0:626D head Code 1B and 1C 04 to 09: nothing. On the main processor.
-C0:6270 head In: Y = number, A = divisor. Out: Y = quotient; the rest is in RDMPY. 8-bit A, 16-bit index, D = 0, DB = 0;
-C0:6270 head out the same. On the main processor.
-C0:6282 head In: Y = number, A = divisor. Out: A = low byte of the rest, Y = rest; the quotient is in RDDIV. 8-bit A,
-C0:6282 head 16-bit index, D = 0, DB = 0; out the same. On the main processor.
-C0:6295 head In front of each letter: at the start of a word its whole width is measured, and when it does not end in front
-C0:6295 head of column 28 a new line begins. In: $60 = letter. Out: carry set when the lines have to scroll first, else
-C0:6295 head 7E:0228 and 022A = column and pixel for the letter. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.
-C0:6295 head Clobbers A, X, Y, $67, $70, $80. On the main processor.
+C0:6270 head In: Y = number, A = divisor. Out: Y = quotient; the rest is in RDMPY. 8-bit A, 16-bit index, D = 0, DB =
+C0:6270 head 0; out the same. Clobbers Y. On the main processor.
+C0:6282 head In: Y = number, A = divisor. Out: Y = rest, A = its low byte; the quotient is in RDDIV. 8-bit A, 16-bit
+C0:6282 head index, D = 0, DB = 0; out the same. Clobbers A, Y. On the main processor.
+C0:6295 head In front of each letter: at the start of a word its whole width is measured, and when it does not end in
+C0:6295 head front of column 28 a new line begins. In: $60 = letter, Y = address behind it. Out: carry set when the
+C0:6295 head lines have to scroll first, else 7E:0228 and 022A = column and pixel for the letter. 8-bit A, 16-bit
+C0:6295 head index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $67, $70, $80. On the main processor.
 C0:62E1 head The next line. Below the last one (a window without height has only one) the lines go up by one. Out: carry
 C0:62E1 head set when they do. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y. On the main processor.
 C0:6322 head The window is emptied, and the text starts in its first line. 8-bit A, 16-bit index, D = 0, DB = 0; out the
@@ -103,11 +110,12 @@ C0:6344 head pixel in the column, 0 to 7. 8-bit A, 16-bit index, D = 0, any DB; 
 C0:6344 head main processor.
 C0:63B0 head Clears the tiles at 7E:2C00 and $67. Nothing calls it. 8-bit A, 16-bit index, D = 0, any DB; out the same.
 C0:63B0 head Clobbers A, X, $67. On the main processor.
-C0:63B6 head Draws the letter $60 into the tiles at 7E:2C00 (C9:D0AE), keeps it in the copy of its line and sets what the
-C0:63B6 head next NMI has to send: tiles, places in the map and their count (7E:0238 to 023E). 8-bit A, 16-bit index, D =
-C0:63B6 head 0, DB = 0; out the same. Clobbers A, X, Y, $67, $70-$74, $76, $80-$83. On the main processor.
-C0:64D9 head In: $60 = letter. Out: $70 = its width and 1, in pixels, from TextLetterWidths. 8-bit A, 16-bit index, D = 0,
-C0:64D9 head any DB; out the same. Clobbers A, X, $70. On the main processor.
+C0:63B6 head Draws the letter $60 (page in $61) into the tiles at 7E:2C00 (C9:D0AE), keeps it in the copy of its line
+C0:63B6 head and sets what the next NMI has to send: tiles, places in the map and their count (7E:0238 to 023E). 8-bit
+C0:63B6 head A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $67, $70-$74, $76, $80-$83. On the main
+C0:63B6 head processor.
+C0:64D9 head In: $60 = letter, $61 = its page (0). Out: $70 = its width plus 1, in pixels, from TextLetterWidths. 8-bit
+C0:64D9 head A, 16-bit index, D = 0, any DB; out the same. Clobbers A, X, $70. On the main processor.
 C0:64EC head In: $60 = first letter of a word, Y = address behind it, in the text or, with 7E:0221, in the inserted piece.
 C0:64EC head Out: $70 = width of the word up to a space or a code. Its other letters are taken from page 0. 8-bit A, 16-bit
 C0:64EC head index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $70, $80. On the main processor.
@@ -120,24 +128,26 @@ C0:655D head the same. Clobbers A, X, Y, $80-$83. On the main processor.
 C0:656E head No window, no text. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A. On the main processor.
 C0:6595 head The map of the frame at 7E:C000: ten rows of 32 places. 8-bit A, 16-bit index, D = 0, any DB; out the same.
 C0:6595 head Clobbers A, X, Y, $80-$83. On the main processor.
-C0:65C8 head One row of the frame: twice eight tiles from A on and the same turned round. In: X = where, DB = $7E. Out: X
-C0:65C8 head behind it. 16-bit A, 16-bit index, D = 0, DB = bank of the script; out the same. Clobbers A, Y, $80-$81. On
-C0:65C8 head the main processor.
+C0:65C8 head One row of the frame: twice eight tiles from A on and the same turned round. In: X = where, DB = $7E. Out:
+C0:65C8 head X behind it. 16-bit A, 16-bit index, D = 0, DB = $7E; out the same. Clobbers Y, $80-$81. On the main
+C0:65C8 head processor.
 C0:65F0 head Clears the copies of the three lines at 7F:7C00 to 7D7F, then Text_ClearMap. 8-bit A, 16-bit index, D = 0, DB
 C0:65F0 head = 0; out the same. Clobbers A, X. On the main processor.
 C0:660D head The map of the letters at 7E:2A00 gets empty places. 8-bit A, 16-bit index, D = 0, any DB; out the same.
 C0:660D head Clobbers A, X. On the main processor.
-C0:662E head The map and the copies of the lines go up by one line, and the last one is empty. 8-bit A, 16-bit index, D =
-C0:662E head 0, any DB; out the same. Clobbers A, X, Y. On the main processor.
+C0:662E head The map and the copies of the lines go up by one line, and the last line of the map is empty. The copy of
+C0:662E head the last line keeps its old letters. 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A, X, Y.
+C0:662E head On the main processor.
 C0:664D head Clears the tiles of the line in work, 7E:2C00 to 2C5F. 8-bit A, 16-bit index, D = 0, any DB; out the same.
 C0:664D head Clobbers A, X. On the main processor.
 C0:6671 head Sends an empty tile, the pictures of the frame (FD:F000) and its map to the PPU, then Text_SendMap. 8-bit A,
 C0:6671 head 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y. On the main processor.
 C0:66A4 head Sends the map of the letters to the PPU. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y.
 C0:66A4 head On the main processor.
-C0:66B6 head What 7E:0220 asks for, in the NMI: 1 opens, 2 closes, 3 the map, 0F a letter, 10 to 1F the lines scroll by a
-C0:66B6 head pixel, 20 to 23 a choice with its arrow, 40 to 43 the arrow for the button. 8-bit A, 16-bit index, D = 0, DB =
-C0:66B6 head 0; out the same. Clobbers A, X, Y, $70-$71, $80-$83. On the main processor.
+C0:66B6 head In vblank, or while the picture is dark: does what 7E:0220 asks for: 1 opens, 2 closes, 3 the map, 0F a
+C0:66B6 head letter, 10 to 1E the lines scroll by a pixel, 1F the scroll is set back and the map sent, 20 to 23 a
+C0:66B6 head choice with its arrow, 40 to 43 the arrow for the button. 8-bit A, 16-bit index, D = 0, DB = 0; out the
+C0:66B6 head same. Clobbers A, X, Y, $70-$71, $80-$83. On the main processor.
 C0:676E head Sends the tiles of a letter and its places in the map, two rows. 8-bit A, 16-bit index, D = 0, DB = 0; out the
 C0:676E head same. Clobbers A, X, Y. On the main processor.
 C0:67B5 head Three colours from 7E:2002 on for the window, from colour 1 on. 8-bit A, 16-bit index, D = 0, DB = 0; out the

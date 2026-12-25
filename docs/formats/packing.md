@@ -1,7 +1,7 @@
 # The packing
 
 The game has one general unpacker, `Packing_Unpack` (`C0:F7AC`), which runs on both processors, and one of another kind for the parade at the end,
-`Packing_UnpackParade` (`FF:A57A`). 989 blocks in 27 tables are packed for the first: 1,481,999 bytes, 5,623,682 unpacked. Six blocks are packed for
+`Packing_UnpackParade` (`FF:A57A`). 989 blocks in 28 tables are packed for the first: 1,481,999 bytes, 5,623,682 unpacked. Six blocks are packed for
 the second: 27,524 bytes, 67,328 unpacked. The packers in `tools/formats/` give all 995 back byte for byte.
 
 ```
@@ -200,7 +200,7 @@ the page is in `$58`, their table at `C3:00BD`.
 | `DE`, `DF`, `E0` | event scripts, a table of words first (`C0:B94C`); `E0:E000` the floors of the maps (`C9:6DFA`) | |
 | `E1` | up to `BADE` the scripts of the objects, 1,024 words first (`C0:8DA2`, `C0:CE44` (S)) | from `C000` `StarScreen` |
 | `E2`-`E4` | texts of the field, a table of words first (`C0:57FD`) | |
-| `E4` | from `9000`: `9000` words, offsets of texts (`C0:60F8`), `9280`, `9300` and `9380` widths of letters, `9400` letters (`C3:6DC9`), `A000` colours of the maps, `$D4` bytes a set (`C0:2BF5`) | |
+| `E4` | from `9000`: `9000` words, where each packing word of the texts begins (`C0:60F8`), `9280`, `9300` and `9380` widths of letters, `9400` letters (`C3:6DC9`), `A000` colours of the maps, `$D4` bytes a set (`C0:2BF5`) | |
 | `E5` | tables of the sprites: `0000` 4 bytes each, `1800` place of the tiles and of the colours, `2000` addresses of the poses (`C0:9BEE` (S)); `1000` and `2C00` pictures of the battle, with addresses in `F3` and `F4` (`C1:89F8`); from `3000` colours of the sprites, 30 bytes a set (`C0:87CF`), from `9000` poses | |
 | `E6`, `E7` | poses (`C0:9C38`, `C2:76CA` (S)) and tiles of the sprites | |
 | `E8`-`F2` | tiles of the sprites: the number in `E5:1800` gives bank `E8` and up (`C0:9C4A`); a routine in the RAM of the SA-1 copies them | |
@@ -235,9 +235,10 @@ Room and leftovers:
 A changed block is packed like the original. When a bank runs out of room, blocks of its table are packed as short as possible, the changed ones first,
 until all fit; when they do not, the build stops and says how many bytes are missing. The linker moves the blocks behind a longer one, and the words of the
 table follow. The six blocks of the parade are never packed shorter: the zeros in bank `F8` are their room.
+A block may unpack to more bytes than before, up to 65,535. The build says so, but it cannot know whether the game has room for them in its memory.
 
 `packedtest.py run` puts 1,500 bytes of noise into five blocks, one of them in the nearly full bank `CE`, makes one 64 bytes longer and changes a byte in
-two. Every block of the new ROM must unpack to its file, read through its table; then the game is played twice, and what it unpacks must be right as well. Six
-of the eight changed blocks come up in these runs. `StarScreen001` and `Parade001` do not: they are proved in the ROM only.
+two. Every block of the new ROM must unpack to its file, read through its table; then the game is played twice, and what it unpacks must be right as well. Five
+of the eight changed blocks come up in these runs. `Tiles145`, `StarScreen001` and `Parade001` do not: they are proved in the ROM only.
 
 `packedtest.py moved` puts the blocks into another order (`--shift shuffle`). The demo then unpacks 141 blocks with 53 and 158 calls, as in the original.

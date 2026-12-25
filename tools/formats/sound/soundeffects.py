@@ -52,6 +52,31 @@ def walk(data):
     return starts, seen
 
 
+def _check_ends(body, marks, name):
+    """Refuses tracks that go round without a note: the sound CPU would not come out of them."""
+    for (n, k), at in marks.items():
+        silent, seen, looped = {at}, {at}, None         # starts of tracks since the last note; all; notes behind loop_point
+        while True:
+            e = body[at:at + events.size(body, at)]
+            at += len(e)
+            if e[0] < events.FIRST:
+                silent, looped = set(), None if looped is None else looped + 1
+            elif e[0] == 0xD7:
+                looped = 0
+            elif e[0] == events.END:
+                if looped == 0:
+                    raise SoundError("%s: track %d.%d: no note, rest or tie between `loop_point` and `end`" % (name, n, k))
+                break
+            elif e[0] in LAST:
+                at = marks[e[1], e[0] - events.TRACK0]
+                if at in silent:
+                    raise SoundError("%s: track %d.%d goes round through `%s` without a note, rest or tie" % (name, n, k, events.word(e)[0]))
+                if at in seen:
+                    break
+                silent.add(at)
+                seen.add(at)
+
+
 def decode(data, priorities, title):
     starts, seen = walk(data)
     out = ["// " + title]
@@ -134,5 +159,6 @@ def encode(text, name):
     for e in walk(bytes(head + body))[1].values():
         if e[0] in LAST[1:] and (e[1], e[0] - events.TRACK0) not in marks:
             raise SoundError("%s: %s: there is no track %d.%d" % (name, events.word(e)[0], e[1], e[0] - events.TRACK0))
+    _check_ends(bytes(body), marks, name)
     nibbles = bytes(levels[i] | levels[i + 1] << 4 for i in range(0, EFFECTS, 2))
     return bytes(head + body), nibbles
