@@ -27,7 +27,7 @@ COLOURS = {
     "last_objects": ("Picture002", 0, 256, "sprites of the last picture"), "last_picture": ("Picture007", 0, 256, "the last picture"),
     "arcade": ("Picture009", 0, 192, "sprites of the game machine"), "arcade_1": ("Picture014", 0, 128, "its first picture"), "arcade_2": ("Picture015", 0, 128, "its second picture"),
     "title": ("title_colours", 0, 584, "logos, picture and title"), "battle_numbers": ("battle_colours", 0, 64, "the letters and numbers of the battle"),
-    "labels": ("label_colours", 0, 32, "the letters: great map, files and mine cart; only the first six are used. Those of the other pages are the first row of all maps"),
+    "labels": ("label_colours", 0, 32, "four for the letters of great map, files and mine cart (those of the other pages are the first row of all maps); then three for each of the first four pictures of the arrow for the button"),
 }
 
 
@@ -334,7 +334,7 @@ def map_in(path, name, size):
                 out.append(f.num(t, 0, 15 if m.form == "digits" else 255, "a cell", 16))
     if len(out) != size:
         f.number = 0
-        f.fail("the map has %d rows; %d are needed" % (rows, size * rows // len(out) if out else 0))
+        f.fail("the map has %d rows; %d are needed" % (rows, size // m.width // (2 if m.form in ("cells", "numbers") else 1)))
     return bytes(out)
 
 
@@ -416,7 +416,9 @@ def objects_in(path):
     for b in blocks:
         head += word(at)
         at += len(b)
-    if not blocks or at > 0x3B00:
+    if not blocks:
+        f.fail("there is no [motion 0]")
+    if at > 0x3B00:
         f.fail("the motions have %d bytes; there is room for %d" % (at, 0x3B00))
     return head + b"".join(blocks)
 

@@ -106,6 +106,19 @@ no random number differs, so what is left is time alone.
 python tools/emu/samecommands.py tools/emu/joblists/sample.txt --ids map_193,boss_1F0 --rom build/x/rot/smrpg.sfc --states build/x/states --steady
 ```
 
+## Moved ROMs
+
+`make sample` plays a list on two ROMs in which code and data lie elsewhere, and compares every frame with the original:
+
+| layout | what moves | what stays |
+| --- | --- | --- |
+| `pad=16,data=16` | 16 bytes between the pieces of code and of data | all of `C1`, which has no room; most of `C9`, all of `C4` |
+| `shuffle=1,keep=2` | the pieces of a bank change places, each by an even distance; also most of `C1`, and parts of `C4` and `C9` | |
+| both | | the sound data `C5-C8`, and `DE`, `DF`, `E2`, `E3`, `E8-F2`, whose files are `fixed` in `db/modules.txt` |
+
+**Why an even distance:** the SA-1 reads the ROM two bytes at a time. An instruction that comes to lie at an odd address in place of an even one costs other clocks, and from there on
+the frames differ although nothing is wrong. `rotate` and plain `shuffle=1` move by odd distances, too: there use `samecommands.py`, not the picture.
+
 ## Job lists
 
 `tools/emu/joblists/make.py` writes the lists from the tables of the ROM and the rules in its head; the lists are tracked, so a change of the generator shows as a change of jobs.
