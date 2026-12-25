@@ -72,7 +72,7 @@ looks once more at those that lie above each other, and writes the 544 bytes of 
 
 ## State of the game
 
-- A new game (`State_BeginNew`, commands `$07`, `$08`): map 2, the hero alone, all buttons allowed, no event; the bits of all maps from their records. The title scene has map `$F8` and always the same chance.
+- A new game (`State_BeginNew`, commands `$07`, `$08`): map 2, the hero alone, all buttons allowed, no event; the bits of all maps from their records. The show between the opening and the title (`Field_StartDemo`) begins with map `$F8` and always the same chance.
 - `State_WriteField` puts the state of the field into the image of a saved game at `7F:FBC0`: map, members, songs, places of the hero, camera and layers; from `7F:FBF0` the 256 bytes of words and flags of the scripts
   (`40:3000`), 428 bytes with a bit for each object, 32 with a bit for each chest, and twice 16 for changes of the map. `State_ReadPlaces` and `State_ReadScripts` read them back. The menu saves the image
   (`tools/game/saveslot.py` has its layout).
