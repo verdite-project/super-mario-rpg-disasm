@@ -173,7 +173,7 @@ C4:032B head Command $1F: brings pitch and tempo back, a step in 1/250 s. In: 8-
 C4:032B head the same. Clobbers A, X, soundCommand, soundParam1-2.
 C4:0347 head Command $20: stops song and effects. In: 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Clobbers A.
 C4:034F head Command $21: starts the song in sound memory from its beginning. In: soundParam1 = volume; 8-bit A, 16-bit
-C4:034F head index, D = $1D00, DB = 0; out the same. Clobbers A.
+C4:034F head index, D = $1D00, DB = 0; out the same. Clobbers A, newSongVolume.
 C4:0365 head Command $22: soundParam1 = number of rounds with which loops with `loop_until` end. In: 8-bit A, 16-bit index,
 C4:0365 head D = $1D00, DB = 0; out the same. Clobbers A.
 C4:036A pre A lone rts that nothing reaches.
@@ -278,6 +278,8 @@ C4:0A15 head Task 5: sends a set of effects. In: soundTaskParam1 = set; 8-bit A,
 C4:0A15 head same. Clobbers A, X, Y.
 C4:0A40 head Task 6: sends an instrument, like SndCmd_LoadInstrument. In: soundTaskParam1 = instrument, soundTaskParam2 =
 C4:0A40 head volume, soundTaskParam3 = kept; 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Clobbers A, X, Y.
+C4:0A40 head When the sound CPU has the instrument already, volume and kept come from newSoundTaskParam2-3, the task added
+C4:0A40 head last, and not from its own: a mistake of the game.
 C4:0B47 head Task 7: takes an instrument out. In: soundTaskParam1 = instrument; 8-bit A, 16-bit index, D = $1D00, DB = 0;
 C4:0B47 head out the same. Clobbers A, X.
 C4:0B6D head Tasks 8 and 9: closes the gaps between the samples. In: 8-bit A, 16-bit index, D = $1D00, DB = 0; out the
