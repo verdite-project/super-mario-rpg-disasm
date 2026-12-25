@@ -1,7 +1,7 @@
 # Sprites
 
 Codec: `tools/formats/sprites/`. Numbers in this document come from `python tools/formats/sprites/cli.py stats`, unless another command stands beside them.
-How a map uses the sprites: [../actors.md](../actors.md). Code that reads them: `C0:87A1-B88B` for the maps (module `actor`), `C2:70F2`, `C2:7301` and `C1:89F8` for the battle, `C3:0B77` on for the pages.
+How a map uses the sprites: [../actors.md](../actors.md). Code that reads them: `C0:87A1-B88B` for the maps (module `actor`), `BattleSprite_Create` (`C2:70F2`), `BattleSprite_SetPicture` (`C2:7301`) and `LayerPicture_ReadRecord` (`C1:89F8`) for the battle, `C3:0B77` on for the pages.
 
 ## Where it lies
 

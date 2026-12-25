@@ -187,9 +187,9 @@ the main processor alone. While both read the ROM, each slows the other, so the 
 
 | | Instructions |
 |---|---|
-| SA-1 only | 40,282 |
-| both | 2,022 |
-| main only, with about 1,400 that nothing reaches | 77,400 |
+| SA-1 only | 40,327 |
+| both | 1,977 |
+| main only, with about 1,400 that nothing reaches | 77,412 |
 
 Both run the unpackers, the tests of map cells, the flags and words of the scripts (`C0:BC4A-C2EF`), and the list and record routines of the pages (`C3:0565`, `C3:0700`).
 
