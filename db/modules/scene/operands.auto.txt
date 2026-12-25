@@ -61,6 +61,8 @@ C3:D3D1 .loword(data_DA8014)  # ptrimm, trace.txt:6
 C3:D3D6 .loword(data_DA801C)  # ptrimm, trace.txt:7
 C3:D461 .loword(data_DA8010)  # xptr X holds the address, used as the index of C3:D10C
 C3:D4AE .loword(data_DA8012)  # xptr X holds the address, used as the index of C3:D10C
+C3:D510 .loword(data_C3D5AB)  # ptrarg $60 of the call at C3:D51A
+C3:D566 .loword(data_C3D5B4)  # ptrarg $60 of the call at C3:D570
 C3:D846 .loword(sub_C3D859-1)  # retaddr pushed for RTS/RTL, $D858+1 is a labelled instruction
 C3:D88E .loword(data_C3D894)  # ptrimm, seeds.txt:75
 C3:D964 .loword(data_C3D96A)  # ptrimm, seeds.txt:77
