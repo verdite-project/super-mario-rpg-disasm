@@ -15,7 +15,8 @@ C0:83CE-C0:B88B  actor  actor/objects.s
 C0:B88B-C0:CA45  script  script/common.s
 C0:CA45-C0:F2B1  script  script/objects.s
 C0:F2B1-C0:F5C0  sound  sound/field.s
-C0:F5C0-C0:F782  unsorted  unsorted/bank_c0.s
+C0:F5C0-C0:F5D5  system  system/sound_call.s
+C0:F5D5-C0:F782  unsorted  unsorted/bank_c0.s
 C0:F782-C1:0000  packing  packing/unpack.s
 C1:0000-C2:0000  battle  battle/commands.s
 C2:0000-C2:9EA5  battle  battle/battle.s
@@ -76,7 +77,9 @@ DB:0000-DC:0000  packing  packing/bank_db.s
 DC:0000-DC:8000  packing  packing/bank_dc.s
 DC:8000-DC:EA00  sound  sound/samples_dc.s
 DC:EA00-DD:0000  unsorted  unsorted/bank_dc.s
-DD:0000-DE:0000  unsorted  unsorted/bank_dd.s
+DD:0000-DD:B000  unsorted  unsorted/bank_dd.s
+DD:B000-DD:E000  actor  actor/figures.s
+DD:E000-DE:0000  unsorted  unsorted/bank_dd_e000.s
 DE:0000-DF:0000  script  script/events_de.s  fixed
 DF:0000-E0:0000  script  script/events_df.s  fixed
 E0:0000-E0:E000  script  script/events_e0.s  fixed

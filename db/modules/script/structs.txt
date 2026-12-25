@@ -27,15 +27,29 @@ struct MapObject size=$60
   $08 1 way            note=bits 0-2 direction, 3 and 5 turned to the hero, 4 it turns to the hero, 6-7 in front
   $09 1 shownWay       note=bit 3 the picture keeps the direction in bits 0-2, 4-6 covered by the map, 7 goes on some squares it could not
   $0A 1 touches
-  $0B 1 ground         note=bits 0-1 what stops it, 3 height does not follow the ground, 7 stands on a square
-  $0C 1 air            note=80 stands on objects, 40 jumps, 20 and 10 in a medium
-  $0D 1 bits0D         note=80 shadow, 40 other objects do not stop it
-  $0E 1 goesWith       note=bits 0-3 with which object, 7 made in play
-  $0F 1 standsOn       note=80 and number of the object
-  $10 2 poseWanted
-  $12 2 pose
-  $14 1 bits14
-  $1B 1 rows           note=row of colours, twice
+  $0B 1 ground         note=bits 0-1 what stops it, 3 height does not follow the ground, 4 climbs, 6 larger than 7 squares, 7 stands on a square
+  $0C 1 air            note=80 stands on objects, 40 jumps, 20 in water, 10 under water, 08 the water is shallow
+  $0D 1 bits0D         note=80 shadow, bits 4-5 its size, 40 other objects do not stop it
+  $0E 1 goesWith       note=bits 0-3 with which object, 6 what it stood on is gone, 7 made in play
+  $0F 1 standsOn       note=80 and number of the object, 40 it did in this frame
+  $10 1 poseWanted     note=80 the one for standing, 20 that of +11 with bits 0-4 and 6 as in +12
+  $11 1 mouldWanted    note=number of a sequence or mould, 80 mirrored
+  $12 1 pose           note=bits 0-2 which of its sprites, 3 one mould, 4 ends after the last step, 5 rests, 6 not the walk, 7 goes on
+  $13 1 mould          note=to be shown, 80 mirrored
+  $14 1 bits14         note=bits 0-2 which sprite is shown, 5 its script has not run yet, 6 no picture, 7 a picture is to be loaded
+  $15 1 mouldShown     note=80 mirrored
+  $16 1 setKind        note=80 its pictures are in a common set, 40 whose places are taken in turn, 20 it has one, 10 its own picture is loaded, bits 0-3 kind of the set
+  $17 1 set            note=bits 6-7 which common set, 5 its pictures are never common
+  $18 1 roomShown      note=first block of 2 x 2 tiles of its picture: bits 0-2 column, 4-7 row
+  $19 1 room           note=the same for the picture that is loaded next
+  $1A 1 roomSize       note=in such blocks
+  $1B 1 rows           note=row of colours, bits 0-2 shown, 3-5 with the next picture
+  $1C 2 sequence       note=address of its first step
+  $1E 2 step
+  $20 1 cachePlace     note=of its first sprite in spriteCache
+  $21 1 framesLeft     note=of the step, 4 to a frame
+  $22 2 halfWidth      note=less one pixel, 16 to a pixel
+  $24 2 halfDepth
   $26 1 motionX        note=80 and number of the record, 40 rests
   $27 1 motionY
   $28 1 motionZ
@@ -54,17 +68,27 @@ struct MapObject size=$60
   $3C 1 result         note=20 it did not get further, 40 keeps its row of colours, 80 active
   $3D 1 loopCount
   $3E 2 loopStart
-  $40 1 stepLength
+  $40 1 stepLength     note=way in a frame, 16 to a pixel
+  $41 1 animationSpeed note=4 is normal
   $42 2 givenEnd
   $44 1 moveAside      note=80 and number in the list at 40:2ECC
   $45 1 cover
   $46 1 slope
+  $47 1 conveyor       note=80 the ground pushes it, bits 0-2 direction, 4-5 speed
+  $48 2 frameX         note=way of this frame
+  $4A 2 frameY
+  $4C 2 frameZ
   $4E 2 groundZ
   $50 2 jumpSpeedBefore
-  $52 2 event
-  $58 1 kind
-  $59 1 body           note=bits 0-2: 7 a member
-  $5A 2 zOffset
+  $52 2 event          note=in a group of kind 2 a byte: $10 and what comes after the battle
+  $53 2 battle         view=monster
+  $54 1 content        note=of a group of kind 1, $FF: nothing
+  $55 1 width          note=in quarters of a square
+  $56 1 depth
+  $57 1 height         note=in pixels
+  $58 1 kind           note=bits 0-2 of the group, or 4 the camera, 5 member 2, 6 other members, 7 the hero in front; 3-5 its direction before a talk; 6-7 a chance
+  $59 1 body           note=bits 0-2 how many directions the pictures have, 7 also those of the hero for jumping; 3 its script always runs; 4-7 how it is started
+  $5A 2 zOffset        note=of the picture, 16 to a pixel
   $5C 2 xOffset
   $5E 2 yOffset
 end

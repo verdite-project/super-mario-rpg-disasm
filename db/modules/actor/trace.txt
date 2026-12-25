@@ -1,0 +1,3 @@
+# Room: the readers count from the tables in front, and no record of the maps goes further than their length.
+filler DD:B050-DD:B800
+filler DD:C600-DD:DE00
