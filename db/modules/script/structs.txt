@@ -27,7 +27,7 @@ struct MapObject size=$60
   $08 1 way            note=bits 0-2 direction, 3 and 5 turned to the hero, 4 it turns to the hero, 6-7 in front
   $09 1 shownWay       note=bit 3 the picture keeps the direction in bits 0-2, 4-6 covered by the map, 7 goes on some squares it could not
   $0A 1 touches
-  $0B 1 ground         note=bits 0-1 what stops it, 3 height does not follow the ground, 7 stands on a square
+  $0B 1 ground         note=bits 0-1 what stops it, 3 height does not follow the ground, 4 holds a wall it climbs, 7 stands on a square
   $0C 1 air            note=80 stands on objects, 40 jumps, 20 and 10 in a medium
   $0D 1 bits0D         note=80 shadow, 40 other objects do not stop it
   $0E 1 goesWith       note=bits 0-3 with which object, 7 made in play
