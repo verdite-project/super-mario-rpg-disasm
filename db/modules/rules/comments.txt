@@ -664,7 +664,9 @@ C2:CFC2 head One press: only the result. In, out: as Timing_BoostSpell. Clobbers
 C2:CFDF head One press: takes Fighter::hitUnit from every target. In, out: as Timing_BoostSpell. Clobbers A, X, Y, $B0, $C2,
 C2:CFDF head $C6-$CB, $CE, $CF, $D0.
 C2:D053 head Works out what the later parts of a spell need, behind Action_Spell. In: actionNumber, battleTargets; 16-bit A
-C2:D053 head and index, D = DB = 0; out the same. Clobbers A, X, Y, $C0.
+C2:D053 head and index, D = DB = 0; out the same. Clobbers A, X, Y, $C0. actionNumber is not tested: $FFFF (no number)
+C2:D053 head takes the address of the table itself as the routine. Its first bytes then run as code: txy and a bne to the
+C2:D053 head rts at C2:CFFA, so nothing happens. That holds only as long as the first two entries have these values.
 C2:D05B head One routine for each spell.
 C2:D09B head In, out: any state. Clobbers nothing.
 C2:D09C head Fighter::hitUnit = a sixteenth of the amount for every target, 1 at least; 0 when there was no damage or the

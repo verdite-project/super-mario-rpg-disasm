@@ -7,7 +7,7 @@
 7E:072A 2 battleAction           note=ACTION_...
 7E:072C 2 actionNumber           note=of the attack, spell, thing, text ... that the action uses
 7E:072E 2 actionValue
-7E:0730 32 battleTargets         note=addresses of the fighters that the action hits, 0 behind the last
+7E:0730 30 battleTargets         note=addresses of the fighters that the action hits, 0 behind the last
 7E:0750 2 actingFighter
 7E:0760 16 targetCandidates
 7E:0770 30 formerTargets         note=all fighters that a spell with several hits has hit so far, 0 behind the last

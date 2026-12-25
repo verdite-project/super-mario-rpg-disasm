@@ -123,7 +123,7 @@ end
 struct LevelUp size=$80
   $06 2 step
   $08 2 state
-  $52 2 choiceObjects
+  $52 6 choiceObjects      # a word for each of the three
   $58 2 cursorObject
   $60 2 nextState
   $62 2 member             # counted in the party from 0
