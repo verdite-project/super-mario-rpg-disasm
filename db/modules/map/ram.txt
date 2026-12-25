@@ -214,5 +214,5 @@
 7F:8000 12288 groundRecords     of=GroundRecord
 7F:B000 8482 groundCells        note=words, numbers of ground records
 7F:D200 4241 placeMarks         note=for each cell bits 0-5 the lowest height of a way out or floor, bit 6 there is one, bit 7 more than one
-7F:E300 4241 placeKinds         note=bits 0-2 levels, bit 3 a floor, bits 4-5 its flags, bit 6 its row direction, bit 7 half a level
+7F:E300 4241 placeKinds         note=bits 0-2 levels, bit 3 a floor, bit 4 bit 12 of the record, bit 6 one of a row of cells, bit 7 counts at its upper end for every cell of a body
 7F:F400 768 places              of=Place

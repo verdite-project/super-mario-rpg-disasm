@@ -50,14 +50,15 @@ def shared_sets(top, what):
 
 
 def edit_layer(top, n, file, layer, place, value):
-    """Set one number in the CSV of a layer"""
+    """Set one number in the CSV of a layer; with a list of places the function `value` for each"""
     name = "sets/%03d/%s.tmx" % (n, file)
     old = text(top, name)
     at = old.index('name="%s" width' % layer)
     begin = old.index('<data encoding="csv">\n', at) + 22
     end = old.index("</data>", begin)
     cells = old[begin:end].replace("\n", "").split(",")
-    cells[place] = str(value(int(cells[place])) if callable(value) else value)
+    for p in place if isinstance(place, list) else [place]:
+        cells[p] = str(value(int(cells[p])) if callable(value) else value)
     put(top, name, old[:begin] + ",".join(cells) + "\n" + old[end:])
 
 
@@ -143,13 +144,19 @@ def errors(where):
 # ---- a build with edits -------------------------------------------------------------------------------------------------------------------------
 def change(top):
     """Edits in all kinds of files. The lists get longer than the room behind them in their place, the blocks pack worse"""
-    dice = random.Random(5)
+    dice, last = random.Random(5), None
     for m in range(L.MAPS - 1):
         name = "maps/%03X.txt" % m
         t = text(top, name)
         rows = t.splitlines()
         new = []
         for row in rows:
+            if row.startswith("way ") and m % 6 == 1:                   # ways that start two rows higher, and lead where that of another map led
+                head, there = row[:row.index(" arrive_x")].split(" ", 2), re.search(r" arrive_x=\d+ arrive_y=\d+ arrive_level=\d+ facing=\d+", row)[0]
+                if last:
+                    y = int(re.search(r"\by=(\d+)", head[2])[1])
+                    row = "%s %s %s" % (head[0], last[0], re.sub(r"\by=\d+", "y=%d" % max(0, y - 2), head[2])) + last[1] + row[row.index(there) + len(there):]
+                last = head[1], there
             new.append(row)
             if m % 16 == 0 and row.startswith(("way ", "mask ", "floor ")):
                 new.append(row)
@@ -163,9 +170,17 @@ def change(top):
     t = text(top, "moving_colours.txt")
     put(top, "moving_colours.txt", t + "list 40\n  turn speed=3 row=2 first=1 last=6\n")
     for n in (3, 17):
-        for _ in range(40):
-            edit_layer(top, n, "layers", "layer1", dice.randrange(4096), lambda v: dice.randrange(1, 513))
-    edit_layer(top, 6, "ground", "ground", 700, 100)
+        edit_layer(top, n, "layers", "layer1", [dice.randrange(4096) for _ in range(300)], lambda v: dice.randrange(1, 513))
+    # ground: some cells get the kind of another cell of their map, so heights and walls change; three tiles get other pixels
+    for n in (6, 30, 101):
+        name = "sets/%03d/ground.tmx" % n
+        numbers = re.findall(r"\d+", re.search(r'<data encoding="csv">(.*?)</data>', text(top, name), re.S)[1])
+        where = [33 * dice.randrange(1, len(numbers) // 33 - 2) + dice.randrange(1, 32) for _ in range(900)]
+        edit_layer(top, n, "ground", "ground", where, lambda v: int(dice.choice(numbers)) or 1)
+    path = os.path.join(top, "tiles", "Tiles094.png")
+    width, rows = G.read(path)
+    rows = [bytes((v & 0xF0) + 16 - (v & 15) if v & 15 else v for v in row[:24]) + row[24:] if y < 8 else row for y, row in enumerate(rows)]
+    G.write(path, width, rows, [(i, i, i) for i in range(128)])
 
 
 def tables_of(rom):

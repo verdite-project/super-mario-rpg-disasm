@@ -1,0 +1,90 @@
+# Maps
+
+What runs while the hero walks on a map: loading, drawing, movement of tiles and colours, the ground and what blocks on it. The files and how to edit them: [formats/map.md](formats/map.md),
+[formats/graphics.md](formats/graphics.md). The code is in `db/modules/map/`; `python tools/show.py NAME` prints a routine with its header.
+
+## Where things are
+
+| ROM | |
+|---|---|
+| `C0:1AE0-3C47` | reading the records, loading blocks, transfers in vblank (main processor) |
+| `C0:F5D5-F782` | places to cells (either processor) |
+| `C9:4000-E02E` | camera, layers, changes, masks, windows of text, objects against the ground, moving tiles and colours, light, circles (mostly the SA-1; the header says so) |
+| `DC:EA00-10000` | kinds of masks, a font that nothing reads, shape of a cell |
+| `DD:0000-B000` | records and lists of the maps; at `A000` the code of the waves |
+| `DD:DE00-10000` | groups of figures, pictures of masks |
+| `D4:8000`, `E0:E000`, `E4:A000`, `F7:A000`, `FD:C000` | objects, floors, colours, rows of colours, kinds of ground |
+
+The packed blocks (tiles, metatiles, tile maps, cells) are in the banks that [formats/packing.md](formats/packing.md#what-the-banks-hold) lists.
+
+## Loading
+
+The main processor reads the records, the SA-1 unpacks. In order:
+
+1. `Map_ReadRecord`: the 18 bytes at `DD:0040` + 18 x map, then the 15 bytes of the graphics set at `DD:2440`. The results stand in I-RAM (`$3119`-`$315C`).
+2. `Map_PlaceCamera`: camera and layers at the place of the hero.
+3. Tile maps, metatiles and the cells of the ground (`groundCells`).
+4. `Map_LoadTiles`: tiles to VRAM, the first picture of moving tiles over them. Tiles of layers 1 and 2 at word `$3000`, of layer 3 at `$2000`.
+5. `Map_SpreadGround` on the SA-1: the 6 bytes of each kind of ground become 12 (`GroundRecord`), copied to `groundRecords` in work RAM.
+6. `Map_StartChanges`: the changes that have to be kept are put on the tile maps and the ground.
+7. `Map_LoadPlaces`: ways out and floors are marked on the cells (`placeMarks`, `placeKinds`).
+8. `Map_PlaceHero`: the place that the way out gave.
+
+The list of ways, masks, changes, moving tiles and moving colours is found through words at `DD:0030`; those of the floors and objects start their banks' parts themselves.
+
+## Drawing
+
+Three layers of 64 x 64 metatiles, of which the video memory holds 16 x 14 (or all of a layer, `whole`). While the camera moves, the SA-1 marks the edges to draw (`edgesToDraw`) and
+builds the new row or column; the main processor sends it in vblank. The first and last 8 pixels of the screen are hidden by window 1 and HDMA, because the maps in the picture unit have no room for them.
+Between two metatiles layer 3 has no tiles for the last 4 pixels, and shows its first column there.
+
+`scroll1X` to `scroll3Y` have 4 bits behind the point, like the places of objects. Layers 2 and 3 go with the camera whole, double, half or a quarter of its way, or by themselves.
+
+Order in vblank: scroll, brightness, registers, windows, colours, new rows and columns, moving tiles, figures, text, sound.
+
+## The ground
+
+A cell is a diamond of 32 x 16 pixels. A place in x, y (1/16 pixel) and height z becomes a cell and a quarter of it with `DC:F600`. A thing is drawn at `y - z`; height does not change x, y.
+
+`Map_TestStep` looks at all quarters below the square of the hero for each step of a frame. `Map_TestGround` compares one with feet and head: with two floors the upper one counts when the head
+is as high as its lower side. `Map_FindGroundHere` afterwards sets the height of the ground, slope, water, ceiling and priority of the object. `Map_TestNeighbours` keeps two cells apart that a
+body must not cover together. Slopes take their height from `DC:F800` at the middle of the object.
+
+An object record has `$60` bytes from `40:2000`: 0 is the hero, 1 and 2 the companions, 3 the camera, 4 to 6 the layers, then the things of the map. The place (x, y) is the upper corner of the
+body; its middle is at `xOffset`, `yOffset`.
+
+## Ways out and floors
+
+`Map_StepOnFloor` runs once a frame on the SA-1. It finds a marked cell below the hero, compares the height, and sets `wayTouched` and `leavingMap`, or starts the event of the floor.
+The main processor then reads the record again (`Map_TakeWay`) and loads the new map.
+
+## Changes
+
+A script names a change of the tiles or the ground by its number. A bit for each stands in `tileChangeStates` and `cellChangeStates`, 128 for each kind, and is saved. Changes without the
+bit `kept` last until the map is loaded again. `Map_StartChanges` numbers the kept ones over all maps; that is why the build refuses more than 128.
+
+## Light
+
+`lightState` says how the picture gets dark, light, or of one colour; `dimState` dims the colours, with some rows left out. The bounds of circle, zigzag and star are made by the SA-1 and written
+by HDMA. The waves of layer 3 are tables for HDMA channel 5 that the SA-1 makes (command `$1A`).
+
+## Bytes that nothing reads
+
+- `DC:F200-F600`: a font. The code reads the tables beside it with fixed lengths.
+- Zeros at the ends of the banks and between tables: fillers in `db/modules/map/trace.txt`.
+- In the records of the maps byte `+$11`, bits 7 of `+$C` and bit 12 of ways and floors; bit 13 of a way.
+- 21 of the 156 graphics sets are named by no map, and the blocks that no set names are the raw files of `packed`.
+- `DD:EBE0-10000`, zeros after the last mask picture (no kind names one there), and the mask kinds from 104 on, zero.
+
+## Checks
+
+| | Command | Result |
+|---|---|---|
+| files | `python tools/formats/map/cli.py verify` | all tables and 710 blocks are as in the ROM |
+| memory after loading | `mapemu.py load` | 511 of 512 maps have the tiles, colours, tile maps, ground and changes of the files. Map `$1FF` has no end in its lists |
+| picture while it runs | `mapemu.py run` | tiles, colours and what the screen shows of three layers: the same in 346 of the 347 maps that ways lead to; map `$04C` never gave control |
+| ground | `mapwalk.py` | height and walls on 40 maps |
+| ways out | `mapwalk.py --ways` | the hero comes out where the file says |
+| edited | the same with `--rom` and `--assets` of `maptest.py mod` | the game shows the edited files |
+
+The checks in the emulator are not part of `make check`; they need about a minute each, `run` three.

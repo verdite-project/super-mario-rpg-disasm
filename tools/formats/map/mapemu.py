@@ -1,16 +1,23 @@
 """The maps in the running game against the files.
 
     python tools/formats/map/mapemu.py load [--assets assets/map]
+        [--rom build/map-mod/smrpg.sfc --assets build/map-mod-assets/map]: the same with an edited build and its files
         the game loads its 512 maps one after the other (a copy of the ROM whose loader begins again with the next number); behind each of them the
         video memory, the colours and the tables in RAM are compared with what the files say
 
-What is compared for a map: the tiles in VRAM of all blocks of its set, bytes; the three tile maps in VRAM, all places in the picture and where the camera
+    python tools/formats/map/mapemu.py run [--wait 120]         (first: python tools/emu/mkstate.py --states build/states/base)
+        the hero goes to each map that a way leads to, by a script; when the player has had control for 120 frames, the picture is compared: tiles, colours
+        of the picture unit, and the tile maps where the screen shows them. Tiles and colours that move have to be in the lists of the map, with a
+        picture of the list
+
+What `load` compares for a map: the tiles in VRAM of all blocks of its set, bytes; the three tile maps in VRAM, all places in the picture and where the camera
 is; the 112 colours of its set and row 0; the tile maps, metatiles and cells in work RAM, with the changes whose state the scripts have set. Work RAM
 also has the kinds of ground, spread by the SA-1 (`spread` below does the same from the files).
 """
 import argparse
 import collections
 import os
+import pickle
 import shutil
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -176,9 +183,41 @@ class Files:
             out.append((target, self.blocks[block][start:start + count * size]))
         return out
 
+    def all_pictures(self, number):
+        """As first_pictures, but every picture of every record"""
+        if not number:
+            return []
+        data, base = self.tables["MovingTiles"], L.bank_offset("MovingTiles")
+        at, end = ((data[2 * number + i] | data[2 * number + i + 1] << 8) - base for i in (-2, 0))
+        blocks, out = B.sources(data)[number - 1], []
+        for a in range(at + 1, end, 5):
+            r = data[a:a + 5]
+            count, third = (r[3] & 0x7F) + 1, r[4] >> 7
+            size, block = (16, blocks[1]) if third else (32, blocks[0])
+            target = (r[1] | (r[2] & 3) << 8) * size + (0 if third else 0x2000)
+            for picture in range((r[4] & 0x3F) + 1):
+                start = (r[0] + picture * count) * size
+                out.append((target, self.blocks[block][start:start + count * size]))
+        return out
+
+    def moving_rows(self, number):
+        """The rows of colours that a list of moving colours changes"""
+        if not number:
+            return set()
+        data, base = self.tables["MovingColours"], L.bank_offset("MovingColours")
+        at, end = ((data[2 * number + i] | data[2 * number + i + 1] << 8) - base for i in (-2, 0))
+        out = set()
+        while at < end:
+            out.add(data[at + 1] & 15)
+            at += R.MOVING_COLOURS[data[at] >> 5 & 3].size
+        return out
+
     def of(self, n):
         r = self.tables["Records"][18 * n:18 * n + 18]
         return r, self.sets[(r[0] | r[1] << 8) & 0x1FF]
+
+    def set_number(self, n):
+        return (self.tables["Records"][18 * n] | self.tables["Records"][18 * n + 1] << 8) & 0x1FF
 
     def expanded(self, name, layer3):
         """The metatiles as in RAM: four words each"""
@@ -330,7 +369,9 @@ def load(args):
     with ProcessPoolExecutor(M.JOBS, max_tasks_per_child=1) as pool:
         if not args.again:
             packing_emu.MAP_LOAD = GAME_START
-            rom, inputs, each = profile.current().read_rom(), os.path.join(ROOT, "inputs/power_on.inp"), L.MAPS // M.JOBS
+            with open(os.path.join(ROOT, args.rom) if args.rom else profile.current().rom_path, "rb") as f:
+                rom = f.read()
+            inputs, each = os.path.join(ROOT, "inputs/power_on.inp"), L.MAPS // M.JOBS
             shutil.rmtree(where, ignore_errors=True)
             os.makedirs(where)
 
@@ -351,6 +392,13 @@ def load(args):
         homes = [os.path.join(where, x) for x in sorted(os.listdir(where)) if x.startswith("run")]
         for part in pool.map(report_part, [(h, args.assets) for h in homes]):
             seen.update(part)
+    bad = summary(seen)
+    print("mapemu load: %d maps loaded and compared, %d with a difference; not loaded: %s" % (len(seen), bad, ", ".join("%03X" % n for n in range(L.MAPS) if n not in seen) or "none"))
+    return int(not seen or bool(bad))
+
+
+def summary(seen):
+    """Print what is the same and what is not; -> the number of maps with a difference"""
     total, bad = collections.Counter(), collections.defaultdict(list)
     for n, c in sorted(seen.items()):
         total.update(c)
@@ -359,19 +407,180 @@ def load(args):
                 bad[what].append("%03X (%d)" % (n, number))
     for what in sorted({w for w, _h in total}):
         print("%-26s %9d same, %6d different%s" % (what, total[what, "same"], total[what, "different"], ": " + ", ".join(bad[what][:40]) if bad[what] else ""))
-    print("mapemu load: %d maps loaded and compared, %d with a difference; not loaded: %s" % (
-        len(seen), len({x[:3] for v in bad.values() for x in v}), ", ".join("%03X" % n for n in range(L.MAPS) if n not in seen) or "none"))
-    return int(not seen or bool(bad))
+    return len({x[:3] for v in bad.values() for x in v})
+
+
+# ---- the running game -------------------------------------------------------------------------------------------------------------------------------
+def arrivals(files):
+    """{map: (x, y, height in units)} of the first way that leads there"""
+    import mapwalk
+    out = {}
+    for n in range(L.MAPS - 1):
+        for _c, _l, _h, to, x, y, z, _f in mapwalk.ways(files, n):
+            out.setdefault(to, (x, y, z >> 1))
+    return out
+
+
+def visit(job):
+    home, rom, state, wait, jobs = job
+    if os.path.join(ROOT, "tools", "game") not in sys.path:
+        sys.path.append(os.path.join(ROOT, "tools", "game"))
+    from emu import GAME
+    from snesdis.emu import mesen
+    shutil.rmtree(home, ignore_errors=True)
+    os.makedirs(home)
+    m = mesen.Mesen(home)
+    m.load(rom)
+    GAME.use_rom(rom, None)
+    out = {}
+    for n, (x, y, z) in jobs:
+        m.load_state(state)
+        GAME.clear()
+        GAME.start(m, GAME.compile_action({"warp": "%03X" % n, "at": [x, y >> 1], "half": y & 1, "z": min(z, 31), "map event": False}))
+        run = {"ready": 0}
+
+        def on_frame(m, frame):
+            w = m.ram()
+            if GAME.stages or not (GAME.ready(w) and GAME.room(w) == n):
+                run["ready"] = 0
+                GAME.advance(m, w)
+                return frame > 1500
+            run["ready"] += 1
+            return run["ready"] >= wait
+        m.run(on_frame, 60000, timeout=600)
+        if run["ready"] >= wait:
+            w = m.ram()
+            base = 0x20000 + 0x800                       # work RAM, I-RAM, then BW-RAM
+            out[n] = (bytes(m.view(mesen.MEM_VRAM)), bytes(m.view(mesen.MEM_CGRAM)), bytes(w[0x340:0x360]), bytes(w[0x20000:0x20200]),
+                      bytes(w[base + 0x2180:base + 0x2250]), bytes(w[base + 0x3DA0:base + 0x3DF0]))
+    m.close()
+    with open(os.path.join(home, "seen.pickle"), "wb") as f:
+        pickle.dump(out, f)
+
+
+def compare_part(job):
+    home, assets = job
+    files = Files(assets)
+    with open(os.path.join(home, "seen.pickle"), "rb") as f:
+        return {n: compare_run(files, n, got) for n, got in pickle.load(f).items()}
+
+
+def signed16(v):
+    return (v + 0x8000 & 0xFFFF) - 0x8000
+
+
+def compare_run(files, n, got):
+    out = collections.Counter()
+    video, colours, shadow, shared, place, states = got
+    record, s = files.of(n)
+    first = B.FIRST * 2
+    screens = files.tables["Screens"][3 * (record[14] & 15):][:2]
+    on = screens[0] | screens[1]
+    # tiles
+    want = {}
+    for (tile, size), name in zip(B.SLOTS, s.tiles):
+        if name:
+            want.update(enumerate(files.blocks[name][:size], 32 * tile))
+    if s.tiles3 and on & 4:
+        want.update(enumerate(files.blocks[s.tiles3][:0x800]))
+    moving = files.all_pictures(record[15])
+    for at in range(0, 0x8000, 32):
+        have = video[first + at:first + at + 32]
+        plain = [want.get(at + i) for i in range(32)]
+        if plain == [None] * 32:
+            continue
+        if all(a in (None, b) for a, b in zip(plain, have)):
+            out["tiles", "same"] += 1
+        elif any(have == data[at - target:at - target + 32] for target, data in moving if target <= at < target + len(data)) or at < 0x800 and all(
+                have[k:k + 16] in [data[at + k - target:at + k - target + 16] for target, data in moving if target <= at + k < target + len(data)] + [bytes(plain[k:k + 16])]
+                for k in (0, 16) if None not in plain[k:k + 16]):
+            out["tiles that move, with a picture of their list", "same"] += 1
+        else:
+            out["tiles", "different"] += 1
+    # colours
+    c = files.tables["Colours"][0xD4 * s.colours:0xD4 * (s.colours + 1)]
+    turning = files.moving_rows(record[16])
+    for r in range(1, 8):
+        for i in range(1, 16):
+            at = 2 + 30 * (r - 1) + 2 * (i - 1)
+            same = c[at] | (c[at + 1] & 0x7F) << 8 == colours[32 * r + 2 * i] | (colours[32 * r + 2 * i + 1] & 0x7F) << 8
+            out["colours that move" if r in turning and not same else "colours", "same" if same or r in turning else "different"] += 1
+    # the tiles that the screen shows, by the scroll values
+    maps, _words = changed(files, n, states)
+    for k in range(3):
+        if not on >> k & 1:
+            continue
+        sc, quads = shadow[2 + k], files.expanded(s.metatiles[k], k == 2)
+        left, top, right, bottom, kind = screen(record, k)
+        lx, ly, lz = (place[0x60 * k + i] | place[0x60 * k + i + 1] << 8 for i in (0, 2, 4))
+        sx, sy = (int.from_bytes(shared[0x160 + 4 * k + i:0x162 + 4 * k + i], "little", signed=True) for i in (0, 2))
+        wide, high = 32 << (sc & 1), 32 << (sc >> 1 & 1)
+        vx0, vy0 = sx >> 4, (sy >> 4) + 1
+        x0, y0 = (signed16(lx) - 0x80) >> 4, (signed16(ly - lz) - 0x90 >> 4) + 1
+        if kind & 4:
+            x0, y0 = (vx0 + 16 * left, vy0 + 16 * top) if not k else (vx0, vy0)
+        if x0 & 7 != vx0 & 7 or y0 & 7 != vy0 & 7:
+            out["layer %d: scroll values" % (k + 1), "different"] += 1
+            continue
+        def entry(px, py):
+            """What the files say is at a tile of the layer; None: behind its data"""
+            x, y = px >> 1, py >> 1
+            if kind & 4:
+                x, y = (x - (left if not k else 0)) % (wide >> 1) + (left if not k else 0), (y - (top if not k else 0)) % (high >> 1) + (top if not k else 0)
+                inside = y * s.width + x < len(maps[k])
+            else:
+                x = (x - left) % (right - left) + left if kind & 1 else x
+                y = (y - top) % (bottom - top) + top if kind & 2 else y
+                inside = left <= x < right and top <= y < bottom
+            if kind & 4 and not inside:
+                return None
+            m = maps[k][y * s.width + x] if inside else 0
+            return quads[m][(py & 1) * 2 | px & 1] if m < len(quads) else None
+
+        for row in range(1, 27):                    # window 1 hides 8 pixels on each side (C9:7526)
+            for column in range(1, 31):
+                px, py = (x0 >> 3) + column + (x0 & 7 != 0), (y0 >> 3) + row + (y0 & 7 != 0)
+                vx, vy = (vx0 >> 3) + column + (x0 & 7 != 0), (vy0 >> 3) + row + (y0 & 7 != 0)
+                want = entry(px, py)
+                if want is None:
+                    continue
+                word = ((sc >> 2) << 10) + ((vy % high) >> 5) * (0x800 if wide == 64 else 0x400) + ((vx % wide) >> 5) * 0x400 + ((vy % high) & 31) * 32 + ((vx % wide) & 31)
+                have = video[2 * word] | video[2 * word + 1] << 8
+                if want != have and wide == 32 and column == 30 and entry(px - 32, py) == have:
+                    # a screen map of 32 tiles: between two metatiles the picture is wider, and its last pixels show the first column
+                    out["layer %d, last column shows the first" % (k + 1), "same"] += 1
+                else:
+                    out["layer %d on the screen" % (k + 1), "same" if want == have else "different"] += 1
+    return out
+
+
+def run(args):
+    rom, state = os.path.join(ROOT, args.rom) if args.rom else profile.current().rom_path, os.path.join(ROOT, args.state)
+    files, where, seen = Files(args.assets), os.path.join(ROOT, args.out + "-run"), {}
+    jobs = sorted(arrivals(files).items())
+    with ProcessPoolExecutor(M.JOBS, max_tasks_per_child=1) as pool:
+        homes = [os.path.join(where, "run%d" % k) for k in range(M.JOBS)]
+        if not args.again:
+            list(pool.map(visit, [(homes[k], rom, state, args.wait, jobs[k::M.JOBS]) for k in range(M.JOBS)]))
+        for part in pool.map(compare_part, [(h, args.assets) for h in homes]):
+            seen.update(part)
+    bad = summary(seen)
+    print("mapemu run: %d maps that ways lead to, %d visited, %d with a difference; no control on: %s" % (
+        len(jobs), len(seen), bad, ", ".join("%03X" % n for n, _p in jobs if n not in seen) or "none"))
+    return int(bool(bad) or not seen)
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=("load",))
+    ap.add_argument("command", choices=("load", "run"))
     ap.add_argument("--assets", default=L.assets_dir())
+    ap.add_argument("--rom", help="an edited build; then --assets names its files")
     ap.add_argument("--out", default="build/map-emu")
     ap.add_argument("--again", action="store_true", help="compare the memory kept by the last run; do not play")
+    ap.add_argument("--state", default="build/states/base/control.mss")
+    ap.add_argument("--wait", type=int, default=120)
     a = ap.parse_args()
-    return load(a)
+    return {"load": load, "run": run}[a.command](a)
 
 
 if __name__ == "__main__":
