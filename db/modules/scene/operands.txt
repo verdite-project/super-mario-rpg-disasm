@@ -1,0 +1,7 @@
+# The HDMA table of the channels 5 and 6, written byte by byte
+C3:C25C <data_C3C299
+C3:C262 >data_C3C299
+C3:C268 ^data_C3C299
+C3:C280 <data_C3C299
+C3:C286 >data_C3C299
+C3:C28C ^data_C3C299
