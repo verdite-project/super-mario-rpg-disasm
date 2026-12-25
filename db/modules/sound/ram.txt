@@ -1,0 +1,79 @@
+# RAM of module sound. The commands of bank C4 run with D = $1D00.
+7E:1D00 1 soundCommand         note=number of the command for Sound_Command: SOUND_...
+7E:1D01 1 soundParam1
+7E:1D02 1 soundParam2
+7E:1D03 1 soundParam3
+7E:1D04 1 currentSong          note=song in sound memory, $FF: none
+7E:1D05 1 currentSongVolume    note=its volume at the start
+7E:1D06 2 previousSong         note=currentSong and its volume before the last change; nothing reads it
+7E:1D08 2 pushedSong           note=the same of the song that SOUND_PUSH_SONG has put aside
+7E:1D0A 1 currentEffect
+7E:1D0B 1 effectRequest        note=low nibble priority, high nibble serial, as the sound CPU gets it
+7E:1D0C 1 priorityMask
+7E:1D0D 1 priorityBits
+7E:1D0E 1 priorityLimit        note=effects of a lower priority are not sent
+7E:1D0F 1 soundState           note=SOUND_COMMAND_RUNS, SOUND_TASK_RUNS, SOUND_TASKS_WAIT
+7E:1D10 1 newSong
+7E:1D11 1 newSongVolume        note=at the start
+7E:1D12 1 newSongFadeTime
+7E:1D13 1 newSongGoal          note=volume at the end of the fade
+7E:1D14 1 newSongSetsEcho      note=0: leave the echo as it is
+7E:1D15 1 effectSerial         note=number of the last effect sent, 0-15; the sound CPU shows it in port 1 when it has taken it
+7E:1D16 1 currentEffectSet
+7E:1D17 3 effectPriorities     note=address of the priorities of this set
+7E:1D1A 1 soundOutput          note=bit 3 mono, bits 4-7 turned phases
+7E:1D1B 2 songOffset
+7E:1D1D 3 songSource
+7E:1D20 3 instrumentList
+7E:1D29 2 instrumentTwice
+7E:1D2C 2 soundWork
+7E:1D2E 2 soundWork2
+7E:1D38 2 sendLength
+7E:1D3A 3 sendSource
+7E:1D3D 2 sendOffset
+7E:1D3F 1 sendCount            note=next value of port 0
+7E:1D40 32 loadedInstruments   note=number for each slot of the sound CPU, $FF: free
+7E:1D60 32 keptInstruments     note=not 0: a song does not unload it
+7E:1D80 32 instrumentVolumes
+7E:1DA0 8 soundAnswer
+7E:1DA8 4 lastSoundCommand     note=copy of soundCommand to soundParam3 for each call
+7E:1DA8 3 sampleSource         in=C4:06C8-C4:0706
+7E:1DAC 1 soundErrors          note=bit 7 a number without a command, bit 6 a call while a command or a task runs; nothing reads it
+7E:1DAF 1 lastEffectSerial
+7E:1DB0 16 effectHistory       note=the last effects by serial; nothing reads it
+7E:1DC0 16 requestHistory      note=their effectRequest
+7E:1DD0 1 newSoundTask
+7E:1DD1 1 newSoundTaskParam1
+7E:1DD2 1 newSoundTaskParam2
+7E:1DD3 1 newSoundTaskParam3
+7E:1DD4 1 soundTasksEnd             note=place of the last task in soundTasks
+7E:1DD5 1 soundTasksDone            note=place of the task in work
+7E:1DD8 1 soundTask                 note=SND_TASK_...
+7E:1DD9 1 soundTaskParam1
+7E:1DDA 1 soundTaskParam2
+7E:1DDB 1 soundTaskParam3
+7E:1DE0 2 soundTaskLength
+7E:1DE2 2 soundTaskOffset
+7E:1DE4 3 soundTaskSource
+7E:1DE7 1 soundTaskCount            note=next value of port 0
+7E:1DE8 2 soundTaskWork
+7E:1DEC 2 soundTaskInstrumentTwice
+7E:1E00 256 soundTasks          note=64 tasks of 4 bytes, a ring
+7E:0330 1 fieldSong            note=song the field code has asked for; 0: none
+7E:0331 1 fieldPushedSong
+7E:0332 1 locationSong         note=from the event record of the location, C9:6E10
+7E:0333 1 fieldSongVolume      note=goal of the last fade
+7E:0334 1 locationSongOff      note=not 0: a new location does not change the song
+7E:0335 1 replacedSong         note=this song ...
+7E:0336 1 replacingSong        note=... becomes this one; replacedSong $FF: none
+7E:0338 1 loadedSongPlays      note=song 8 of FieldSound_LoadSong8 plays in place of that of the location
+7E:0339 1 songLoads            note=not 0: tasks for a song wait
+7E:033A 1 songToLoadBack
+7E:033B 1 laterLocationSong    note=only written
+7E:033C 1 songIsSlow
+7E:0042 1 soundIsOff           in=C0:F2EA-C0:F5C0 note=the opening scenes run by themselves: field code makes no sound
+7E:0080 1 fieldParam1          in=C0:F2EA-C0:F563
+7E:0081 1 fieldParam2          in=C0:F2EA-C0:F563
+7E:0082 1 fieldParam3          in=C0:F2EA-C0:F563
+7E:0070 1 menuParam1           in=C3:7ABE-C3:7B4C
+7E:0072 1 menuParam2           in=C3:7ABE-C3:7B4C

@@ -1,0 +1,4 @@
+# Labels that nothing refers to although all is well.
+C0:F4A8      # FieldSound_Command17: like its neighbours, but for a command that does not exist; no call
+C0:F4E8      # FieldSound_Command16: the same
+C2:9F73      # BattleSound_WaitForSong: no jsr, jsl or table has its address
