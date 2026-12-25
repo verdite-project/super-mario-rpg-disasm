@@ -1,0 +1,53 @@
+# Records: X or Y holds the address of one
+C3:0721-C3:0751 Y=Thing X=Thing
+C3:077A-C3:08AA X=Thing
+C3:08AA-C3:0906 X=Thing Y=ptr
+C3:094F-C3:0A83 Y=Thing
+C3:0A83-C3:0A89 X=Thing
+C3:0A9C-C3:0ABD Y=Thing
+C3:0B77-C3:0C44 X=PageFigure Y=PageFigure
+C3:0D43-C3:0D9A X=PageFigure Y=PageFigure
+C3:0DAD-C3:0E11 X=PageFigure
+C3:0E78-C3:0FF0 X=PageFigure
+C3:10E3-C3:12DC X=PageFigure Y=ptr
+C3:12E2-C3:1353 X=PageFigure Y=ptr
+C3:1353-C3:143E X=PageFigure Y=PageFigure
+C3:143E-C3:146D X=PageFigure:object
+C3:1484-C3:1568 Y=PageFigure
+# X is the address of the registers
+C3:0218-C3:0248 X=ptr
+C3:6A56-C3:6A96 X=ptr
+C3:7C11-C3:7C3F X=ptr
+C3:7E16-C3:7E52 X=ptr
+C3:80B5-C3:80F2 X=ptr
+C3:8706-C3:8740 X=ptr
+C3:5B8E-C3:5BB0 X=PageFigure
+C3:5C84-C3:5D8E X=PageFigure
+C3:5D8E-C3:5DDD X=PageFigure Y=PageFigure
+# X or Y is the record of a member at 7E:FA80 (module rules)
+C3:2AA5-C3:2AAB X=Fighter
+C3:3134-C3:3140 Y=Fighter
+C3:3172-C3:3175 Y=Fighter
+C3:31AA-C3:31AD Y=Fighter
+C3:323C-C3:323F Y=Fighter
+C3:3259-C3:325C Y=Fighter
+C3:3270-C3:3273 Y=Fighter
+C3:3452-C3:3458 X=Fighter
+C3:3723-C3:3726 Y=Fighter
+C3:3C24-C3:3C27 Y=Fighter
+C3:6452-C3:645F Y=Fighter
+C3:6490-C3:6493 Y=Fighter
+C3:7354-C3:7357 Y=Fighter
+C3:738B-C3:738E Y=Fighter
+C3:7828-C3:782B Y=Fighter
+C3:784B-C3:784E Y=Fighter
+# X is the record of a figure
+C3:30B6-C3:30BA X=PageFigure
+C3:48AE-C3:48B9 X=PageFigure
+C3:502A-C3:5030 X=PageFigure
+C3:55C9-C3:55CD X=PageFigure
+C3:564B-C3:5657 X=PageFigure
+C3:5704-C3:571A X=PageFigure
+C3:5B34-C3:5B4E X=PageFigure
+C3:5BDA-C3:5BF7 X=PageFigure
+C3:61E1-C3:61F1 X=PageFigure

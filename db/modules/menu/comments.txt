@@ -1,0 +1,1357 @@
+# <address> head|pre|eol <text>: module menu
+C3:0000 head Shows a page: $58 is its number in the table Pages, $59 its parameter. The way in for the other banks; the page
+C3:0000 head ends at Page_Return. The interrupts of the page (Page_Nmi, Page_Irq) are set, the direct page from $60 on is
+C3:0000 head cleared and VRAM is wiped before the page gets the picture. The picture stays dark and the interrupts off.
+C3:0000 head Called with jsl. Any widths. Clobbers A, X, Y, DB, D and in what it calls more of the direct page. On the main
+C3:0000 head processor.
+C3:0044 head The end of every page: back to the caller of Page_Run with its flags. Reached by a jump with the flags of the
+C3:0044 head caller on the stack; ends with rtl. Any widths. On the main processor.
+C3:0046 head Prepares the kernel and jumps to the page in $58. Reached by a jump; ends at Page_Return. On the main processor.
+C3:00DF head The interrupt at vblank while a page is on: frameMarks goes up, the scroll registers, the list of the sprites,
+C3:00DF head the maps, the up to four routines of the list frameRoutines, the brightness, and last the pads. Ends with rti.
+C3:00DF head Needs 16-bit index; returns with 16-bit A. Clobbers $90, $92-$93 and in what it calls more of the direct page.
+C3:00DF head On the main processor.
+C3:0113 head Service 0 of Packing_Call reads the pads; six words are copied from I-RAM to $10-$1B. In: DB = 0. Out:
+C3:0113 head 16-bit A is left again with 8 bits. Called with jsr. Needs 8-bit A. Clobbers A, X, Y, D, $10-$1B, $40 and
+C3:0113 head in what it calls more of the direct page. On the main processor.
+C3:013E head Calls each routine that stands in frameRoutines, in the interrupt at vblank. While one runs, frameRoutine holds
+C3:013E head its place in the list (0, 2, 4, 6), so that it can take itself out. The routines start with 8-bit A, 16-bit
+C3:013E head index and DB = 0 and may change every register but must keep DB and D. Called with jsr. Needs 8-bit A and 16-bit
+C3:013E head index. Clobbers A, X, Y, $8E. On the main processor.
+C3:015B head Puts a routine into the list of those that run in each vblank. In: Y = its address in bank C3. With all four
+C3:015B head places taken it does not wait: song $2D starts as an alarm and the routine is lost. A is lost. Called with jsr.
+C3:015B head Needs 16-bit index. Clobbers A, X, Y, $70, $A0. On the main processor.
+C3:018A head Takes a routine out of the list. In: Y = its address, as given to Page_AddFrameRoutine. Called with jsr. Needs
+C3:018A head 16-bit index. Clobbers A, X, Y, $A0. On the main processor.
+C3:01A2 head In vblank: sends the maps that sendMaps asks for. Bit 0: 7E:4000 to VRAM $0000 (layer 1), bit 1: 7E:5000 to
+C3:01A2 head $0800 (layer 2), bit 2: 7E:5800 to $0C00 (layer 3); how much is in map1Pages, map2Pages, map3Pages, 256 bytes
+C3:01A2 head each. Then nothing is asked for. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $94; keeps Y.
+C3:01A2 head On the main processor.
+C3:0215 head In vblank: the shifts of the three layers, pageScroll1X to pageScroll3Y, go to the registers. Called with
+C3:0215 head jsr. Needs 8-bit A and 16-bit index. Clobbers A, X; keeps Y. On the main processor.
+C3:0249 head In vblank: sends the list of the sprites, 40:35E0, when spriteListReady is set. Out: spriteListSent = 1 when it
+C3:0249 head did. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $B2, $B9; keeps Y. On the main processor.
+C3:0278 head Lets the first and third layer go to pieces for a moment, as a sign that something is not possible. A second
+C3:0278 head call starts it again. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $70, $A0, $BA. On the
+C3:0278 head main processor.
+C3:0287 head In vblank: 14 frames of the mosaic, coarse to fine, then it takes itself out. Called with jsr. Needs 8-bit A and
+C3:0287 head 16-bit index. Clobbers A, X, Y, $A0, $BA. On the main processor.
+C3:029E head Starts the way of the fixed colour back to 0. In: fixedColourPlanes = the three bits of the colour planes
+C3:029E head and the strength in the lower five. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $70,
+C3:029E head $A0, $BB-$BC. On the main processor.
+C3:02B5 head In vblank: one step less of the fixed colour (COLDATA) in each frame, until it is 0. Called with jsr. Needs
+C3:02B5 head 8-bit A and 16-bit index. Clobbers A, X, Y, $A0, $BC. On the main processor.
+C3:02C7 head In vblank: a step of the brightness when fadeWay is not 0: after fadeFrames frames one step up (to 15) or, with
+C3:02C7 head bit 7 of fadeWay, down to 0, where the picture goes off. Called with jsr. Needs 8-bit A. Clobbers A, $80,
+C3:02C7 head $98-$99, $9B; keeps X, Y. On the main processor.
+C3:02F9 head Waits for the next vblank. Out: 8-bit A. Called with jsr. Any widths; returns with 8-bit A. Clobbers A, $90;
+C3:02F9 head keeps X, Y. On the main processor.
+C3:0302 head The interrupt of the picture lines while a page is on: nothing. Ends with rti. Any widths. All registers are
+C3:0302 head kept. On the main processor.
+C3:0303 head Clears the direct page from $60 to its end. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers
+C3:0303 head A, X, Y, DB, $60-$61. On the main processor.
+C3:0316 head Sets the shifts of the layers, $C0-$CF, to 0. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
+C3:0316 head $C0. On the main processor.
+C3:0322 head The next number of a chain, 3 n + $3735, in pageRandom. Called with jsr. Any widths. Clobbers A, $BD-$BE; keeps
+C3:0322 head X, Y. On either processor.
+C3:0331 head Makes the table of 256 sines at 40:3B00, words from -256 to 256, out of the quarter in SineQuarter. The full
+C3:0331 head circle has 256 steps. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $60-$61, $70-$77, $7E-$7F. On the
+C3:0331 head main processor.
+C3:0407 head In: $70 = angle, 256 to the circle. Out: $72 = its cosine, $74 = its sine, both times 256. Called with jsr.
+C3:0407 head Needs 16-bit index. Clobbers A, $72-$75; keeps X, Y. On either processor.
+C3:042B head Puts all 128 sprites of the list below the picture, clears the bits of their second table, and asks for the list
+C3:042B head to be sent. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $B2. On the main processor.
+C3:044F head Clears the maps in work RAM, 7E:4000-5FFE. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, DB. On the
+C3:044F head main processor.
+C3:0463 head The picture gets light, from brightness 1 to 15. In: $70 = frames for each step. It runs in the interrupt.
+C3:0463 head Called with jsr. Any widths. Clobbers A, $98-$9B; keeps X, Y. On the main processor.
+C3:0475 head The picture gets dark. In: $70 = frames for each step. It runs in the interrupt; fadeWay is 0 at the end. Called
+C3:0475 head with jsr. Any widths. Clobbers A, $99-$9B; keeps X, Y. On the main processor.
+C3:0484 head In: the two halves of A, a byte each. Out: 16-bit A = their product. Uses the multiplier of the main processor.
+C3:0484 head Called with jsr. Any widths. Clobbers A; keeps X, Y. On the main processor.
+C3:0494 head In: $70 = word, $72 = byte. Out: $74-$76 = their product. Called with jsr. Any widths. Clobbers A, $74-$76;
+C3:0494 head keeps X, Y. On the main processor.
+C3:04CC head In: $70 = word with a sign, $72 = byte with a sign. Out: $70-$72 = their product, 24 bits. Uses the multiplier
+C3:04CC head of the picture processor, so not while mode 7 is on. Called with jsr. Any widths. Clobbers A, $70-$72; keeps X,
+C3:04CC head Y. On the main processor.
+C3:04F7 head In: X = word, A = the byte it is divided by. Out: X = the quotient, Y = the rest. Called with jsr. Needs 16-bit
+C3:04F7 head index. Clobbers A, X, Y. On the main processor.
+C3:051C head In: $70 = word, $72 = the word it is divided by. Out: $74 = the quotient, $76 = the rest, $70 = 0. Called with
+C3:051C head jsr. Needs 16-bit index. Clobbers A, X, $70-$71, $74-$77; keeps Y. On the main processor.
+C3:0539 head In: $70-$72 = a number of 24 bits, $74 = the word it is divided by. Out: $76 = the quotient, $78 = the rest.
+C3:0539 head Nothing calls it but code that is not reached. Called with jsr. Needs 16-bit index. Clobbers A, X, $70-$72,
+C3:0539 head $76-$79; keeps Y. On the main processor.
+C3:0565 head Adds a sprite to those of the next picture (40:3800). In: $70 = x with 9 bits, bit 9 a big one; $72 = y; $74 =
+C3:0565 head tile, colours, priority and mirroring as in the object table. Out: pageSpriteCount goes up. For both processors,
+C3:0565 head each with its own $B0. Called with jsr. Needs 16-bit A and index. Clobbers A, $B0-$B1; keeps X, Y. On either
+C3:0565 head processor.
+C3:0586 head Lets the SA-1 turn the sprites that were added into the list of the object table, and asks for it to be sent.
+C3:0586 head Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, Y, $B2; keeps X. On the main processor.
+C3:0597 head Program for the SA-1: the list at 40:35E0 out of 40:3800. In: $7E = number of sprites. The places that are
+C3:0597 head not used go below the picture. Called with jsl. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y,
+C3:0597 head $02, $60-$65, $70, $7C, $7E. On the SA-1.
+C3:0651 head Starts a program on the SA-1 and waits until it says that it is done. In: Y = its address in bank C3. The
+C3:0651 head program ends with Sa1_Done. The wait loop runs from work RAM (WaitForSa1), so that it does not slow the ROM for
+C3:0651 head the SA-1. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y. On the main processor.
+C3:0670 head Copies the wait loop to 7E:FA00. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, DB. On the main
+C3:0670 head processor.
+C3:0688 head The end of every program for the SA-1 of the pages: sets the mark that Sa1_Run waits for. Called with jsl.
+C3:0688 head Needs 8-bit A. Clobbers A, $02; keeps X, Y. On the SA-1.
+C3:068D head In: $70, $72 = words with a sign. Out: $70-$73 = their product, by the arithmetic unit of the SA-1. Called
+C3:068D head with jsr. Any widths. Clobbers A, $70-$73; keeps X, Y. On the SA-1.
+C3:06AF head In: $70 = word with a sign, $72 = word without one. Out: $70 = the quotient, $72 = the rest, by the
+C3:06AF head arithmetic unit of the SA-1. Called with jsr. Any widths. Clobbers A, $70-$73; keeps X, Y. On the SA-1.
+C3:06D1 head The division for the main processor: hands $70 and $72 to the SA-1 and fetches the results, as Sa1_Divide gives
+C3:06D1 head them. Called with jsr. Needs 16-bit index. Clobbers A, $70-$73; keeps X, Y. On the main processor.
+C3:06FA head Program for the SA-1: Sa1_Divide. Called with jsl. Needs 8-bit A. Clobbers A, $02, $70-$73; keeps X, Y. On
+C3:06FA head the SA-1.
+C3:0700 head Adds a speed to a place that has a byte of fraction. In: $70-$71 = fraction and lower byte, $72 = upper byte,
+C3:0700 head $74 = word with a sign. Out: $70-$72 = the sum. Called with jsr. Any widths. Clobbers A, $70-$72; keeps X, Y. On
+C3:0700 head either processor.
+C3:0721 head Clears the 16 records of moving pictures at 7E:3400. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, DB.
+C3:0721 head On the main processor.
+C3:0735 head Sets the two sizes of the sprites. In: $70 = 0 to 5: 8 and 16, 8 and 32, 8 and 64, 16 and 32, 16 and 64, 32 and
+C3:0735 head 64 pixels, as the upper bits of OBSEL. Out: spriteSizes = for the small and for the big one the step of the tile
+C3:0735 head to the right, down, and the pixels. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $70, $7C,
+C3:0735 head $7E. On the main processor.
+C3:077A head Adds the sprites of all 16 records at 7E:3400. A record with columns and rows gives a rectangle of tiles that
+C3:077A head follow each other, mirrored as a whole; one with bit 0 of its upper flag byte has its form in a list
+C3:077A head (Things_DrawList). DB = 7E. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y,
+C3:077A head $60-$69, $70-$7D and in what it calls more of the direct page. On the main processor.
+C3:08AA head Adds the sprites of a record whose form is a list in bank C3: how many, then for each x, y, columns, rows, tile.
+C3:08AA head In: X = record. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, Y, $70-$75, $7C-$7D, $7F, $B0-$B1;
+C3:08AA head keeps X. On the main processor.
+C3:0906 head Adds a rectangle of sprites without mirroring. In: $70 = x, $72 = y, $74 = tile and the rest, $7C, $7D =
+C3:0906 head columns, rows, $64, $66 = step of the tile to the right and down, $68 = pixels. What lies below line 224 is left
+C3:0906 head out. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, $72-$75, $7D, $B0-$B1; keeps X, Y.
+C3:0906 head On the main processor.
+C3:094F head One frame for the 16 records at 7E:3400: when the frames of a record are over, its script in bank C3 goes on. A
+C3:094F head script is a list of commands of one byte with their parameters, the table ThingCommands. Called with jsr. Needs
+C3:094F head 16-bit index. Clobbers A, X, Y, $70-$71, $7E. On the main processor.
+C3:096B head Runs the script of a record up to the next picture. In: Y = record. A record without a script is left alone.
+C3:096B head Part of Things_Animate: 16-bit index, Y = the record, any width of A. On the main processor.
+C3:0995 head Command 1: the script goes on at the address behind it. Reached through the table ThingCommands, with the place
+C3:0995 head of its values on the stack. Part of Things_Animate: 16-bit index, Y = the record, any width of A. Goes on with
+C3:0995 head the next command. On the main processor.
+C3:09A1 head Command 2: x and y, a word each. Reached through the table ThingCommands, with the place of its values on the
+C3:09A1 head stack. Part of Things_Animate: 16-bit index, Y = the record, any width of A. Goes on with the next command. On
+C3:09A1 head the main processor.
+C3:09B8 head Command 3: columns and rows of its rectangle. Reached through the table ThingCommands, with the place of its
+C3:09B8 head values on the stack. Part of Things_Animate: 16-bit index, Y = the record, any width of A. Goes on with the next
+C3:09B8 head command. On the main processor.
+C3:09C6 head Command 4: the number of its colours, 0 to 7. Reached through the table ThingCommands, with the place of its
+C3:09C6 head values on the stack. Part of Things_Animate: 16-bit index, Y = the record, any width of A. Goes on with the next
+C3:09C6 head command. On the main processor.
+C3:09D3 head Command 5: priority, mirroring and size (bit 3: the big one), one byte; the bits 0 and 2 of the flags stay.
+C3:09D3 head Reached through the table ThingCommands, with the place of its values on the stack. Part of Things_Animate:
+C3:09D3 head 16-bit index, Y = the record, any width of A. Goes on with the next command. On the main processor.
+C3:09EF head Command 7: plays an effect. Reached through the table ThingCommands, with the place of its values on the stack.
+C3:09EF head Part of Things_Animate: 16-bit index, Y = the record, any width of A. Goes on with the next command. On the main
+C3:09EF head processor.
+C3:09FE head Command 8: how many times what follows is run, up to the next command 9. Reached through the table
+C3:09FE head ThingCommands, with the place of its values on the stack. Part of Things_Animate: 16-bit index, Y = the record,
+C3:09FE head any width of A. Goes on with the next command. On the main processor.
+C3:0A13 head Command 9: back behind the last command 8 while its count is not over. Reached through the table ThingCommands,
+C3:0A13 head with the place of its values on the stack. Part of Things_Animate: 16-bit index, Y = the record, any width of A.
+C3:0A13 head Goes on with the next command. On the main processor.
+C3:0A32 head Command 6: shows a list of sprites for some frames. Behind it: the frames, the number of sprites, then the list,
+C3:0A32 head eight bytes each. In the script it is the end of this frame. Reached through the table ThingCommands, with the
+C3:0A32 head place of its values on the stack. Part of Things_Animate: 16-bit index, Y = the record, any width of A. On the
+C3:0A32 head main processor.
+C3:0A61 head Command 0: shows a rectangle of tiles for some frames. Behind it: the frames, the first tile as a word. It is
+C3:0A61 head the end of this frame. Reached through the table ThingCommands, with the place of its values on the stack. Part
+C3:0A61 head of Things_Animate: 16-bit index, Y = the record, any width of A. On the main processor.
+C3:0A9C head Gives the next record a script. In: $60 = record in 7E, $70 = number in the table ThingScripts. Out: $60 = the
+C3:0A9C head record behind it. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $60-$61. On the main processor.
+C3:0B52 head Marks the eight records of figures in I-RAM as free. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers
+C3:0B52 head A, X, Y. On the main processor.
+C3:0B6B head Figure_Show for the sprites from 256 on: $74 = number of the sprite as a word. Called with jsr. Needs 8-bit A
+C3:0B6B head and 16-bit index. Clobbers A, X, Y, $60-$64, $70-$71, $77, $7E-$7F. On the main processor.
+C3:0B71 head Shows one of the sprites of the game as a figure of the page. In: $70 = number of the record (0-7), $72 = its
+C3:0B71 head first tile in VRAM, $74 = number of the sprite (below 256), $76 = number of its motion, $78 = x, $7A = y. The
+C3:0B71 head record is filled from the tables of the sprites in E5; its colours are looked up in or added to those of the
+C3:0B71 head page. Out: X = record. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $60-$64, $70-$71, $75,
+C3:0B71 head $77, $7E-$7F. On the main processor.
+C3:0C44 head Forgets the colours of the figures: figureColours and figureColourCount. Called with jsr. Needs 8-bit A and
+C3:0C44 head 16-bit index. Clobbers X, Y; keeps A. On the main processor.
+C3:0C55 head Looks for a set of 15 colours among those the figures use, and adds it if it is new. In: $60 = its base, $70 =
+C3:0C55 head number of the set behind it (30 bytes each). Out: $70 = row of colours 7 to 3, or 0 when the five places are
+C3:0C55 head taken. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, $60-$61, $70-$71, $7E-$7F; keeps X, Y. On
+C3:0C55 head the main processor.
+C3:0CAB head Compares two sets of 15 colours in bank E5. In: $62, $64 = their addresses. Out: carry set when they are the
+C3:0CAB head same. Called with jsr. Needs 16-bit A and index. Clobbers A, $62-$65; keeps X, Y. On the main processor.
+C3:0CD0 head Copies the sets that the figures use to the last rows of the colours in 7E:2000 and has them sent in the next
+C3:0CD0 head vblank. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $70, $7E, $A0. On the main
+C3:0CD0 head processor.
+C3:0CFF head In vblank: sends the rows of colours of the figures, then takes itself out. Called with jsr. Needs 16-bit index;
+C3:0CFF head returns with 8-bit A. Clobbers A, X, $80-$81, $A0; keeps Y. On the main processor.
+C3:0D43 head Gives a figure another motion. In: $70 = number of the record, $72 = number of the motion. Called with jsr.
+C3:0D43 head Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $62-$65, $73. On the main processor.
+C3:0D9A head One frame for the figures, on the SA-1: their motions, and which of them need another picture.
+C3:0D9A head Figures_MakePictures makes these pictures. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, Y; keeps
+C3:0D9A head X. On the main processor.
+C3:0DA1 head Program for the SA-1: counts the frames of the poses and marks up to two figures whose next pose is due,
+C3:0DA1 head those that have waited longest. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, $02,
+C3:0DA1 head $60-$61, $70, $7E; keeps Y. On the SA-1.
+C3:0DAD head Counts down the frames of each figure's pose; where they are over, the figure waits one more. Called with
+C3:0DAD head jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $7E; keeps Y. On the SA-1.
+C3:0DD9 head Marks the figure that has waited longest for its next pose (bit 2 of its flags) and starts its waiting
+C3:0DD9 head anew. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $60-$61, $70, $7E; keeps Y. On the
+C3:0DD9 head SA-1.
+C3:0E11 head Lets the SA-1 put together the tiles of the next pose for up to two marked figures, at 40:4000 and 40:4800, and
+C3:0E11 head has them sent in the next vblank. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $70, $A0.
+C3:0E11 head On the main processor.
+C3:0E78 head Program for the SA-1: the next pose of the first figure that is marked. In: $68 = where the tiles go. Out:
+C3:0E78 head $70 = bytes of tiles, 0 when no figure is marked; $72 = where they go in VRAM. The motion is a list of
+C3:0E78 head pairs, frames and pose; 0 frames ends it: then it starts again, but a figure with bit 6 of its flags stops.
+C3:0E78 head A pose with bit 15 has rows of 8 x 8 tiles, one without it is a list of big tiles at their own places.
+C3:0E78 head Called with jsl. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $02, $60-$62, $64-$66,
+C3:0E78 head $68-$69, $70-$75, $7C, $7E. On the SA-1.
+C3:0FF0 head In vblank: sends the tiles of one or two poses, in a frame that also sent the list of the sprites; then takes
+C3:0FF0 head itself out. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $A0; keeps Y. On the main processor.
+C3:1042 head Copies the tiles of a group of four, those with a bit in $72. In: $60, Y = numbers of the tiles, bytes or
+C3:1042 head (bit 0 of A) words. Out: $70 = tiles so far, $68 further. Called with jsr. Needs 8-bit A and 16-bit index.
+C3:1042 head Clobbers A, Y, $68-$69, $70, $72, $7C; keeps X. On the SA-1.
+C3:1084 head Copies one tile of 32 bytes. In: 16-bit A = its number, 1 for the first, 0 for an empty one; $64 = tiles of
+C3:1084 head the sprite, $68 = where it goes. Out: $68 further. Called with jsr. Needs 16-bit index; returns with 8-bit
+C3:1084 head A. Clobbers A, $68-$69, $7C; keeps X, Y. On the SA-1.
+C3:10C8 head Adds the sprites of all visible figures, on the SA-1. Called with jsr. Needs 16-bit index; returns with 8-bit A.
+C3:10C8 head Clobbers A, Y, $B0-$B1; keeps X. On the main processor.
+C3:10E3 head Program for the SA-1: the sprites of the visible figures, in the order of their depth. The pose is a
+C3:10E3 head rectangle of tiles, or a list of groups at their own places; both can be mirrored. A figure whose y is 232
+C3:10E3 head or more is left out. Called with jsl. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y and in
+C3:10E3 head what it calls more of the direct page. On the SA-1.
+C3:12E2 head Makes the list of the visible figures at 00:3400, those with the smallest depth first; the first ones are
+C3:12E2 head in front. Out: $70 = how many. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $70, $72,
+C3:12E2 head $74-$77, $7C, $7E. On the SA-1.
+C3:1353 head Starts an object of a scene, whose pictures come from a packed block of its own (40:3D00), in one of the eight
+C3:1353 head records. In: $70 = number of the record, $72 = number of its motion, $74 = number of the row of colours, $76 =
+C3:1353 head more flags, $78 = x, $7A = y, $6E = its routine in bank C3 for each frame, or 0. Called with jsr. Needs 8-bit A
+C3:1353 head and 16-bit index. Clobbers A, X, Y, $6C-$6D. On the main processor.
+C3:13B8 head One frame for the pictures of the objects, on the SA-1. Called with jsr. Needs 8-bit A and 16-bit index.
+C3:13B8 head Clobbers A, Y; keeps X. On the main processor.
+C3:13BF head Program for the SA-1: the next picture of each object whose frames are over. A motion is a list of pairs,
+C3:13BF head frames and picture; 0 ends it: then it starts again, but an object with bit 6 of its flags stops. Called
+C3:13BF head with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $02, $70, $7E. On the SA-1.
+C3:1437 head Runs the routine of each object, on the SA-1. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, Y;
+C3:1437 head keeps X. On the main processor.
+C3:143E head Program for the SA-1: jumps into the routine of each object that is there and has one. The routines get X =
+C3:143E head record, 8-bit A and 16-bit index and end with rts. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $02,
+C3:143E head $60-$62, $70-$72, $74-$75, $80-$81, $8E, $E8. On the SA-1.
+C3:146D head Adds the sprites of the objects, on the SA-1. Called with jsr. Needs 16-bit index; returns with 8-bit A.
+C3:146D head Clobbers A, Y, $B0; keeps X. On the main processor.
+C3:1484 head Program for the SA-1: the sprites of the objects. A picture is a list: how many, then for each y, x, tile,
+C3:1484 head and a byte with size (bit 4), mirroring (bits 6, 7) and the rest of the colours. An object with bit 4 of
+C3:1484 head its flags is drawn mirrored. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $02,
+C3:1484 head $60-$6A, $70-$75, $7C, $7E, $B0-$B1. On the SA-1.
+C3:1568 head Page 7: the menu as a lesson: a script (Lesson_Start) presses the buttons and says what they do. In:
+C3:1568 head pageParameter = number of the script. Reached by a jump; ends at Page_Return. Needs 8-bit A and 16-bit index. On
+C3:1568 head the main processor.
+C3:156D head Page 1, the menu behind the button X. The lines of the menu are the five of the start and up to four more,
+C3:156D head one for each of the bits 0 to 3 of the word 7062: the order of the members, the map, the star pieces, the
+C3:156D head game machine. The first time that the last of these is there (the most points of the game, 70E3 on, are 0)
+C3:156D head they are set to 5000 and its lesson runs. Reached by a jump; ends at Page_Return. Needs 16-bit index. On
+C3:156D head the main processor.
+C3:16A9 head Leaves the menu, whose picture is already dark: the members go back into the saved state, and the page ends.
+C3:16A9 head Reached by a jump; does not come back. Needs 16-bit index. On the main processor.
+C3:16B0 head Leaves the menu: the members go back into the saved state, the picture gets dark, the window closes, and the
+C3:16B0 head page ends. Reached by a jump; does not come back. Needs 16-bit index. On the main processor.
+C3:16D9 head Closes the window of a page and shows the menu again. Reached by a jump; does not come back. Needs 16-bit index.
+C3:16D9 head On the main processor.
+C3:16E4 head Does nothing; called in each frame of the menu. Called with jsr. Any widths. All registers are kept. On the main
+C3:16E4 head processor.
+C3:16F7 head The five lines that the menu always has. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A,
+C3:16F7 head X, Y, DB. On the main processor.
+C3:1716 head Adds a line to the menu. In: A = its number, 5 to 8. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers
+C3:1716 head X; keeps A, Y. On the main processor.
+C3:172A head Writes the lines of the menu. In: menuLines, menuLineCount. Called with jsr. Needs 8-bit A and 16-bit index.
+C3:172A head Clobbers A, X, Y, $62-$63, $70-$71, $7E, $9D. On the main processor.
+C3:1754 head The frame of the menu, as high as its lines need. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A,
+C3:1754 head X, Y, $60-$66, $70, $72, $76-$77, $7E. On the main processor.
+C3:1774 head The buttons in the menu: up, down, A or Y opens the line, B or X leaves. With L and R held, a direction
+C3:1774 head changes the way in which the background moves (7F:F8CF). Called with jsr. Needs 16-bit index; returns with
+C3:1774 head 8-bit A. Clobbers A, X, $70; keeps Y. It can also leave the page or the scene, and then does not come back.
+C3:1774 head On the main processor.
+C3:1822 head The line of the menu for the world map: the great map (Page_WorldOverview). Reached by a jump; does not
+C3:1822 head come back. Needs 8-bit A and 16-bit index. On the main processor.
+C3:1828 head The line of the menu for the game machine. Reached by a jump; does not come back. Needs 8-bit A and 16-bit
+C3:1828 head index. On the main processor.
+C3:182E head Makes the menu dark and stops the background, for a page with a picture of its own. Called with jsr. Needs 8-bit
+C3:182E head A and 16-bit index. Clobbers A, X, Y, $70, $90, $99-$9B, $A0. On the main processor.
+C3:1848 head Shows all members there are as figures. In: $78, $7A = place of the first. Called with jsr. Needs 8-bit A and
+C3:1848 head 16-bit index. Clobbers A, X, Y, $60-$64, $6C-$77, $7A-$7B, $7E-$7F. On the main processor.
+C3:184E head Shows the up to three members in front as figures. In: $78, $7A = place of the first; the others stand 48 lines
+C3:184E head below each other. Nobody cheers. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $60-$64,
+C3:184E head $6C-$77, $7A-$7B, $7E-$7F. On the main processor.
+C3:18A8 head The hand beside the line of the menu; it blinks. Called with jsr. Needs 16-bit index; returns with 8-bit A.
+C3:18A8 head Clobbers A, X, $70-$75, $7E-$7F, $B0-$B1; keeps Y. On the main processor.
+C3:18D0 head The hand of the lists at cursorX, cursorY; it blinks, and faster while a thing is in the hand, whose name hangs
+C3:18D0 head beside it. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $60-$61, $70-$75,
+C3:18D0 head $78-$79, $7E-$7F, $B0-$B1. On the main processor.
+C3:1918 head Adds the six sprites of the hand. In: $70 = x, $72 = y. Called with jsr. Needs 16-bit A and index. Clobbers A,
+C3:1918 head X, $70-$71, $74-$75, $7E-$7F, $B0-$B1; keeps Y. On the main processor.
+C3:1952 head Makes pictures of the figures for four frames. Nothing calls it. Called with jsr. Needs 8-bit A and 16-bit
+C3:1952 head index. Clobbers A, X, Y, $6E, $70, $90, $A0, $B2. On the main processor.
+C3:1963 head The sign that something cannot be done: effect $58 and the mosaic. Called with jsr. Needs 8-bit A and 16-bit
+C3:1963 head index. Clobbers A, X, Y, $70, $A0, $BA. On the main processor.
+C3:196E head How far the list of the members can be moved: all but three. Called with jsr. Needs 8-bit A. Clobbers A; keeps
+C3:196E head X, Y. On the main processor.
+C3:197F head The page on which the members get what they wear: at the left the members with weapon, armor and accessory, at
+C3:197F head the right the bag. Reached by a jump; ends at Page_Return. Needs 8-bit A and 16-bit index. On the main
+C3:197F head processor.
+C3:1A53 head The buttons on the page of what the members wear, by the list that has the cursor. Called with jsr. Needs 8-bit
+C3:1A53 head A and 16-bit index. Clobbers A, X, Y, $60-$63, $6E-$70, $72-$73, $7A, $7C-$7E, $90, $A0, $BA. It can also leave
+C3:1A53 head the page or the scene, and then does not come back. On the main processor.
+C3:1ADA head B on the page: back to the menu, or to the counter when the page was opened from a shop. Reached by a jump out
+C3:1ADA head of a routine whose return address it takes from the stack; ends as Menu_Back or Shop_ShowCounter does. Needs
+C3:1ADA head 8-bit A and 16-bit index. On the main processor.
+C3:1AEC head The first row of the left list, three for each member. Called with jsr. Needs 8-bit A. Clobbers A; keeps X, Y.
+C3:1AEC head On the main processor.
+C3:1AF7 head Up in the left list, at its upper end the member before. Called with jsr. Needs 16-bit index; returns with 8-bit
+C3:1AF7 head A. Clobbers A, X, Y, $70. On the main processor.
+C3:1B15 head Down in the left list, at its lower end the next member. Called with jsr. Needs 16-bit index; returns with 8-bit
+C3:1B15 head A. Clobbers A, X, Y, $70. On the main processor.
+C3:1B38 head To the right: the cursor goes to the first thing in the bag that the member can wear. Called with jsr. Needs
+C3:1B38 head 16-bit index; returns with 8-bit A. Clobbers A, Y, $60-$61, $70, $7C; keeps X. On the main processor.
+C3:1B6A head A in the left list: takes what the member wears into the hand, or puts what is in the hand there and takes the
+C3:1B6A head old one. Only with a full bag it refuses what the member cannot wear; else Equip_TakeOffForbidden sends it to
+C3:1B6A head the bag. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $60-$63, $6E-$70, $72-$73,
+C3:1B6A head $7A, $7C-$7E, $90, $A0, $BA. On the main processor.
+C3:1BEF head Up in the bag, past all that cannot be chosen. Called with jsr. Needs 16-bit index; returns with 8-bit A.
+C3:1BEF head Clobbers A, Y, $60-$61, $70, $7C; keeps X. On the main processor.
+C3:1BF9 head Down in the bag, past all that cannot be chosen. Called with jsr. Needs 16-bit index; returns with 8-bit A.
+C3:1BF9 head Clobbers A, Y, $60-$61, $70, $7C; keeps X. On the main processor.
+C3:1C03 head To the left column of the bag, or from it to the members. Called with jsr. Needs 16-bit index; returns with
+C3:1C03 head 8-bit A. Clobbers A, X, Y, $60-$61, $70, $7C. On the main processor.
+C3:1C1F head To the right column of the bag. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, Y,
+C3:1C1F head $60-$61, $70, $7C; keeps X. On the main processor.
+C3:1C4A head A in the bag: takes the thing into the hand, or puts what is in the hand into the bag. Called with jsr. Needs
+C3:1C4A head 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $60-$63, $6E-$70, $72-$73, $7C-$7E, $90, $A0, $BA. On the
+C3:1C4A head main processor.
+C3:1CC7 head B with a thing in the hand: it goes back to where it came from. With an empty hand it leaves the page. Called
+C3:1CC7 head with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $60-$63, $6E-$70, $72, $7A, $7C, $7E. On
+C3:1CC7 head the main processor.
+C3:1D0C head Can this member wear the thing? In: $70 = number of the thing, $6E = record of the member. Out: carry set when
+C3:1D0C head it can. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $72; keeps Y. On the main processor.
+C3:1D20 head Out: 16-bit address in A of the byte with what is worn in the row of the cursor; 8-bit A at the end, the upper
+C3:1D20 head half in B. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y. On the main processor.
+C3:1D34 head Out: A and B = address of the byte in the bag at the cursor (7E:2940 on). Called with jsr. Needs 8-bit A and
+C3:1D34 head 16-bit index. Clobbers A, $70; keeps X, Y. On the main processor.
+C3:1D47 head Out: X = number of the place in the bag at the cursor. In: $70 = row; the column is bagColumn. Called with jsr.
+C3:1D47 head Needs 8-bit A and 16-bit index. Clobbers A, X; keeps Y. On the main processor.
+C3:1D56 head Out: X = record of the member in whose rows the cursor stands. Called with jsr. Needs 8-bit A and 16-bit index.
+C3:1D56 head Clobbers A, X, Y. On the main processor.
+C3:1D75 head In: $70 = number of the place, 0 for the first. Out: X = 7E:FA80 + $80 for each. Called with jsr. Needs 8-bit A
+C3:1D75 head and 16-bit index. Clobbers A, X; keeps Y. On the main processor.
+C3:1D7A head Draws the list of what is worn or the bag again, as redrawLists asks for (bits 0 and 1). Called with jsr. Needs
+C3:1D7A head 8-bit A and 16-bit index. Clobbers A, X, Y, $62-$67, $6E-$72, $74, $76, $7A, $7C-$7F, $94, $9D. On the main
+C3:1D7A head processor.
+C3:1D98 head Puts the hand beside the row of the cursor and draws it, unless a thing is on its way. Called with jsr. Needs
+C3:1D98 head 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $60-$61, $70-$75, $78-$79, $7E-$7F, $B0-$B1. On the main
+C3:1D98 head processor.
+C3:1DEC head The arrow to the other column of the bag, which blinks. Called with jsr. Needs 16-bit index; returns with 8-bit
+C3:1DEC head A. Clobbers A, X, $70-$75, $B0-$B1; keeps Y. On the main processor.
+C3:1E0D head An older form with both arrows. Nothing calls it. Called with jsr. Needs 16-bit index; returns with 8-bit A.
+C3:1E0D head Clobbers A, X, $70-$75, $B0-$B1; keeps Y. On the main processor.
+C3:1E37 head The arrow at the left edge of the bag. Called with jsr. Needs 16-bit A and index. Clobbers A, X, $70-$71,
+C3:1E37 head $74-$75, $B0-$B1; keeps Y. On the main processor.
+C3:1E45 head The arrow at its right edge. Called with jsr. Needs 16-bit A and index. Clobbers A, X, $70-$71, $74-$75,
+C3:1E45 head $B0-$B1; keeps Y. On the main processor.
+C3:1E53 head The arrows above and below the list of the members, where there are more; they blink. Called with jsr. Needs
+C3:1E53 head 8-bit A and 16-bit index. Clobbers A, X, $70-$75, $B0-$B1; keeps Y. On the main processor.
+C3:1E72 head The arrow above the list. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $72-$75,
+C3:1E72 head $B0-$B1; keeps Y. On the main processor.
+C3:1E84 head The arrow below the list. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $72-$75,
+C3:1E84 head $B0-$B1; keeps Y. On the main processor.
+C3:1E96 head Takes the thing at takenFrom into the hand, and its name flies along. Out: carry clear. Called with jsr. Needs
+C3:1E96 head 8-bit A and 16-bit index. Clobbers A, X, Y, $60-$63, $6E-$70, $72, $7C-$7E, $90, $A0. On the main processor.
+C3:1EC5 head Changes the thing in the hand for the one at putTo, and lets the name of the second fly from there to where the
+C3:1EC5 head first one was. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $60-$63, $6E-$70, $72-$73,
+C3:1EC5 head $7C-$7E, $90, $A0. On the main processor.
+C3:1EEC head Makes the name of the thing in the hand and starts its flight from flightX, flightY over 16 frames. Called with
+C3:1EEC head jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $60-$63, $6E-$70, $72-$73, $7C-$7E, $90, $A0. On the main
+C3:1EEC head processor.
+C3:1F02 head The speed for 16 frames. In: flightX, flightY = start, flightSpeedX, flightSpeedY = goal, with a byte of
+C3:1F02 head fraction. Out: the last two are the speed. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers
+C3:1F02 head A, X, Y, $72-$73. On the main processor.
+C3:1F63 head In vblank: sends the letters of the flying name (7E:F580) to VRAM $7E00 and takes itself out. Called with jsr.
+C3:1F63 head Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $A0. On the main processor.
+C3:1FA4 head The name that hangs at the hand or flies, as sprites; its letters move up and down. In: $70 = x, $72 = y. Called
+C3:1FA4 head with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $60-$61, $70-$75, $78-$79, $7E, $B0-$B1. On the main
+C3:1FA4 head processor.
+C3:200B head Makes the letters for the name of a thing. In: $70 = its number. Out: heldIsUseless = 1 for a thing to use that
+C3:200B head does nothing here; then its name is grey. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
+C3:200B head $60-$63, $6E-$70, $72, $7C-$7E, $90, $A0. On the main processor.
+C3:204C head Copies the letters of the name in flyingName to 7E:F580, each as two sprites. Called with jsr. Needs 8-bit A and
+C3:204C head 16-bit index. Clobbers A, X, Y, $60-$63, $7C-$7E. On the main processor.
+C3:209A head One frame of the flight. Out: carry set when the name is there. Called with jsr. Needs 8-bit A and 16-bit index.
+C3:209A head Clobbers A, X, Y, $60-$61, $70-$75, $78-$79, $7E, $B0-$B1. On the main processor.
+C3:20D3 head A thing has arrived: it is where it belongs, and the lists are drawn again. Called with jsr. Needs 8-bit A and
+C3:20D3 head 16-bit index. Clobbers A, X, Y, $60-$63, $6E-$70, $72, $7A, $7C, $7E. On the main processor.
+C3:2119 head The next row upwards that can be chosen. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y. On
+C3:2119 head the main processor.
+C3:2136 head The next row downwards that can be chosen. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y. On
+C3:2136 head the main processor.
+C3:2158 head The next place upwards in this column of the bag that can be chosen; behind the first comes the last. Out: carry
+C3:2158 head set when there is none. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, Y, $60-$61, $7C; keeps X.
+C3:2158 head On the main processor.
+C3:2171 head Out: $60 = the marks of this column (7E:2A00), Y = the row, $7C = 15 rows. Called with jsr. Needs 8-bit A and
+C3:2171 head 16-bit index. Clobbers A, Y, $60-$61, $7C; keeps X. On the main processor.
+C3:218E head The next place downwards that can be chosen; behind the last comes the first. Out: carry set when there is none.
+C3:218E head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, Y, $60-$61, $7C; keeps X. On the main processor.
+C3:2191 head Goes down from Y = the row, over $7C places. In: $60 = marks of the column. Out: bagRow, or carry set when there
+C3:2191 head is no place. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, Y, $7C; keeps X. On the main
+C3:2191 head processor.
+C3:21AA head The place at the cursor, or the next one below, that can be chosen. Out: bagColumnEmpty = 1 and carry set when
+C3:21AA head the column has none. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, Y, $60-$61, $7C; keeps X. On
+C3:21AA head the main processor.
+C3:21BA head The row at the cursor, or the next one, that can be chosen. Out: carry set when there is none. Called with jsr.
+C3:21BA head Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $60-$61. On the main processor.
+C3:21FC head Looks for a free place in the bag. Out: A and B = its address; carry set when the bag is full. Called with jsr.
+C3:21FC head Needs 8-bit A and 16-bit index. Clobbers A, $7E; keeps X, Y. On the main processor.
+C3:221D head Shows the text on the thing at the cursor, when the cursor has moved. Called with jsr. Needs 8-bit A and 16-bit
+C3:221D head index. Clobbers A, X, Y, DB, $60-$62, $6C-$74, $76-$79, $7E-$7F, $A0. On the main processor.
+C3:2257 head Shows what would change if the member wore the thing in the hand or at the cursor. Called with jsr. Needs 8-bit
+C3:2257 head A and 16-bit index. Clobbers A, X, Y, DB, $62-$65, $6C-$6D, $70, $72, $94 and in what it calls more of the
+C3:2257 head direct page. On the main processor.
+C3:22C8 head Makes a copy of the member with the thing on, works its values out, and shows them with a mark for each.
+C3:22C8 head In: $6C = record of the member, $70 = thing or $FF. Called with jsr. Needs 8-bit A and 16-bit index.
+C3:22C8 head Clobbers A, X, Y, DB, $6E-$6F, $7E, $9D and in what it calls more of the direct page. On the main
+C3:22C8 head processor.
+C3:2310 head Writes four values of the copy and what they are called, and marks whether each is better, worse or the
+C3:2310 head same. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $60-$63, $6A, $70-$71, $7A,
+C3:2310 head $7C-$7D. On the main processor.
+C3:234A head Writes one value. In: $70 = its place in the record, $62 = place in the map. Out: the mark in the list at
+C3:234A head $6A: 5 better, 7 worse, 0 the same. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
+C3:234A head $62-$63, $6A, $70-$71, $7A, $7C-$7D. On the main processor.
+C3:2371 head Clears four rows of 11 places in the map. Nothing calls it. Called with jsr. Needs 16-bit index; returns with
+C3:2371 head 8-bit A. Clobbers A, X, $7C, $7E; keeps Y. On the main processor.
+C3:239F head In: Y = distance, $64 = start of the box. Out: $62 = their sum. Called with jsr. Needs 16-bit index. Clobbers A,
+C3:239F head $62-$63; keeps X, Y. On the main processor.
+C3:23BB head Clears the four marks at 7E:29F0. Out: $6A = their address. Called with jsr. Needs 8-bit A and 16-bit index.
+C3:23BB head Clobbers X, Y, $6A-$6B; keeps A. On the main processor.
+C3:23CB head The arrows beside the values while a thing is in the hand. Called with jsr. Needs 16-bit index; returns with
+C3:23CB head 8-bit A. Clobbers A, X, Y, $70-$75, $7E, $B0-$B1. On the main processor.
+C3:23E0 head The four marks as sprites that blink. In: $70 = x, $72 = y of the first. Called with jsr. Needs 8-bit A and
+C3:23E0 head 16-bit index. Clobbers A, X, $72-$75, $7E, $B0-$B1; keeps Y. On the main processor.
+C3:2413 head After a change: looks for something that one of the three members on the picture wears and may not wear, and
+C3:2413 head lets it fly into the bag. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $7E-$7F and in
+C3:2413 head what it calls more of the direct page. On the main processor.
+C3:2449 head Looks through one member. In: Y = record, $6C as the place on the picture. Out: carry set when a thing flies
+C3:2449 head into the bag. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $6C-$70, $72, $7C and in
+C3:2449 head what it calls more of the direct page. On the main processor.
+C3:24BF head Writes what the five members wear into the big map at 7E:6E00. Called with jsr. Needs 16-bit index; returns with
+C3:24BF head 8-bit A. Clobbers A, X, Y, $62-$67, $6E-$72, $74, $76, $7A, $7C-$7F, $9D. On the main processor.
+C3:252E head Writes what one member wears; what cannot be chosen now is grey. In: $64 = record, $62 = place in the map, $70 =
+C3:252E head place in the list 7E:2900, $66 = place in the marks 7E:29E0. Called with jsr. Needs 16-bit index; returns with
+C3:252E head 8-bit A. Clobbers A, X, Y, $62-$63, $66-$67, $6E-$70, $72, $74, $76, $7A, $7C, $7E, $9D. On the main processor.
+C3:25D5 head Marks each thing in the bag that cannot be chosen for the kind in kindWanted (7E:2A00). Out: bagCount = how many
+C3:25D5 head things there are. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $60-$63, $6E-$70, $72, $7A,
+C3:25D5 head $7C, $7E; keeps Y. On the main processor.
+C3:2630 head Sorts the 30 bytes at 7E:2940 by number, so that the free places come last. The entry $A0, on which a thing is
+C3:2630 head thrown away, is taken out first and goes into the last place. Called with jsr. Needs 16-bit index; returns with
+C3:2630 head 8-bit A. Clobbers A, X, Y, $60-$62, $70, $72, $7C, $7E. On the main processor.
+C3:2697 head Writes the names in the bag, two columns of 15, into the map at 7E:6002; those marked are grey. Called with jsr.
+C3:2697 head Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $62-$67, $6E-$70, $72, $7C, $7E, $9D. On the main processor.
+C3:26E3 head A step of the way to the other column of the bag. Out: carry set while it slides. Called with jsr. Needs 8-bit A
+C3:26E3 head and 16-bit index. Clobbers A, X, Y, $7C, $7E, $94. On the main processor.
+C3:270D head The same for the page of what is worn, where the bag has less room. Called with jsr. Needs 8-bit A and 16-bit
+C3:270D head index. Clobbers A, X, Y, $7C, $7E, $94. On the main processor.
+C3:2737 head Copies the part of the bag and of its frame that is seen to the maps, and asks for them to be sent. Called with
+C3:2737 head jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $7C, $7E, $94. On the main processor.
+C3:2742 head Copies the names, 16 columns and 30 rows from column bagSlide on. Called with jsr. Needs 8-bit A and 16-bit
+C3:2742 head index. Clobbers A, X, Y, $7C, $7E. On the main processor.
+C3:2791 head Copies the frame of the bag from column bagSlide on. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers
+C3:2791 head A, X, Y, $7C, $7E. On the main processor.
+C3:27CE head The same as Bag_CopyVisible with 15 columns. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
+C3:27CE head $7C, $7E, $94. On the main processor.
+C3:27D9 head Bag_CopyNames with 15 columns. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $7C, $7E. On
+C3:27D9 head the main processor.
+C3:2828 head Bag_CopyFrame with 15 columns. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $7C, $7E. On
+C3:2828 head the main processor.
+C3:2865 head Has the rules of the battle work out the values of a member with what it wears (C2:A01B). In: $6E = record.
+C3:2865 head The direct page from $C0 on is kept at 7E:1CC0 meanwhile. Called with jsr. Needs 16-bit index; returns with
+C3:2865 head 8-bit A. Clobbers A, X, Y, DB, $54-$55, $D0-$D1, $DA-$DF, $F8-$FA. On the main processor.
+C3:288C head Makes the list at 7E:2900: the addresses of the three things that each of five members wears. Called with jsr.
+C3:288C head Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y. On the main processor.
+C3:28B1 head Adds the addresses of three places. In: 16-bit A = the first, X = place in the list. Called with jsr. Needs
+C3:28B1 head 16-bit A and index. Clobbers A, X, Y. On the main processor.
+C3:28BE head The page of the things to use: at the left the members, at the right the bag. Reached by a jump; ends at
+C3:28BE head Page_Return. Needs 8-bit A and 16-bit index. On the main processor.
+C3:2970 head The buttons on the page of the things: in the bag the cursor and the choice of a thing, at the members on whom
+C3:2970 head it is used. The fourth line, all members, is for things that need nobody. A thing put on the entry $A0 is thrown
+C3:2970 head away. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, DB, $70, $72 and in what it
+C3:2970 head calls more of the direct page. It can also leave the page or the scene, and then does not come back. On the main
+C3:2970 head processor.
+C3:2BF0 head Out: X = number of the place in the bag at the cursor, A and B = its address. Called with jsr. Needs 8-bit A and
+C3:2BF0 head 16-bit index. Clobbers A, X; keeps Y. On the main processor.
+C3:2C06 head The figure at the cursor is to cheer. In: listRow. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A,
+C3:2C06 head Y; keeps X. On the main processor.
+C3:2C16 head All figures in front are to cheer. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y. On
+C3:2C16 head the main processor.
+C3:2C2A head Takes back a wish to cheer that has not begun. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X,
+C3:2C2A head Y. On the main processor.
+C3:2C3F head Has the rules of the battle work out a thing or spell outside of a battle (C2:A012). In: the cells of the action
+C3:2C3F head at 7E:0720 on. The direct page from $C0 on is kept at 7E:1CC0 meanwhile. Called with jsr. Needs 16-bit index;
+C3:2C3F head returns with 8-bit A. Clobbers A, X, Y, DB and in what it calls more of the direct page. On the main processor.
+C3:2C64 head One of the three figures in turn: a wish to cheer starts motion 10, 18 turns later motion 2 comes back.
+C3:2C64 head Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $62-$65, $70-$73. On the main
+C3:2C64 head processor.
+C3:2CAF head Draws the bag, the members and the points for spells again when redrawLists asks for it. Called with jsr. Needs
+C3:2CAF head 8-bit A and 16-bit index. Clobbers A, X, Y, $60-$65, $6E-$73, $7A, $7C-$7E, $94, $9D. On the main processor.
+C3:2CCD head Shows the text on the thing at the cursor, when the cursor has moved. Called with jsr. Needs 8-bit A and 16-bit
+C3:2CCD head index. Clobbers A, X, Y, DB, $60-$62, $6C-$74, $76-$79, $7E-$7F, $A0. On the main processor.
+C3:2CEF head A thing has arrived in the bag. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, Y; keeps X. On the
+C3:2CEF head main processor.
+C3:2D0C head Puts the hand beside the row of the list that has the cursor and draws it, unless a thing is on its way. Called
+C3:2D0C head with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $60-$61, $70-$75, $78-$79, $7E-$7F,
+C3:2D0C head $B0-$B1. On the main processor.
+C3:2D5D head Writes the names in the bag; what cannot be used outside of a battle is grey. Called with jsr. Needs 8-bit A and
+C3:2D5D head 16-bit index. Clobbers A, X, Y, $62-$63, $6E-$70, $72, $7C, $7E, $94, $9D. On the main processor.
+C3:2D9E head In: $70 = number of the thing. Out: textIsGrey = 1 when it cannot be used from the menu. Called with jsr.
+C3:2D9E head Needs 8-bit A and 16-bit index. Clobbers A, $9D; keeps X, Y. On the main processor.
+C3:2DB2 head An older way to sort the bag. Nothing calls it. Called with jsr. Needs 16-bit index; returns with 8-bit A.
+C3:2DB2 head Clobbers A, X, Y, $60-$61, $70, $72, $74, $7C, $7E. On the main processor.
+C3:2DF5 head The page with the values of a member. Reached by a jump; ends at Page_Return. Needs 8-bit A and 16-bit index. On
+C3:2DF5 head the main processor.
+C3:2E8E head The buttons on the page of the values: up, down, select, L and R choose the member, A, B or Y goes back, X
+C3:2E8E head leaves the menu. Called with jsr. Needs 16-bit index. Clobbers A, $70; keeps X, Y. It can also leave the
+C3:2E8E head page or the scene, and then does not come back. On the main processor.
+C3:2EF6 head A step of the way of the member list to membersFirst. Out: carry set while it moves. Called with jsr. Needs
+C3:2EF6 head 8-bit A and 16-bit index. Clobbers A, X, Y, $7C-$7F, $94. On the main processor.
+C3:2F20 head Copies the part of the list that is seen to the maps. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers
+C3:2F20 head A, X, Y, $7C-$7F, $94. On the main processor.
+C3:2F2B head The same for the page of what is worn. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
+C3:2F2B head $7C-$7F, $94. On the main processor.
+C3:2F55 head Copies the part of the member list that is seen, with the wider frame. Called with jsr. Needs 8-bit A and 16-bit
+C3:2F55 head index. Clobbers A, X, Y, $7C-$7F, $94. On the main processor.
+C3:2F60 head Copies the texts of the three members that are seen, or clears them while the list moves. Called with jsr. Needs
+C3:2F60 head 8-bit A and 16-bit index. Clobbers A, X, Y, $7C-$7F. On the main processor.
+C3:2F96 head Copies 24 rows of 16 columns from 7E:6E00, $200 bytes for each member. Called with jsr. Needs 8-bit A and 16-bit
+C3:2F96 head index. Clobbers A, X, Y, $7C-$7F. On the main processor.
+C3:2FDF head Copies the frames of the members from 7E:7800, 16 columns, from place membersSlide on. Called with jsr. Needs
+C3:2FDF head 8-bit A and 16-bit index. Clobbers A, X, Y, $7C-$7F. On the main processor.
+C3:3023 head The same with 17 columns. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $7C-$7F. On the
+C3:3023 head main processor.
+C3:3067 head Shows the figures of the three members that are seen, at their rows; none while the list moves. Called with jsr.
+C3:3067 head Needs 8-bit A and 16-bit index. Clobbers A, X, $70, $7C, $7E; keeps Y. On the main processor.
+C3:30CE head Writes the values of the member at the cursor: speed, attack, defence and the rest with what is worn,
+C3:30CE head experience, and what is missing for the next level (dashes at level 30). Called with jsr. Needs 8-bit A and
+C3:30CE head 16-bit index. Clobbers A, X, Y, $62-$63, $66-$68, $70-$77, $7A, $7C-$7E, $94. On the main processor.
+C3:31A9 head In: Y = record of a member. Out: $70 = experience for the next level, from the table at FA:[000C]. Called with
+C3:31A9 head jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $70-$71; keeps Y. On the main processor.
+C3:31C0 head Writes name, level and life of all members into the big map at 7E:6E00. Called with jsr. Needs 8-bit A and
+C3:31C0 head 16-bit index. Clobbers A, X, Y, $60-$65, $6E-$73, $7A, $7C-$7E, $9D. On the main processor.
+C3:31CC head The same for the members in front, into the map at 7E:4080. Called with jsr. Needs 8-bit A and 16-bit index.
+C3:31CC head Clobbers A, X, Y, $60-$65, $6E-$73, $7A, $7C-$7E, $9D. On the main processor.
+C3:31F9 head The same for all, those behind in the right half of the picture. Called with jsr. Needs 8-bit A and 16-bit
+C3:31F9 head index. Clobbers A, X, Y, $60-$65, $6E-$73, $7A, $7C-$7E, $9D. On the main processor.
+C3:3215 head Writes name, level, life and most life of one member. In: $60 = record, $64 = place in the map. Called with jsr.
+C3:3215 head Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $62-$63, $6E-$73, $7A, $7C-$7D. On the main
+C3:3215 head processor.
+C3:3292 head Writes the first 6 letters of a member's name. In: $70 = number of the member, $62 = place in the map. Called
+C3:3292 head with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $62-$63, $6E-$6F, $72, $7C. On the main processor.
+C3:32AA head Writes the name of a member, 10 letters. In: $70 = number of the member, $62 = place in the map. Called with
+C3:32AA head jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $62-$63, $6E-$6F, $72, $7C. On the main processor.
+C3:32C2 head The page of the spells: at the left the members, at the right the spells of the one at the cursor. Reached by a
+C3:32C2 head jump; ends at Page_Return. Needs 8-bit A and 16-bit index. On the main processor.
+C3:3370 head The buttons on the page of the spells: the member, the spell, and on whom it is used. Called with jsr. Needs
+C3:3370 head 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $70 and in what it calls more of the direct page. It can also
+C3:3370 head leave the page or the scene, and then does not come back. On the main processor.
+C3:356E head Draws what redrawLists asks for: bit 0 the line on the next spell to be learnt, bit 1 the spells, the members
+C3:356E head and the points for spells. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $60-$65, $6C,
+C3:356E head $6E-$73, $7A, $7C-$7E, $90, $94, $9D. On the main processor.
+C3:35FF head Writes the points for spells, now and at most. In: $62 = place in the map. Called with jsr. Needs 8-bit A and
+C3:35FF head 16-bit index. Clobbers A, X, Y, $62-$63, $70-$73, $7A, $7C-$7D. On the main processor.
+C3:3619 head Shows cost, power and text of the spell at the cursor, when the cursor has moved. Called with jsr. Needs 8-bit A
+C3:3619 head and 16-bit index. Clobbers A, X, Y, DB, $60-$65, $70, $72, $94, $9D and in what it calls more of the direct
+C3:3619 head page. On the main processor.
+C3:3693 head Writes three times the letter $7D. In: $62 = place in the map. Called with jsr. Needs 8-bit A and 16-bit index.
+C3:3693 head Clobbers A, Y, $62-$63, $70, $72-$73, $7E; keeps X. On the main processor.
+C3:36A3 head Out: X = number of the place at the cursor. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X;
+C3:36A3 head keeps Y. On the main processor.
+C3:36B2 head Makes the letters for the name of a spell that hangs at the hand. In: $70 = its number. Called with jsr. Needs
+C3:36B2 head 8-bit A and 16-bit index. Clobbers A, X, Y, $60-$63, $6E-$70, $72, $7C-$7E, $90, $A0. On the main processor.
+C3:36DC head Makes the list of the spells that the member knows, one bit for each in its record, and writes the first six;
+C3:36DC head those that cannot be used from the menu or cost too much are grey. Out: spellCount. Called with jsr. Needs
+C3:36DC head 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $62-$63, $6C, $6E-$70, $72, $7C, $7E, $9D. On the main
+C3:36DC head processor.
+C3:3789 head Page 3, a shop. In: pageParameter = its number. The first byte of its record says what kind it is: 0 buys and
+C3:3789 head sells, else it goes to the list of the goods at once. Reached by a jump; ends at Page_Return. Needs 16-bit
+C3:3789 head index. On the main processor.
+C3:37C2 head The first choice in a shop: buy, sell things, sell what is worn, or change what is worn. Reached by a jump; does
+C3:37C2 head not come back. Needs 8-bit A and 16-bit index. On the main processor.
+C3:3818 head A `brl Menu_Return` behind an endless loop; nothing reaches it.
+C3:3841 head Out: membersAsked = a bit for each member who is there. Called with jsr. Needs 8-bit A and 16-bit index.
+C3:3841 head Clobbers A, X, $70, $72, $7E; keeps Y. On the main processor.
+C3:3869 head The buttons at the counter. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, $70; keeps X,
+C3:3869 head Y. It can also leave the page or the scene, and then does not come back. On the main processor.
+C3:38CE head The list of the goods. In: shopMode = 0 for coins, 1 for frog coins with goods that are sold once, 2 for frog
+C3:38CE head coins. Reached by a jump; does not come back. Needs 8-bit A and 16-bit index. On the main processor.
+C3:39BF head The buttons in the list of the goods. A or Y buys the thing at the cursor, if the coins and the room in the
+C3:39BF head bag are enough; in the shop for frog coins it is then taken off the list (bits of the word 704A). Called
+C3:39BF head with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, DB, $60-$63, $6E-$76, $7C-$7E, $A0,
+C3:39BF head $BA. It can also leave the page or the scene, and then does not come back. On the main processor.
+C3:3AC4 head Shows price, coins, how many of the thing are there, its text and who can wear it. Called with jsr. Needs 8-bit
+C3:3AC4 head A and 16-bit index. Clobbers A, X, Y, DB, $60-$63, $6C-$74, $76-$7A, $7C-$7F, $94, $A0. On the main processor.
+C3:3B37 head Writes the name of the thing at the cursor and of the members who are there and can wear it. Called with jsr.
+C3:3B37 head Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $62-$63, $6C, $6E-$70, $72, $7C. On the main processor.
+C3:3BB6 head Puts the thing at the cursor into the bag of its kind. Out: carry set when that is full. Called with jsr. Needs
+C3:3BB6 head 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $60-$62, $70, $72, $7C, $7E. On the main processor.
+C3:3BD7 head Puts thingAtCursor into the first free place of the list at 7E:2940 and sorts it. Out: carry set when there
+C3:3BD7 head is none. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $60-$62, $70, $72, $7C, $7E. On
+C3:3BD7 head the main processor.
+C3:3BF7 head How many of a thing there are, worn and in the bag. In: $70 = its number. Out: $70 = the count. Called with jsr.
+C3:3BF7 head Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $70, $72, $7C, $7E. On the main processor.
+C3:3C15 head The same for a thing that is worn: what the members wear and the bag for it. Out: $72. Called with jsr. Needs
+C3:3C15 head 8-bit A and 16-bit index. Clobbers A, X, Y, $72, $7C, $7E. On the main processor.
+C3:3C45 head The same for a thing to use. Out: $72. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $72, $7E;
+C3:3C45 head keeps Y. On the main processor.
+C3:3C5E head The hand at the row of the list that has the cursor; it blinks. Called with jsr. Needs 8-bit A and 16-bit index.
+C3:3C5E head Clobbers A, X, $70-$75, $7E-$7F, $B0-$B1; keeps Y. On the main processor.
+C3:3C94 head Writes the names of the goods. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $62-$63,
+C3:3C94 head $6E-$70, $72, $7C, $7E. On the main processor.
+C3:3CC1 head Reads the record of the shop, 16 bytes at FA:[002A]: the first has the kind and in its upper half the discount
+C3:3CC1 head in sixteenths, then up to 15 things, $FF for none. Out: 6 bytes for each at 7E:2A20 (number, kind, price, bit of
+C3:3CC1 head the goods that are sold once), goodsCount. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
+C3:3CC1 head $60-$61, $70-$76, $7C-$7E. On the main processor.
+C3:3D86 head In: $72 = price. Out: $72 = the price less discount sixteenths of it. Called with jsr. Needs 8-bit A and 16-bit
+C3:3D86 head index. Clobbers A, $70-$76; keeps X, Y. On the main processor.
+C3:3DA8 head The bag of the things that are sold. In: shopMode = 0 things to use, else what can be worn. Reached by a jump;
+C3:3DA8 head does not come back. Needs 8-bit A and 16-bit index. On the main processor.
+C3:3E67 head The buttons in the bag of the things that are sold. A or Y sells the thing at the cursor; the coins end at
+C3:3E67 head 999. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, DB, $60-$63, $6E-$70,
+C3:3E67 head $72, $7C, $7E, $94, $9D, $A0, $BA. It can also leave the page or the scene, and then does not come back. On
+C3:3E67 head the main processor.
+C3:3F33 head Shows text $36 and refuses. Nothing calls it. Called with jsr. Needs 16-bit index; returns with 8-bit A.
+C3:3F33 head Clobbers A, X, Y, DB, $70, $A0, $BA. On the main processor.
+C3:3F40 head Shows what the thing at the cursor brings, half of its price, the coins, how many there are, its text and who
+C3:3F40 head can wear it. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $60-$63, $6C-$74, $76-$7A,
+C3:3F40 head $7C-$7F, $94, $A0. On the main processor.
+C3:3FCA head Out: X = number of the place in the bag at the cursor. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers
+C3:3FCA head A, X; keeps Y. On the main processor.
+C3:3FD9 head Sorts the bag of the things that are sold and writes their names. Called with jsr. Needs 8-bit A and 16-bit
+C3:3FD9 head index. Clobbers A, X, Y, DB, $60-$63, $6E-$70, $72, $7C, $7E, $94, $9D. On the main processor.
+C3:4030 head The page on which the name of the hero is chosen; it ends when the name is confirmed. It is made for two
+C3:4030 head alphabets of which one slides over the other, but nothing leads to the change (Name_ChangeAlphabet). Reached by
+C3:4030 head a jump; does not come back. Needs 16-bit index. On the main processor.
+C3:4105 head Writes the letters that can be chosen, seven rows of ten and a column with four signs. Called with jsr. Needs
+C3:4105 head 8-bit A and 16-bit index. Clobbers A, X, Y, $62-$63, $70, $72-$73, $7C, $7E. On the main processor.
+C3:41AF head The buttons in the choice of the name: a letter flies into its place, B goes back a letter, start goes to the
+C3:41AF head end. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $60-$63, $70, $72-$73, $7C,
+C3:41AF head $7E-$7F, $94, $A0, $BA. On the main processor.
+C3:430F head An entry for a space. Name_ReadPad jumps with the row less 2 from row 4 on, so nothing leads here. Called with
+C3:430F head jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $62-$63, $70, $7C, $94. On the main processor.
+C3:4324 head The entry that goes on by one letter. Called with jsr. Needs 8-bit A. Clobbers A, $70; keeps X, Y. On the main
+C3:4324 head processor.
+C3:432F head B: a space in the place of the letter at the cursor, and back by one. Called with jsr. Needs 16-bit index;
+C3:432F head returns with 8-bit A. Clobbers A, X, Y, $62-$63, $70, $7C, $94. On the main processor.
+C3:4338 head The entry that goes back by one letter. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
+C3:4338 head $62-$63, $70, $7C, $94. On the main processor.
+C3:434B head An entry for the other alphabet. As with Name_Space nothing leads here, so bagColumn stays 0. Called with jsr.
+C3:434B head Any widths; returns with 8-bit A. Clobbers A, $70; keeps X, Y. On the main processor.
+C3:435D head In: $70 = the letter for the place in listRow. Called with jsr. Needs 16-bit index; returns with 8-bit A.
+C3:435D head Clobbers A, X; keeps Y. On the main processor.
+C3:436B head One letter further; behind the last the hand goes to the end. Called with jsr. Needs 8-bit A. Clobbers A; keeps
+C3:436B head X, Y. On the main processor.
+C3:4376 head The hand to the entry that ends the choice. Called with jsr. Needs 8-bit A. Clobbers A; keeps X, Y. On the main
+C3:4376 head processor.
+C3:4381 head Writes the name and has the map sent. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X,
+C3:4381 head Y, $62-$63, $7C, $94. On the main processor.
+C3:438B head The entry that ends the choice; start brings the hand to it first. A name of nothing but spaces is refused when
+C3:438B head the word at 00:FFAC is 0. The name goes to 7F:F8B5, and the page is left. Called with jsr. Needs 16-bit index;
+C3:438B head returns with 8-bit A. Clobbers A, X, Y, $70, $7E, $A0, $BA. It can also leave the page or the scene, and then
+C3:438B head does not come back. On the main processor.
+C3:43E7 head The hand at the letter, and the mark below the place in the name. Called with jsr. Needs 8-bit A and 16-bit
+C3:43E7 head index. Clobbers A, X, $70-$75, $7E-$7F, $B0-$B1; keeps Y. On the main processor.
+C3:444A head Writes the 8 letters of the name. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $62-$63,
+C3:444A head $7C, $94. On the main processor.
+C3:4457 head One frame of a letter's flight. Out: carry set while it flies. Called with jsr. Needs 8-bit A and 16-bit index.
+C3:4457 head Clobbers A, X, Y, $62-$63, $70-$75, $7C, $94, $B0-$B1. On the main processor.
+C3:44AD head The table of shifts for the lines of the picture, by which the two alphabets slide (HDMA channel 6). Called with
+C3:44AD head jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y. On the main processor.
+C3:4509 head A step of the change between the alphabets. Out: carry set while it runs. Called with jsr. Needs 8-bit A and
+C3:4509 head 16-bit index. Clobbers A, X, Y, $70-$73, $7E. On the main processor.
+C3:452A head Writes the shifts of the lines for step bagSlide. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A,
+C3:452A head X, Y, $70-$73, $7E. On the main processor.
+C3:4577 head The page that comes instead of the title while an adapter for more pads is plugged in. It ends when
+C3:4577 head Page_CheckPads finds none any more. Reached by a jump; ends at Page_Return. Needs 16-bit index. On the main
+C3:4577 head processor.
+C3:4603 head Service 7 of Packing_Call. Out: carry set when there is an adapter for more pads at one of the sockets
+C3:4603 head (bits 7 and 6 of its answer). Called with jsr. Needs 8-bit A. Clobbers A, X, Y, D, $40 and in what it calls
+C3:4603 head more of the direct page. On the main processor.
+C3:4615 head Page 0, the choice of a file: a new game or one of the four slots. $5F says what was chosen. Reached by a jump;
+C3:4615 head ends at Page_Return. Needs 16-bit index. On the main processor.
+C3:4635 head Page 4, saving: the same program as page 0, with the four slots only. Reached by a jump; ends at Page_Return.
+C3:4635 head Needs 16-bit index. On the main processor.
+C3:481B head A new game: the first records of the members are made (C2:0000), then the name is chosen and the opening scene
+C3:481B head begins. With select held and the word at 00:FFAC 0 both are left out and the name is Files_DefaultName; the word
+C3:481B head is not 0 in this cartridge.
+C3:487D head The figure beside the slots: it stands at the line of the cursor, or runs along its path. Out: carry set when it
+C3:487D head has left the picture, which ends the page. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
+C3:487D head $60-$64, $70-$7B, $7E-$7F. On the main processor.
+C3:48BD head Gives the figure beside the slots another form. In: $74 = number of the sprite, $76 = number of its motion.
+C3:48BD head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $60-$64, $70-$73, $75, $77-$7B, $7E-$7F. On
+C3:48BD head the main processor.
+C3:48D2 head A frame of the path. Out: carry set at its end. Called with jsr. Needs 16-bit index; returns with 16-bit A,
+C3:48D2 head at the end of the path with 8-bit A. Clobbers A, X, $70-$73; keeps Y. On the main processor.
+C3:48EE head Starts a path. In: Y = its address in bank C3: a list of frames, x and y for each frame (bytes with a sign); 0
+C3:48EE head frames end it. Called with jsr. Needs 16-bit index; returns with 8-bit A. All registers are kept. On the main
+C3:48EE head processor.
+C3:4901 head A frame of a path. Out: $70, $72 = the way in this frame, words; carry set at the end of the path. Called with
+C3:4901 head jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $70-$73; keeps Y. On the main processor.
+C3:4945 head Out: cursorX, cursorY = place of the figure for the line of the cursor. Called with jsr. Any widths; returns
+C3:4945 head with 8-bit A. Clobbers A, $70, $72; keeps X, Y. On the main processor.
+C3:49B9 head Writes what the page is for: loading or saving. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X,
+C3:49B9 head Y, $62-$63, $70-$71, $9D. On the main processor.
+C3:49CF head Writes the four slots. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $62-$67, $6E-$73, $7A,
+C3:49CF head $7C-$7E. On the main processor.
+C3:4A18 head Writes one slot: name, level of the hero, and the name of the map, if there is a game in it. In: $6E = offset of
+C3:4A18 head the slot in BW-RAM, $64 = place in the map, $66 = first tile for the name of the map. Called with jsr. Needs
+C3:4A18 head 8-bit A and 16-bit index. Clobbers A, X, Y, $62-$63, $70-$73, $7A, $7C-$7E. On the main processor.
+C3:4A41 head The same with other places. Nothing calls it. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
+C3:4A41 head $62-$63, $70-$73, $7A, $7C-$7E. On the main processor.
+C3:4A6A head The 8 letters of the name in a slot. In: X = its offset. Out: nameLetters. Called with jsr. Needs 8-bit A and
+C3:4A6A head 16-bit index. Clobbers A, X, Y, $7E. On the main processor.
+C3:4A82 head Writes the level of a slot and, when the number of star pieces (70D5) in it is not 0, a sign and this
+C3:4A82 head number. In: $6E = offset of the slot, $62 = place in the map. Called with jsr. Needs 8-bit A and 16-bit
+C3:4A82 head index. Clobbers A, X, Y, $62-$63, $70-$73, $7A, $7C-$7D. On the main processor.
+C3:4ABD head Puts the 16 x 2 tiles of a map's name into the map. In: $62 = place, $66 = first tile. Called with jsr. Needs
+C3:4ABD head 16-bit index; returns with 8-bit A. Clobbers A, X, Y. On the main processor.
+C3:4AD8 head Makes and sends the names of the maps for the four slots, one in each frame. Called with jsr. Needs 8-bit A and
+C3:4AD8 head 16-bit index. Clobbers A, X, Y, DB, $60-$61, $6C-$74, $76-$7B, $7E-$7F, $90, $A0. On the main processor.
+C3:4B01 head Makes the tiles with the name of the map for a slot. In: $70 = number of the slot. Called with jsr. Needs 8-bit
+C3:4B01 head A and 16-bit index. Clobbers A, X, Y, DB, $60-$61, $6C-$74, $76-$7B, $7E-$7F, $A0. On the main processor.
+C3:4B38 head In vblank: sends the tiles of one name, 512 bytes, to VRAM $5F00 + $100 for each slot, and takes itself out.
+C3:4B38 head Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $A0; keeps Y. On the main processor.
+C3:4B70 head Writes the state at 7F:F800 into a slot. In: $70 = number of the slot. The sum of the bytes up to $7FB, turned
+C3:4B70 head over, stands at $7FC. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $72-$73. On
+C3:4B70 head the main processor.
+C3:4BBF head Page 12, without a picture: looks at the four slots; when all are empty the marks behind them are set anew.
+C3:4BBF head Then the pads are looked at (Page_CheckPads), and Page_MultitapFound follows if one is an adapter for more
+C3:4BBF head pads. Reached by a jump; ends at Page_Return. Needs 8-bit A and 16-bit index. On the main processor.
+C3:4C11 head Looks at the four slots, and at the two marks behind the first of them: 40:07FE the slot used last ($FF none),
+C3:4C11 head 40:07FF one or two loudspeakers. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $70,
+C3:4C11 head $72-$73. On the main processor.
+C3:4C4A head Compares the sum of a slot with the one written there; a slot that does not fit is marked as empty ($FF in its
+C3:4C4A head first byte). In: $70 = number of the slot. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
+C3:4C4A head $72-$73. On the main processor.
+C3:4C99 head Reads a slot to 7F:F800. In: $70 = number of the slot. Out: carry set when it is empty. Called with jsr. Needs
+C3:4C99 head 8-bit A and 16-bit index. Clobbers A, X, Y. On the main processor.
+C3:4CBE head In: A = the slot used last. A is kept. Called with jsr. Needs 8-bit A. All registers are kept. On the main
+C3:4CBE head processor.
+C3:4CD3 head In: A = 0 stereo, 1 mono. A is kept. Called with jsr. Needs 8-bit A. All registers are kept. On the main
+C3:4CD3 head processor.
+C3:4CE8 head The two pictures for stereo and mono, the chosen one lit. Called with jsr. Needs 16-bit index; returns with
+C3:4CE8 head 8-bit A. Clobbers A, Y, $70-$75, $B0-$B1; keeps X. On the main processor.
+C3:4D46 head One of them, eight big sprites. In: $70 = x, $72 = y, $74 = first tile and the rest. Called with jsr. Needs
+C3:4D46 head 16-bit A and index. Clobbers A, Y, $70-$71, $74-$75, $B0-$B1; keeps X. On the main processor.
+C3:4D79 head The buttons in the choice of a file. Up and down move, select, L and R change between stereo and mono, A, Y
+C3:4D79 head or start take the line, B leaves the page of saving. There a slot with a game asks first (Files_AskOver),
+C3:4D79 head but not the one used last. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, DB,
+C3:4D79 head D, $5F, $62-$63, $70, $72, $74-$77, $94 and in what it calls more of the direct page. On the main
+C3:4D79 head processor.
+C3:4EDD head The figure jumps out of the picture, after which the page ends. Called with jsr. Needs 16-bit index; returns
+C3:4EDD head with 8-bit A. Clobbers A, X, Y, $60-$64, $70-$7B, $7E-$7F. On the main processor.
+C3:4F04 head Asks whether the game in the slot may be written over. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers
+C3:4F04 head A, X, Y, $60-$65, $70-$71, $90, $94, $9D. On the main processor.
+C3:4F28 head Out: A = number of the slot at the cursor. Called with jsr. Needs 8-bit A. Clobbers A; keeps X, Y. On the main
+C3:4F28 head processor.
+C3:4F2D head In: A = number of the slot that gets the cursor. Called with jsr. Needs 8-bit A. Clobbers A; keeps X, Y. On the
+C3:4F2D head main processor.
+C3:4F35 head Tells the sound whether it has one or two loudspeakers. Called with jsr. Needs 8-bit A. Clobbers A; keeps X, Y.
+C3:4F35 head On the main processor.
+C3:4F46 head The answer to Files_AskOver: yes or no. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB,
+C3:4F46 head D, $62-$63, $70-$73, $94 and in what it calls more of the direct page. On the main processor.
+C3:4FDE head Saves into the slot at the cursor and shows it: the figure cheers, another way from the tenth time on that the
+C3:4FDE head answer was no. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, D, $00, $40, $62-$63, $70,
+C3:4FDE head $74-$77, $94, $9D and in what it calls more of the direct page. On the main processor.
+C3:504D head Page 5: the bag is full, and a thing must go. In: pageParameter = number of the new thing, which stands above
+C3:504D head the bag. What is chosen is thrown away, and the new thing takes its place. Reached by a jump; ends at
+C3:504D head Page_Return. Needs 16-bit index. On the main processor.
+C3:510B head Shows the text on the thing at the cursor. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
+C3:510B head DB, $60-$62, $6C-$74, $76-$79, $7E-$7F, $A0. On the main processor.
+C3:512C head The buttons: a thing is chosen, then a question confirms it. A thing without a price cannot be thrown away.
+C3:512C head Behind the answer yes the page ends. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X,
+C3:512C head Y, DB, $70, $72-$73, $9D, $A0, $BA. On the main processor.
+C3:5259 head Asks whether the thing may go. Out: otherAnswer = 0 yes, 1 no. Reached by a jump; does not come back. Needs
+C3:5259 head 8-bit A and 16-bit index. On the main processor.
+C3:5275 head The buttons for the answer; it drops its return address and returns for ChooseItem_AskSure. Called with jsr.
+C3:5275 head Needs 16-bit A and index. Clobbers A, $70; keeps X, Y. It can also leave the page or the scene, and then does
+C3:5275 head not come back. On the main processor.
+C3:52A4 head The hand beside the two answers. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X,
+C3:52A4 head $70-$75, $7E-$7F, $B0-$B1; keeps Y. On the main processor.
+C3:52C6 head The page with the 15 things of the story, for reading only. Reached by a jump; ends at Page_Return. Needs 16-bit
+C3:52C6 head index. On the main processor.
+C3:5339 head The buttons on this page. Called with jsr. Needs 16-bit A and index. Clobbers A, $70; keeps X, Y. It can also
+C3:5339 head leave the page or the scene, and then does not come back. On the main processor.
+C3:5399 head The hand on this page; it blinks. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $70-$75,
+C3:5399 head $7E-$7F, $B0-$B1; keeps Y. On the main processor.
+C3:53C8 head Shows the text on the thing at the cursor, when the cursor has moved. Called with jsr. Needs 16-bit index;
+C3:53C8 head returns with 8-bit A. Clobbers A, X, Y, DB, $60-$62, $6C-$74, $76-$79, $7E-$7F, $A0. On the main processor.
+C3:53E7 head Writes the names in two columns of eight. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
+C3:53E7 head $62-$65, $6E-$70, $72, $7C, $7E, $9D. On the main processor.
+C3:542E head Page 8: a star piece was found and joins the others, which turn behind the pictures of the menu. In:
+C3:542E head pageParameter = which, 1 to 7; 8 is the end of the story, where all seven whirl away. The number found goes into
+C3:542E head the word 70D5. Reached by a jump; ends at Page_Return. Needs 16-bit index. On the main processor.
+C3:5470 head The line of the menu that shows the star pieces that were found; there must be one, or the loop that places
+C3:5470 head them runs 65,536 times. Reached by a jump; does not come back. Needs 8-bit A and 16-bit index. On the main
+C3:5470 head processor.
+C3:56E1 head A step of the piece that was found, by pageList less 1. Called with jsr. Needs 8-bit A and 16-bit index.
+C3:56E1 head Clobbers A, X, $70-$73; keeps Y. On the main processor.
+C3:56F1 head Step 1: waits. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $70-$73; keeps Y. On the main
+C3:56F1 head processor.
+C3:56FA head Step 2: the piece falls to its place, along PathHopIn, and begins to turn. Called with jsr. Needs 16-bit index;
+C3:56FA head returns with 8-bit A. Clobbers A, X, $70-$73; keeps Y. On the main processor.
+C3:5733 head Step 3: waits, then fades and ends the page; with the seventh piece all of them fall away first. Called with
+C3:5733 head jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y. It can also leave the page or the scene, and then
+C3:5733 head does not come back. On the main processor.
+C3:5768 head One frame of the light behind the pieces: it grows and shrinks. Called with jsr. Needs 8-bit A and 16-bit index.
+C3:5768 head Clobbers A, X, Y, $70-$71, $A0, $BB. On the main processor.
+C3:5785 head The light grows to its size within 15 frames. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
+C3:5785 head $70-$71, $90, $A0, $BB. On the main processor.
+C3:57AF head The light shrinks within 15 frames. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $70-$71,
+C3:57AF head $90, $A0, $BB. On the main processor.
+C3:57D4 head Copies the shape of the light, the edges of 240 lines, from 7E:F400 to 40:7602 for the SA-1 and counts them from
+C3:57D4 head the middle. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y. On the main processor.
+C3:5803 head Makes the edges of the light for all lines of the picture in one size and sets the colour that goes with it. In:
+C3:5803 head $70 = size, 256 for the whole. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $70,
+C3:5803 head $A0, $BB. On the main processor.
+C3:5833 head Program for the SA-1: the left and right edges of two windows for 224 lines, at 40:7800 and 40:7A00,
+C3:5833 head mirrored to each other. In: $70 = size, $72, $74 = the middle, x and y. The shape is at 40:7600. Called
+C3:5833 head with jsl. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $02, $62-$67, $76-$7B, $7E, $80-$83.
+C3:5833 head On the SA-1.
+C3:58FF head In: $80, $82 = words with a sign. Out: 16-bit A = both as bytes, cut off at 0 and 255. Called with jsr.
+C3:58FF head Needs 16-bit A. Clobbers A, $80-$83; keeps X, Y. On the SA-1.
+C3:5917 head In: 16-bit A with its flags. Out: 0 to 255. Called with jsr. Needs 16-bit A. Clobbers A; keeps X, Y. On the
+C3:5917 head SA-1.
+C3:5927 head Seven rows of colours at 7E:2600 for the glitter of the pieces, 15 colours each, from the set of sprite $52.
+C3:5927 head Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $7C-$7F. On the main processor.
+C3:5964 head In vblank: colour mathematics for the light, and its HDMA channels; then it takes itself out. Called with jsr.
+C3:5964 head Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $A0; keeps Y. On the main processor.
+C3:5981 head In vblank: sends the seven rows of colours to those of the sprites, from colour 128 on, and takes itself out.
+C3:5981 head Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $A0; keeps Y. On the main processor.
+C3:59BF head In vblank: the fixed colour from fixedColourPlanes, once. Called with jsr. Needs 16-bit index; returns with
+C3:59BF head 8-bit A. Clobbers A, X, $A0; keeps Y. On the main processor.
+C3:59CD head In vblank: the colours of the menu come back; then it takes itself out. Called with jsr. Needs 16-bit index;
+C3:59CD head returns with 8-bit A. Clobbers A, X, $A0; keeps Y. On the main processor.
+C3:5A28 head HDMA table for the colour window of the light: left and right edge, and
+C3:5A2F head the same for the second window.
+C3:5A36 head The buttons while the menu shows the star pieces: A, B or Y goes back, X leaves the menu. It drops its
+C3:5A36 head return address. Called with jsr. Needs 16-bit A and index. Clobbers A; keeps X, Y. It can also leave the
+C3:5A36 head page or the scene, and then does not come back. On the main processor.
+C3:5A5B head Takes the pieces, the maps and the light away. Called with jsr. Needs 16-bit index; returns with 8-bit A.
+C3:5A5B head Clobbers A, X, Y, DB, $70-$71, $90, $94, $A0, $B2, $BB. On the main processor.
+C3:5A6E head In vblank: moves the rows of colours on by one, faster and faster. Called with jsr. Needs 8-bit A and 16-bit
+C3:5A6E head index. Clobbers A, X, $80, $82; keeps Y. On the main processor.
+C3:5A99 head Sends seven rows of 16 colours, starting with row $80, to the colours of the sprites. Called with jsr. Needs
+C3:5A99 head 8-bit A and 16-bit index. Clobbers A, X, $80, $82; keeps Y. On the main processor.
+C3:5ADD head In vblank: moves the rows of colours on, slower and slower, then takes itself out. Called with jsr. Needs 8-bit
+C3:5ADD head A and 16-bit index. Clobbers A, X, $80, $82, $A0; keeps Y. On the main processor.
+C3:5B23 head The seven pieces get the path PathHopOut, one 8 frames after the other. Called with jsr. Needs 16-bit index;
+C3:5B23 head returns with 8-bit A. Clobbers A, X, $70-$71, $7E-$7F; keeps Y. On the main processor.
+C3:5B5B head A frame of the way out; at its end the page ends. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A,
+C3:5B5B head Y; keeps X. It can also leave the page or the scene, and then does not come back. On the main processor.
+C3:5B8E head Program for the SA-1: moves the seven pieces along their paths. Called with jsl. Needs 8-bit A and 16-bit
+C3:5B8E head index. Clobbers A, X, Y, $02, $68-$69, $7E. On the SA-1.
+C3:5BB0 head Prepares the end of the story: the pieces come in one after the other, along PathHopIn, 6 frames apart, and turn
+C3:5BB0 head as one body. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $70-$71, $7E-$7F; keeps
+C3:5BB0 head Y. On the main processor.
+C3:5C04 head One frame of the turning: after 240 frames it gets faster while the ring gets smaller, and it swings up and
+C3:5C04 head down. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $70-$71. On the main processor.
+C3:5C84 head Program for the SA-1: turns the seven places of StarRing around the middle by $78, tilts them by $7A, in
+C3:5C84 head the size $7C (256 the whole), and puts the pieces there; the depth decides which is in front. Called with
+C3:5C84 head jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page. On the
+C3:5C84 head SA-1.
+C3:5D8E head On the SA-1: one frame of a figure's path (delay, frames, address and speed in its record). In: X = record.
+C3:5D8E head Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, Y, $68-$69; keeps X. On the SA-1.
+C3:5DDD head One frame of the last scene of page 8: a list of routines with the frames that each is run. Called with jsr.
+C3:5DDD head Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $70-$75, $A0, $BB, $C4-$C5. On the main processor.
+C3:5E2F head The eighth piece flies its curves (FinaleCurves). Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A,
+C3:5E2F head X, $70-$75; keeps Y. On the main processor.
+C3:5EF1 head Nothing: the pieces turn. Called with jsr. Any widths. All registers are kept. On the main processor.
+C3:5EF2 head Ends the page; it drops its return address. Reached by a jump out of a routine whose return address it takes
+C3:5EF2 head from the stack; ends as Page_Return does. Needs 8-bit A and 16-bit index. On the main processor.
+C3:5EFC head The picture starts to get white. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $70, $A0,
+C3:5EFC head $BB. On the main processor.
+C3:5F11 head In vblank: the fixed colour goes up to 31, then the pictures of the background are sent. Called with jsr. Needs
+C3:5F11 head 8-bit A and 16-bit index. Clobbers A, X, Y, $A0, $BB. On the main processor.
+C3:5F30 head In vblank: sends the picture behind the last star in five parts, and its colours; then it takes itself out.
+C3:5F30 head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $A0; keeps Y. On the main processor.
+C3:5FEA head The white goes, and the background moves upwards. Called with jsr. Needs 16-bit A and index. Clobbers A, X,
+C3:5FEA head Y, $70, $A0, $BB, $C4-$C5. On the main processor.
+C3:6012 head In vblank: a window that leaves the upper and lower edge black; it stops the other HDMA channels and takes
+C3:6012 head itself out. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $A0; keeps Y. On the main
+C3:6012 head processor.
+C3:604C head In vblank: the fixed colour goes back to 0. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $A0,
+C3:604C head $BB; keeps Y. On the main processor.
+C3:6064 head In vblank: the background moves faster and faster. Called with jsr. Any widths; returns with 8-bit A. Clobbers
+C3:6064 head A, $C6-$C7; keeps X, Y. On the main processor.
+C3:6084 head The turning of the ring gets faster. Called with jsr. Needs 8-bit A. All registers are kept. On the main
+C3:6084 head processor.
+C3:6088 head Copies the colours for Finale_Glow to I-RAM. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
+C3:6088 head $70, $A0, $BB. On the main processor.
+C3:60A0 head The pieces go up and get lighter until they are white. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers
+C3:60A0 head A, X, Y, $70, $A0, $BB. On the main processor.
+C3:60C9 head In vblank: the lighter colours and the fixed colour. Called with jsr. Needs 16-bit index; returns with 8-bit A.
+C3:60C9 head Clobbers A, X, $A0; keeps Y. On the main processor.
+C3:610E head Program for the SA-1: 128 colours at 00:3500 made lighter by $70 in each part, at most 31, to 00:3600.
+C3:610E head Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $02, $70-$73, $80, $82-$85. On the SA-1.
+C3:6170 head The page on which the members change their places. Reached by a jump; ends at Page_Return. Needs 8-bit A and
+C3:6170 head 16-bit index. On the main processor.
+C3:6235 head The buttons on this page: the first choice and the second one change places. The hero is not among them. Called
+C3:6235 head with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $60-$65, $6E-$73, $7A, $7C-$7E, $94, $9D.
+C3:6235 head On the main processor.
+C3:6393 head Out: X = number of the place at the cursor, 1 to 4. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A,
+C3:6393 head X; keeps Y. On the main processor.
+C3:639E head B: takes the first choice back, or goes back to the menu. Called with jsr. Needs 16-bit index; returns with
+C3:639E head 8-bit A. Clobbers A, $70; keeps X, Y. It can also leave the page or the scene, and then does not come back. On
+C3:639E head the main processor.
+C3:63B4 head X: leaves the menu. Reached by a jump out of a routine whose return address it takes from the stack; ends
+C3:63B4 head as Menu_Return does. Needs 16-bit index. On the main processor.
+C3:63B8 head The hand at the cursor, and one that blinks at the first choice. Called with jsr. Needs 8-bit A and 16-bit
+C3:63B8 head index. Clobbers A, X, $70-$75, $7E-$7F, $B0-$B1; keeps Y. On the main processor.
+C3:63FE head In: $70 = column, $72 = row. Out: the same as a place on the picture. Called with jsr. Needs 8-bit A. Clobbers
+C3:63FE head A, $70-$73; keeps X, Y. On the main processor.
+C3:6423 head Writes the experience of the member at the cursor, and what is missing for the next level. Called with jsr.
+C3:6423 head Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $62-$63, $66-$67, $70-$77, $7A, $7C-$7D, $94. On the main
+C3:6423 head processor.
+C3:649F head In: X = distance, $64 = start. Out: $62 = their sum, a place in a map. Called with jsr. Needs 16-bit index;
+C3:649F head returns with 8-bit A. Clobbers A, $62-$63; keeps X, Y. On the main processor.
+C3:64AA head Writes hours and minutes out of a number of minutes. Nothing calls it. Called with jsr. Needs 16-bit index;
+C3:64AA head returns with 8-bit A. Clobbers A, X, Y, $62-$63, $70-$73, $7A, $7C-$7D. On the main processor.
+C3:64D6 head Ends the text in the line of explanations and clears it. Called with jsr. Needs 8-bit A and 16-bit index.
+C3:64D6 head Clobbers A, X, Y, DB, $70, $A0. On the main processor.
+C3:64E0 head Clears the letters of the line of explanations (7E:F000) and sets its place to the start. Called with jsr. Needs
+C3:64E0 head 16-bit index. Clobbers A, X, Y, DB, $70, $A0. On the main processor.
+C3:6502 head Starts one of the texts of the pages in the line of explanations. In: $70 = its number. Called with jsr. Needs
+C3:6502 head 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $70, $A0. On the main processor.
+C3:6529 head Starts the text on a thing. In: $70 = its number, $FF for none. Called with jsr. Needs 8-bit A and 16-bit index.
+C3:6529 head Clobbers A, X, Y, DB, $70, $A0. On the main processor.
+C3:6558 head Starts the text on a spell. In: $70 = its number, $FF for none. Called with jsr. Needs 8-bit A and 16-bit index.
+C3:6558 head Clobbers A, X, Y, DB, $70, $A0. On the main processor.
+C3:6587 head One frame of the text in the line of explanations: 8 frames after its start a letter in each frame. Code 0 ends
+C3:6587 head the text, 1 starts the next line; 2 and 3 take the next byte as a letter of another page of the set. Called with
+C3:6587 head jsr. Needs 16-bit index. Clobbers A, X, Y, DB, $60-$62, $6C-$74, $76-$79, $7E-$7F, $A0. On the main processor.
+C3:6607 head In vblank: clears the tiles of the line of explanations, VRAM $5F00 on, and takes itself out. Called with jsr.
+C3:6607 head Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $80, $A0; keeps Y. On the main processor.
+C3:664D head The same as Frame_SendInfoLetter with six tiles. Nothing uses it. Called with jsr. Needs 16-bit index;
+C3:664D head returns with 8-bit A. Clobbers A, X, $A0; keeps Y. On the main processor.
+C3:668A head In vblank: sends the two tiles in which the last letter stands, and takes itself out. Called with jsr. Needs
+C3:668A head 16-bit index; returns with 8-bit A. Clobbers A, X, $A0; keeps Y. On the main processor.
+C3:66C7 head Draws a letter of the texts, 12 lines high with an outline, into two rows of tiles, at any place. In: $70 =
+C3:66C7 head letter, $72 = x in pixels, $6E = the tiles in 7E. Out: $72 behind the letter, $6E = the tile that it began in.
+C3:66C7 head Called with jsr. Needs 16-bit index. Clobbers A, X, Y, DB, $6C-$74, $76-$7B, $7E-$7F. On the main processor.
+C3:6781 head The same with the small letters of 8 lines, for the line of explanations. Called with jsr. Needs 16-bit index.
+C3:6781 head Clobbers A, X, Y, DB, $6C-$6F, $72-$74, $76-$79, $7E-$7F. On the main processor.
+C3:6815 head Fetches a letter of the texts to 7E:F500 and gives it its outline. In: $70 = letter from $20 on. Out: $74 = its
+C3:6815 head width. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, DB, $70-$71, $74, $7E-$7F.
+C3:6815 head On the main processor.
+C3:686D head Fetches a small letter to 7E:F500 and gives it its outline. In: $70 = letter from $20 on. Out: $74 = its width.
+C3:686D head Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, DB, $74, $7E-$7F. On the main
+C3:686D head processor.
+C3:68B6 head Has the SA-1 make the outline of the letter at 7E:F500, 16 x 16 pixels; $F500 is $40 bytes. Called with jsr.
+C3:68B6 head Needs 16-bit index. Clobbers A, X, Y, DB. On the main processor.
+C3:68DD head Program for the SA-1: the letter at 00:3440, two planes, gets an outline of one pixel in the second plane,
+C3:68DD head to 00:3480. Called with jsl. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, DB, $02, $70-$73.
+C3:68DD head On the SA-1.
+C3:699B head Puts the 13 x 4 tiles of the line of explanations into the map, row by row. In: $60 = place, textIsGrey =
+C3:699B head colours. Called with jsr. Needs 16-bit index. Clobbers A, X, Y. On the main processor.
+C3:69D1 head The same with six rows. Called with jsr. Needs 16-bit index. Clobbers A, X, Y. On the main processor.
+C3:6A15 head Writes a list of labels. In: $60 = the list in bank C3: how many, then for each the place (word), the colours
+C3:6A15 head and the number of the text; $64 = a distance that is added to each place. Called with jsr. Needs 16-bit index.
+C3:6A15 head Clobbers A, X, Y, $62-$63, $70-$71, $9D. On the main processor.
+C3:6A4B head The picture of the menus: registers, letters, tiles of the frames, tiles and map of the background,
+C3:6A4B head colours; the maps are empty, the sprites are hidden, and the picture begins to get light. The picture must
+C3:6A4B head be off. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, DB, D, $70, $95-$97,
+C3:6A4B head $9E and in what it calls more of the direct page. On the main processor.
+C3:6CCC head Loads one of the sets of 16 colours of the background and starts its movement. In: X = 2 x the number of the
+C3:6CCC head block MenuScreen. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, D and in what it calls more
+C3:6CCC head of the direct page. On the main processor.
+C3:6D12 head In vblank: every second frame the background moves by one pixel each way (backgroundDriftX,
+C3:6D12 head backgroundDriftY). Called with jsr. Needs 8-bit A. Clobbers A, $C4, $C6; keeps X, Y. On the main processor.
+C3:6D29 head The way in which the background moves, from 7F:F8CF. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers
+C3:6D29 head A, X; keeps Y. On the main processor.
+C3:6D4E head Unpacks one of the blocks MenuScreen. In: X = 2 x its number, Y = where to in bank 7E. Called with jsr. Needs
+C3:6D4E head 16-bit index. Clobbers A, X, Y, D, $20-$25, $40 and in what it calls more of the direct page. On the main
+C3:6D4E head processor.
+C3:6D6F head Sends 448 tiles of two planes from 7E:8000 to VRAM as tiles of four planes; the other two planes stay empty.
+C3:6D6F head Called with jsr. Needs 16-bit index. Clobbers A, X, Y. On the main processor.
+C3:6D98 head Sends $1C00 bytes from 7E:8000 to VRAM. In: the address in VRAM is set. Called with jsr. Needs 8-bit A. Clobbers
+C3:6D98 head A; keeps X, Y. On the main processor.
+C3:6DC9 head Makes the letters of the menus at 7E:8000, each 8 x 16 pixels in two tiles: in the middle by its width in
+C3:6DC9 head MenuLetterWidths, with an outline. It makes 224, but there are 128: the last 96 come out of what stands
+C3:6DC9 head behind (the widths of the small letters, and E4:A000-A8FF as pictures), and no text uses them; trace.txt
+C3:6DC9 head keeps them together. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $60-$62,
+C3:6DC9 head $64-$65, $7C-$7F. On the main processor.
+C3:6E4B head Clears the map of the bag, 7E:6000-6DFF. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, DB. On the main
+C3:6E4B head processor.
+C3:6E5F head Clears the map of the member list, 7E:6E00-7F7F. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, DB. On
+C3:6E5F head the main processor.
+C3:6E73 head Draws the frame of a window into a map. In: $60 = place of its upper left corner, $70 = columns, $72 = rows.
+C3:6E73 head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $60-$66, $76-$77, $7E. On the main processor.
+C3:6EB6 head One side of a frame: the first, second, middle and last piece. In: $60 = place, X = its four tiles in bank C3, Y
+C3:6EB6 head = step in the map, $7E = pieces. Out: $60 behind it. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers
+C3:6EB6 head A, Y, $60-$65, $76-$77, $7E; keeps X. On the main processor.
+C3:6F0A head Draws the frames of a list. In: $60 = the list in bank C3: how many, then place, columns and rows of each.
+C3:6F0A head Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $60-$66, $70, $72, $76-$77, $7E. On the main processor.
+C3:6F3C head The frames for all members, 17 columns wide. In: $6E = place of the first. Called with jsr. Needs 8-bit A and
+C3:6F3C head 16-bit index. Clobbers A, X, Y, $60-$66, $6E-$70, $72, $76-$77, $7E. On the main processor.
+C3:6F4B head The frames for all members, 15 columns wide. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
+C3:6F4B head $60-$66, $6E-$70, $72, $76-$77, $7E. On the main processor.
+C3:6F52 head The frames for the members in front. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $60-$66,
+C3:6F52 head $6E-$70, $72, $76-$77, $7E. On the main processor.
+C3:6F57 head Frames below each other. In: $7E = how many, $6E = place of the first. Called with jsr. Needs 8-bit A and 16-bit
+C3:6F57 head index. Clobbers A, X, Y, $60-$66, $6E-$70, $72, $76-$77, $7E. On the main processor.
+C3:6F81 head Opens the picture of a page: layer 3 grows from a line to its full height within 17 frames. Called with jsr.
+C3:6F81 head Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $70, $72-$7C, $7E, $90, $94, $9F-$A0. On the main
+C3:6F81 head processor.
+C3:6FB6 head Closes it: sprites and texts go first, then layer 3 shrinks. The maps are empty at the end. Called with jsr.
+C3:6FB6 head Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, DB, $70, $72-$7C, $7E, $90, $94, $9F-$A0, $B2. On
+C3:6FB6 head the main processor.
+C3:6FFC head The same as Window_Open for the choice of a file, where layers 2 and 1 move. Called with jsr. Needs 16-bit
+C3:6FFC head index; returns with 8-bit A. Clobbers A, X, Y, $70, $72-$7C, $7E, $90, $94, $9F-$A0. On the main processor.
+C3:7032 head Closes the picture of the choice of a file, with layers 2 and 1. Called with jsr. Needs 16-bit index;
+C3:7032 head returns with 8-bit A. Clobbers A, X, Y, DB, $70, $72-$7C, $7E, $90, $94, $9F-$A0, $B2. On the main
+C3:7032 head processor.
+C3:706E head Writes the shifts of the 224 lines at 7E:2408 for one step of the opening. In: $70 = step, 0 closed, 16 open.
+C3:706E head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $72-$7C. On the main processor.
+C3:70E2 head Writes the shift of a line. In: 16-bit A = the line of the layer that is shown, X = place in the table, $72 =
+C3:70E2 head less the number of the line. Out: X and $72 for the next one. Called with jsr. Needs 16-bit A and index.
+C3:70E2 head Clobbers A, X, $72-$73; keeps Y. On the main processor.
+C3:70ED head Clears all of layer 3 but the frames of the windows (tiles $1C0-$1DF). Called with jsr. Needs 16-bit index;
+C3:70ED head returns with 8-bit A. Clobbers A, X, Y, $94. On the main processor.
+C3:7114 head Clears the texts of the map, that is all tiles below $1C0, and keeps the frames. Nothing calls it. Called
+C3:7114 head with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $94. On the main processor.
+C3:7136 head Switches the table of the shifts of the lines on, and all other channels off. Called with jsr. Needs 8-bit A and
+C3:7136 head 16-bit index. Clobbers A, X, Y, $70, $9F-$A0. On the main processor.
+C3:713C head Switches HDMA channels with the next vblank. In: A = their bits. Called with jsr. Needs 8-bit A and 16-bit
+C3:713C head index. Clobbers A, X, Y, $70, $9F-$A0. On the main processor.
+C3:7145 head In vblank: HDMAEN from pageHdmaChannels, once. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers
+C3:7145 head A, X, $A0; keeps Y. On the main processor.
+C3:7153 head Sets the HDMA channels 5, 6 and 7 of the menus: the window of a lesson's text, the shift of layer 1 for the
+C3:7153 head letters of the texts, and the opening of the windows; their tables are made in 7E:2640, 2200 and 2400.
+C3:7153 head Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, DB. On the main processor.
+C3:7210 head Clears a rectangle of a map in 7E. In: $62 = its place, $70 = columns, $72 = rows. $62 is kept. Called with jsr.
+C3:7210 head Needs 8-bit A and 16-bit index. Clobbers A, X, $72; keeps Y. On the main processor.
+C3:7240 head Copies all members there are into the records at 7E:FA80 on, as the battle has them, and works out their values.
+C3:7240 head Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, DB, $6E-$6F, $7E and in what it
+C3:7240 head calls more of the direct page. On the main processor.
+C3:7291 head Marks the members in front as there for the rules, the other records up to five as not there. Called with jsr.
+C3:7291 head Needs 8-bit A and 16-bit index. Clobbers A, X, $7E; keeps Y. On the main processor.
+C3:72C8 head Writes the records back into the saved state. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
+C3:72C8 head $6E-$70, $7C, $7E. On the main processor.
+C3:72E6 head Copies the bag of the things to use, 30 bytes at 7F:F882, to 7E:2940. All registers but the upper half of A are
+C3:72E6 head kept. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers DB; keeps A, X, Y. On the main
+C3:72E6 head processor.
+C3:72FD head Copies it back. Called with jsr. Needs 16-bit index; returns with 8-bit A. All registers are kept. On the main
+C3:72FD head processor.
+C3:7316 head Copies the bag of what can be worn, 30 bytes at 7F:F864, to 7E:2940. Called with jsr. Needs 16-bit index;
+C3:7316 head returns with 8-bit A. Clobbers DB; keeps A, X, Y. On the main processor.
+C3:732D head Copies it back. Called with jsr. Needs 16-bit index; returns with 8-bit A. All registers are kept. On the main
+C3:732D head processor.
+C3:7346 head Writes the 20 bytes of a member back. In: $6E = its record. Called with jsr. Needs 8-bit A and 16-bit index.
+C3:7346 head Clobbers A, X, Y, $70, $7C. On the main processor.
+C3:7362 head Clears the record at $6E but for the number of the member at +1, copies the 20 bytes of the saved state to
+C3:7362 head +$10, and works out the values. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB,
+C3:7362 head $54-$55, $70, $7C, $D0-$D1, $DA-$DF, $F8-$FA. On the main processor.
+C3:7398 head Sets the cells of the lists and of the line of explanations to 0. Called with jsr. Needs 8-bit A. All registers
+C3:7398 head are kept. On the main processor.
+C3:73CF head Starts a lesson. In: pageParameter = number of its script in the table Lessons. Called with jsr. Needs 8-bit A
+C3:73CF head and 16-bit index. Clobbers A, X; keeps Y. On the main processor.
+C3:73E6 head One frame of the lesson, when one runs: the script gives the buttons that the page reads next. All others are
+C3:73E6 head taken away. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, DB, $10-$11, $14-$15,
+C3:73E6 head $18-$19, $70-$74, $76, $78-$7B and in what it calls more of the direct page. On the main processor.
+C3:741C head The end of a frame of the lesson: no button is pressed. In: X = where the script goes on. Called with jsr. Needs
+C3:741C head 16-bit index; returns with 8-bit A. Clobbers A, X, Y, DB, $10-$11, $14-$19 and in what it calls more of the
+C3:741C head direct page. On the main processor.
+C3:7434 head Command 0: opens the window for the text in 16 frames. Behind it: the line of the picture where it is. Reached
+C3:7434 head through the table LessonCommands with X on the stack. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB,
+C3:7434 head $10-$11, $14-$19, $70-$74, $76, $78-$7B and in what it calls more of the direct page. On the main processor.
+C3:7468 head The table of the window for its present height. In: lessonCount = 15 closed to 0 open. Called with jsr. Needs
+C3:7468 head 8-bit A. Clobbers A; keeps X, Y. On the main processor.
+C3:7483 head Command 1: closes the window in 15 frames. Reached through the table LessonCommands with X on the stack. Needs
+C3:7483 head 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $10-$11, $14-$19, $70-$74, $76, $78-$7B and in what it calls
+C3:7483 head more of the direct page. On the main processor.
+C3:74B4 head Command 2: waits for exactly these buttons (a word); the menu gets them, too. Reached through the table
+C3:74B4 head LessonCommands with X on the stack. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, DB, $10-$11,
+C3:74B4 head $18-$19 and in what it calls more of the direct page. On the main processor.
+C3:74CC head Command 3: waits for exactly these buttons, and the menu does not see them. Reached through the table
+C3:74CC head LessonCommands with X on the stack. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, DB and in what
+C3:74CC head it calls more of the direct page. On the main processor.
+C3:74E0 head Command 4: the menu gets these buttons (a word). Reached through the table LessonCommands with X on the stack.
+C3:74E0 head Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, DB, $10-$11, $14-$15, $18-$19 and in what it calls
+C3:74E0 head more of the direct page. On the main processor.
+C3:74F3 head Command 5: waits; behind it the number of frames. Reached through the table LessonCommands with X on the stack.
+C3:74F3 head Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB and in what it calls more of the direct page. On the main
+C3:74F3 head processor.
+C3:7513 head Command 6: starts a text of the pages; behind it its number. Reached through the table LessonCommands with X on
+C3:7513 head the stack. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $70 and in what it calls more of the direct
+C3:7513 head page. On the main processor.
+C3:7524 head Command 7: takes the figure of the lesson away. Reached through the table LessonCommands with X on the stack.
+C3:7524 head Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $10-$11, $14-$19, $70-$74, $76, $78-$7B and in what it
+C3:7524 head calls more of the direct page. On the main processor.
+C3:752E head Command 8: shows a figure in front of all others. Behind it: number of the sprite, motion, x, y, flags that are
+C3:752E head added. Reached through the table LessonCommands with X on the stack. Needs 8-bit A and 16-bit index. Clobbers A,
+C3:752E head X, Y, DB, $70-$74, $76, $78-$7B and in what it calls more of the direct page. On the main processor.
+C3:757B head Command 9: moves the figure. Behind it: frames, and the way in x and y for each frame. Reached through the table
+C3:757B head LessonCommands with X on the stack. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $70, $72 and in what
+C3:757B head it calls more of the direct page. On the main processor.
+C3:75BF head Command $A: sets flags of the figure. Reached through the table LessonCommands with X on the stack. Needs 8-bit
+C3:75BF head A and 16-bit index. Clobbers A, X, Y, DB, $10-$11, $14-$19, $70-$74, $76, $78-$7B and in what it calls more of
+C3:75BF head the direct page. On the main processor.
+C3:75D1 head Command $B: clears flags of the figure. Reached through the table LessonCommands with X on the stack. Needs
+C3:75D1 head 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $10-$11, $14-$19, $70-$74, $76, $78-$7B and in what it calls
+C3:75D1 head more of the direct page. On the main processor.
+C3:75E5 head Command $C: waits until the text is written. Reached through the table LessonCommands with X on the stack. Needs
+C3:75E5 head 8-bit A and 16-bit index. Clobbers A, X, Y, DB and in what it calls more of the direct page. On the main
+C3:75E5 head processor.
+C3:75EF head Command $D: waits until the text is written or A, B or Y is pressed. Reached through the table
+C3:75EF head LessonCommands with X on the stack. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB and in what it
+C3:75EF head calls more of the direct page. On the main processor.
+C3:7602 head Command $E: the lesson is over, and the player has the menu. Reached through the table LessonCommands with X on
+C3:7602 head the stack. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB and in what it calls more of the direct page. On
+C3:7602 head the main processor.
+C3:7609 head Command $F: puts the cursor of the menu on a line. Reached through the table LessonCommands with X on the stack.
+C3:7609 head Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB and in what it calls more of the direct page. On the main
+C3:7609 head processor.
+C3:7616 head Starts a text in the window of the lesson. In: $70 = its number. Called with jsr. Needs 8-bit A and 16-bit
+C3:7616 head index. Clobbers A, X, Y, DB. On the main processor.
+C3:763E head Clears the letters of the window (7E:E800). Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers
+C3:763E head A, X, Y, DB. On the main processor.
+C3:7652 head One frame of the text: a letter, or a code of the table LessonTextCodes. Called with jsr. Needs 16-bit index.
+C3:7652 head Clobbers A, X, Y, DB, $60-$62, $6C-$74, $76-$7B, $7E-$7F, $A0. On the main processor.
+C3:768D head Code 0: the end. Reached through the table LessonTextCodes. Needs 8-bit A. All registers are kept. On the main
+C3:768D head processor.
+C3:7692 head Codes 1 and 4: an empty line. Reached through the table LessonTextCodes. Needs 16-bit index. Clobbers A, X, Y,
+C3:7692 head DB, $60-$61, $6C-$74, $76-$7B, $7E-$7F, $A0. On the main processor.
+C3:769D head Codes 2 and 3: waits for a button, then an empty line. Reached through the table LessonTextCodes. Needs 16-bit
+C3:769D head index. Clobbers A, X, Y, DB, $60-$61, $6C-$74, $76-$7B, $7E-$7F, $A0. On the main processor.
+C3:76AD head Code 5: waits for a button. Reached through the table LessonTextCodes. Needs 16-bit index. Clobbers A, X, Y, DB,
+C3:76AD head $60-$61, $6C-$74, $76-$7B, $7E-$7F, $A0. On the main processor.
+C3:76F3 head Starts at the left edge of an empty line. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A,
+C3:76F3 head X, Y, DB. On the main processor.
+C3:7701 head Out: Z clear when A, B or Y was pressed in this frame, before the lesson took it away. Called with jsr. Any
+C3:7701 head widths; returns with 8-bit A. Clobbers A; keeps X, Y. On the main processor.
+C3:770B head In vblank: sends the letter that was drawn last as tiles for sprites with empty upper planes, and takes itself
+C3:770B head out. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $80, $8C, $A0. On the main
+C3:770B head processor.
+C3:7761 head Sends 16 bytes of a tile. In: X = address in 7E, DMA channel 0 is set up. Called with jsr. Needs 8-bit A and
+C3:7761 head 16-bit index. Clobbers A, Y; keeps X. On the main processor.
+C3:7770 head Sends 16 zeros behind it, with DMA channel 1. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, Y;
+C3:7770 head keeps X. On the main processor.
+C3:777D head The text of the lesson as sprites: two rows of 8 x 8, as many columns as are written. Called with jsr. Needs
+C3:777D head 8-bit A and 16-bit index. Clobbers A, X, Y, $70-$75, $7E, $B0-$B1. On the main processor.
+C3:77CE head In: $6E = record of a member. Out: A = the bit of the member, for the records of the things. Called with jsr.
+C3:77CE head Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y. On the main processor.
+C3:77E2 head In: $70 = number of a thing. Out: X = its record of 18 bytes, an address in bank FA. Called with jsr. Needs
+C3:77E2 head 16-bit index; returns with 8-bit A. Clobbers A, X; keeps Y. On the main processor.
+C3:77F7 head In: $70 = number of a member. Out: X = 20 x this number, its place at 7F:F800. Called with jsr. Needs 16-bit
+C3:77F7 head index; returns with 8-bit A. Clobbers A, X; keeps Y. On the main processor.
+C3:7803 head In: $70 = number of a thing. Out: $72 = its kind: 0 weapon, 1 armor, 2 accessory, 3 to use. Called with jsr.
+C3:7803 head Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $72; keeps Y. On the main processor.
+C3:7811 head In: $70 = number of a spell. Out: X = its record of 12 bytes, an address in bank FA. Called with jsr. Needs
+C3:7811 head 16-bit index; returns with 8-bit A. Clobbers A, X; keeps Y. On the main processor.
+C3:7826 head Looks for the next spell that a member learns. In: $60 = record of the member. Out: carry clear and $70 = the
+C3:7826 head level, or carry set when no more comes. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $70,
+C3:7826 head $7E. On the main processor.
+C3:786C head Writes one of the texts of the pages with the letters of the menus. In: $70 = its number, $62 = place in
+C3:786C head the map, textIsGrey = colours. Out: $62 behind it. Called with jsr. Needs 16-bit index. Clobbers A, X, Y,
+C3:786C head $62-$63, $70-$71. On the main processor.
+C3:78AB head Writes one letter of the menus. In: $70 = letter, $62 = place in the map. Out: $62 behind it. Called with jsr.
+C3:78AB head Needs 16-bit index. Clobbers A, Y, $62-$63, $72-$73; keeps X. On the main processor.
+C3:78D2 head Writes a number of up to two digits, spaces in front. In: $70 = byte, $62 = place in the map. Out: $62 behind
+C3:78D2 head it. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $62-$63, $71, $7A, $7C-$7D. On the main processor.
+C3:78DE head The same with zeros in front. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $62-$63, $71, $7A, $7C-$7D.
+C3:78DE head On the main processor.
+C3:78EC head Writes a number of three digits. In: $70 = byte, $62 = place. Called with jsr. Needs 16-bit index. Clobbers A,
+C3:78EC head X, Y, $62-$63, $71, $7A, $7C-$7D. On the main processor.
+C3:78F8 head Writes a number of three digits. In: $70 = word, $62 = place. Called with jsr. Needs 16-bit index. Clobbers A,
+C3:78F8 head X, Y, $62-$63, $7A, $7C-$7D. On the main processor.
+C3:7902 head Writes a number of four digits. In: $70 = word, $62 = place. Called with jsr. Needs 16-bit index. Clobbers A, X,
+C3:7902 head Y, $62-$63, $70-$77, $7A, $7C-$7D. On the main processor.
+C3:790A head Writes a number of up to 999999. Nothing calls it. Called with jsr. Needs 16-bit index. Clobbers A, X, Y,
+C3:790A head $62-$63, $70-$7A, $7C-$7D. On the main processor.
+C3:795D head Out: $7A = 0, no digit so far; $7C = the colours of the letters. Called with jsr. Needs 8-bit A. Clobbers A,
+C3:795D head $7A, $7C-$7D; keeps X, Y. On the main processor.
+C3:796A head Writes a digit, or a space while $7A is 0 and the digit is 0. In: A = digit, Y = place. Out: Y and $62 behind
+C3:796A head it. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, Y, $62-$63, $7A; keeps X. On the main
+C3:796A head processor.
+C3:7993 head Fetches a name from one of the tables in FA. In: $70 = its number, $72 = length of each, $6E = the word at the
+C3:7993 head start of FA with the address of the table. Out: 14 letters at nameLetters; codes below $20 become spaces. Called
+C3:7993 head with jsr. Needs 16-bit index. Clobbers A, X, Y, $6E-$6F. On the main processor.
+C3:79D3 head In: $70 = number of a thing, $FF none. Out: nameLetters, nameLength = 13. Called with jsr. Needs 16-bit index.
+C3:79D3 head Clobbers A, X, Y, $6E-$6F, $72. On the main processor.
+C3:79F4 head Fills nameLetters with spaces. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y. On the
+C3:79F4 head main processor.
+C3:7A07 head Writes the name of a thing. In: $70 = its number, $62 = place in the map. Called with jsr. Needs 16-bit index;
+C3:7A07 head returns with 8-bit A. Clobbers A, $62-$63, $6E-$6F, $72, $7C; keeps X, Y. On the main processor.
+C3:7A14 head Writes the name of a spell. In: $70 = its number, $62 = place in the map. Called with jsr. Needs 8-bit A and
+C3:7A14 head 16-bit index. Clobbers A, $62-$63, $6E-$6F, $72, $7C; keeps X, Y. On the main processor.
+C3:7A1F head In: $70 = number of a spell, $FF none. Out: nameLetters, nameLength = 13. Called with jsr. Needs 8-bit A and
+C3:7A1F head 16-bit index. Clobbers A, X, Y, $6E-$6F, $72. On the main processor.
+C3:7A3C head Writes nameLength letters from nameLetters. In: $62 = place in the map, textIsGrey = colours. Out: $62
+C3:7A3C head behind them. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $62-$63, $7C. On the main
+C3:7A3C head processor.
+C3:7A7F head In: $70 = number of a thing. Out: $72 = its price, a word. Called with jsr. Needs 8-bit A and 16-bit index.
+C3:7A7F head Clobbers A, $72-$73; keeps X, Y. On the main processor.
+C3:7A96 head Tests a flag of the world map. In: 16-bit $70, bits 0 to 8 = number of the bit from the byte 7045 on. Out: Z
+C3:7A96 head clear when it is set; $72 = its mask. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A,
+C3:7A96 head $72; keeps X, Y. On the main processor.
+C3:7B4C head Page 10, without a picture, after a lost battle: loads the slot used last, when there is one. The members who
+C3:7B4C head are in it keep level, values, experience and spells as they are now; only what they wear (four bytes from +$0C
+C3:7B4C head of their records) comes out of the slot. Life and the points for spells are full afterwards. $5F = 1 when a slot
+C3:7B4C head was loaded. Reached by a jump; ends at Page_Return. Needs 8-bit A and 16-bit index. On the main processor.
+C3:7BD7 head Adds to the numbers of tiles and colours in a map of 1024 words. In: X = its address in the data bank, $70 =
+C3:7BD7 head tiles, $72 = colours (0-15). Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y,
+C3:7BD7 head $74-$77. On the main processor.
+C3:7C05 head Page 2, the world map, one area at a time: the player goes from point to point. In: pageParameter = the point
+C3:7C05 head where it begins (bits 0-6). It ends when a point is chosen that leads to a map; the number of the event stands
+C3:7C05 head in the word 7000 then, the point in the byte 70DF. Reached by a jump; ends at Page_Return. Needs 8-bit A and
+C3:7C05 head 16-bit index. On the main processor.
+C3:7EC9 head The buttons on the map: a direction leads to the point that lies there, if its flag is set, within 10
+C3:7EC9 head frames; A or Y enters the point. A point leads to a map, or to a point of another area. Called with jsr.
+C3:7EC9 head Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $60-$61, $6C-$74, $76-$7B, $7E-$7F, $90, $A0. It can
+C3:7EC9 head also leave the page or the scene, and then does not come back. On the main processor.
+C3:8022 head In vblank: the picture changes to mode 7 for the way in; then it takes itself out. Called with jsr. Needs 16-bit
+C3:8022 head index; returns with 8-bit A. Clobbers A, X, $A0; keeps Y. On the main processor.
+C3:8038 head In: $70 = number of a point. Out: $70 = its area, $74 = its number in this area. Called with jsr. Needs 8-bit A
+C3:8038 head and 16-bit index. Clobbers A, X, $70, $72, $74, $76; keeps Y. On the main processor.
+C3:805C head In: $70 = number of an area. Out: $70 = its first point, $72 = how many it has. Called with jsr. Needs 8-bit A
+C3:805C head and 16-bit index. Clobbers A, X, $70, $72, $7E; keeps Y. On the main processor.
+C3:8079 head One frame of the way into the area or into a point, by zoomState. Out: carry set while it runs. Called with
+C3:8079 head jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $70-$71, $99-$9B, $A0. On the main processor.
+C3:808A head No zoom. Out: carry clear. Called with jsr. Any widths. All registers are kept. On the main processor.
+C3:808C head The area opens, 44 frames. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $70-$71, $A0. On
+C3:808C head the main processor.
+C3:80A6 head After the choice of a point: 16 frames, then its place becomes the middle. Called with jsr. Needs 8-bit A
+C3:80A6 head and 16-bit index. Clobbers A, X, Y, $70-$71. On the main processor.
+C3:80FF head The way into the point; at its end the page ends. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A,
+C3:80FF head $70-$71, $99-$9B; keeps X, Y. It can also leave the page or the scene, and then does not come back. On the main
+C3:80FF head processor.
+C3:8150 head In: A = place of a point, 128 the middle. Out: 3/4 of its distance from the middle, with the middle added.
+C3:8150 head Called with jsr. Needs 8-bit A. Clobbers A; keeps X, Y. On the main processor.
+C3:816F head The places of the points of the area, to 7E:2800 (x) and 7E:2820 (y); $FF for a point whose flag is not set.
+C3:816F head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $70-$72, $7E. On the main processor.
+C3:81C3 head The points that can be reached from this one, to the right, down, left and up; $FF where there is none. Out:
+C3:81C3 head worldWays. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $60-$61, $70-$72, $7E. On the main
+C3:81C3 head processor.
+C3:820A head Adds the sprites of the hero and of the points; those that can be reached blink. Called with jsr. Needs 8-bit A
+C3:820A head and 16-bit index. Clobbers A, X, Y, $70-$75, $7C, $7E, $B0-$B1. On the main processor.
+C3:8262 head Adds the dots between this point and those that can be reached; they blink and are not there while the hero
+C3:8262 head walks. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, Y, $70, $72, $7E, $B0; keeps X. On the main
+C3:8262 head processor.
+C3:828D head Moves and draws the hero. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $70-$75, $B0-$B1.
+C3:828D head On the main processor.
+C3:830E head The dots of one way, on the SA-1. In: $70, $72 = the two points. Called with jsr. Needs 8-bit A and 16-bit
+C3:830E head index. Clobbers A, Y, $B0; keeps X. On the main processor.
+C3:8354 head Program for the SA-1: sprites every 16 steps from $60, $62 to $64, $66, up to 12 pixels before the end.
+C3:8354 head Called with jsl. Needs 16-bit index; returns with 8-bit A. Clobbers A, X and in what it calls more of the
+C3:8354 head direct page; keeps Y. On the SA-1.
+C3:8416 head In vblank: the HDMA table that keeps the lower edge of the picture in another mode, and nothing else on; then it
+C3:8416 head takes itself out. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $A0; keeps Y. On the
+C3:8416 head main processor.
+C3:8446 head Turns the map of the area, 32 x 32 places of tiles with 16 colours, into a map and tiles for mode 7: each tile
+C3:8446 head that comes up gets a number. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $60-$61,
+C3:8446 head $66-$69, $70, $72-$74, $78, $7A, $7C-$7F. On the main processor.
+C3:84C4 head Sends a tile for mode 7, unless it was sent before. In: 16-bit A = tile and colours. Out: carry clear and A =
+C3:84C4 head its number when it is there already, else carry set. Called with jsr. Needs 16-bit A and index. Clobbers A, X,
+C3:84C4 head $68-$69, $72-$74, $78, $7A, $7C; keeps Y. On the main processor.
+C3:8564 head Unpacks the map of the area and sets the place of the picture. Called with jsr. Needs 16-bit index; returns with
+C3:8564 head 8-bit A. Clobbers A, X, Y, D and in what it calls more of the direct page. On the main processor.
+C3:85A9 head Makes and sends the name of a point of this area. In: $70 = its number in it. Called with jsr. Needs 16-bit
+C3:85A9 head index; returns with 8-bit A. Clobbers A, X, Y, DB, $60-$61, $6C-$74, $76-$7B, $7E-$7F, $90, $A0. On the main
+C3:85A9 head processor.
+C3:85CA head Draws the name of a point of the world map, or of a saved game's place, into tiles. In: $70 = its number, $60 =
+C3:85CA head where the tiles go in 7E. Out: $72 = its width in pixels. Called with jsr. Needs 16-bit index; returns with
+C3:85CA head 8-bit A. Clobbers A, X, Y, DB, $6C-$74, $76-$7B, $7E-$7F. On the main processor.
+C3:861E head In vblank: sends the name as tiles for sprites, with empty upper planes, to VRAM $7E00 and $7F00; then it takes
+C3:861E head itself out. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $80, $8C, $A0. On the
+C3:861E head main processor.
+C3:868D head Sends 16 bytes of a tile. In: X = address in 7E. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, Y;
+C3:868D head keeps X. On the main processor.
+C3:869C head Sends 16 zeros behind it, with DMA channel 1. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, Y;
+C3:869C head keeps X. On the main processor.
+C3:86A8 head The name of the point as big sprites, in the middle of the lower edge. Called with jsr. Needs 8-bit A and 16-bit
+C3:86A8 head index. Clobbers A, X, $70-$75, $7E, $B0-$B1; keeps Y. On the main processor.
+C3:86EF head Page 16, a flight over the great map. In: pageParameter = 0, 1 or 2: which one. Reached by a jump; ends at
+C3:86EF head Page_Return. Needs 16-bit index. On the main processor.
+C3:86F8 head The line of the menu for the map: the great map with the place of the hero, which the pad moves. Reached by a
+C3:86F8 head jump; ends at Page_Return. Needs 16-bit index. On the main processor.
+C3:8A5B head Sets the HDMA channels 5 and 6 up: the waves of layer 2 and the shades of the colour; their tables are made in
+C3:8A5B head 7E:2200 and 40:4000 on. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $70, $72, $7C, $7E,
+C3:8A5B head $A0. On the main processor.
+C3:8B08 head Program for the SA-1: 32 words of a wave out of the table of sines, to 40:4000. Called with jsl. Needs
+C3:8B08 head 8-bit A and 16-bit index. Clobbers A, Y, $02, $60-$62, $64-$66, $7E; keeps X. On the SA-1.
+C3:8B4E head In vblank: the shades follow the map; once. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers
+C3:8B4E head A, X, $A0; keeps Y. On the main processor.
+C3:8B6B head One frame of the waves. In: pageScroll1X, pageScroll1Y. Called with jsr. Needs 16-bit index; returns with 8-bit A.
+C3:8B6B head Clobbers A, Y; keeps X. On the main processor.
+C3:8B82 head Program for the SA-1: turns the waves on by one and writes the shifts of 224 lines to 40:4200. Called with
+C3:8B82 head jsl. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $02, $60-$62, $64-$66. On the SA-1.
+C3:8BD6 head In vblank: the 16 colours of row 7 move on by one place every fourth frame. Called with jsr. Needs 8-bit A and
+C3:8BD6 head 16-bit index. Clobbers A, X, Y, $80-$82, $8C-$8D. On the main processor.
+C3:8C33 head The round window of the flight: it opens, waits for flightFrames frames and closes on another place; at its end
+C3:8C33 head the page ends. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $70-$75, $A0. It can
+C3:8C33 head also leave the page or the scene, and then does not come back. On the main processor.
+C3:8CAE head One frame of the flight, by pageParameter. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X,
+C3:8CAE head $70-$75, $B0-$B1; keeps Y. On the main processor.
+C3:8CC3 head Prepares flight 0. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $C0-$C7; keeps Y. On the main
+C3:8CC3 head processor.
+C3:8CF4 head Flight 0: something waits, falls and rises, as a sprite of one tile, with two effects. Called with jsr. Needs
+C3:8CF4 head 8-bit A and 16-bit index. Clobbers A, $70-$75, $B0-$B1; keeps X, Y. On the main processor.
+C3:8D55 head Prepares flight 1, with song $37. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $70, $C0-$C7;
+C3:8D55 head keeps Y. On the main processor.
+C3:8D81 head Flight 1: a sprite follows the list Flight1Path. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X,
+C3:8D81 head $70-$75, $B0-$B1; keeps Y. On the main processor.
+C3:8E87 head Prepares flight 2. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $70, $C0-$C7; keeps Y. On the
+C3:8E87 head main processor.
+C3:8EBD head Flight 2: a sprite goes to the right and sways. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X,
+C3:8EBD head $70-$75, $B0-$B1; keeps Y. On the main processor.
+C3:8F3E head Sets the place of the map, the two middles of the window and the frames. In: X = a record of 8 bytes in bank C3.
+C3:8F3E head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, $C0-$C7; keeps X, Y. On the main processor.
+C3:8F70 head The buttons on the great map: the directions move it, faster with L or R; after 600 frames without a
+C3:8F70 head direction it comes back to the hero. A, B or Y goes back to the menu, X leaves. Called with jsr. Needs
+C3:8F70 head 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $60-$63, $70, $A0, $C0-$C7. It can also leave the
+C3:8F70 head page or the scene, and then does not come back. On the main processor.
+C3:906F head Makes and sends the name of the point. In: $70 = its number. Called with jsr. Needs 16-bit index; returns with
+C3:906F head 8-bit A. Clobbers A, X, Y, DB, $60-$61, $6C-$74, $76-$7B, $7E-$7F, $90, $A0. On the main processor.
+C3:9088 head Adds the hero and the name of the place, at its place on the great map. Called with jsr. Needs 16-bit index;
+C3:9088 head returns with 8-bit A. Clobbers A, X, $60-$63, $6C-$75, $7E, $B0-$B1; keeps Y. On the main processor.
+C3:914B head In: $60, $62 = place. Out: $70, $72 = the same for Sprites_Add; carry set when it lies outside of the picture.
+C3:914B head Called with jsr. Needs 16-bit A. Clobbers A, $70-$73; keeps X, Y. On the main processor.
+C3:9169 head The place of a point on the great map. In: $70 = number of the point. Out: overviewX, overviewY, from -128 to
+C3:9169 head 127. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $60-$63; keeps Y. On the main
+C3:9169 head processor.
+C3:919D head In: 16-bit A = twice a place. Out: half of its distance from 256, with its sign. Called with jsr. Needs 16-bit
+C3:919D head A. Clobbers A; keeps X, Y. On the main processor.
+C3:91A8 head Puts a quarter of the great map together out of blocks of 2 x 2 tiles: 16 x 16 blocks. In: X = the numbers of
+C3:91A8 head the blocks, Y = where the map goes, $60 = the blocks. Called with jsr. Needs 16-bit index; returns with 8-bit A.
+C3:91A8 head Clobbers A, X, Y, $70-$73, $7C-$7F. On the main processor.
+C3:9214 head Puts a small piece into the great map, when bit 4 of 708C is set. In: X = the piece in bank C3: x, y, columns
+C3:9214 head less 1 (bit 5: the first map), rows less 1, then the numbers of the blocks with 9 bits. Called with jsr. Needs
+C3:9214 head 8-bit A and 16-bit index. Clobbers A, X, Y, $60-$62, $70-$73, $7C, $7E. On the main processor.
+C3:9295 head Out: $70 = the next number of nine bits; the ninth bits of eight numbers stand in a byte in front of them.
+C3:9295 head Called with jsr. Needs 8-bit A. Clobbers A, $60-$61, $70-$73; keeps X, Y. On the main processor.
+C3:DE78 head Where the script of each of the five lessons begins; assets/menu/lessons.txt.
+C3:DE82 head The scripts of the lessons, read by Lesson_Step; docs/formats/menu.md lists the commands.
+C3:F400 head The ten large digits of the battle, 16 x 24 points with four colours each; assets/menu/tiles/battle_digits.png.
+C3:F800 head Small digits and signs of the battle, 16 colours; assets/menu/tiles/battle_numbers.png.
+C3:FC00 head Two rows of colours for them.
+FD:FF00 head The row of colours for the letters of the pages, the world map and the windows of the battle: this word, then
+FD:FF00 head Map_ColourRow0, the first row of all maps.
+FD:FF20 head The same for the great map, the files and the mine cart: assets/menu/colours.txt, [labels]. The last ten are the
+FD:FF20 head beginning of a list of numbers that nothing reads.
+FD:FF40 head The rest of that list, then zeros. Nothing reads it: the copies take 9, 32 or 33 bytes from FD:FF00 and 9 or 32
+FD:FF40 head from FD:FF20.
+FE:EF00 head A word for each of the 128 numbers of a text: its place, counted from PageTexts. $FFFF is no text.
+FE:F000 head The texts of the pages; 0 ends each. assets/menu/texts.txt.
+FE:F700 head x and y of each point of the world map on the great map of the flight, in units of two points.
+FE:F800 head For each area of the world map: number of its tile map, and how far the picture is moved to the right and down. Ten areas; two
+FE:F800 head bytes behind them are not read.
+FE:F820 head How many of the WorldPoints belong to each area.
+FE:F830 head The points of the world map, 16 bytes each: assets/menu/world.txt.
+FE:FBB0 head Behind the last point: zeros and 26 other bytes. No instruction has an address in here, and the areas together have 56 points.
+FE:FD00 head A word for each point: the place of its name, counted from PlaceNames. Some begin in the middle of another name.
+FE:FD80 head The names; 6 ends each. assets/menu/names.txt.
+FE:FF21 head Behind the last name: bytes that no word of PlaceName_Places leads to.

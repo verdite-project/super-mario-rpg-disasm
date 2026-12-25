@@ -1,0 +1,116 @@
+# A figure of a page: one of the game's sprites (Figure_Show), or an object of a scene (Object_Show, view=object). Eight records at 00:3200, X or Y holds the address.
+struct PageFigure size=$24
+  $00 1 flags              # FIGURE_...
+  $01 1 waited             # frames since its picture was due, the longest goes first
+  $02 1 posesBank
+  $03 2 posesBase
+  $05 1 tilesBank
+  $06 2 tiles
+  $08 2 poses              # table of the poses
+  $0A 2 motion             # list of frames and poses
+  $0C 2 motionPlace
+  $0E 1 frames
+  $0F 2 pose
+  $11 2 firstTile
+  $13 1 size               # columns in the upper, rows in the lower half
+  $14 1 colours
+  $15 1 priority
+  $16 2 xPos
+  $18 1 yPart
+  $19 2 yPos
+  $1B 2 yShift
+  $1D 1 depth              # the smallest is in front
+  $1E 1 pathDelay
+  $1F 1 pathFrames
+  $20 2 path
+  $22 2 pathSpeed
+  $01 1 angle              view=object
+  $02 1 step               view=object
+  $03 2 routine            view=object
+  $1E 2 count              view=object
+  $20 2 speed              view=object
+  $22 2 target             view=object
+end
+
+# A moving picture made of tiles, 16 at 7E:3400. Its script in bank C3 is made of the commands in ThingCommands.
+struct Thing size=$17
+  $00 1 inUse
+  $02 2 flags              # priority and mirroring as in a sprite; bit 0 of the upper byte: a list
+  $04 2 xPos
+  $06 2 yPos
+  $08 1 columns
+  $09 1 rows
+  $0A 1 colours
+  $0C 2 frames
+  $0E 2 tile
+  $10 2 script
+  $12 2 list
+  $14 2 repeatPlace
+  $16 1 repeatCount
+end
+
+# What a shop has: 15 records at 7E:2A20 (Shop_LoadGoods)
+struct ShopThing size=6
+  $00 1 number
+  $01 1 kind
+  $02 2 price
+  $04 2 soldBit            # for a thing that is sold once
+end
+
+# A saved game, four at 40:0000. All but the checksum and the last cells is the memory 7F:F800-FFFB as it was.
+struct SavedMember size=20
+  $00 1 level              # of the first member: $FF the slot is empty
+  $01 2 hp
+  $03 2 maxHp
+  $05 1 speed
+  $06 1 attack
+  $07 1 defence
+  $08 1 magicAttack
+  $09 1 magicDefence
+  $0A 2 experience
+  $0C 1 weapon
+  $0D 1 armour
+  $0E 1 accessory
+  $0F 1 unused
+  $10 4 spells             # bits, spell 0 is bit 0
+end
+struct SavedPlace size=$30
+  $00 2 map
+  $02 1 memberCount
+  $03 5 members            # numbers in their order
+  $08 1 cell3176
+  $09 1 cell0330
+  $0A 1 cell0334
+  $0B 1 cell0335
+  $0C 1 cell0336
+  $0D 1 cell0333
+  $0E 1 cell0E
+  $0F 1 direction
+  $10 2 xPos               # 16 to a pixel, as the next two
+  $12 2 yPos
+  $14 2 zPos
+  $16 2 cell16
+  $18 24 camera
+end
+struct SavedGame size=$800
+  $000 100 members         of=SavedMember
+  $064 30 equipment
+  $082 30 things
+  $0A0 15 specials
+  $0AF 2 coins
+  $0B1 1 flowerPoints
+  $0B2 1 mostFlowerPoints
+  $0B3 2 frogCoins
+  $0B5 8 name
+  $0BD 16 scriptVariables  # the last 16 variables of the monsters' scripts
+  $0CF 1 backgroundDrift
+  $3C0 $30 place           of=SavedPlace
+  $3F0 $100 events         # 7000-70FF of the scripts
+  $4F0 $1AC objectsThere   # a bit for each object of all maps
+  $69C 32 objectsTouchable
+  $6BC 16 groundChanges1
+  $6CC 16 groundChanges2
+  $7FC 2 checksum          # of the bytes before it, all bits turned round
+  $7FE 1 lastSlot          # in the first slot alone: the one used last, $FF none
+  $7FF 1 soundMode         # in the first slot alone: 0 or 1
+end
