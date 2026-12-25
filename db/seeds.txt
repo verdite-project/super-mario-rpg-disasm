@@ -152,10 +152,6 @@ returns C3:BA65 m8 x16      # comes back by C3:BA98
 seed C3:5F30 m8 x16 t1 entry      # C3:5F28 puts it into the list at $A0
 ptrimm C3:5F25 bank=C3
 
-# Two programs in ROM with the ten bytes of C2:8F51, copied to 00:0800 like that one (`mvn` at C2:9A3D and FF:A698): an overlay names one source
-notcode C2:9C9F-C2:9CA9
-notcode FF:A88F-FF:A899
-
 # Dead code. No instruction of the traced code (jump, call, branch, address constant) and no jump table names the first address of any of these, nor the
 # address minus 1, and nothing falls into them: each starts behind a return, a jump or a table. What they call is reached only from here where no other line says so.
 # Bank C0

@@ -73,7 +73,7 @@ C1:5840 data_C19564,$400000  # mvn bank of C1:5840
 C1:5CB5 .loword(data_C1EF20)  # mvn source of C1:5CBB
 C1:5CBB data_C1EF20,$7E0000  # mvn bank of C1:5CBB
 C1:5D03 .loword(data_C15D3E)  # xptr X holds the address, used as the index of C1:5D21
-C1:5F40 .loword(data_C15F46)  # ptrimm, seeds.txt:120
+C1:5F40 .loword(data_C15F46)  # ptrimm, seeds.txt:116
 C1:6016 .loword(data_C1639D)  # mvn source of C1:601C
 C1:601C data_C1639D,$7E0000  # mvn bank of C1:601C
 C1:6050 .loword(data_C16424)  # xptr X holds the address, used as the index of C1:6116
@@ -101,7 +101,7 @@ C1:6CC8 .loword(data_C19564)  # mvn source of C1:6CCE
 C1:6CCE data_C19564,$7E0000  # mvn bank of C1:6CCE
 C1:6CDC .loword(data_C19564)  # mvn source of C1:6CE2
 C1:6CE2 data_C19564,$7E0000  # mvn bank of C1:6CE2
-C1:6EB0 .loword(data_C16EB6)  # ptrimm, seeds.txt:122
+C1:6EB0 .loword(data_C16EB6)  # ptrimm, seeds.txt:118
 C1:70A4 .loword(data_C19564)  # mvn source of C1:70AA
 C1:70AA data_C19564,$7E0000  # mvn bank of C1:70AA
 C1:7721 .loword(data_C19564)  # mvn source of C1:7727
@@ -113,17 +113,17 @@ C1:774F data_C19564,$400000  # mvn bank of C1:774F
 C1:7ABC .loword(data_C1EAE0)  # mvn source of C1:7AC2
 C1:7AC2 data_C1EAE0,$7E0000  # mvn bank of C1:7AC2
 C1:7ACD .loword(data_C1D000)  # ptr24 table base added to an offset, stored to [$0020] (bank $C1)
-C1:928E .loword(data_C192C4)  # ptrimm, seeds.txt:124
-C1:9450 .loword(data_C19456)  # ptrimm, seeds.txt:126
-C1:A036 .loword(data_C1A03C)  # ptrimm, seeds.txt:128
-C1:A132 .loword(data_C1A138)  # ptrimm, seeds.txt:130
-C1:A293 .loword(data_C1A299)  # ptrimm, seeds.txt:132
-C1:A4B5 .loword(data_C1A4BB)  # ptrimm, seeds.txt:134
-C1:A5AA .loword(data_C1A5B0)  # ptrimm, seeds.txt:136
-C1:A691 .loword(data_C1A697)  # ptrimm, seeds.txt:138
-C1:A796 .loword(data_C1A79C)  # ptrimm, seeds.txt:140
-C1:A8D3 .loword(data_C1A8D9)  # ptrimm, seeds.txt:142
-C1:A9CF .loword(data_C1A9D5)  # ptrimm, seeds.txt:144
+C1:928E .loword(data_C192C4)  # ptrimm, seeds.txt:120
+C1:9450 .loword(data_C19456)  # ptrimm, seeds.txt:122
+C1:A036 .loword(data_C1A03C)  # ptrimm, seeds.txt:124
+C1:A132 .loword(data_C1A138)  # ptrimm, seeds.txt:126
+C1:A293 .loword(data_C1A299)  # ptrimm, seeds.txt:128
+C1:A4B5 .loword(data_C1A4BB)  # ptrimm, seeds.txt:130
+C1:A5AA .loword(data_C1A5B0)  # ptrimm, seeds.txt:132
+C1:A691 .loword(data_C1A697)  # ptrimm, seeds.txt:134
+C1:A796 .loword(data_C1A79C)  # ptrimm, seeds.txt:136
+C1:A8D3 .loword(data_C1A8D9)  # ptrimm, seeds.txt:138
+C1:A9CF .loword(data_C1A9D5)  # ptrimm, seeds.txt:140
 C1:AFF6 .loword(data_C19564)  # mvn source of C1:AFFC
 C1:AFFC data_C19564,$7E0000  # mvn bank of C1:AFFC
 C1:B00A .loword(data_C19564)  # mvn source of C1:B010
@@ -137,8 +137,8 @@ C2:0683 .loword(loc_C20689-1)  # retaddr pushed for RTS/RTL, $0688+1 is the inst
 C2:06A0 .loword(loc_C206A6-1)  # retaddr pushed for RTS/RTL, $06A5+1 is the instruction after the jump
 C2:06BD .loword(loc_C206C3-1)  # retaddr pushed for RTS/RTL, $06C2+1 is the instruction after the jump
 C2:06DB .loword(loc_C206E1-1)  # retaddr pushed for RTS/RTL, $06E0+1 is the instruction after the jump
-C2:0BF9 .loword(loc_C20C01)  # ptrimm, seeds.txt:61
-C2:0C16 .loword(loc_C20C1E)  # ptrimm, seeds.txt:62
+C2:0BF9 .loword(loc_C20C01)  # ptrimm, seeds.txt:57
+C2:0C16 .loword(loc_C20C1E)  # ptrimm, seeds.txt:58
 C2:248B .loword(data_C3FC02)  # mvn source of C2:2495
 C2:2495 data_C3FC02,$000000  # mvn bank of C2:2495
 C2:2F57 .loword(data_C3FC02)  # mvn source of C2:2F61
@@ -184,7 +184,7 @@ C3:4858 .loword(data_C34875)  # mvn source of C3:4861
 C3:4861 data_C34875,$7F0000  # mvn bank of C3:4861
 C3:486C .loword(sub_C36D12)  # ptrarg Y of the call at C3:486F
 C3:5929 .loword(data_E50148)  # xptr X holds the address, used as the index of C3:592C
-C3:5F25 .loword(sub_C35F30)  # ptrimm, seeds.txt:155
+C3:5F25 .loword(sub_C35F30)  # ptrimm, seeds.txt:153
 C3:5FEA .loword(sub_C36D12)  # ptrarg Y of the call at C3:5FED
 C3:602E .loword(data_C3603F)  # ptr24 low word to C3:602E, used by [$4372]
 C3:6034 ^data_C3603F  # ptr24 bank byte of the pointer at C3:602E
@@ -225,13 +225,13 @@ C3:B1A3 .loword(data_F8801A)  # xptr X holds the address, used as the index of C
 C3:B9C3 .loword(data_C3C6B4)  # ptrarg $60 of the call at C3:B9C8
 C3:BBC0 .loword(data_C3BBEE)  # ptrarg $60 of the call at C3:BBC5
 C3:BE65 .loword(data_C3BF32)  # ptrarg $60 of the call at C3:BE6A
-C3:C3BD .loword(data_C3C3C3)  # ptrimm, seeds.txt:91
-C3:C421 .loword(data_C3C427)  # ptrimm, seeds.txt:93
-C3:C459 .loword(data_C3C45F)  # ptrimm, seeds.txt:95
-C3:C493 .loword(data_C3C499)  # ptrimm, seeds.txt:97
-C3:C4CD .loword(data_C3C4D3)  # ptrimm, seeds.txt:99
-C3:C54B .loword(data_C3C551)  # ptrimm, seeds.txt:101
-C3:C568 .loword(data_C3C56E)  # ptrimm, seeds.txt:103
+C3:C3BD .loword(data_C3C3C3)  # ptrimm, seeds.txt:87
+C3:C421 .loword(data_C3C427)  # ptrimm, seeds.txt:89
+C3:C459 .loword(data_C3C45F)  # ptrimm, seeds.txt:91
+C3:C493 .loword(data_C3C499)  # ptrimm, seeds.txt:93
+C3:C4CD .loword(data_C3C4D3)  # ptrimm, seeds.txt:95
+C3:C54B .loword(data_C3C551)  # ptrimm, seeds.txt:97
+C3:C568 .loword(data_C3C56E)  # ptrimm, seeds.txt:99
 C3:C751 .loword(data_E1C006)  # xptr X holds the address, used as the index of C3:CD1C
 C3:C78A .loword(data_E1C008)  # xptr X holds the address, used as the index of C3:CD1C
 C3:C7C3 .loword(data_E1C00A)  # xptr X holds the address, used as the index of C3:CD1C
@@ -254,7 +254,7 @@ C3:CE6D .loword(data_DA800C)  # xptr X holds the address, used as the index of C
 C3:CE76 .loword(data_DA800E)  # xptr X holds the address, used as the index of C3:D10C
 C3:CE85 .loword(data_DA8004)  # xptr X holds the address, used as the index of C3:D10C
 C3:CF1A .loword(data_C3D089)  # ptrarg $60 of the call at C3:CF1F
-C3:D0BC .loword(data_C3D0C2)  # ptrimm, seeds.txt:105
+C3:D0BC .loword(data_C3D0C2)  # ptrimm, seeds.txt:101
 C3:D15A .loword(data_E1C010)  # xptr X holds the address, used as the index of C3:CD1C
 C3:D163 .loword(data_E1C014)  # xptr X holds the address, used as the index of C3:CD1C
 C3:D1E0 .loword(data_E1C012)  # xptr X holds the address, used as the index of C3:CD1C
@@ -268,14 +268,14 @@ C3:D3D6 .loword(data_DA801C)  # ptrimm, trace.txt:7
 C3:D461 .loword(data_DA8010)  # xptr X holds the address, used as the index of C3:D10C
 C3:D4AE .loword(data_DA8012)  # xptr X holds the address, used as the index of C3:D10C
 C3:D846 .loword(sub_C3D859-1)  # retaddr pushed for RTS/RTL, $D858+1 is a labelled instruction
-C3:D88E .loword(data_C3D894)  # ptrimm, seeds.txt:71
-C3:D964 .loword(data_C3D96A)  # ptrimm, seeds.txt:73
-C3:D997 .loword(data_C3D99D)  # ptrimm, seeds.txt:75
-C3:DABD .loword(data_C3DAC3)  # ptrimm, seeds.txt:77
-C3:DB91 .loword(data_C3DB97)  # ptrimm, seeds.txt:79
-C3:DC0D .loword(data_C3DC13)  # ptrimm, seeds.txt:81
-C3:DCF1 .loword(data_C3DCF7)  # ptrimm, seeds.txt:83
-C3:DD53 .loword(data_C3DD59)  # ptrimm, seeds.txt:85
+C3:D88E .loword(data_C3D894)  # ptrimm, seeds.txt:67
+C3:D964 .loword(data_C3D96A)  # ptrimm, seeds.txt:69
+C3:D997 .loword(data_C3D99D)  # ptrimm, seeds.txt:71
+C3:DABD .loword(data_C3DAC3)  # ptrimm, seeds.txt:73
+C3:DB91 .loword(data_C3DB97)  # ptrimm, seeds.txt:75
+C3:DC0D .loword(data_C3DC13)  # ptrimm, seeds.txt:77
+C3:DCF1 .loword(data_C3DCF7)  # ptrimm, seeds.txt:79
+C3:DD53 .loword(data_C3DD59)  # ptrimm, seeds.txt:81
 C9:4C7C .loword(data_DDE000)  # mvn source of C9:4C86
 C9:4C86 data_DDE000,$400000  # mvn bank of C9:4C86
 C9:D18B .loword(data_F7C000)  # mvn source of C9:D195
