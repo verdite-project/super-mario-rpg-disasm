@@ -13,4 +13,3 @@ code C0:65C8-C0:65F0 m16 x16 t1
 code C0:65F0-C0:6905 m8 x16 t1
 jumptable C0:6905-C0:693F site=C0:5F26 bank=C0 m8 x16
 jumptable C0:693F-C0:6953 site=C0:6138 bank=C0 m8 x16
-code C0:6953-C0:6964 m8 x16 t1

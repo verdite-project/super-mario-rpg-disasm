@@ -12,7 +12,8 @@ code C0:5347-C0:5495 m16 x16 t1
 code C0:5495-C0:5798 m16 x16 t1
 code C0:5798-C0:579C m8 x16 t2
 code C0:579C-C0:57FD m8 x16 t1
-code C0:B8BE-C0:BC8E m8 x16 t1
+code C0:B88B-C0:B8AF m8 x16 t1
+code C0:B8B6-C0:BC8E m8 x16 t1
 code C0:BC8E-C0:BD08 m8 x16 t1
 code C0:BD08-C0:BD0B m8 x16 t1
 code C0:BD0B-C0:BD1B m16 x16 t1

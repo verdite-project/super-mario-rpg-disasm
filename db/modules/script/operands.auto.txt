@@ -1,4 +1,6 @@
 # Operand expressions derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
+C0:B8A0 .loword(Program_000460)  # mvn source of C0:B8A9
+C0:B8A9 Program_000460,$000000  # mvn bank of C0:B8A9
 C0:C21D .loword(data_F7A000)  # mvn source of C0:C233
 C0:C233 data_F7A000,$7E0000  # mvn bank of C0:C233

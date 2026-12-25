@@ -1,0 +1,648 @@
+# Code map written by tools/dis/trace.py -- do not edit by hand.
+# Change the seeds (db/seeds.txt, trace.txt in this directory) and re-run the tracer.
+# code <range> <A width> <index width> <tier>   tier 1 = reached from a vector or a
+#   hand-verified seed, tier 2/3 = heuristic (see docs/database.md)
+# jumptable <range> ...  16-bit code pointers read by the dispatch at site= (minus1: the byte before,
+#   as RTS takes it)
+# immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
+#   (minus1: of the byte before it)
+code C1:0000-C1:0015 m16 x16 t1
+code C1:0015-C1:0018 m8 x16 t1
+code C1:0018-C1:001B m16 x16 t2
+code C1:001B-C1:009D m16 x16 t1
+code C1:00F6-C1:0154 m16 x16 t1
+code C1:0154-C1:015A m8 x16 t1
+code C1:015A-C1:0160 m16 x16 t1
+code C1:0160-C1:02A0 m8 x16 t1
+immptr C1:0276 C1:02A0
+code C1:02A0-C1:03A5 m8 x16 t1
+jumptable C1:03A5-C1:03CB site=C1:03A2 bank=C1 m16 x16
+code C1:03CB-C1:0443 m16 x16 t1
+jumptable C1:0443-C1:0449 site=C1:0440 bank=C1 m16 x16
+code C1:0449-C1:0478 m16 x16 t1
+jumptable C1:0478-C1:0482 site=C1:0475 bank=C1 m16 x16
+code C1:0482-C1:05D5 m16 x16 t1
+jumptable C1:05D5-C1:05E3 site=C1:05D2 bank=C1 m16 x16
+code C1:05E3-C1:06E7 m16 x16 t1
+jumptable C1:06E7-C1:0705 site=C1:06E4 bank=C1 m8 x8
+code C1:0705-C1:071A m8 x8 t1
+code C1:071A-C1:071D m8 x8 t1
+code C1:071D-C1:071F m16 x16 t1
+code C1:071F-C1:0722 m8 x8 t1
+code C1:0722-C1:0725 m16 x16 t1
+code C1:0725-C1:0728 m8 x8 t1
+code C1:0728-C1:0730 m16 x16 t1
+code C1:0730-C1:0733 m8 x8 t1
+code C1:0733-C1:073B m16 x16 t1
+code C1:073B-C1:073E m8 x8 t1
+code C1:073E-C1:0743 m16 x16 t1
+code C1:0743-C1:0746 m8 x8 t1
+code C1:0746-C1:074B m16 x16 t1
+code C1:074B-C1:074E m8 x8 t1
+code C1:074E-C1:077A m16 x16 t1
+code C1:077A-C1:0790 m8 x8 t1
+code C1:07EE-C1:07F1 m8 x8 t1
+code C1:07F1-C1:0806 m16 x16 t2
+jumptable C1:0806-C1:0812 site=C1:0803 bank=C1 m8 x8
+code C1:084B-C1:084E m8 x8 t2
+code C1:084E-C1:0854 m16 x16 t2
+code C1:0854-C1:0857 m8 x8 t2
+code C1:0857-C1:085D m16 x16 t2
+code C1:085D-C1:0860 m8 x8 t2
+code C1:0860-C1:0866 m16 x16 t2
+code C1:0866-C1:0869 m8 x8 t1
+code C1:0869-C1:087D m16 x16 t1
+code C1:0880-C1:0883 m8 x8 t1
+code C1:0883-C1:0887 m16 x16 t1
+code C1:0887-C1:088A m8 x8 t1
+code C1:088A-C1:0911 m16 x16 t1
+code C1:0911-C1:0938 m16 x16 t2
+code C1:0938-C1:0C7E m16 x16 t1
+immptr C1:09F1 C1:0A0C
+code C1:0C7E-C1:0CB4 m16 x16 t2
+code C1:0CB4-C1:0CFC m16 x16 t1
+code C1:0CFC-C1:0D6C m16 x16 t2
+code C1:0D6C-C1:0E70 m16 x16 t1
+code C1:0E70-C1:0E79 m16 x16 t2
+code C1:0E79-C1:0E95 m16 x16 t1
+code C1:0E95-C1:0E9E m16 x16 t2
+code C1:0E9E-C1:0EBD m16 x16 t1
+code C1:0EBD-C1:0EDF m16 x16 t2
+code C1:0EDF-C1:0FD4 m16 x16 t1
+code C1:0FD4-C1:0FDB m8 x16 t1
+code C1:0FDB-C1:0FEA m16 x16 t2
+code C1:0FEA-C1:1055 m16 x16 t1
+code C1:1055-C1:1058 m8 x16 t1
+code C1:1058-C1:10B8 m16 x16 t1
+code C1:10B8-C1:10C6 m8 x16 t1
+jumptable C1:10C6-C1:1106 site=C1:10C3 bank=C1 m8 x16
+code C1:1106-C1:11B2 m8 x16 t1
+code C1:11B2-C1:11F4 m8 x16 t2
+code C1:11F4-C1:12C7 m8 x16 t1
+jumptable C1:12C7-C1:12D3 site=C1:12C4 bank=C1 m8 x16
+code C1:12D3-C1:19E2 m8 x16 t1
+code C1:19ED-C1:1D1F m16 x16 t1
+jumptable C1:1D1F-C1:1D27 site=C1:1D1C bank=C1 m16 x16
+code C1:1D27-C1:2093 m16 x16 t1
+code C1:2093-C1:2201 m8 x16 t1
+code C1:2201-C1:2425 m16 x16 t1
+jumptable C1:2425-C1:242D site=C1:2422 bank=C1 m16 x16
+code C1:242D-C1:24F9 m16 x16 t1
+jumptable C1:24F9-C1:2503 site=C1:24F6 bank=C1 m16 x16
+code C1:250F-C1:2641 m16 x16 t1
+immptr C1:25B3 C1:25D0
+jumptable C1:2641-C1:266D site=C1:263E bank=C1 m16 x16
+code C1:266D-C1:2B3E m16 x16 t1
+code C1:2B3E-C1:2B7E m8 x16 t1
+code C1:2B9D-C1:2FB0 m16 x16 t1
+code C1:2FC0-C1:2FCA m16 x16 t1
+jumptable C1:2FCA-C1:2FD0 site=C1:2FC7 bank=C1 m16 x16
+code C1:2FD0-C1:3811 m16 x16 t1
+code C1:38B1-C1:3992 m16 x16 t1
+code C1:39A4-C1:3A4B m16 x16 t1
+code C1:3A4B-C1:3AC1 m8 x16 t1
+code C1:3AC1-C1:4457 m16 x16 t1
+immptr C1:3B20 C1:0A5C
+immptr C1:3BA1 C1:3BCD
+code C1:446D-C1:4482 m16 x16 t1
+jumptable C1:4482-C1:4490 site=C1:447F bank=C1 m16 x16
+code C1:4490-C1:46CF m16 x16 t1
+jumptable C1:46CF-C1:46DB site=C1:46CC bank=C1 m16 x16
+code C1:46DB-C1:470D m16 x16 t1
+jumptable C1:470D-C1:4717 site=C1:470A bank=C1 m16 x16
+code C1:4717-C1:4C35 m16 x16 t1
+jumptable C1:4C35-C1:4C47 site=C1:4C32 bank=C1 m16 x16
+code C1:4C47-C1:4D87 m16 x16 t1
+code C1:4D87-C1:4D8E m16 x16 t2
+code C1:4D8E-C1:4DFA m16 x16 t1
+code C1:4DFA-C1:4E31 m16 x16 t2
+code C1:4E31-C1:4FE6 m16 x16 t1
+code C1:4FE6-C1:4FE8 m16 x16 t1
+code C1:4FE8-C1:4FEB m8 x16 t1
+code C1:4FEB-C1:501A m16 x16 t1
+code C1:501A-C1:501C m16 x16 t1
+code C1:501C-C1:501F m8 x16 t1
+code C1:501F-C1:504E m16 x16 t1
+code C1:504E-C1:5050 m16 x16 t1
+code C1:5050-C1:5053 m8 x16 t1
+code C1:5053-C1:50D1 m16 x16 t1
+jumptable C1:50D1-C1:50D9 site=C1:50CE bank=C1 m16 x16
+code C1:50D9-C1:5109 m16 x16 t1
+code C1:5109-C1:5123 m8 x16 t1
+code C1:5123-C1:527D m8 x16 t1
+code C1:527D-C1:551B m8 x16 t1
+code C1:551B-C1:552E m16 x16 t1
+code C1:552E-C1:55C8 m16 x16 t1
+jumptable C1:55C8-C1:5606 site=C1:55B4 bank=C1 m16 x16
+code C1:5606-C1:5683 m16 x16 t1
+jumptable C1:5683-C1:56A3 site=C1:5680 bank=C1 m16 x16
+code C1:56A3-C1:5911 m16 x16 t1
+immptr C1:57AC C1:5834
+immptr C1:57B2 C1:57E1
+code C1:5BC3-C1:5BD8 m16 x16 t1
+code C1:5CA6-C1:5D3E m16 x16 t1
+code C1:5D59-C1:5F46 m16 x16 t1
+jumptable C1:5F46-C1:5F60 site=C1:0DFF bank=C1 m16 x16
+code C1:5F60-C1:5FF4 m16 x16 t1
+code C1:5FF4-C1:5FFE m16 x16 t1
+code C1:5FFE-C1:618F m8 x16 t1
+code C1:618F-C1:61C2 m16 x16 t1
+code C1:61C2-C1:629E m8 x16 t1
+code C1:629E-C1:639D m16 x16 t1
+code C1:63B3-C1:63F0 m8 x16 t1
+code C1:6590-C1:6610 m8 x16 t1
+code C1:6610-C1:6753 m16 x16 t1
+code C1:6753-C1:6799 m8 x16 t1
+code C1:6799-C1:679C m16 x16 t1
+code C1:679C-C1:67C6 m16 x16 t2
+code C1:67C6-C1:67C9 m16 x16 t1
+code C1:67C9-C1:67DE m16 x16 t2
+code C1:67DE-C1:67E6 m16 x16 t1
+code C1:67E6-C1:6802 m16 x16 t2
+code C1:6802-C1:6CA1 m16 x16 t1
+immptr C1:693F C1:6A53
+code C1:6CA1-C1:6CAA m16 x16 t2
+code C1:6CAA-C1:6DA4 m16 x16 t1
+code C1:6DF9-C1:6EB6 m16 x16 t1
+jumptable C1:6EB6-C1:6ED0 site=C1:0DFF bank=C1 m16 x16
+code C1:6ED0-C1:6F2F m16 x16 t1
+code C1:6F2F-C1:6F4E m16 x16 t1
+code C1:6F4E-C1:6F91 m8 x16 t1
+code C1:6F91-C1:6F92 m8 x16 t1
+code C1:6F92-C1:722E m16 x16 t1
+code C1:7258-C1:778E m16 x16 t1
+code C1:778E-C1:77B6 m16 x16 t2
+code C1:77B6-C1:784A m16 x16 t1
+code C1:784A-C1:786F m16 x16 t2
+code C1:786F-C1:7AFC m16 x16 t1
+jumptable C1:7AFC-C1:7B1C site=C1:7AF9 bank=C1 m16 x16
+code C1:7B1C-C1:7BF3 m16 x16 t1
+code C1:7C3B-C1:7C51 m16 x16 t1
+code C1:7C89-C1:7CA8 m16 x16 t1
+code C1:7CE0-C1:7CFB m16 x16 t1
+code C1:7D15-C1:7D2B m16 x16 t1
+code C1:7D5D-C1:7D73 m16 x16 t1
+code C1:7D8D-C1:7DA3 m16 x16 t1
+code C1:7DBD-C1:7E1F m16 x16 t1
+code C1:7F97-C1:814E m16 x16 t1
+immptr C1:7FE3 C1:800E
+immptr C1:7FF0 C1:800E
+jumptable C1:814E-C1:8164 site=C1:814B bank=C1 m16 x16
+code C1:8164-C1:816D m16 x16 t1
+jumptable C1:816D-C1:8183 site=C1:816A bank=C1 m16 x16
+code C1:8183-C1:92C4 m16 x16 t1
+immptr C1:8290 C1:82A3
+immptr C1:8318 C1:832D
+immptr C1:8653 C1:8668
+immptr C1:8B19 C1:8BE8
+immptr C1:8BDE C1:8EE6
+immptr C1:8CA6 C1:8CEC
+immptr C1:8CD7 C1:8E00
+immptr C1:90AB C1:90BB
+jumptable C1:92C4-C1:92DE site=C1:0DFF bank=C1 m16 x16
+code C1:92DE-C1:942C m16 x16 t1
+code C1:942C-C1:942F m8 x16 t1
+code C1:942F-C1:9456 m16 x16 t1
+jumptable C1:9456-C1:9470 site=C1:0DFF bank=C1 m16 x16
+code C1:9470-C1:949F m16 x16 t1
+code C1:949F-C1:9564 m8 x16 t1
+code C1:9F64-C1:9F86 m8 x8 t2
+code C1:9F86-C1:A012 m16 x16 t1
+code C1:A02F-C1:A03C m16 x16 t1
+jumptable C1:A03C-C1:A056 site=C1:0DFF bank=C1 m16 x16
+code C1:A056-C1:A0B9 m16 x16 t1
+code C1:A0B9-C1:A112 m8 x8 t1
+code C1:A129-C1:A138 m16 x16 t1
+jumptable C1:A138-C1:A152 site=C1:0DFF bank=C1 m16 x16
+code C1:A152-C1:A1AD m16 x16 t1
+code C1:A1AD-C1:A209 m8 x8 t1
+code C1:A254-C1:A280 m16 x16 t2
+code C1:A280-C1:A28C m16 x16 t2
+code C1:A28C-C1:A299 m16 x16 t1
+jumptable C1:A299-C1:A2B3 site=C1:0DFF bank=C1 m16 x16
+code C1:A2B3-C1:A3EE m16 x16 t1
+code C1:A3EE-C1:A492 m8 x16 t1
+code C1:A4AC-C1:A4BB m16 x16 t1
+jumptable C1:A4BB-C1:A4D5 site=C1:0DFF bank=C1 m16 x16
+code C1:A4D5-C1:A589 m16 x16 t1
+code C1:A5A3-C1:A5B0 m16 x16 t1
+jumptable C1:A5B0-C1:A5CA site=C1:0DFF bank=C1 m16 x16
+code C1:A5CA-C1:A66D m16 x16 t1
+code C1:A68A-C1:A697 m16 x16 t1
+jumptable C1:A697-C1:A6B1 site=C1:0DFF bank=C1 m16 x16
+code C1:A6B1-C1:A75C m16 x16 t1
+code C1:A78F-C1:A79C m16 x16 t1
+jumptable C1:A79C-C1:A7B6 site=C1:0DFF bank=C1 m16 x16
+code C1:A7B6-C1:A809 m16 x16 t1
+code C1:A809-C1:A842 m8 x8 t2
+code C1:A842-C1:A857 m16 x16 t2
+code C1:A857-C1:A8D9 m16 x16 t1
+jumptable C1:A8D9-C1:A8F3 site=C1:0DFF bank=C1 m16 x16
+code C1:A8F3-C1:A91A m16 x16 t1
+code C1:A91A-C1:A970 m8 x8 t2
+code C1:A970-C1:A9D5 m16 x16 t1
+jumptable C1:A9D5-C1:A9EF site=C1:0DFF bank=C1 m16 x16
+code C1:A9EF-C1:ADA8 m16 x16 t1
+immptr C1:AAA4 C1:AAEF
+immptr C1:ACD1 C1:ACED
+code C1:ADA8-C1:ADAE m8 x16 t1
+code C1:ADAE-C1:AE64 m16 x16 t1
+code C1:AE64-C1:AEF2 m16 x16 t1
+code C1:AEF2-C1:AFCC m16 x16 t1
+code C1:AFCC-C1:B066 m8 x16 t1
+code C1:B06E-C1:B0B1 m16 x16 t1
+code C1:B0B1-C1:B0B2 m8 x16 t2
+code C1:B0B2-C1:B0E0 m16 x16 t2
+code C1:B0E0-C1:B0F8 m8 x16 t1
+code C1:B0F8-C1:B0FE m8 x16 t2
+code C2:0000-C2:000C m8 x16 t1
+code C2:000C-C2:0012 m16 x16 t1
+code C2:0012-C2:0015 m8 x16 t1
+code C2:0015-C2:0018 m8 x16 t2
+code C2:0018-C2:002D m16 x16 t1
+code C2:002D-C2:0043 m8 x16 t1
+code C2:0043-C2:0053 m8 x16 t1
+code C2:0053-C2:0063 m8 x16 t1
+code C2:0063-C2:0076 m8 x16 t1
+code C2:0076-C2:0077 m8 x16 t1
+code C2:0077-C2:009D m16 x16 t1
+code C2:009D-C2:00B6 m8 x16 t1
+code C2:00B6-C2:00B7 m8 x16 t1
+code C2:00B7-C2:0127 m16 x16 t1
+immptr C2:00C7 C2:0692
+immptr C2:0105 C2:0692
+code C2:022B-C2:0242 m16 x16 t1
+code C2:0242-C2:0277 m16 x16 t1
+code C2:0277-C2:02A9 m16 x16 t2
+code C2:02A9-C2:02DE m16 x16 t1
+code C2:02DE-C2:02E0 m16 x16 t2
+code C2:02E0-C2:030D m16 x16 t1
+code C2:030D-C2:0369 m16 x16 t2
+code C2:04A3-C2:04D9 m8 x16 t1
+code C2:04D9-C2:052D m8 x16 t2
+code C2:052D-C2:052E m8 x16 t1
+code C2:052E-C2:0612 m16 x16 t1
+immptr C2:0533 C2:0556
+code C2:0612-C2:0627 m8 x16 t2
+code C2:0627-C2:0641 m8 x16 t1
+code C2:0641-C2:0650 m8 x16 t2
+code C2:0650-C2:0656 m16 x16 t2
+code C2:0656-C2:0692 m16 x16 t1
+code C2:0692-C2:06AE m8 x16 t1
+code C2:06AE-C2:06CC m16 x16 t2
+code C2:06CC-C2:0894 m16 x16 t1
+code C2:0894-C2:08FE m16 x16 t2
+code C2:08FE-C2:0D3D m16 x16 t1
+immptr C2:0C88 C2:08FE
+jumptable C2:0D3D-C2:0F0B site=C2:0C5C bank=C2 m16 x16
+jumptable C2:0F0B-C2:0F1F site=C2:0D04 bank=C2 m16 x16
+code C2:0F1F-C2:1110 m16 x16 t1
+jumptable C2:1110-C2:1118 site=C2:110D bank=C2 m16 x16
+code C2:1118-C2:1338 m16 x16 t1
+jumptable C2:1338-C2:133C site=C2:1335 bank=C2 m16 x16
+code C2:133C-C2:13DD m16 x16 t1
+jumptable C2:13DD-C2:13E3 site=C2:13C5 bank=C2 m16 x16 call
+code C2:13E3-C2:14E4 m16 x16 t1
+jumptable C2:14E4-C2:14EC site=C2:14D6 bank=C2 m16 x16 call
+jumptable C2:14E4-C2:14EC site=C2:5CFF bank=C2 m16 x16 call
+code C2:14EC-C2:1616 m16 x16 t1
+code C2:1616-C2:1621 m16 x16 t2
+code C2:1621-C2:1638 m16 x16 t1
+jumptable C2:1638-C2:1642 site=C2:162A bank=C2 m16 x16 call
+jumptable C2:1642-C2:164C site=C2:5D09 bank=C2 m16 x16 call
+code C2:164C-C2:1B43 m16 x16 t1
+immptr C2:1671 C2:1861
+immptr C2:16C9 C2:1861
+immptr C2:1728 C2:19D4
+immptr C2:1791 C2:19D4
+immptr C2:181B C2:19D4
+jumptable C2:1B43-C2:1B47 site=C2:1B40 bank=C2 m16 x16
+code C2:1B47-C2:1DC1 m16 x16 t1
+immptr C2:1B95 C2:1861
+jumptable C2:1DC1-C2:1DC7 site=C2:1D1B bank=C2 m16 x16
+code C2:1DC7-C2:1E94 m16 x16 t1
+jumptable C2:1E94-C2:1E9A site=C2:1D25 bank=C2 m16 x16
+code C2:1E9A-C2:1F30 m16 x16 t1
+jumptable C2:1F30-C2:1F44 site=C2:1F2D bank=C2 m16 x16
+code C2:1F44-C2:200E m16 x16 t1
+jumptable C2:200E-C2:201E site=C2:200B bank=C2 m16 x16
+code C2:201E-C2:21F3 m16 x16 t1
+jumptable C2:21F3-C2:21FF site=C2:21F0 bank=C2 m16 x16
+code C2:21FF-C2:24A0 m16 x16 t1
+code C2:24A4-C2:24B0 m16 x16 t1
+jumptable C2:24B0-C2:24BA site=C2:24AD bank=C2 m16 x16
+code C2:24BA-C2:2522 m16 x16 t1
+jumptable C2:2522-C2:2532 site=C2:251F bank=C2 m16 x16
+code C2:2532-C2:2627 m16 x16 t1
+jumptable C2:2627-C2:263D site=C2:2624 bank=C2 m16 x16
+code C2:263D-C2:2A15 m16 x16 t1
+jumptable C2:2A15-C2:2A31 site=C2:29C5 bank=C2 m16 x16 call
+code C2:2A31-C2:3119 m16 x16 t1
+code C2:3137-C2:317C m16 x16 t1
+jumptable C2:317C-C2:3182 site=C2:3164 bank=C2 m16 x16 call
+code C2:3182-C2:31DA m16 x16 t1
+jumptable C2:31DA-C2:31DE site=C2:31D7 bank=C2 m16 x16
+code C2:31DE-C2:341C m16 x16 t1
+jumptable C2:341C-C2:342A site=C2:3419 bank=C2 m16 x16
+code C2:342A-C2:3685 m16 x16 t1
+code C2:36D6-C2:36E2 m16 x16 t1
+jumptable C2:36E2-C2:36EE site=C2:36DF bank=C2 m16 x16
+code C2:36EE-C2:3A8A m16 x16 t1
+jumptable C2:3A8A-C2:3A90 site=C2:3A87 bank=C2 m16 x16
+code C2:3A90-C2:3B05 m16 x16 t1
+jumptable C2:3B05-C2:3B0B site=C2:3B02 bank=C2 m16 x16
+code C2:3B0B-C2:3B83 m16 x16 t1
+jumptable C2:3B83-C2:3B89 site=C2:3B80 bank=C2 m16 x16
+code C2:3B89-C2:3E41 m16 x16 t1
+code C2:3E41-C2:3E44 m16 x16 t2
+code C2:3E44-C2:3F8E m16 x16 t1
+jumptable C2:3F8E-C2:3F92 site=C2:3F8B bank=C2 m16 x16
+code C2:3F92-C2:4123 m16 x16 t1
+code C2:413D-C2:4149 m16 x16 t1
+jumptable C2:4149-C2:4151 site=C2:4146 bank=C2 m16 x16
+code C2:4151-C2:4181 m16 x16 t1
+jumptable C2:4181-C2:4187 site=C2:417E bank=C2 m16 x16
+code C2:4187-C2:43C4 m16 x16 t1
+jumptable C2:43C4-C2:43C8 site=C2:43C1 bank=C2 m16 x16
+code C2:43C8-C2:4500 m16 x16 t1
+jumptable C2:4500-C2:4510 site=C2:447F bank=C2 m16 x16 call
+code C2:4510-C2:455D m16 x16 t1
+code C2:4562-C2:467F m16 x16 t1
+code C2:4684-C2:4690 m16 x16 t1
+jumptable C2:4690-C2:4694 site=C2:468D bank=C2 m16 x16
+code C2:4694-C2:4726 m16 x16 t1
+jumptable C2:4726-C2:472C site=C2:4723 bank=C2 m16 x16
+code C2:472C-C2:4755 m16 x16 t1
+jumptable C2:4755-C2:475D site=C2:4752 bank=C2 m16 x16
+code C2:475D-C2:48BB m16 x16 t1
+jumptable C2:48BB-C2:48BF site=C2:48B8 bank=C2 m16 x16
+code C2:48BF-C2:4930 m16 x16 t1
+jumptable C2:4930-C2:4934 site=C2:492D bank=C2 m16 x16
+code C2:4934-C2:49BD m16 x16 t1
+jumptable C2:49BD-C2:49C1 site=C2:49BA bank=C2 m16 x16
+code C2:49C1-C2:4A19 m16 x16 t1
+jumptable C2:4A19-C2:4A21 site=C2:4A16 bank=C2 m16 x16
+code C2:4A21-C2:4ABF m16 x16 t1
+jumptable C2:4ABF-C2:4AC7 site=C2:4ABC bank=C2 m16 x16
+code C2:4AC7-C2:4B8B m16 x16 t1
+jumptable C2:4B8B-C2:4B91 site=C2:4B88 bank=C2 m16 x16
+code C2:4B91-C2:4C30 m16 x16 t1
+jumptable C2:4C30-C2:4C36 site=C2:4C18 bank=C2 m16 x16 call
+code C2:4C36-C2:4C42 m16 x16 t1
+jumptable C2:4C42-C2:4C68 site=C2:4C3F bank=C2 m16 x16
+code C2:4C68-C2:509D m16 x16 t1
+code C2:509D-C2:50B3 m16 x16 t2
+code C2:50B3-C2:5134 m16 x16 t1
+code C2:513C-C2:524A m16 x16 t1
+jumptable C2:524A-C2:524E site=C2:5247 bank=C2 m16 x16
+code C2:524E-C2:5349 m16 x16 t1
+jumptable C2:5349-C2:5351 site=C2:5346 bank=C2 m16 x16
+code C2:5351-C2:5415 m16 x16 t1
+jumptable C2:5415-C2:541B site=C2:5412 bank=C2 m16 x16
+code C2:541B-C2:5456 m16 x16 t1
+code C2:545A-C2:5669 m16 x16 t1
+code C2:56E9-C2:5733 m16 x16 t1
+jumptable C2:5733-C2:5739 site=C2:5730 bank=C2 m16 x16
+code C2:5739-C2:58EA m16 x16 t1
+code C2:590A-C2:59E3 m16 x16 t1
+jumptable C2:59E3-C2:59E7 site=C2:59E0 bank=C2 m16 x16
+code C2:59E7-C2:5AA6 m16 x16 t1
+jumptable C2:5AA6-C2:5AAA site=C2:5AA3 bank=C2 m16 x16
+code C2:5AAA-C2:5B85 m16 x16 t1
+jumptable C2:5B85-C2:5B8B site=C2:5B82 bank=C2 m16 x16
+code C2:5B8B-C2:5BD0 m16 x16 t1
+jumptable C2:5BD0-C2:5BD4 site=C2:5BCD bank=C2 m16 x16
+code C2:5BD4-C2:5C60 m16 x16 t1
+jumptable C2:5C60-C2:5C66 site=C2:5C5D bank=C2 m16 x16
+code C2:5C66-C2:5D92 m16 x16 t1
+jumptable C2:5D92-C2:5D96 site=C2:5D8F bank=C2 m16 x16
+code C2:5D96-C2:5E59 m16 x16 t1
+jumptable C2:5E59-C2:5E5D site=C2:5E56 bank=C2 m16 x16
+code C2:5E5D-C2:613A m16 x16 t1
+jumptable C2:613A-C2:6140 site=C2:6137 bank=C2 m16 x16
+code C2:6140-C2:62EC m16 x16 t1
+jumptable C2:62EC-C2:62F2 site=C2:62E9 bank=C2 m16 x16
+code C2:62F2-C2:63C8 m16 x16 t1
+jumptable C2:63C8-C2:63CE site=C2:63C5 bank=C2 m16 x16
+code C2:63CE-C2:650A m16 x16 t1
+jumptable C2:650A-C2:650E site=C2:6507 bank=C2 m16 x16
+code C2:650E-C2:6553 m16 x16 t1
+code C2:6553-C2:657C m8 x16 t1
+jumptable C2:657C-C2:6580 site=C2:6579 bank=C2 m16 x16
+code C2:6580-C2:65B4 m16 x16 t1
+code C2:65B4-C2:668B m8 x16 t1
+code C2:6690-C2:677A m16 x16 t1
+jumptable C2:677A-C2:677E site=C2:6777 bank=C2 m16 x16
+code C2:677E-C2:6839 m16 x16 t1
+jumptable C2:6839-C2:683D site=C2:6836 bank=C2 m16 x16
+code C2:683D-C2:68C7 m16 x16 t1
+jumptable C2:68C7-C2:68CB site=C2:68C4 bank=C2 m16 x16
+code C2:68CB-C2:69CD m16 x16 t1
+code C2:69CD-C2:6A99 m8 x16 t1
+jumptable C2:6A99-C2:6AAD site=C2:6A96 bank=C2 m16 x16
+code C2:6AAD-C2:6B08 m16 x16 t1
+jumptable C2:6B08-C2:6B0E site=C2:6AE3 bank=C2 m16 x16 call
+code C2:6B0E-C2:6B72 m16 x16 t1
+jumptable C2:6B72-C2:6B76 site=C2:6B6F bank=C2 m16 x16
+code C2:6B76-C2:6BEC m16 x16 t1
+jumptable C2:6BEC-C2:6BF0 site=C2:6BE9 bank=C2 m16 x16
+code C2:6BF0-C2:6DE3 m16 x16 t1
+code C2:6DE3-C2:6E1C m16 x16 t1
+code C2:6E1C-C2:6E5E m8 x16 t2
+code C2:6E5E-C2:6E68 m16 x16 t2
+code C2:6E68-C2:6F09 m16 x16 t1
+code C2:6F09-C2:6F40 m8 x16 t2
+code C2:6F40-C2:73F0 m16 x16 t1
+immptr C2:73D2 C2:7093
+code C2:7400-C2:7437 m16 x16 t1
+code C2:7437-C2:7461 m8 x16 t1
+code C2:7461-C2:748B m8 x16 t1
+code C2:748B-C2:74B5 m8 x16 t1
+code C2:74B5-C2:74CE m8 x16 t1
+code C2:74CE-C2:76D6 m16 x16 t1
+jumptable C2:76D6-C2:76E6 site=C2:76C5 bank=C2 m8 x16
+jumptable C2:76E6-C2:76EE site=C2:76D3 bank=C2 m8 x16
+code C2:76EE-C2:77B0 m8 x16 t1
+jumptable C2:77B0-C2:77D0 site=C2:77AD bank=C2 m8 x16
+code C2:77F0-C2:7E0F m8 x16 t1
+code C2:7E8F-C2:7FFC m16 x16 t1
+code C2:7FFC-C2:8056 m8 x16 t1
+jumptable C2:8056-C2:8076 site=C2:8053 bank=C2 m8 x16
+code C2:8076-C2:80A1 m8 x16 t1
+code C2:80A1-C2:80A4 m8 x16 t1
+code C2:80A4-C2:816D m8 x16 t1
+code C2:816D-C2:8175 m16 x16 t1
+code C2:8175-C2:819C m16 x16 t1
+code C2:819C-C2:81A4 m16 x16 t1
+code C2:81A4-C2:8885 m16 x16 t1
+code C2:8885-C2:89F2 m16 x16 t1
+code C2:8B2B-C2:8F51 m16 x16 t1
+immptr C2:8C88 C2:0656
+immptr C2:8C97 C2:0674
+immptr C2:8CA6 C2:0692
+immptr C2:8CB8 C2:06CC
+immptr C2:8CFF C2:8F74
+immptr C2:8D05 C2:907B
+immptr C2:8D0B C2:907C
+immptr C2:8DE9 C2:8F5B
+immptr C2:8E51 C2:8F5B
+immptr C2:8F3D C2:8F5B
+code C2:8F5B-C2:9091 m16 x16 t1
+code C2:9091-C2:90F1 m16 x16 t1
+jumptable C2:90F1-C2:90F7 site=C2:90EE bank=C2 m16 x16
+code C2:90F7-C2:95C3 m16 x16 t1
+code C2:95C3-C2:96AD m16 x16 t1
+code C2:96C5-C2:974C m16 x16 t1
+code C2:9758-C2:9857 m16 x16 t1
+code C2:9857-C2:98B2 m16 x16 t2
+code C2:98B2-C2:9996 m16 x16 t1
+code C2:999C-C2:9C9F m16 x16 t1
+immptr C2:99DD C2:0656
+immptr C2:99EC C2:0674
+immptr C2:99FB C2:0692
+immptr C2:9A0D C2:06CC
+immptr C2:9A54 C2:9CA9
+immptr C2:9A5A C2:9E75
+immptr C2:9A60 C2:9DD4
+immptr C2:9ADF C2:9D8E
+immptr C2:9B44 C2:9DBB
+immptr C2:9B9F C2:9DBB
+code C2:9CA9-C2:9DE9 m16 x16 t1
+code C2:9DE9-C2:9E89 m16 x16 t1
+immptr C2:9DF3 C2:9E75
+immptr C2:9DF9 C2:9E89
+immptr C2:9E6E C2:9DD4
+code C2:9E89-C2:9EA5 m16 x16 t1
+code C2:A000-C2:A00C m16 x16 t1
+code C2:A00C-C2:A012 m16 x16 t2
+code C2:A012-C2:A01E m16 x16 t1
+code C2:A01E-C2:A021 m8 x16 t1
+code C2:A021-C2:A030 m16 x16 t1
+code C2:A036-C2:A039 m16 x16 t2
+code C2:A039-C2:A0AB m16 x16 t1
+jumptable C2:A0AB-C2:A0B5 site=C2:A0A4 bank=C2 m16 x16 call
+code C2:A0B5-C2:A0DE m16 x16 t1
+jumptable C2:A0DE-C2:A0E8 site=C2:A0D7 bank=C2 m16 x16 call
+code C2:A0E8-C2:A0FD m16 x16 t1
+code C2:A0FD-C2:A111 m8 x16 t1
+code C2:A111-C2:A112 m8 x16 t1
+code C2:A112-C2:A17C m16 x16 t1
+code C2:A17C-C2:A19F m16 x16 t2
+immptr C2:A188 C2:D2C6
+immptr C2:A188 C2:D2C6
+code C2:A19F-C2:A1EA m16 x16 t1
+immptr C2:A1C0 C2:D729
+code C2:A2BD-C2:A3C3 m16 x16 t1
+jumptable C2:A3C3-C2:A403 site=C2:A39F bank=C2 m16 x16
+code C2:A403-C2:A7D7 m16 x16 t1
+jumptable C2:A7D7-C2:A817 site=C2:A7D4 bank=C2 m16 x16
+code C2:A817-C2:A852 m16 x16 t1
+jumptable C2:A852-C2:A892 site=C2:A84F bank=C2 m16 x16
+code C2:A892-C2:A8DE m16 x16 t1
+jumptable C2:A8DE-C2:A93E site=C2:A8DB bank=C2 m16 x16
+code C2:A93E-C2:ADE8 m16 x16 t1
+jumptable C2:ADE8-C2:ADF0 site=C2:AD7C bank=C2 m16 x16 call
+code C2:ADF0-C2:B090 m16 x16 t1
+code C2:B090-C2:B0BE m8 x16 t1
+code C2:B0BE-C2:B198 m8 x16 t1
+code C2:B198-C2:B1C4 m8 x16 t1
+code C2:B1C4-C2:B234 m8 x16 t1
+code C2:B254-C2:B2DD m16 x16 t1
+code C2:B2DD-C2:B319 m8 x16 t1
+code C2:B319-C2:B31F m16 x16 t1
+code C2:B31F-C2:B32E m16 x16 t2
+code C2:B32E-C2:B375 m8 x16 t1
+code C2:B375-C2:B3C9 m8 x16 t2
+code C2:B3C9-C2:B3D5 m8 x16 t1
+jumptable C2:B3D5-C2:B3E7 site=C2:B3D2 bank=C2 m16 x16
+code C2:B3E7-C2:B5B6 m16 x16 t1
+jumptable C2:B5B6-C2:B6A8 site=C2:B5B3 bank=C2 m16 x16
+code C2:B6A8-C2:BA33 m16 x16 t1
+code C2:BA33-C2:BA34 m16 x16 t1
+code C2:BA34-C2:BB09 m8 x16 t1
+code C2:BB09-C2:BC0D m16 x16 t1
+code C2:BC0D-C2:BC0E m16 x16 t1
+code C2:BC0E-C2:BC15 m8 x16 t1
+code C2:BC15-C2:BC2E m16 x16 t1
+code C2:BC2E-C2:BC2F m16 x16 t1
+code C2:BC2F-C2:BC36 m8 x16 t1
+code C2:BC36-C2:BC58 m16 x16 t1
+code C2:BC58-C2:BC70 m16 x16 t1
+code C2:BC70-C2:BC71 m16 x16 t1
+code C2:BC71-C2:BC78 m8 x16 t1
+code C2:BC78-C2:BC91 m16 x16 t1
+code C2:BC91-C2:BC92 m16 x16 t1
+code C2:BC92-C2:BC99 m8 x16 t1
+code C2:BC99-C2:BCB2 m16 x16 t1
+code C2:BCB2-C2:BCB3 m16 x16 t1
+code C2:BCB3-C2:BCBA m8 x16 t1
+code C2:BCBA-C2:BCBE m16 x16 t1
+jumptable C2:BCBE-C2:BCCA site=C2:BCBB bank=C2 m16 x16
+code C2:BCCA-C2:BCE6 m16 x16 t1
+code C2:BCE6-C2:BD13 m16 x16 t1
+jumptable C2:BD13-C2:BD1D site=C2:BD0D bank=C2 m8 x16 call
+code C2:BD1D-C2:BD45 m16 x16 t1
+jumptable C2:BD45-C2:BD55 site=C2:BD3F bank=C2 m8 x16 call
+code C2:BD55-C2:BF02 m8 x16 t1
+code C2:BF02-C2:BFA2 m8 x16 t1
+code C2:BFA2-C2:BFAF m16 x16 t1
+code C2:BFAF-C2:C00D m8 x16 t1
+code C2:C011-C2:C319 m8 x16 t1
+jumptable C2:C319-C2:C329 site=C2:C316 bank=C2 m8 x16
+code C2:C329-C2:C721 m8 x16 t1
+jumptable C2:C721-C2:C72D site=C2:C71E bank=C2 m8 x16
+code C2:C72D-C2:C76E m8 x16 t1
+code C2:C779-C2:C798 m16 x16 t1
+code C2:C798-C2:C894 m8 x16 t1
+code C2:C894-C2:C95D m16 x16 t1
+immptr C2:C8D0 C2:D237
+code C2:C95D-C2:CACE m8 x16 t1
+immptr C2:C990 C2:D237
+immptr C2:C9CA C2:D237
+jumptable C2:CACE-C2:CB0E site=C2:CACB bank=C2 m16 x16
+code C2:CB0E-C2:CBD5 m16 x16 t1
+immptr C2:CB0E C2:D237
+code C2:CBD5-C2:CE72 m8 x16 t1
+immptr C2:CBD8 C2:D237
+immptr C2:CC44 C2:D237
+immptr C2:CD1E C2:D237
+immptr C2:CDA2 C2:D237
+immptr C2:CDE1 C2:D28F
+code C2:CE72-C2:CEF8 m8 x16 t1
+code C2:CEF8-C2:CEFB m8 x16 t1
+jumptable C2:CEFB-C2:CF05 site=C2:CEC6 bank=C2 m16 x16 call
+code C2:CF05-C2:D05B m16 x16 t1
+immptr C2:CF22 C2:D237
+immptr C2:CF63 C2:D237
+immptr C2:CFC2 C2:D237
+immptr C2:CFDF C2:D237
+jumptable C2:D05B-C2:D09B site=C2:D058 bank=C2 m16 x16
+code C2:D09B-C2:D0CD m16 x16 t1
+code C2:D0CD-C2:D0FB m16 x16 t2
+code C2:D0FB-C2:D1A7 m16 x16 t1
+code C2:D1A7-C2:D1D8 m16 x16 t2
+code C2:D1D8-C2:D1E0 m16 x16 t1
+jumptable C2:D1E0-C2:D220 site=C2:D1DD bank=C2 m16 x16
+code C2:D220-C2:D30C m16 x16 t1
+jumptable C2:D30C-C2:D324 site=C2:D309 bank=C2 m16 x16
+code C2:D324-C2:D3A5 m16 x16 t1
+code C2:D3D2-C2:D4FE m16 x16 t1
+code C2:D6B0-C2:D6D0 m16 x16 t1
+jumptable C2:D6D0-C2:D6D6 site=C2:D6CD bank=C2 m16 x16
+code C2:D6D6-C2:D6F2 m16 x16 t1
+code C2:D6FC-C2:D763 m16 x16 t1
+jumptable C2:D763-C2:D769 site=C2:D748 bank=C2 m16 x16 call
+code C2:D769-C2:DD84 m16 x16 t1
+code C2:DD92-C2:DD9E m16 x16 t1
+jumptable C2:DD9E-C2:DDBC site=C2:DD9B bank=C2 m16 x16
+code C2:DDBC-C2:DDC6 m16 x16 t1
+code C2:DDC6-C2:DE1A m16 x16 t2
+code C2:DE1A-C2:DE42 m16 x16 t1
+jumptable C2:DE42-C2:DE48 site=C2:DE3F bank=C2 m16 x16
+code C2:DE48-C2:E2D8 m16 x16 t1
+jumptable C2:E2D8-C2:E2DE site=C2:E2D5 bank=C2 m16 x16
+code C2:E2DE-C2:E4A1 m16 x16 t1
+jumptable C2:E4A1-C2:E4A7 site=C2:E49E bank=C2 m16 x16
+code C2:E4A7-C2:E555 m16 x16 t1
+code C2:E574-C2:E654 m16 x16 t1
+immptr C2:E631 C2:D2C6
