@@ -374,11 +374,10 @@ C9:5488 head The same for layer 2. 8-bit A, 16-bit index, D = 0, DB = $7E; out t
 C9:5488 head $83, $85, $88, $8C-$8F.
 C9:5519 head The same for layer 3. 8-bit A, 16-bit index, D = 0, DB = $7E; out the same. Clobbers A, X, Y, $60-$6B, $81,
 C9:5519 head $83, $85, $88, $8C-$8F.
-C9:55A9 head Goes through the rows of a rectangle and puts those that lie in the picture on the list for the vblank. In:
-C9:55A9 head $60 = its left and $62 = its top in tiles from the edge of the picture, $64 = column and $66 = 32 x row in
-C9:55A9 head the screen map, $8E = its VRAM address, $80 = width and $82 = height in metatiles. Clobbers $68, $6A, $83,
-C9:55A9 head $85, $8C too. 8-bit A, 16-bit index, D = 0, DB = $7E; out the same. Clobbers A, X, Y, $61-$62, $64-$6B, $81,
-C9:55A9 head $83, $85, $88, $8C-$8D.
+C9:55A9 head Goes through the rows of a rectangle and puts those that lie in the picture on the list for the vblank.
+C9:55A9 head In: $60 = its left and $62 = its top in tiles from the edge of the picture, $64 = column and $66 = 32 x
+C9:55A9 head row in the screen map, $8E = its VRAM address, $80 = width and $82 = height in metatiles. 8-bit A, 16-bit
+C9:55A9 head index, D = 0, DB = $7E; out the same. Clobbers A, X, Y, $61-$62, $64-$6B, $81, $83, $85, $88, $8C-$8D.
 C9:564C head Copies one row of tiles to 7E:A000 and puts it on the list, in two parts where it goes over the end of the
 C9:564C head screen map. In: Y = the words, $60-$66, $6A, $85, $8E as in Map_ListBlock. Out: Y = the words behind the
 C9:564C head row. 8-bit A, 16-bit index, D = 0, DB = $7E; out the same. Clobbers A, X, Y, $61, $81, $88, $8C-$8D.
@@ -474,7 +473,7 @@ C9:6BEC head The same for layer 2. 8-bit A, 16-bit index, D = 0, DB = 0; out the
 C9:6C30 head The same for layer 3. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A (low byte), X, Y.
 C9:6C6F head While a map loads: clears the marks of the ground for ways out and floors, then reads both lists. A floor
 C9:6C6F head is a place that starts an event when the hero comes to it. Out: placeCount, the places from 7F:F400,
-C9:6C6F head marks for the cells at wayMarks and wayHeights. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.
+C9:6C6F head marks for the cells at placeMarks and placeKinds. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.
 C9:6C6F head Clobbers A, X, Y, $60-$61, $70-$74, $76-$77, $80-$87.
 C9:6CBC head Reads the ways out of the map. A way can cover a row of cells. In: X = where the first place goes in bank
 C9:6CBC head $7F. Out: X = where the next one goes. Each place: 2 cell, 1 height with the marks, 1 size with the marks, 2
@@ -567,14 +566,13 @@ C9:8003 head X = place in the pair, 16 x 16 pixels in steps of one row. Out: $30
 C9:8003 head the same. Clobbers A (low byte). SA-1.
 C9:802A head Puts an object that has just come to the ground below it, or lets it fall when that is more than half a
 C9:802A head unit lower. In: X = the object, $309E = its number. Also reads $3061, $306E, $307A-$307F, $309B. 8-bit A,
-C9:802A head 16-bit index, D = 0; out the same. Clobbers A, X, Y, $3060-$3061, $3068-$3089, $3094-$309A, $309C-$309D,
+C9:802A head 16-bit index, D = 0; out the same. Clobbers A, Y, $3060-$3061, $3068-$3089, $3094-$309A, $309C-$309D,
 C9:802A head $30B4-$30C9, $30CE-$30F4, $30F7. SA-1.
 C9:80F0 head Finds the priority of the sprites of an object from the ground at its place. In: X = the object. 8-bit A,
-C9:80F0 head 16-bit index, D = 0; out the same. Clobbers A, X, Y, $3070-$3072, $3074, $3076, $3080-$3087, $309C-$309D,
+C9:80F0 head 16-bit index, D = 0; out the same. Clobbers A, Y, $3070-$3072, $3074, $3076, $3080-$3087, $309C-$309D,
 C9:80F0 head $30B4-$30B9, $30BC-$30C9, $30CE-$30F4. SA-1.
 C9:8114 head The same for its shadow, which lies on the ground. 8-bit A, 16-bit index, D = 0; out the same. Clobbers
-C9:8114 head A, X, Y, $3070-$3072, $3074, $3076, $3080-$3087, $309C-$309D, $30B4-$30B9, $30BC-$30C9, $30CE-$30F4.
-C9:8114 head SA-1.
+C9:8114 head A, Y, $3070-$3072, $3074, $3076, $3080-$3087, $309C-$309D, $30B4-$30B9, $30BC-$30C9, $30CE-$30F4. SA-1.
 C9:813C head On the SA-1 once a frame: looks for ways out and floors that the hero touches. Starts the event of a
 C9:813C head floor, or notes that the hero goes out. Out: wayTouched, leavingMap. 8-bit A, 16-bit index, D = 0, DB =
 C9:813C head 0; out the same. Clobbers A, X, Y, $3070-$3072, $3074, $3076, $3080-$3087, $309C-$309D, $30B0,
@@ -618,20 +616,20 @@ C9:8552 head $30CE-$30F4, $30F7. SA-1.
 C9:8580 head The object has hit another one with its head: notes in the other one that it stands on this one, when it
 C9:8580 head can ride. Then the hero starts the event of the other one, and an object of the map that has hit the hero
 C9:8580 head its own. In: X = the object, $30BA = number of the other one, $FF none. 8-bit A, 16-bit index, D = 0, DB
-C9:8580 head = 0; out the same. Clobbers A, X, $3070-$3077, $307E-$3086, $308A-$308B. SA-1.
+C9:8580 head = 0; out the same. Clobbers A, $3070-$3077, $307E-$3086, $308A-$308B. SA-1.
 C9:860F head Starts the event of the object that the object has landed on, when it is the one it rode before. Also
 C9:860F head reads $30BB. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, $3070-$3077, $307E-$3086,
 C9:860F head $308A-$308B. SA-1.
 C9:8630 head The object stands on another one: notes that, and starts the event for landing on it. In: X = the object,
 C9:8630 head $30BB = number of the other one, $FF none. Also reads $30E2. 8-bit A, 16-bit index, D = 0, DB = 0; out
-C9:8630 head the same. Clobbers A, X, $3070-$3077, $307E-$3086, $308A-$308B. SA-1.
+C9:8630 head the same. Clobbers A, $3070-$3077, $307E-$3086, $308A-$308B. SA-1.
 C9:869D head The hero has landed on an object: starts its event. In: $30BB = its number. 8-bit A, 16-bit index, D = 0,
 C9:869D head DB = 0; out the same. Clobbers A, $3070-$3077, $307E-$3086, $308A-$308B. SA-1.
 C9:86BF head The end of Map_LandOnObject. 8-bit A, 16-bit index, D = 0; out the same. Clobbers nothing. SA-1.
 C9:86C0 head Starts the events of objects that the hero goes through, when they are above or below: as if hit from
 C9:86C0 head below or landed on. In: X = the object, objectAbove and objectBelow, numbers, $FF none, with their
 C9:86C0 head heights. Also reads $306C, $309A, $30CE-$30D1. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.
-C9:86C0 head Clobbers A, X, $3070-$3077, $307E-$3086, $308A-$308B. SA-1.
+C9:86C0 head Clobbers A, $3070-$3077, $307E-$3086, $308A-$308B. SA-1.
 C9:87AA head Puts the priority of the shadow into the object, then its colours. In: $30BD, $309C = the object. Out: X
 C9:87AA head = the object. Also reads $30B8. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A (low
 C9:87AA head byte), X, Y, $3080. SA-1.
@@ -1106,7 +1104,7 @@ C9:CC5C head Clobbers A, $3080-$3083. SA-1.
 C9:CCCE head On the SA-1: starts the event or the script of an object that the hero has pressed or touched, when the
 C9:CCCE head player has control and the object wants to be started that way. In: $308A = number of the object, X = its
 C9:CCCE head address, $308B = 0 pressed, 1 touched, 2 landed on, 3 hit from below. 8-bit A, 16-bit index, D = 0, DB =
-C9:CCCE head 0; out the same. Clobbers A, X, $3070-$3077, $307E-$3086.
+C9:CCCE head 0; out the same. Clobbers A, $3070-$3077, $307E-$3086.
 C9:CE5D head Command $13 of the SA-1: makes 12 bytes from each of the 1,024 ground records, which are packed in 6. In:
 C9:CE5D head $301C = 0 or 1, which of the two sets. After each quarter it waits until the main processor has copied it
 C9:CE5D head from 40:6000. docs/formats/map.md has the fields. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.

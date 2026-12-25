@@ -130,7 +130,7 @@ ATTACK = Record(4, [
     Flags("boosts", 3, "boosts for the target: " + ", ".join(BOOSTS.values()), {k - 3: v for k, v in BOOSTS.items()}, shift=3, bits=4),
 ])
 TARGETS = {1: "choose", 2: "foes", 3: "everybody", 4: "side", 5: "beaten", 6: "sideFixed", 7: "others"}
-TARGET_TEXT = ("whom: choose: the cursor can go to the next one; foes, not friends; everybody; side: all of it; beaten ones; sideFixed: the cursor stays on its side; "
+TARGET_TEXT = ("whom: choose: the cursor can go to the next one; foes, not friends; everybody; side: all of it; beaten: those that are beaten too; sideFixed: the cursor stays on its side; "
                "others: not oneself; for a monster: one at random")
 THING = Record(18, [
     Choice("kind", 0, "weapon, armour, accessory, other", {0: "weapon", 1: "armour", 2: "accessory", 3: "other"}, bits=2, usual=3),

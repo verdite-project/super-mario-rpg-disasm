@@ -265,11 +265,12 @@ C0:8CDC head $3066 = blocks of 2 x 2 tiles of the picture less 4, and what Actor
 C0:8CDC head index, D = 0; out the same. Clobbers A, $3070-$3084. SA-1.
 C0:8DA2 head Reads one object of 4 bytes: what it adds to the head by its kind (0 figure, script and event, 1 what is
 C0:8DA2 head inside, +54, or $FF when its second bit is off, 2 and 3 script and battle), the place, height, direction,
-C0:8DA2 head and whether it is there. Gives it a place in a common set or a room for its pictures; when the room of the
-C0:8DA2 head first half does not hold it, it goes to the second. In: Y = the object in bank D4, X = its record with the
-C0:8DA2 head head, $3060 = kind, $3062, $3064 as Actor_ReadGroup leaves them, $3066 = blocks less 4, $306D = next free
-C0:8DA2 head block. Out: Y behind it, $306D. 8-bit A, 16-bit index, D = 0, DB = $D4; out the same. Clobbers A, Y, $3066,
-C0:8DA2 head $3070-$3087, $30F0-$30F3. SA-1.
+C0:8DA2 head and whether it is there. Draws by chance bits 6-7 of its kind (+58): 0 or $40 in 40 of 100 cases each,
+C0:8DA2 head $80 in 20. Gives it a place in a common set or a room for its pictures; when the room of the first half
+C0:8DA2 head does not hold it, it goes to the second. In: Y = the object in bank D4, X = its record with the head,
+C0:8DA2 head $3060 = kind, $3062, $3064 as Actor_ReadGroup leaves them, $3066 = blocks less 4, $306D = next free
+C0:8DA2 head block. Out: Y behind it, $306D. 8-bit A, 16-bit index, D = 0, DB = $D4; out the same. Clobbers A, Y,
+C0:8DA2 head $3066, $3070-$3087, $30F0-$30F3. SA-1.
 C0:8F1B head Gives an object to a common set that holds its sprite; a set that has none yet takes it. Sprites $C0-$C2 and
 C0:8F1B head $CA fit only the set of kind 10, and those of the cache places $52 to $58 share one. In: X = the object, Y =
 C0:8F1B head $01A0, $01A6 or $01AC, $3080 = its mark for +17, $3070 = sprite. Out: carry set when it fits, then +16, +17,

@@ -23,8 +23,8 @@ C2:A039 head Far entry, see RulesEntry_DrawMessage.
 C2:A03C head Far entry, see RulesEntry_StepLevelUp.
 C2:A03F head Allows all commands again and clears the variables of the monsters' scripts, for a new battle. In: any register
 C2:A03F head widths. Out: all registers but A, X and Y as they were (the flags too). Clobbers A, X, Y, ruleFighter.
-C2:A054 head Puts the script of a monster at its start. In: X = its record; 16-bit index, any A. Out: P, DB and D as they
-C2:A054 head were. Clobbers A, X, Y, $A0-$A2, ruleFighter.
+C2:A054 head Puts the script of a monster at its start. In: X = its record; 16-bit index, any A. Out: P, DB and D as
+C2:A054 head they were. Clobbers A, X, Y, $A0-$A3, ruleFighter.
 C2:A069 head Takes the turn of a monster: runs the main part of its script up to the next action. In: X = its record; 16-bit
 C2:A069 head index, any A. Out: battleAction, actionNumber, actionValue, battleTargets, scriptResult; P, DB and D as they
 C2:A069 head were. Clobbers A, X, Y and the cells of the rules.
@@ -49,14 +49,14 @@ C2:A0FD head Gives the members experience outside a battle, see Levels_AddFieldE
 C2:A0FD head Battle_FieldExperience, memberLevels = 0 for the first call, which gives none; any register widths. Out: $4F = 1
 C2:A0FD head if anybody has risen a level, else 0; P, DB and D as they were. Clobbers A, X, Y and the cells of
 C2:A0FD head Levels_AddFieldExperience, ruleFighter.
-C2:A112 head Adds sharedExperience to every member of the party and looks for new levels. In: sharedExperience; any register
-C2:A112 head widths. Out: memberLevels, anyLevelWon, levelMemberCount, memberOffsets; P, DB and D as they were. Clobbers A,
-C2:A112 head X, Y, $70-$82, $8A-$8F, ruleFighter.
+C2:A112 head Adds sharedExperience to every member of the party and looks for new levels. In: sharedExperience; any
+C2:A112 head register widths. Out: memberLevels, anyLevelWon, levelMemberCount, memberOffsets; P, DB and D as they
+C2:A112 head were. Clobbers A, X, Y, $70-$83, $8A-$8F, ruleFighter.
 C2:A127 head Picks one of all fighters that stand. In: 16-bit index, any A. Out: battleTargets = its record and 0, or 0 when
 C2:A127 head nobody stands; P, DB and D as they were. Clobbers A, X, Y, $40, $44, $46, $AC, $AE, targetCandidates,
 C2:A127 head ruleFighter.
 C2:A13C head Adds up what the beaten monsters leave. In: any register widths. Out: battleExperience, battleCoins,
-C2:A13C head battleThing; P, DB and D as they were. Clobbers A, X, Y, $40, $44, $46, $B0-$C5, $D0, $DA-$DE, $E0, $E1,
+C2:A13C head battleThing; P, DB and D as they were. Clobbers A, X, Y, $40, $44, $46, $B0-$C5, $D0, $DA-$DF, $E0, $E1,
 C2:A13C head ruleFighter.
 C2:A151 head Finds the fighters for a choice of target. In: Y = number of a choice, X = the fighter that chooses; 16-bit
 C2:A151 head index, any A. Out: battleTargets; P, DB and D as they were. Clobbers A, X, Y, $40, $44, $46, $AA-$AF, scriptPos,
@@ -83,9 +83,10 @@ C2:A274 head Five addresses and behind them five scripts, in the form of the mon
 C2:A274 head in this bank. Nothing reads them: MonsterScript_Start takes every script from bank F9.
 C2:A2BD head Allows all commands of the members again and clears the sixteen variables of the scripts. In: 16-bit A and
 C2:A2BD head index, D = DB = 0; out the same. Clobbers A.
-C2:A2E4 head Puts the script of a monster at its start: looks up its address, finds the second part behind the first byte
-C2:A2E4 head $FF, be it a command or a parameter, sets both positions to 0 and clears what the script remembers. In: X =
-C2:A2E4 head ruleFighter = the monster; 16-bit A and index, D = DB = 0; out the same. Clobbers A, X, Y, $A0-$A2.
+C2:A2E4 head Puts the script of a monster at its start: looks up its address, finds the second part behind the first
+C2:A2E4 head byte $FF, be it a command or a parameter, sets both positions to 0 and clears what the script remembers.
+C2:A2E4 head In: X = ruleFighter = the monster; 16-bit A and index, D = DB = 0; out the same. Clobbers A, X, Y,
+C2:A2E4 head $A0-$A3.
 C2:A311 eol behind the first end: the reactions
 C2:A342 head Goes on with the main part of the script of a monster, from the place where its last turn ended. In: X =
 C2:A342 head ruleFighter = the monster; 16-bit A and index, D = DB = 0; out the same. Out: battleAction and the cells of the
@@ -144,8 +145,10 @@ C2:A654 head fighter. When the choice had to take somebody at random, as Monster
 C2:A654 head = DB = 0; out the same. Clobbers A, X, Y, $40, $44, $46, $A0, $AA-$AF, scriptPos.
 C2:A69B head Command $EC, 1 byte: ends the battle. In: Y; 16-bit A and index, D = DB = 0; out the same. Out: ACTION_END.
 C2:A69B head Clobbers A, X, Y, scriptPos.
-C2:A6A9 head Command $ED, 2 bytes: a random number from 0 up to the byte less 1 into variable 5. In: Y; 16-bit A and index, D
-C2:A6A9 head = DB = 0; out the same. Clobbers A, X, Y, $40, $44, $46.
+C2:A6A9 head Command $ED, 2 bytes: a random number from 0 up to the byte less 1 into variable 5. It stores a word, so
+C2:A6A9 head variable 6 becomes 0 too: without effect, as each use of the variables fetches that one from the record
+C2:A6A9 head of the monster (turns). In: Y; 16-bit A and index, D = DB = 0; out the same. Clobbers A, X, Y, $40, $44,
+C2:A6A9 head $46.
 C2:A6BA head Command $EE, 1 byte: runs itself again for ever, as it does not step forward. No script of the game has it. In:
 C2:A6BA head Y; 16-bit A and index, D = DB = 0; out the same.
 C2:A6BD head Command $EF, 2 bytes: a spell, on the targets that its record allows. Without the FP, or with STATE_SILENT, a
@@ -260,10 +263,12 @@ C2:AD74 head With nobody to choose from, a random pick divides by 0 (Rules_Rando
 C2:AD74 head targetCandidates.
 C2:ADE8 head The list to choose from for bits 3 and 4 of targetRules.
 C2:ADF0 head One fighter: the one chosen before, else a random one of the side that TARGET_FOES says. In: targetRules;
-C2:ADF0 head 16-bit A and index, D = DB = 0; out the same. Out: candidateList, listEnd, TARGET_ANY set. Clobbers A.
-C2:AE2D head All fighters. In: 16-bit A and index, D = DB = 0; out the same. Out: candidateList, listEnd. Clobbers A.
+C2:ADF0 head 16-bit A and index, D = DB = 0; out the same. Out: candidateList, listEnd, TARGET_ANY set. Clobbers A,
+C2:ADF0 head $A9.
+C2:AE2D head All fighters. In: 16-bit A and index, D = DB = 0; out the same. Out: candidateList, listEnd. Clobbers A,
+C2:AE2D head $A9.
 C2:AE3D head The side that TARGET_FOES says. In: targetRules; 16-bit A and index, D = DB = 0; out the same. Out:
-C2:AE3D head candidateList, listEnd. Clobbers A.
+C2:AE3D head candidateList, listEnd. Clobbers A, $A9.
 C2:AE5E head Takes the FP of a spell from the monster. In: ruleFighter, actionNumber = the spell; 16-bit A and index, D = DB
 C2:AE5E head = 0; out the same. Out: scriptArg1 = 1, the FP paid and targetRules = who may be a target; or scriptArg1 = 0 and
 C2:AE5E head actionNumber = the text $FD (too few FP) or $FC (STATE_SILENT; the FP are gone all the same). Clobbers A, X, Y,
@@ -340,13 +345,13 @@ C2:B33F head = 0; out the same. Keeps X, Y. Clobbers A.
 C2:B375 head In: $D0 = three bytes, $D4 = a byte, X = place of the result in the direct page, four bytes; 8-bit A, 16-bit
 C2:B375 head index, DB = 0; out the same. Keeps X, Y. Clobbers A. Nothing calls it.
 C2:B3C9 head Gives the multiplier or the divider its time. In, out: any state. Clobbers nothing.
-C2:B3CA head Copies a record of the tables in the banks F9 and FA. In: A = number, X = RecordReadTable index (0 and 2 a
-C2:B3CA head monster's attack, 4 a thing, 6 a spell, 8 the first record of bank FA, $0A its bytes $0A-$0F, $0C a monster, $0E
-C2:B3CA head what it leaves, $10 the timing of a weapon), Y = address of the copy in bank 0; 16-bit index, any A, D = DB = 0;
-C2:B3CA head out the same. Clobbers A, X, Y, $D0, $DA, $DC-$DE.
+C2:B3CA head Copies a record of the tables in the banks F9 and FA. In: A = number, X = RecordReadTable index (0 and 2
+C2:B3CA head a monster's attack, 4 a thing, 6 a spell, 8 the first record of bank FA, $0A its bytes $0A-$0F, $0C a
+C2:B3CA head monster, $0E what it leaves, $10 the timing of a weapon), Y = address of the copy in bank 0; 16-bit
+C2:B3CA head index, any A, D = DB = 0; out the same. Clobbers A, X, Y, $D0, $DA, $DC-$DF.
 C2:B3E7 head Copies the 4 bytes of a monster's attack. All these routines come from Record_Read. In: $D0 = number, Y =
-C2:B3E7 head address of the copy, the caller's P on the stack; 16-bit A and index, D = DB = 0. Out: P as Record_Read got it.
-C2:B3E7 head Clobbers A, X, Y, $DC-$DE.
+C2:B3E7 head address of the copy, the caller's P on the stack; 16-bit A and index, D = DB = 0. Out: P as Record_Read
+C2:B3E7 head got it. Clobbers A, X, Y, $DC-$DF.
 C2:B404 head Copies the 18 bytes of a thing. In, out, clobbers: as Record_ReadAttack, and $DA.
 C2:B452 head Copies the 12 bytes of a spell. In, out, clobbers: as Record_ReadAttack, and $DA.
 C2:B48D head Copies the 18 bytes of one of six records like those of the things, which nobody asks for. In, out, clobbers: as
@@ -356,14 +361,15 @@ C2:B4E4 head asks for it.
 C2:B51E head Copies the 16 bytes of a monster. In, out, clobbers: as Record_ReadAttack.
 C2:B565 head Copies the 6 bytes of what a monster leaves. In, out, clobbers: as Record_ReadAttack.
 C2:B58E head Copies the 4 bytes with the timing of a weapon. In, out, clobbers: as Record_ReadAttack.
-C2:B5AB head Copies one word of such a record. In: A = number, X = twice the number of an entry of RecordFieldTable, Y =
-C2:B5AB head address of the word in bank 0; 16-bit index, any A, D = DB = 0; out the same. Clobbers A, X, Y, $D0, $D8-$DE.
+C2:B5AB head Copies one word of such a record. In: A = number, X = twice the number of an entry of RecordFieldTable, Y
+C2:B5AB head = address of the word in bank 0; 16-bit index, any A, D = DB = 0; out the same. Clobbers A, X, Y, $D0,
+C2:B5AB head $D8-$DF.
 C2:B5B6 head Several entries for the start of each kind of record, then one for each byte behind it: 0-4 a monster's attack,
 C2:B5B6 head 5-26 a thing, 27-44 a spell, 45-66 the first record of bank FA, 67-96 a monster, 97-110 what a monster leaves,
 C2:B5B6 head 111-116 the timing of a weapon. The last four lead to the next routine, which is none of these.
-C2:B6A8 head First word of a monster's attack. The routines up to RecordField_Timing3 differ in the record and the byte only,
-C2:B6A8 head and come from Record_ReadField. In: $D0 = number, Y = address of the word, the caller's P on the stack; 16-bit A
-C2:B6A8 head and index, D = DB = 0. Out: P as Record_ReadField got it. Clobbers A, X, Y, $D8-$DE.
+C2:B6A8 head First word of a monster's attack. The routines up to RecordField_Timing3 differ in the record and the
+C2:B6A8 head byte only, and come from Record_ReadField. In: $D0 = number, Y = address of the word, the caller's P on
+C2:B6A8 head the stack; 16-bit A and index, D = DB = 0. Out: P as Record_ReadField got it. Clobbers A, X, Y, $D8-$DF.
 C2:B6AB head The word at byte A of a monster's attack. In: A; else as RecordField_Attack0.
 C2:B6C7 head Byte 1. In, out, clobbers: as RecordField_Attack0.
 C2:B6CD head Byte 2. In, out, clobbers: as RecordField_Attack0.
@@ -448,17 +454,18 @@ C2:B91E head The word at byte A of the timing of a weapon. In: A; else as Record
 C2:B93A head Byte 1. In, out, clobbers: as RecordField_Attack0.
 C2:B940 head Byte 2. In, out, clobbers: as RecordField_Attack0.
 C2:B946 head Byte 3. In, out, clobbers: as RecordField_Attack0.
-C2:B94C head Works out the values of a member in battle: the five values of its record plus those of weapon, armour and
-C2:B94C head accessory, the elements, states and boosts of the three, the spread and the timing of the weapon. Without a
-C2:B94C head weapon the record with the member's number is taken in its place. All states end. In: X = the member; 16-bit
-C2:B94C head index, any A, D = DB = 0; out the same. Clobbers A, X, Y, $D0, $DA, $DC-$DE, $E0-$F1, computedMember, weaponNow.
+C2:B94C head Works out the values of a member in battle: the five values of its record plus those of weapon, armour
+C2:B94C head and accessory, the elements, states and boosts of the three, the spread and the timing of the weapon.
+C2:B94C head Without a weapon the record with the member's number is taken in its place. All states end. In: X = the
+C2:B94C head member; 16-bit index, any A, D = DB = 0; out the same. Clobbers A, X, Y, $D0, $DA, $DC-$DF, $E0-$F1,
+C2:B94C head computedMember, weaponNow.
 C2:BA34 head Adds a thing that is worn. Speed, attack, defence and magic attack do not fall below 0; magic defence does. In:
 C2:BA34 head X = the member, thingRecord; 16-bit A and index, D = DB = 0. Out: 8-bit A, 16-bit index. Keeps X, Y. Clobbers A.
 C2:BB09 head Adds up experience and coins of all beaten monsters and draws a thing, the first one that comes up. The
-C2:BB09 head experience is divided by the number of members, three at most, and rounded up. The thing goes into the bag; when
-C2:BB09 head there is no place it is lost. In: 16-bit A and index, D = DB = 0; out the same. Out: battleExperience (1 at
-C2:BB09 head least when there was any), battleCoins, battleThing (NO_THING for none). Clobbers A, X, Y, $B0-$C5, $D0,
-C2:BB09 head $DA-$DE, $E0, $E1, $40, $44, $46.
+C2:BB09 head experience is divided by the number of members, three at most, and rounded up. The thing goes into the
+C2:BB09 head bag; when there is no place it is lost. In: 16-bit A and index, D = DB = 0; out the same. Out:
+C2:BB09 head battleExperience (1 at least when there was any), battleCoins, battleThing (NO_THING for none). Clobbers
+C2:BB09 head A, X, Y, $B0-$C5, $D0, $DA-$DF, $E0, $E1, $40, $44, $46.
 C2:BB64 eol rounds up
 C2:BBF5 head Puts a thing into the first free one of the 30 places for equipment. In: bagThing; 16-bit index, any A, D = 0;
 C2:BBF5 head out the same, X = the place, $FFFF when there is none. Clobbers A.
@@ -485,8 +492,9 @@ C2:BD55 head states; a monster as its attack says. In: attacker, attackerIsMembe
 C2:BD55 head index, D = DB = 0; out the same. Clobbers A, X, Y, $D0, $DA, $DC-$E3.
 C2:BDB7 head The same for a spell, and hitResult = the special routine or $FF. In: recordNumber; 8-bit A, 16-bit index, D =
 C2:BDB7 head DB = 0; out the same. Clobbers A, X, Y, $D0, $DA, $DC-$EB.
-C2:BDF7 head The same for a thing in the bag, which leaves its place unless THING_KEPT is set. In: actionNumber = the place;
-C2:BDF7 head 8-bit A, 16-bit index, D = DB = 0; out the same, actionNumber = the thing. Clobbers A, X, Y, $D0, $DA, $DC-$F1.
+C2:BDF7 head The same for a thing in the bag, which leaves its place unless THING_KEPT is set. In: actionNumber = the
+C2:BDF7 head place; 8-bit A, 16-bit index, D = DB = 0; out the same, actionNumber and recordNumber = the thing.
+C2:BDF7 head Clobbers A, X, Y, $D0, $DA, $DC-$F1.
 C2:BE53 head Works on one target after the other: hit or miss, damage, states, HP, defeat. A miss leaves the target without
 C2:BE53 head TURN_SHOW, but one of KIND_DEFEAT does the usual damage in its place. In: attacker, targetPointer, hitFlags to
 C2:BE53 head hitBoosts; 8-bit A, 16-bit index, D = DB = 0. Out: the records; 16-bit A and index. Clobbers A, X, Y, $40-$47,
@@ -501,9 +509,9 @@ C2:BF26 head Special routine 2 of the spells: the monster is out of the battle, 
 C2:BF26 head out: as SpellSpecial_ShowHp. Clobbers A, X, Y, $D0.
 C2:BF4E head Special routine 3 of the spells: brings the target back with half of its HP. In, out: as SpellSpecial_ShowHp.
 C2:BF4E head Clobbers A, X, Y, targetPointer, target, targetIsMember.
-C2:BF81 head Special routine 4 of the spells: the byte 7E:E010 adds to the magic attack for this spell. In: attacker,
-C2:BF81 head targetPointer, hitFlags to hitBoosts; 8-bit A, 16-bit index, D = DB = 0. Out: 16-bit A and index. Clobbers: as
-C2:BF81 head Action_HitTargets.
+C2:BF81 head Special routine 4 of the spells: variable 16 of the scripts (scriptVariables+16, 7E:E010) adds to the
+C2:BF81 head magic attack for this spell. In: attacker, targetPointer, hitFlags to hitBoosts; 8-bit A, 16-bit index, D
+C2:BF81 head = DB = 0. Out: 16-bit A and index. Clobbers: as Action_HitTargets.
 C2:BFAF head Special routine 0 of the things: turns the monster into a thing with the chance in its record, else leaves thing
 C2:BFAF head $76. In: targetPointer; 8-bit A, 16-bit index, D = DB = 0; out the same, battleThing = what goes into the bag.
 C2:BFAF head Clobbers A, X, Y, $40-$47, $C6, $CA, $CE, $D0, $D8-$E1.
@@ -728,25 +736,25 @@ C2:DB2C head out 16-bit A. Clobbers A, X, Y, $E0-$E3, $E8, $ED, BMAP.
 C2:DB6B head Puts colour 3 around these points. In, out, clobbers: as BattleText_CopyLetter.
 C2:DBB8 head Runs on the SA-1. In: $D0 = number up to 9,999; 16-bit index, any A, D = 0, DB = 0; out 16-bit A, $D2-$D5
 C2:DBB8 head = its digits, $FF for a leading 0, $D8 = how many. Clobbers A, X, $D0, $D6.
-C2:DC49 head Shares an amount of experience outside a battle. With memberLevels = 0, the first call of the field (C0:07E2),
-C2:DC49 head it only notes the members and their levels; each later call (C0:07D8) gives the entry of Battle_FieldExperience.
-C2:DC49 head In: $4C = its number, memberLevels; 16-bit A and index, D = DB = 0. Out: $4F = anyLevelWon; 16-bit A and index.
-C2:DC49 head Clobbers A, X, Y, $70-$82, $8A-$8F, sharedExperience.
-C2:DC76 head Gives every member of the party the experience and raises its level as long as it has enough, without the new
-C2:DC76 head values, which the programme of the levels adds. The first call for a battle notes the members and their levels.
-C2:DC76 head Accessory $50 doubles the experience of its member. 9,999 at most. In: sharedExperience; 16-bit A and index, D =
-C2:DC76 head DB = 0. Out: memberLevels, memberOffsets, levelMemberCount, anyLevelWon; 16-bit A and index. Clobbers A, X, Y,
-C2:DC76 head $70-$82, $8A-$8F.
+C2:DC49 head Shares an amount of experience outside a battle. With memberLevels = 0, the first call of the field
+C2:DC49 head (C0:07E2), it only notes the members and their levels; each later call (C0:07D8) gives the entry of
+C2:DC49 head Battle_FieldExperience. In: $4C = its number, memberLevels; 16-bit A and index, D = DB = 0. Out: $4F =
+C2:DC49 head anyLevelWon; 16-bit A and index. Clobbers A, X, Y, $70-$83, $8A-$8F, sharedExperience.
+C2:DC76 head Gives every member of the party the experience and raises its level as long as it has enough, without the
+C2:DC76 head new values, which the programme of the levels adds. The first call for a battle notes the members and
+C2:DC76 head their levels. Accessory $50 doubles the experience of its member. 9,999 at most. In: sharedExperience;
+C2:DC76 head 16-bit A and index, D = DB = 0. Out: memberLevels, memberOffsets, levelMemberCount, anyLevelWon; 16-bit A
+C2:DC76 head and index. Clobbers A, X, Y, $70-$83, $8A-$8F.
 C2:DD46 eol a new level
 C2:DD84 head Places of the six records of members in 7F:F800.
-C2:DD92 head One frame of the battle object that shows the new levels of the members and lets the player choose the bonus; it
-C2:DD92 head goes by LevelUp::state. In: $66 = the object in bank 40; 16-bit A and index, D = DB = 0; out the same. Clobbers
-C2:DD92 head A, X, Y, $DA-$EC.
-C2:DDBC head State 0: starts with the first member. In: Y = $66 = the object; 16-bit A and index, D = DB = 0; out the same.
-C2:DDBC head Clobbers A, X, Y, $DA-$EC.
-C2:DDC6 head Unused: sets a party of five with levels to win, and starts. In: Y = $66 = the object; 16-bit A and index, D =
-C2:DDC6 head DB = 0; out the same. Clobbers A, X, Y, $DA-$EC.
-C2:DE1A head In: X = Y = $66 = the object; 16-bit A and index, D = DB = 0; out the same. Clobbers A, X, Y, $DA-$EC.
+C2:DD92 head One frame of the battle object that shows the new levels of the members and lets the player choose the
+C2:DD92 head bonus; it goes by LevelUp::state. In: $66 = the object in bank 40; 16-bit A and index, D = DB = 0; out
+C2:DD92 head the same. Clobbers A, X, Y, $DA-$ED.
+C2:DDBC head State 0: starts with the first member. In: Y = $66 = the object; 16-bit A and index, D = DB = 0; out the
+C2:DDBC head same. Clobbers A, X, Y, $DA-$ED.
+C2:DDC6 head Unused: sets a party of five with levels to win, and starts. In: Y = $66 = the object; 16-bit A and
+C2:DDC6 head index, D = DB = 0; out the same. Clobbers A, X, Y, $DA-$ED.
+C2:DE1A head In: X = Y = $66 = the object; 16-bit A and index, D = DB = 0; out the same. Clobbers A, X, Y, $DA-$ED.
 C2:DE28 head Goes to state 1, which shows the texts and then goes on with LevelUp::nextState. In: $66 = the object; 16-bit
 C2:DE28 head index, any A, D = DB = 0; out 16-bit A. Clobbers A, X, Y.
 C2:DE39 head State 1, in three steps. In: Y = $66 = the object; 16-bit A and index, D = DB = 0; out the same. Clobbers A, X,
@@ -757,10 +765,10 @@ C2:DE69 head Step 1: waits until all letters are drawn. In: Y = the object; 16-b
 C2:DE69 head Clobbers A, X.
 C2:DE81 head Step 2: waits until the picture is on the screen. In: Y = the object; 16-bit A and index, D = DB = 0; out the
 C2:DE81 head same. Clobbers A, X.
-C2:DE94 head State 2: goes to the member LevelUp::member, or past it when it has won no level. In: Y = $66 = the object;
-C2:DE94 head 16-bit A and index, D = DB = 0; out the same. Clobbers A, X, Y, $DA-$EC.
-C2:DEAE head Makes the object of the member, or has the one that is there move again. In: Y = $66 = the object; 16-bit A and
-C2:DEAE head index, D = DB = 0; out the same. Clobbers A, X, Y, $DA-$EC.
+C2:DE94 head State 2: goes to the member LevelUp::member, or past it when it has won no level. In: Y = $66 = the
+C2:DE94 head object; 16-bit A and index, D = DB = 0; out the same. Clobbers A, X, Y, $DA-$ED.
+C2:DEAE head Makes the object of the member, or has the one that is there move again. In: Y = $66 = the object; 16-bit
+C2:DEAE head A and index, D = DB = 0; out the same. Clobbers A, X, Y, $DA-$ED.
 C2:DF01 head State 3: waits until the member has come in. In: Y = $66 = the object; 16-bit A and index, D = DB = 0; out the
 C2:DF01 head same. Clobbers A, X, Y.
 C2:DF0E head Shows the next level that the member has won. In: Y = $66 = the object; 16-bit A and index, D = DB = 0; out the
@@ -768,20 +776,21 @@ C2:DF0E head same. Clobbers A, X, Y.
 C2:DF40 head State 4: when A is pressed, adds the growth of the level to the most HP and the four values (up to 255) and
 C2:DF40 head shows the old and the new ones; the HP become the most HP. In: Y = $66 = the object; 16-bit A and index, D = DB
 C2:DF40 head = 0; out the same. Clobbers A, X, Y, $E0-$EC.
-C2:E078 head State 5: when A is pressed, gives the member the spell of the level and shows its name; without one it goes on
-C2:E078 head at once. In: Y = $66 = the object; 16-bit A and index, D = DB = 0; out the same. Clobbers A, X, Y, $E0-$EC.
+C2:E078 head State 5: when A is pressed, gives the member the spell of the level and shows its name; without one it
+C2:E078 head goes on at once. In: Y = $66 = the object; 16-bit A and index, D = DB = 0; out the same. Clobbers A, X,
+C2:E078 head Y, $E0-$ED.
 C2:E10E head State 6: when A is pressed, goes on. In: 16-bit A and index, D = DB = 0; out the same. Clobbers A, X, Y.
 C2:E11D head Clears the texts, and leaves four frames for it. In: $66 = the object; 16-bit index, any A, D = DB = 0; out
 C2:E11D head 16-bit A. Clobbers A, X, Y.
-C2:E13D head State 7: waits these frames. In: Y = $66 = the object; 16-bit A and index, D = DB = 0; out the same. Clobbers A,
-C2:E13D head X, Y, $DA-$EC.
-C2:E151 head State 8: makes the objects of the three choices and of the cursor. In: $66 = the object; 16-bit index, any A, D
-C2:E151 head = DB = 0; out 16-bit A. Clobbers A, X, Y, $DA-$EC.
+C2:E13D head State 7: waits these frames. In: Y = $66 = the object; 16-bit A and index, D = DB = 0; out the same.
+C2:E13D head Clobbers A, X, Y, $DA-$ED.
+C2:E151 head State 8: makes the objects of the three choices and of the cursor. In: $66 = the object; 16-bit index,
+C2:E151 head any A, D = DB = 0; out 16-bit A. Clobbers A, X, Y, $DA-$ED.
 C2:E1D9 head State 9: waits four frames. In: Y = $66 = the object; 16-bit A and index, D = DB = 0; out the same. Clobbers A,
 C2:E1D9 head X, Y.
 C2:E1E6 head Shows the question. In: $66 = the object; 16-bit index, any A, D = DB = 0; out 16-bit A. Clobbers A, X, Y.
-C2:E216 head State 10: left and right move the choice, A takes it and shows what it brings. In: Y = $66 = the object; 16-bit
-C2:E216 head A and index, D = DB = 0; out the same. Clobbers A, X, Y, $E0-$EC.
+C2:E216 head State 10: left and right move the choice, A takes it and shows what it brings. In: Y = $66 = the object;
+C2:E216 head 16-bit A and index, D = DB = 0; out the same. Clobbers A, X, Y, $E0-$ED.
 C2:E2D8 head The three choices.
 C2:E2DE head Shows attack and defence with the bonus. In: Y = place in LevelBonuses, $E4 = their address, $EC = place of the
 C2:E2DE head member's record, $66 = the object; 16-bit A and index, D = DB = 0; out the same. Out: LevelUp::newValues = both.
@@ -797,20 +806,20 @@ C2:E4B0 head Stores the new most HP, and the HP become the same. In: battleTextP
 C2:E4B0 head 16-bit A and index, D = DB = 0; out the same. Clobbers A, X.
 C2:E4BE head In: $E0 = both values, $EC = place of the member's record; 16-bit A and index, D = DB = 0; out the same.
 C2:E4BE head Clobbers A, X.
-C2:E4C7 head State 12: clears the texts, then takes the next level of this member or sends it away. In: Y = $66 = the object;
-C2:E4C7 head 16-bit A and index, D = DB = 0; out the same. Clobbers A, X, Y, $DA-$EC.
-C2:E508 head Has the object of the member leave, if there is one. In: Y = $66 = the object; 16-bit A and index, D = DB = 0;
-C2:E508 head out the same. Clobbers A, X, Y, $DA-$EC.
-C2:E521 head State 13: waits until it has left. In: Y = $66 = the object; 16-bit A and index, D = DB = 0; out the same.
-C2:E521 head Clobbers A, X, Y, $DA-$EC.
-C2:E536 head The next member, or the end: BATTLE_OVER. In: X = the object; 16-bit A and index, D = DB = 0; out the same.
-C2:E536 head Clobbers A, X, Y, $DA-$EC.
+C2:E4C7 head State 12: clears the texts, then takes the next level of this member or sends it away. In: Y = $66 = the
+C2:E4C7 head object; 16-bit A and index, D = DB = 0; out the same. Clobbers A, X, Y, $DA-$ED.
+C2:E508 head Has the object of the member leave, if there is one. In: Y = $66 = the object; 16-bit A and index, D = DB
+C2:E508 head = 0; out the same. Clobbers A, X, Y, $DA-$ED.
+C2:E521 head State 13: waits until it has left. In: Y = $66 = the object; 16-bit A and index, D = DB = 0; out the
+C2:E521 head same. Clobbers A, X, Y, $DA-$ED.
+C2:E536 head The next member, or the end: BATTLE_OVER. In: X = the object; 16-bit A and index, D = DB = 0; out the
+C2:E536 head same. Clobbers A, X, Y, $DA-$ED.
 C2:E554 head State 14: nothing more. In, out: any state. Clobbers nothing.
 C2:E55D head Rules_AddObject for the objects in UnusedObjectSlots. Nothing calls it.
-C2:E574 head Makes a battle object in the first free place of RulesObjectSlots. Nothing happens when all are taken. In: $E0 =
-C2:E574 head its first word, $E2 = number of the group of scripts, $E4 = twice the number of the script in it, $EA-$EC =
-C2:E574 head address of the groups; 16-bit A and index, D = DB = 0. Out: X = the object; 16-bit A and index. Clobbers A, X,
-C2:E574 head Y, $DA-$DC.
+C2:E574 head Makes a battle object in the first free place of RulesObjectSlots. Nothing happens when all are taken.
+C2:E574 head In: $E0 = its first word, $E2 = number of the group of scripts, $E4 = twice the number of the script in
+C2:E574 head it, $EA-$EC = address of the groups; 16-bit A and index, D = DB = 0. Out: X = the object; 16-bit A and
+C2:E574 head index. Clobbers A, X, Y, $DA-$DD.
 C2:E58B head The same for the places of RulesBackObjectSlots.
 C2:E5A2 head Fills a new battle object. In: X = its place, else as Rules_AddObject; 16-bit A and index, D = DB = 0; out the
 C2:E5A2 head same. Clobbers A, Y, $DA-$DC.
