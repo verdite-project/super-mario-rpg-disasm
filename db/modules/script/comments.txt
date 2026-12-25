@@ -1,0 +1,1154 @@
+# <address> head|pre|eol <text>: module script
+C0:3C47 head Runs the events for one frame. Of the places 0 to 3 one runs: 1, else 3, else 2, else 0; place 0 also when it
+C0:3C47 head is the only one of them that is left behind another. Then the places 4, 5 and 6 run, which do not take the
+C0:3C47 head control from the player. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. The commands that run change the
+C0:3C47 head registers and cells. On the main processor.
+C0:3C9F head One place for one frame. In: A = place. Nothing happens while its bit for a text is set (bit 7 of the flags:
+C0:3C9F head Text_FreeEvent clears it). A place that waits goes to the check of what it waits for (EventWaitChecks); else
+C0:3C9F head its commands run until one of them waits or the event ends. 8-bit A, 16-bit index, D = 0, DB = 0; out the
+C0:3C9F head same. The commands that run change the registers and cells. On the main processor.
+C0:3CBA head The commands of the place X, with its object and thing in 70A8 and 70A7; afterwards the wait state in $72 and
+C0:3CBA head its values in $74-$78 are kept in the place.
+C0:3CDF head In: A = wait state, from 1; X = place. Jumps through EventWaitChecks with Y = place.
+C0:3CED head The wait of the place X has ended: its commands go on in this frame. 8-bit A, 16-bit index, D = 0, DB = 0; out
+C0:3CED head the same. The commands that run change the registers and cells. On the main processor.
+C0:3CF1 head The wait of the place X has ended: its commands go on in the next frame. 8-bit A, 16-bit index, D = 0, any DB;
+C0:3CF1 head out the same. On the main processor.
+C0:3CF4 head Wait state 1: the frames in +11 of the place, one less each time. 8-bit A, 16-bit index, D = 0, any DB; out
+C0:3CF4 head the same. Clobbers X, Y. On the main processor.
+C0:3CFE head Wait state 2: the picture is dark or lit for good, and no circle, tint, mosaic or flash is under way. 8-bit A,
+C0:3CFE head 16-bit index, D = 0, DB = 0; out the same. The commands that run change the registers and cells. On the main
+C0:3CFE head processor.
+C0:3D1E head Wait states 3 to 9, $0B and $19: when the picture is dark ($3180 is 0 or 2), the program goes to where the
+C0:3D1E head state says: 4 a battle, 5 the world map, 6 a page of bank C3 with a value, 7 a page, 8 the show without a
+C0:3D1E head player, 9 the program at FF:A000, $0B the page of a full bag, $19 the program at C2:0012; every other one
+C0:3D1E head another map ($3115 = $80 + place). In: Y = place; 8-bit A, 16-bit index, D = 0, DB = 0; out the same. The
+C0:3D1E head programs change all registers and cells. On the main processor.
+C0:3DC8 head Wait state $0C: no text runs, or it is only closing. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. The
+C0:3DC8 head commands that run change the registers and cells. On the main processor.
+C0:3DDF head Wait state $0D: the text has got the button it waited for (bit 0 of 7E:0213). 8-bit A, 16-bit index, D = 0, DB
+C0:3DDF head = 0; out the same. The commands that run change the registers and cells. On the main processor.
+C0:3DEA head Wait state $0E: the text has begun a new page (bit 1 of 7E:0213). 8-bit A, 16-bit index, D = 0, DB = 0; out
+C0:3DEA head the same. The commands that run change the registers and cells. On the main processor.
+C0:3DF5 head Wait state $10: no object runs a script this place has given it (+0C is 0). 8-bit A, 16-bit index, D = 0, any
+C0:3DF5 head DB; out the same. The commands that run change the registers and cells. On the main processor.
+C0:3DFD head Wait state $11: the object whose address is in +11 runs no given script any more. 8-bit A, 16-bit index, D =
+C0:3DFD head 0, any DB; out the same. The commands that run change the registers and cells. On the main processor.
+C0:3E09 head Wait state $12: the own script of the object whose address is in +11 has ended. 8-bit A, 16-bit index, D = 0,
+C0:3E09 head any DB; out the same. The commands that run change the registers and cells. On the main processor.
+C0:3E15 head Wait state $14: no colour is on its way (7E:0260). 8-bit A, 16-bit index, D = 0, DB = 0; out the same. The
+C0:3E15 head commands that run change the registers and cells. On the main processor.
+C0:3E1E head Wait state $15: the mosaic is done (7E:0270). 8-bit A, 16-bit index, D = 0, DB = 0; out the same. The commands
+C0:3E1E head that run change the registers and cells. On the main processor.
+C0:3E27 head Wait state $16: the song has come to the mark in +11 (port 3 of the sound CPU) or to a later one. 8-bit A,
+C0:3E27 head 16-bit index, D = 0, DB = 0; out the same. The commands that run change the registers and cells. On the main
+C0:3E27 head processor.
+C0:3E32 head Wait state $1A: port 2 of the sound CPU shows 0. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. The
+C0:3E32 head commands that run change the registers and cells. On the main processor.
+C0:3E3B head Wait state $17: none of the records of moving tiles at 7E:0100 has its bit 7 set. 8-bit A, 16-bit index, D =
+C0:3E3B head 0, DB = 0; out the same. The commands that run change the registers and cells. On the main processor.
+C0:3E5C head Wait states $0A, $0F, $13, $18 and $1B: the event goes on at once. No command asks for them. 8-bit A, 16-bit
+C0:3E5C head index, D = 0, any DB. On the main processor.
+C0:3E60 head Runs the commands of the place X until one of them gives the processor back (Event_Yield, Event_Leave). In: X
+C0:3E60 head = place; $316D = its number and 1. $94 becomes the place, $7A the address of its byte for the processor status
+C0:3E60 head (70A0 and on), $7C the address of its word `result` (7000 and on); the places 0 and 1 share these. 8-bit A,
+C0:3E60 head 16-bit index, D = 0, DB = 0. On the main processor.
+C0:3E93 head Fetches the next command and jumps to its routine. For all routines EventCmd_ and ActCmd_: 8-bit A, 16-bit
+C0:3E93 head index, D = 0, DB = bank of the script, Y = byte behind the code (ActCmd_: behind both codes), $70 = code, $94
+C0:3E93 head = place, $7A = address of the byte for the status, $7C = address of the word `result`; on the stack lie the
+C0:3E93 head bank of the caller and the place. They may change A, X and the cells $60-$89, and end here, at Event_Yield,
+C0:3E93 head Event_Leave or Event_End.
+C0:3EA5 head Codes 00 to 06, the member with this number: its place in the row of members, then as Event_ForObject. 8-bit
+C0:3EA5 head A, 16-bit index, D = 0, DB = bank of the script. On the main processor.
+C0:3EC1 head Codes 07 to 0B: the member in the place code - 8. 8-bit A, 16-bit index, D = 0, DB = bank of the script. On
+C0:3EC1 head the main processor.
+C0:3EC8 head Codes 0C to 0F: the camera or a layer, objects 3 to 6. 8-bit A, 16-bit index, D = 0, DB = bank of the script.
+C0:3EC8 head On the main processor.
+C0:3ECF head Codes 10 to 13: the object whose number the byte 70A8 to 70AB has. 8-bit A, 16-bit index, D = 0, DB = bank of
+C0:3ECF head the script. On the main processor.
+C0:3EE7 head Codes 14 to 2F: an object of the map, from the number 7 on. 8-bit A, 16-bit index, D = 0, DB = bank of the
+C0:3EE7 head script. On the main processor.
+C0:3EEC head In: A = number of the object. The next byte says what it does: from F0 on a command (EventObjectCommands),
+C0:3EEC head else the length of the commands for it that follow, bit 7: the event waits for them. What an event told it
+C0:3EEC head before is dropped; when only its own script runs, the movement of that is put aside (Object_PutMoveAside).
+C0:3F1E head The commands for the object X from an event that told it something before: the place that did so has one
+C0:3F1E head object less.
+C0:3F4F head The commands for the object X, whose own movement is put aside.
+C0:3F52 head The object X gets the commands from Y on, $74 bytes; $72 bit 7: the event waits for it.
+C0:3F98 head Command F1: commands for the object as they follow a code, but the movement in which it is is dropped. 8-bit
+C0:3F98 head A, 16-bit index, D = 0, DB = bank of the script. On the main processor.
+C0:3F9E head Command F0: the same, and the object first ends the movement in which it is, when an event gave it. 8-bit A,
+C0:3F9E head 16-bit index, D = 0, DB = bank of the script. On the main processor.
+C0:3FB3 head Commands `own_script` (F2): the object gets another script of its own (bank E1); `own_script_wait` (F3): the
+C0:3FB3 head same, and the event waits until this ends. In some cases it gives the processor back.
+C0:3FE9 head Wait state $12 with the object in $62. 8-bit A, 16-bit index, D = 0, any DB. Uses $72, $74-$75. On the main
+C0:3FE9 head processor.
+C0:3FF4 head Command `wait_act` (FE): waits until the object has done what an event told it. Gives the processor back.
+C0:3FFF head Commands `run` (F4): a script of bank E1 runs on the object; then its own goes on; `run_wait` (F5): the same,
+C0:3FFF head and the event waits. In some cases it gives the processor back.
+C0:4085 head Command `show_at_hero` (F7): the object is shown at the place, height and direction of the hero.
+C0:40F7 head Command `show` (F8): the object is shown.
+C0:4102 head Command `hide` (F9): it is not shown, and its own script stops.
+C0:410A head Command `stop` (FA): its own script stops.
+C0:413D head Command `go` (FB): its own script goes on, when it has not ended.
+C0:414E head Command `touch_on` (FC): the hero can touch it (+30 bit 4 clear).
+C0:4159 head Command `touch_off` (FD): the hero cannot.
+C0:4164 head Command `drop_step` (FF): the movement in which it is ends at once.
+C0:416B head Command `freeze` (30): the hero, the second member, the layers and all objects of the map stop their own
+C0:416B head scripts (40:2006 bit 6).
+C0:4175 head Command `unfreeze` (31): they go on.
+C0:417D head Command `wait_acts` (FD 32): waits until all objects this event has moved are done. Gives the processor back.
+C0:4184 head Command `if_hidden` (32): jumps when the object is not shown (+07 bit 7).
+C0:4197 head Command `if_idle` (33): jumps when no script from an event or from `run` is on the object (+30 bit 7).
+C0:41A3 head Command `if_going` (FD 33): jumps when the own script of the object goes on (+06 bit 5 clear).
+C0:41B1 head Command `if_in_medium` (FD 34): jumps when +0C of the object has bit 4 or 5 (see medium_slow, medium_20).
+C0:41BF head Command `pad_script` (34): the buttons that count from now on (00:3113), $FF when the event ends.
+C0:41CA head Command `pad_player` (35): the buttons the player has (00:3112).
+C0:41D5 head Command `member` (36): the member comes, or leaves. In some cases it gives the processor back.
+C0:422F head Command `count_members` (37): result = number of members.
+C0:423C head Command `member_at` (38): result = number of the member at `first`, `second` .
+C0:4254 head Command `layers_free` (FD 30): 00:3117 = 0: the layers follow the camera.
+C0:425D head Command `layers_own` (FD 31): 00:3117 = 1: they do not.
+C0:4266 head Command `if_standing_on` (39): jumps when the hero stands on the object.
+C0:427F head Command `if_near` (3A): jumps when the two are not further apart than this on the ground, 16 to a pixel.
+C0:42AF head Command `if_near_height` (3B): the same with the heights.
+C0:4308 head Command `if_facing` (3C): jumps when a looks at b, not further aside than this, 256 to a turn.
+C0:4358 head Command `if_hero_jumping` (3D): jumps when the hero is in the air.
+C0:4365 head Command `if_jumping` (FD 3D): jumps when the object is in the air (+0C bit 6).
+C0:4373 head Goes on at the address in the next word. 8-bit A, 16-bit index, D = 0, DB = bank of the script. On the main
+C0:4373 head processor.
+C0:437A head Command `create_at` (3E): makes a new object (record kind of DD:B000) where another one is; jumps when there
+C0:437A head is no room.
+C0:43A7 head Command `create_with_event` (FD 3E): as `create`, and this event belongs to the object.
+C0:43E1 head Command `create_follow` (FD 3F): as `create`, and the object goes with the one in 70A8.
+C0:43E7 head Command `create` (3F): makes a new object at the first place; jumps when there is no room.
+C0:446E head Command `start` (40): an event runs beside this one, in one of three places (0 to 2); `leave`: it ends with
+C0:446E head the map.
+C0:44C2 head Command `if_third` (41): jumps when this event runs in the third place, which a touched object or floor uses
+C0:44C2 head while another event has the control.
+C0:44D6 head Command `if_from` (42): jumps by bit 2 or bit 3 of the flags of the place of this event; nothing in the field
+C0:44D6 head sets them.
+C0:44E9 head Code 43: no command. The event ends.
+C0:44EC head Command `touch_mode` (FD 40-42): what a touched object may start while an event runs (00:3176).
+C0:44F8 head Command `stop_4` (FD 43): the event of the first place beside the others ends.
+C0:44FC head Command `stop_5` (FD 44): of the second.
+C0:4500 head Command `stop_6` (FD 45): of the third.
+C0:4512 head Command `start_first` (FD 46): an event runs in the first place; the one that is there ends.
+C0:4537 head Command `stop_first` (FD 47): the events of the first and the third place end. In some cases it gives the
+C0:4537 head processor back.
+C0:4559 head Command `ways_open` (FD 48): the ways out of the map work again (00:3114 = 0); one that was just touched is
+C0:4559 head forgotten.
+C0:4561 head Command `ways_shut` (FD 49): they do not.
+C0:456A head Command `timer` (44): the event starts when the word of the clock (701C to 7022) has come to 0; busy: also
+C0:456A head while another one has the control; always: the clock runs then, too.
+C0:456E head Command `timer_here` (45): the same, but only on this map.
+C0:4597 head Command `timer_off` (46): the clock stops.
+C0:45B1 head Command `timer_on` (47): the clock goes on.
+C0:45CB head Commands `battle_for_object` (48): a battle with the pack in 700E, on the ground of the object in 70A8;
+C0:45CB head `battle_for_hero` (49): a battle with the pack in 700E, on the ground of the hero. Gives the processor back.
+C0:45FC head The command runs again in the next frame: a page or a battle is wanted already.
+C0:4602 head Command `battle` (4A): a battle with this pack on this battlefield. Gives the processor back.
+C0:4620 head In: $48 = pack, $4B = battlefield; the bank of the script is on the stack. The picture goes dark, and wait
+C0:4620 head state 4 begins the battle.
+C0:462F head Command `world_map` (4B): leaves for this point of the world map. Gives the processor back.
+C0:464B head In: A = wait state: a page. $3178 says from now on that a page is wanted.
+C0:465D head Command `shop` (4C): the page of a shop (page 3 of bank C3). Gives the processor back.
+C0:467B head Command `page_with` (4E): a page of bank C3 with a value for it (00:0371). Gives the processor back.
+C0:4687 head Command `page` (4F): a page of bank C3. Gives the processor back.
+C0:4699 head Command `page_save` (FD 4A): page 4 of bank C3: saving. Gives the processor back.
+C0:46A3 head Command `program_c2` (FD 4B): runs C2:A01E at once; result = its answer in 7E:004F.
+C0:46C3 head Command `page_7` (FD 4C): page 7 of bank C3 with a value. Gives the processor back.
+C0:46CD head Command `page_8` (FD 4D): page 8 with a value. Gives the processor back.
+C0:46D7 head Command `page_9` (FD 4E): page 9. Gives the processor back.
+C0:46E1 head Command `page_11` (FD 4F): page 11. Gives the processor back.
+C0:46E5 head Code 4D: no command. The event ends.
+C0:46E8 head Command `give` (50): puts a thing into its bag; when that is full, page 5 comes, where the player may throw
+C0:46E8 head one away.
+C0:46F4 head Command `take` (51): takes one of them out of the bag.
+C0:4700 head Command `coins_add` (52): up to 999.
+C0:470E head Command `frogs_add` (53): the second kind of coins, up to 999.
+C0:471C head Command `wear` (54): the thing goes to its place at the member and the old one into the bag.
+C0:4722 head Command `count_room` (55): result = free places in the bag of the things to use.
+C0:4728 head Command `hurt` (56): the member loses `result` life, but keeps 1.
+C0:472E head Command `flowers_sub` (57): the points for spells less `result`, not below 0.
+C0:4734 head Command `flowers_get` (58): result = the points for spells.
+C0:473A head Command `give_byte` (FD 50): as `give`, the thing in 70A7.
+C0:4740 head Command `take_byte` (FD 51): as `take`, the thing in 70A7.
+C0:4746 head Command `coins_add_result` (FD 52): coins + result, up to 999.
+C0:4756 head Command `coins_sub_result` (FD 53): coins - result, not below 0.
+C0:4766 head Command `frogs_add_result` (FD 54): the second kind of coins + result.
+C0:4776 head Command `frogs_sub_result` (FD 55): - result.
+C0:4782 head Command `flowers_add_result` (FD 56): the points for spells + result, up to the most.
+C0:478E head Command `flowers_most_add_result` (FD 57): the most points for spells + result, up to 99.
+C0:479A head Command `count` (FD 58): result = how many of them the bag has.
+C0:47A6 head Command `coins_get` (FD 59): result = coins.
+C0:47AC head Command `frogs_get` (FD 5A): result = the second kind of coins.
+C0:47B2 head Command `heal` (FD 5B): all members have all their life.
+C0:47B8 head Command `flowers_fill` (FD 5C): the points for spells = the most.
+C0:47BE head Command `worn` (FD 5D): result = what the member wears: 0 weapon, 1 armor, 2 accessory.
+C0:47C4 head Command `count_byte` (FD 5E): as `count`, the thing in 70A7.
+C0:47D0 head Command `wait_page` (5B): waits while a page or a battle is still wanted (00:3178). In some cases it gives the
+C0:47D0 head processor back.
+C0:47D9 head Command `if_saved` (5C): jumps when 40:0FFE is not 0.
+C0:47EB head Command `touch_ground` (5D): 00:3177 = the object the hero stands on: it is not touched again.
+C0:47FA head Command `window_letters` (5E): starts the third window of the title (00:3197 = 1).
+C0:4808 head Command `window_outline` (5F): makes an outline of the picture in work RAM (00:3198 = 1).
+C0:4816 head Codes 59, 5A: no command. The event ends.
+C0:4819 head The command runs again in the next frame: a page is wanted.
+C0:481F head Commands `say` (60): a text in a window with a frame, above or below, where the object is not; tall: three
+C0:481F head lines, else one; close: 0 the window stays, 1 it goes away at the end, 2 or 3 after 90 frames; wait: the event
+C0:481F head waits until the text ends; `say_at` (60): the same with the window above (row 0), in the middle (1) or below
+C0:481F head (2), and with or without a frame; `say_on` (62): a text in the window of the last one, as it is. In some cases
+C0:481F head it gives the processor back.
+C0:4834 head Commands `say_result` (61): as `say`, with the number of the text in `result`; `say_result_at` (61): as
+C0:4834 head `say_at`, with the number of the text in `result`; `say_on_result` (63): the same with the number in `result`.
+C0:4834 head In some cases it gives the processor back.
+C0:4844 head In: $80 = number of the text, Y = byte with the way it closes (bits 5 and 6) and bit 7: wait. For the codes
+C0:4844 head below $62 a second byte says where the window is.
+C0:48B5 head Command `close_window` (64): the text and its window go away.
+C0:48CB head Command `wait_text` (65): waits until the text has ended. Gives the processor back.
+C0:48D2 head Command `wait_button` (FD 60): waits until the text has waited for a button and got it. Gives the processor
+C0:48D2 head back.
+C0:48E3 head Command `wait_new_page` (FD 61): waits until the text begins a new page. Gives the processor back.
+C0:48F4 head Command `program_c2_with` (FD 64): as program_c2, with `result` as a value for it (7E:004C).
+C0:4914 head Command `program_c2_dark` (FD 65): the program C2:0012 when the picture is dark. Gives the processor back.
+C0:4922 head Command `picture` (FD 66): the picture at FF:024A, then 6 frames. Gives the processor back.
+C0:4946 head Command `program_ff` (FD 67): the program FF:A000 when the picture is dark. Gives the processor back.
+C0:4954 head Command `if_text` (FD 62): jumps while a text runs.
+C0:496A head Command `if_second` (66): jumps when the player did not choose the first answer.
+C0:4972 head Command `if_choice` (67): jumps for the second and for the third answer.
+C0:4983 head Goes on at the address in the next word. 8-bit A, 16-bit index, D = 0, DB = bank of the script. On the main
+C0:4983 head processor.
+C0:498A head Goes on four bytes further.
+C0:498C head Goes on two bytes further.
+C0:4991 head Command `go_map` (68): to a square of a map; way: direction; title: the name of the place is shown; event: the
+C0:4991 head event of the map runs. Gives the processor back.
+C0:49C6 head Code 69: no command. The event ends.
+C0:49C9 head Command `change` (6A): a change of the picture of a map is done or taken back; it stays (bits from 40:3DA0).
+C0:49C9 head In some cases it gives the processor back.
+C0:49F3 head Command `change_ground` (6B): a change of the ground of a map (bits from 40:3DB0).
+C0:4A12 head Codes 6C, 6D, 6E, 6F: no command. The event ends.
+C0:4A15 head Commands `light` (70): the picture gets light, 8 frames to a step; `light_wait` (71): the same, and the event
+C0:4A15 head waits; `dark` (74): the picture gets dark; `dark_wait` (75): the same, and the event waits. In some cases it
+C0:4A15 head gives the processor back.
+C0:4A1F head Commands `light_from` (78): the picture comes out of one colour; `dark_to` (79): the picture goes into one
+C0:4A1F head colour: 0 black, 1 blue, 2 red, 3 purple, 4 green, 5 light blue, 6 yellow, 7 white. In some cases it gives the
+C0:4A1F head processor back.
+C0:4A33 head The command runs again in the next frame. 8-bit A, 16-bit index, D = 0, any DB. Uses $72. On the main
+C0:4A33 head processor.
+C0:4A39 head Commands `light_slow` (72): the same with this speed; `light_slow_wait` (73): the same, and the event waits;
+C0:4A39 head `dark_slow` (76): with this speed; `dark_slow_wait` (77): and the event waits. In some cases it gives the
+C0:4A39 head processor back.
+C0:4AA6 head Command `circle_open` (7A): light, through a circle that grows. In some cases it gives the processor back.
+C0:4ABB head Command `circle_close` (7B): dark, by a circle that shrinks. In some cases it gives the processor back.
+C0:4AD0 head Command `shape_open` (7C): light, through the other shape. In some cases it gives the processor back.
+C0:4AEB head Command `shape_close` (7D): dark, by the other shape. In some cases it gives the processor back.
+C0:4B00 head Command `battle_dark` (7E): the sound and the picture in front of a battle, and waits. Gives the processor
+C0:4B00 head back.
+C0:4B22 head Command `wait_picture` (7F): waits until the picture is dark or light and all its effects have ended. Gives
+C0:4B22 head the processor back.
+C0:4B29 head Command `tint` (80): adds a colour to the layers; fade: in steps of 2^speed frames. In some cases it gives the
+C0:4B29 head processor back.
+C0:4BE3 head Command `blend` (81): the layers of the main and the second picture and how they are added ($212C, $212D,
+C0:4BE3 head $2131).
+C0:4C11 head Command `blend_off` (82): as the map has it.
+C0:4C25 head Command `flash` (83): the whole picture in one colour for 3 frames, colours as in dark_to.
+C0:4C36 head Command `mosaic` (84): big dots; fade: in steps of 2^speed frames. In some cases it gives the processor back.
+C0:4CAE head Codes 85, 86: no command. The event ends.
+C0:4CB1 head Command `tiles` (88): tiles that move: another record behind those of the map (7E:0100).
+C0:4CDC head Commands `colours_turn` (89): colours of a row go round: another record behind those of the map (7E:0158);
+C0:4CDC head `colours_run` (89): some colours of a row come from one set after the other; `colours_sets` (89): a whole row
+C0:4CDC head comes from one set after the other; `colours_fade` (89): a whole row fades from one set to the next.
+C0:4D12 head Commands `tiles_stop` (FD 88): record n of the moving tiles stops; bit 7: of the moving colours; $3F and $7F:
+C0:4D12 head the last one; `tiles_go` (FD 89): it goes on; `tiles_drop` (FD 8A): it is taken away; only the last record
+C0:4D12 head ($3F, $7F): for another one MVN changes Y, and the event goes on at a wrong address; `tiles_once` (FD 8B): it
+C0:4D12 head goes to its end and stops.
+C0:4E03 head Command `palette` (8A): rows + 1 rows of colours from the sets at F7:A000.
+C0:4E23 head Command `colour_get` (8B): result = this colour of the picture.
+C0:4E3B head Command `colour_set` (8C): this colour = result.
+C0:4E59 head Command `colours_add` (8D): count + 1 colours get lighter by the colour in `result`.
+C0:4EC3 head Command `colours_sub` (8E): count + 1 colours get darker by the colour in `result`.
+C0:4F27 head Command `circle_with` (87): as `circle`, and it goes with the object.
+C0:4F30 head Command `circle` (8F): a circle around the object becomes so big.
+C0:4F35 head In: $80, $82 = middle on the picture, Y = size and speed.
+C0:4FAA head Command `colours_from` (FD 8C): the colours of the objects come from this level (32 is normal, in
+C0:4FAA head hexadecimal).
+C0:4FD2 head Command `wait_tiles` (FD 8D): waits until all records of the moving tiles have a new picture to show. Gives
+C0:4FD2 head the processor back.
+C0:4FD9 head Command `colours_to` (FD 8E): all colours but these rows of the objects go to this level.
+C0:501E head Command `circle_state` (FD 8F): 1: the circle ends (00:31EE bit 1); 2: 00:3179 = 1; else: a circle in the
+C0:501E head middle of the picture.
+C0:5061 head Command `song_normal` (90): plays a song with normal loudness.
+C0:507E head Command `song` (91): plays a song, as loud as it was.
+C0:5090 head Command `song_fade_in` (92): plays a song that gets louder.
+C0:509C head Command `sound_fade_out` (93): song and effects get quiet.
+C0:50AB head Command `sound_stop` (94): song and effects stop.
+C0:50B4 head Command `song_fade` (95): the song goes to this loudness.
+C0:50C8 head Command `nothing96` (96): no effect.
+C0:50D7 head Command `tempo` (97): the song goes to another speed.
+C0:50E9 head Command `pitch` (98): the song goes to another pitch.
+C0:50FB head Code 9A: no command. The event ends.
+C0:50FE head Command `effects_stop` (9B): the effects stop.
+C0:5104 head Command `effect` (9C): an effect of the sound.
+C0:5110 head Command `effect_at` (9D): the same from a side: 0 left, 128 middle, 255 right.
+C0:5122 head Command `effects_fade` (9E): the effects go to this loudness.
+C0:5136 head Command `nothing9f` (9F): no effect.
+C0:5145 head Command `song_replace` (FD 90): from now on the second song plays instead of the first.
+C0:5158 head Command `song_replace_off` (FD 91): no longer.
+C0:5161 head Command `map_song_off` (FD 92): maps do not start their songs.
+C0:516A head Command `map_song_on` (FD 93): they do.
+C0:5173 head Command `voices_mute` (FD 94): these voices of the song are silent.
+C0:517F head Command `wait_song_at` (FD 95): waits until the song has come to this mark. Gives the processor back.
+C0:518C head Command `if_song_at` (FD 96): jumps when the song has come to this mark or a later one.
+C0:519C head Command `if_song_not_at` (FD 97): jumps when the song is at another mark.
+C0:51AB head Command `leave_loops` (FD 98): the song leaves its loops.
+C0:51B7 head Codes 99, FD 9B: no command. The event ends.
+C0:51BA head Command `song_resume` (FD 99): the song goes on with normal loudness.
+C0:51D1 head Command `wait_song` (FD 9A): waits until the song has ended. Gives the processor back.
+C0:51D8 head Command `effect2` (FD 9C): an effect on the second pair of voices.
+C0:51E4 head Command `effect2_at` (FD 9D): the same from a side.
+C0:51F6 head Command `song_push` (FD 9E): plays a song and remembers the old one.
+C0:5213 head Command `song_pop` (FD 9F): back to the remembered song.
+C0:522A head Command `song8_load` (FD A0): loads song 8 without playing it.
+C0:5230 head Command `song8_back` (FD A1): loads the old song again.
+C0:5236 head Command `song_stop` (FD A2): the song stops.
+C0:523C head Command `song_fade_out` (FD A3): the song gets quiet.
+C0:5248 head Command `song_slow` (FD A4): the song gets slow.
+C0:524E head Command `song_normal_speed` (FD A5): normal speed again.
+C0:5254 head Command `song_restart` (FD A6): the song begins again.
+C0:525A head Command `flag_set` (A0-A2): the flag becomes 1.
+C0:5260 head Command `flag_set_result` (A3): the flag with the number in `result` becomes 1.
+C0:5266 head Command `flag_clear` (A4-A6): the flag becomes 0.
+C0:526C head Command `flag_clear_result` (A7): the flag with the number in `result` becomes 0.
+C0:5272 head Command `flag_flip` (FD A8-AA): the flag changes.
+C0:5278 head Command `byte_set` (A8): byte = n.
+C0:527E head Command `byte_add` (A9): byte + n; sets the status.
+C0:5284 head Command `byte_inc` (AA): byte + 1; sets the status.
+C0:528A head Command `byte_dec` (AB): byte - 1; sets the status.
+C0:5290 head Command `result_set` (AC): result = n.
+C0:5296 head Command `result_add` (AD): result + n; sets the status.
+C0:529C head Command `result_inc` (AE): result + 1; sets the status.
+C0:52A2 head Command `result_dec` (AF): result - 1; sets the status.
+C0:52A8 head Command `get_saved` (FD AC): result = the byte 7F:F800 + n of what a save holds.
+C0:52BA head Command `set` (B0): word = n.
+C0:52C0 head Command `add` (B1): word + n; sets the status.
+C0:52C6 head Command `inc` (B2): word + 1; sets the status.
+C0:52CC head Command `dec` (B3): word - 1; sets the status.
+C0:52D2 head Command `result_from_byte` (B4): result = byte.
+C0:52D8 head Command `result_to_byte` (B5): byte = low byte of result.
+C0:52DE head Command `result_random` (B6): result = a random number from 0 to below - 1.
+C0:52E4 head Command `random` (B7): word = a random number from 0 to below - 1.
+C0:52EA head Command `result_add_var` (B8): result + word; sets the status.
+C0:52F0 head Command `result_sub_var` (B9): result - word; sets the status.
+C0:52F6 head Command `result_from` (BA): result = word.
+C0:52FC head Command `result_to` (BB): word = result.
+C0:5302 head Command `copy` (BC): the second word = the first.
+C0:5308 head Command `swap` (BD): the two words change places.
+C0:530E head Command `place_keep` (BE): the second place (7016, 7018, 701A) = the first (7010, 7012, 7014).
+C0:5314 head Command `place_back` (BF): the first place = the second.
+C0:531A head Command `result_and` (FD B0): result AND n; sets the status.
+C0:5320 head Command `result_or` (FD B1): result OR n; sets the status.
+C0:5326 head Command `result_xor` (FD B2): result XOR n; sets the status.
+C0:532C head Command `result_and_var` (FD B3): result AND word; sets the status.
+C0:5332 head Command `result_or_var` (FD B4): result OR word; sets the status.
+C0:5338 head Command `result_xor_var` (FD B5): result XOR word; sets the status.
+C0:533E head Command `shift` (FD B6): the word goes to the left by so many bits, with a number below 0 to the right.
+C0:5344 head Command `random_var` (FD B7): the word = a random number from 0 to itself less 1.
+C0:5363 head Command `get_f8cd` (FD B8): result = the word at 7F:F8CD.
+C0:5372 head Command `result_compare` (C0): sets the status from result - n.
+C0:5378 head Command `result_compare_var` (C1): sets the status from result - word.
+C0:537E head Command `compare` (C2): sets the status from word - n.
+C0:5384 head Command `get_map` (C3): result = number of the map.
+C0:5393 head Command `get_x` (C4): result = x of the object, 16 to a pixel, or its square.
+C0:539C head Command `get_y` (C5): result = y of the object.
+C0:53A5 head Command `get_z` (C6): result = height of the object.
+C0:53AE head Command `get_place` (C7): the first place = x, y, height of the object.
+C0:53B7 head Command `get_place2` (C8): the second place = x, y, height of the object.
+C0:53C0 head Command `get_way` (C9): result = direction of the object: 0 to the right, then clockwise to 7.
+C0:53C9 head Command `to_places` (FD C4): the first place: squares become the middle of the square, 16 to a pixel.
+C0:53CF head Command `to_squares` (FD C5): the first place: back to squares.
+C0:53D5 head Command `to_places2` (FD C6): the second place: squares to places.
+C0:53DB head Command `to_squares2` (FD C7): the second place: places to squares.
+C0:53E1 head Command `ground_at` (FD C8): result = the word of the map for this square (7F:B000).
+C0:53E7 head Command `ground_here` (FD C9): the same for the square in the first place.
+C0:53ED head Command `ground_here2` (FD CA): for the square in the second place.
+C0:53F3 head Command `pad_held` (CA): result = the buttons that are held: B, Y, A, X, up, down, left, right from bit 7 to
+C0:53F3 head 0.
+C0:53F8 head Command `pad_pressed` (CB): result = the buttons just pressed, bits as in `pad_held`.
+C0:5412 head Codes CC, CD, CE, CF: no command. The event ends.
+C0:5415 head Command `goto_event_result` (FD D0): goes on with the event with the number in `result`.
+C0:5421 head Command `goto_event` (D0): goes on with another event.
+C0:5426 head In: $82 = number of an event: goes on with it.
+C0:5437 head In: $84 = bank of the event found, X = place, Y = its start. Goes on there; the bank is that of the call.
+C0:5437 head 8-bit A, 16-bit index, D = 0, any DB. On the main processor.
+C0:543B head In: A = bank, Y = address: goes on there.
+C0:5440 head Command `call_event` (D1): runs another event and comes back; one level only.
+C0:5456 head Command `goto` (D2): goes on there.
+C0:545D head Command `call` (D3): runs the commands there up to `return`; one level only.
+C0:5474 head Command `repeat` (D4): what follows up to `again` runs so many times more.
+C0:5483 head Command `repeat_long` (D5): the same with a word.
+C0:5492 head Command `repeat_var` (D6): the same with the number in a word less 1.
+C0:54A0 head Command `again` (D7): back to behind `repeat`.
+C0:54B2 head Command `if_flag` (D8-DA): jumps when the flag is 1.
+C0:54C3 head Command `if_flag_result` (DB): jumps when the flag with the number in `result` is 1.
+C0:54CA head Command `if_not_flag` (DC-DE): jumps when the flag is 0.
+C0:54D1 head Command `if_not_flag_result` (DF): jumps when the flag with the number in `result` is 0.
+C0:54D8 head Command `if_byte` (E0): jumps when byte = n; the status shows the byte.
+C0:54E3 head Command `if_not_byte` (E1): jumps when byte is not n; the status shows the byte.
+C0:54EF head Command `if_result` (E2): jumps when result = n; sets the status from result - n.
+C0:5502 head Command `if_not_result` (E3): jumps when result is not n; sets the status from result - n.
+C0:5509 head Command `if_var` (E4): jumps when word = n; sets the status from word - n.
+C0:5510 head Command `if_not_var` (E5): jumps when word is not n; sets the status from word - n.
+C0:5517 head Command `if_no_bits` (E6): jumps when result has none of these bits.
+C0:551E head Command `if_bits` (E7): jumps when result has one of these bits.
+C0:5525 head Command `if_random2` (E8): jumps in one of two cases.
+C0:5542 head Command `if_random3` (E9): jumps to each of the two in one of three cases.
+C0:555C head Command `if_equal` (EA): jumps when the status says zero (Z).
+C0:5566 head Command `if_not_equal` (EB): jumps when it does not.
+C0:5570 head Command `if_not_below` (EC): jumps when the status has the carry (C): not below in a comparison, over $FFFF in
+C0:5570 head a sum.
+C0:557A head Command `if_below` (ED): jumps when it has not.
+C0:5584 head Command `if_plus` (EE): jumps when the status is not negative (N).
+C0:558E head Command `if_minus` (EF): jumps when it is negative.
+C0:5598 head Command `wait` (F0): waits; 0 is until the next frame. Gives the processor back.
+C0:55A1 head Command `wait_long` (F1): waits. Gives the processor back.
+C0:55B3 head Command `there` (F2): the object of this map is there from now on, or not (bits from 40:2D20).
+C0:55D9 head Command `active` (F3): the same for the second row of bits (40:3D80), which only groups of kind 1 have.
+C0:55FF head Command `there_on` (F4): the object in 70A8 is there on this map from now on.
+C0:5605 head Command `there_off` (F5): it is not.
+C0:5620 head Command `active_on` (F6): the object in 70A8, second row of bits: on.
+C0:5626 head Command `active_off` (F7): off.
+C0:5641 head Command `if_there` (F8): jumps when the object is there (with `on`), or when it is not.
+C0:567E head Command `if_active` (FD F0): as if_there for the second row of bits.
+C0:569C head Codes F9, FA: no command. The event ends.
+C0:569F head Command `show_program` (FD F8): the hand-over of the show that runs without a player (00:0202), when the
+C0:569F head picture is dark. Gives the processor back.
+C0:56B3 head Command `extra_colours_on` (FD F9): the record of moving colours at 7E:01D8 starts.
+C0:56E1 head Command `extra_colours_once` (FD FA): it goes to its end and stops.
+C0:56EE head Command `tiles_when_free` (FD FB): 7E:0248 = 1: pictures of tiles go to the PPU only when nothing else does.
+C0:56F7 head Command `tiles_always` (FD FC): 7E:0248 = 0.
+C0:5700 head Command `tiles_never` (FD FD): 7E:0248 = 2.
+C0:5709 head Command `flip_3105` (FD FE): 00:3105 changes between 0 and 1; C0:B451 reads it when it draws objects.
+C0:5716 head Command `restart` (FB): the event ends and page 10 of bank C3 loads the slot that was used last (C0:02CD): the
+C0:5716 head way back after a lost battle.
+C0:5724 head Command `reset` (FC): the game starts anew.
+C0:5728 head Code FD: no command. The event ends.
+C0:573D head Command `return` (FE): back behind the call, or the end of the event.
+C0:5752 head Command `end` (FF): the end of the event, also in a call.
+C0:575A head Gives the processor back without keeping where the event is: it has ended or the place has a new one. $72 = 0.
+C0:575A head 8-bit A, 16-bit index; DB and X (the place) are those of Event_Run again. On the main processor.
+C0:575F head Gives the processor back; the event goes on at Y. In: $72 = wait state, 0: go on in the next frame; $74-$78
+C0:575F head its values. 8-bit A, 16-bit index; DB and X (the place) are those of Event_Run again. Clobbers nothing else
+C0:575F head but A. On the main processor.
+C0:576E head Codes without a command: the event ends. 8-bit A, 16-bit index, D = 0, any DB. On the main processor.
+C0:5770 head Actor routine C0:1777 for bank C9: the object X jumps. In: $82 = speed. 8-bit A, 16-bit index, D = 0, DB = 0;
+C0:5770 head out the same. Clobbers A, $1C-$1D, $4B, $50-$55, $60-$61, $6E-$71, $7A-$84. On the SA-1.
+C0:5774 head Actor routine C0:1835 for bank C9: the jump of the object X ends. 8-bit A, 16-bit index, D = 0, any DB; out
+C0:5774 head the same. Clobbers A, $70. On the SA-1.
+C0:5778 head Actor routine C0:1871 for bank C9: +0C bit 5 of the object X is set. 8-bit A, 16-bit index, D = 0, any DB; out
+C0:5778 head the same. Clobbers A, $70. On the SA-1.
+C0:577C head Actor routine C0:18BA for bank C9. 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A, $70. On the
+C0:577C head SA-1.
+C0:5780 head Actor routine C0:18BE for bank C9: a character of the party gets the picture for standing when it has picture
+C0:5780 head 6. 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A. On the SA-1.
+C0:5784 head Object_GetWayToHero for bank C9. 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A, X, $70-$77.
+C0:5784 head On the SA-1.
+C0:5788 head Actor routine C0:9EBF for bank C9: the picture for the direction of the object X. 8-bit A, 16-bit index, D =
+C0:5788 head 0, DB = 0; out the same. Clobbers A, $70-$72, $74, $80-$85. On the SA-1.
+C0:578C head Object_GetSlot for bank C9. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $81. On the
+C0:578C head SA-1.
+C0:5790 head C0:F6DA for bank C9: the square $84, $86 of the place $80, $82. 8-bit A, 16-bit index, D = 0, any DB; out the
+C0:5790 head same. Clobbers A, $84, $86, $88-$89. On the SA-1.
+C0:5794 head C0:F6BD for bank C9: the place $84, $86 of the square $80, $82. 8-bit A, 16-bit index, D = 0, any DB; out the
+C0:5794 head same. Clobbers A, $84-$87. On both processors.
+C0:5798 head C0:F6A9 for another bank. Nothing calls it. 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A,
+C0:5798 head $80-$84, $86, $88-$89. On the main processor.
+C0:579C head C0:F75A for bank C9: X = offset of the square $84, $86 in 7F:B000. 8-bit A, 16-bit index, D = 0, DB = 0; out
+C0:579C head the same. Clobbers A, X. On the main processor.
+C0:57A0 head The battlefield for the place where an object stands. In: X = object. Out: $4B = the byte that the table of
+C0:57A0 head the place of the map ($3D2) at F9:[0020] has for the ground: $80, from the word of the map for this square,
+C0:57A0 head and one more when the object is not below its height. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.
+C0:57A0 head Clobbers A, $4B, $80-$84, $86, $88-$89. On the main processor.
+C0:B88B head Copies the wait loop Program_000460 (seven bytes) into the memory of the SA-1 at 0460 and clears 0470 to 048F.
+C0:B88B head 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y. On the SA-1.
+C0:B8B6 head Event_Start for another bank. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $84. On the
+C0:B8B6 head main processor.
+C0:B8BA head Event_StartTouched for bank C9. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $80, $84.
+C0:B8BA head On the SA-1.
+C0:B8BE head Starts the event of something the hero has touched. In: $82 = event. When another event runs that takes the
+C0:B8BE head control, it gets place 2, else place 0, and the buttons do not count any more ($3113 = 0). $3176 is tested,
+C0:B8BE head but both ways do the same. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $80, $84. On the
+C0:B8BE head SA-1.
+C0:B8E6 head Starts an event in a place; what ran there is lost. In: $80 = bit of the place, $82 = event. 8-bit A, 16-bit
+C0:B8E6 head index, D = 0, DB = 0; out the same. Clobbers A, X, $84. On both processors.
+C0:B94C head In: $82 = event. Out: $84 = its bank, Y = its address. The first word of a bank is the length of its table: as
+C0:B94C head long as twice the number is not below it, it is taken off and the next bank is tried. 8-bit A, 16-bit index, D
+C0:B94C head = 0, any DB; out the same. Clobbers A, $84. On both processors.
+C0:B97A head Ends the event of a place. In: A = bit of the place; nothing happens when none runs there. 8-bit A, 16-bit
+C0:B97A head index, D = 0, DB = 0; out the same. Clobbers A, X, $70, $72, $80, $82, $84. On the main processor.
+C0:B9C4 head Ends the event of the place X. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, $70, $72, $80,
+C0:B9C4 head $82, $84. On the main processor.
+C0:BA01 head What the end of an event does. In: A = bit of the place, X = place. A text no longer frees the place; the
+C0:BA01 head object in +01 goes on and looks where it did before; objects that run commands of this event belong to no
+C0:BA01 head place any more (Event_ReleaseObjects); when none of the places 0 to 3 is left, the objects that were stopped
+C0:BA01 head go on and all buttons count ($3113 = $FF). 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A,
+C0:BA01 head $70, $72, $80, $82, $84. On the main processor.
+C0:BA7B head Objects with commands of a place that ends get the place 7: none. In: $70 = place, $72 = how many there are.
+C0:BA7B head The members, the camera and layers and the objects of the map are looked through. 8-bit A, 16-bit index, D =
+C0:BA7B head 0, DB = 0; out the same. Clobbers A, X, $72, $82, $84. On the main processor.
+C0:BABB head In: X = first object, A = how many, $84 = not 0: only those made in play. Out: carry set when all $72 are
+C0:BABB head found, else X = behind the last. 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A, $72, $82. On
+C0:BABB head the main processor.
+C0:BAEF head What the events do when the map ends: those in the places 4 to 6 with bit 5 of the flags end, clocks for this
+C0:BAEF head map (bit 6 of +01) stop, and no place has an object or waits for one any more. 8-bit A, 16-bit index, D = 0,
+C0:BAEF head DB = 0; out the same. Clobbers A, X, $60, $70, $72, $80, $82, $84. On the main processor.
+C0:BB64 head In: $80 = 1: the hero, the second member, the camera and layers and the objects of the map stop their own
+C0:BB64 head scripts (+06 bit 6), 0: they go on. +08 bit 5 is cleared in both cases. 8-bit A, 16-bit index, D = 0, any DB;
+C0:BB64 head out the same. Clobbers A, X, $82. On the main processor.
+C0:BB8E head In: X = first object, A = how many, $80 as above. Out: X = behind the last. 8-bit A, 16-bit index, D = 0, any
+C0:BB8E head DB; out the same. Clobbers A, $82. On the main processor.
+C0:BBB5 head The four clocks of the events for one frame. Each has a word at 7E:0250 (event; bits 12 to 15 as in the
+C0:BBB5 head command `timer`) and a counter, the words 701C to 7022. One that is on counts down, while another event has
+C0:BBB5 head the control only with bit 13. At 0 its event starts in place 3, when the picture is lit, no other map is
+C0:BBB5 head wanted and place 3 is free; while another event has the control only with bit 12. 8-bit A, 16-bit index, D =
+C0:BBB5 head 0, DB = 0; out the same. Clobbers A, X, Y, $60, $80, $82-$84. On the main processor.
+C0:BC26 head Clears the words 7000 to 70FE. 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A, X, Y. On the
+C0:BC26 head SA-1.
+C0:BC4A head Address and mask of a flag. In: A = the two high bits of its number, from the code of the command, Y = the
+C0:BC4A head byte with the others. Out: X = address (7040 and on), $72 = mask; Y one further. 8-bit A, 16-bit index, D = 0,
+C0:BC4A head DB = bank of the script; out the same. Clobbers A, $72-$73. On both processors.
+C0:BC4F head Address and mask of a flag. In: A = number of the flag, all 16 bits. Out: X = 7040 + number / 8, $72 = mask of
+C0:BC4F head the bit. 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A, $72-$73. On both processors.
+C0:BC6D head Address of a byte variable. In: Y = the byte with its number. Out: X = 70A0 + number, Y one further. 8-bit A,
+C0:BC6D head 16-bit index, D = 0, DB = bank of the script; out the same. Clobbers A. On both processors.
+C0:BC7E head Address of a word variable. In: Y = the byte with its number. Out: X = 7000 + 2 * number, Y one further. 8-bit
+C0:BC7E head A, 16-bit index, D = 0, DB = bank of the script; out 16-bit A, 16-bit index. Clobbers A. On both processors.
+C0:BC8E head Command `flag_set` (A0-A2). 8-bit A, 16-bit index, D = 0, DB = bank of the script; out the same. Clobbers A,
+C0:BC8E head X, Y, $72-$73. On both processors.
+C0:BC96 head In: X = address, $72 = mask: these bits become 1.
+C0:BC9D head Command `flag_set_result` (A3). 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A, X, $72-$73. On
+C0:BC9D head both processors.
+C0:BCA9 head Command `flag_clear` (A4-A6). 8-bit A, 16-bit index, D = 0, DB = bank of the script; out the same. Clobbers A,
+C0:BCA9 head X, Y, $72-$73. On both processors.
+C0:BCB1 head In: X = address, $72 = mask: these bits become 0.
+C0:BCBA head Command `flag_clear_result` (A7). 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A, X, $72-$73.
+C0:BCBA head On both processors.
+C0:BCC6 head Command `flag_flip` (FD A8-FD AA). Only the events have it. 8-bit A, 16-bit index, D = 0, DB = bank of the
+C0:BCC6 head script; out the same. Clobbers A, X, Y, $72-$73. On the main processor.
+C0:BCD5 head Command `byte_set` (A8). 8-bit A, 16-bit index, D = 0, DB = bank of the script; out the same. Clobbers A, X,
+C0:BCD5 head Y. On both processors.
+C0:BCDF head Command `byte_add` (A9). 8-bit A, 16-bit index, D = 0, DB = bank of the script; out the same. Clobbers A, X,
+C0:BCDF head Y. On both processors.
+C0:BCEC head The status on the stack goes to the byte at $7A.
+C0:BCF2 head Command `byte_inc` (AA). 8-bit A, 16-bit index, D = 0, DB = bank of the script; out the same. Clobbers A, X,
+C0:BCF2 head Y. On both processors.
+C0:BCFA head Command `byte_dec` (AB). 8-bit A, 16-bit index, D = 0, DB = bank of the script; out the same. Clobbers A, X,
+C0:BCFA head Y. On both processors.
+C0:BD02 head Command `result_set` (AC). 8-bit A, 16-bit index, D = 0, DB = bank of the script; out the same. Clobbers A, X,
+C0:BD02 head Y. On both processors.
+C0:BD08 head Command `set` (B0). 8-bit A, 16-bit index, D = 0, DB = bank of the script; out the same. Clobbers A, X, Y. On
+C0:BD08 head both processors.
+C0:BD15 head Command `result_add` (AD). 8-bit A, 16-bit index, D = 0, DB = bank of the script; out the same. Clobbers A, X,
+C0:BD15 head Y. On both processors.
+C0:BD1B head Command `add` (B1). 8-bit A, 16-bit index, D = 0, DB = bank of the script; out the same. Clobbers A, X, Y. On
+C0:BD1B head both processors.
+C0:BD31 head Command `result_inc` (AE). 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A, X. On both
+C0:BD31 head processors.
+C0:BD37 head Command `inc` (B2). 8-bit A, 16-bit index, D = 0, DB = bank of the script; out the same. Clobbers A, X, Y. On
+C0:BD37 head both processors.
+C0:BD45 head Command `result_dec` (AF). 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A, X. On both
+C0:BD45 head processors.
+C0:BD4B head Command `dec` (B3). 8-bit A, 16-bit index, D = 0, DB = bank of the script; out the same. Clobbers A, X, Y. On
+C0:BD4B head both processors.
+C0:BD59 head Command `result_from_byte` (B4). 8-bit A, 16-bit index, D = 0, DB = bank of the script; out the same. Clobbers
+C0:BD59 head A, X, Y. On both processors.
+C0:BD65 head Command `result_to_byte` (B5). 8-bit A, 16-bit index, D = 0, DB = bank of the script; out the same. Clobbers
+C0:BD65 head A, X, Y. On both processors.
+C0:BD71 head Command `result_random` (B6) for the main processor (C0:6B8B). 8-bit A, 16-bit index, D = 0, DB = bank of the
+C0:BD71 head script; out the same. Clobbers A, X, Y, $80-$87. On the main processor.
+C0:BD75 head Command `random` (B7) for the main processor. 8-bit A, 16-bit index, D = 0, DB = bank of the script; out the
+C0:BD75 head same. Clobbers A, X, Y, $80-$87. On the main processor.
+C0:BD92 head Command `result_random` (B6) for the SA-1 (C0:6B16). 8-bit A, 16-bit index, D = 0, DB = bank of the script;
+C0:BD92 head out the same. Clobbers A, X, Y, $2E-$2F, $80-$87. On the SA-1.
+C0:BD96 head Command `random` (B7) for the SA-1. 8-bit A, 16-bit index, D = 0, DB = bank of the script; out the same.
+C0:BD96 head Clobbers A, X, Y, $2E-$2F, $80-$87. On the SA-1.
+C0:BDAA head Command `result_add_var` (B8). 8-bit A, 16-bit index, D = 0, DB = bank of the script; out the same. Clobbers
+C0:BDAA head A, X, Y. On both processors.
+C0:BDBF head Command `result_sub_var` (B9). 8-bit A, 16-bit index, D = 0, DB = bank of the script; out the same. Clobbers
+C0:BDBF head A, X, Y, $72-$73. On both processors.
+C0:BDD8 head Command `result_from` (BA). 8-bit A, 16-bit index, D = 0, DB = bank of the script; out the same. Clobbers A,
+C0:BDD8 head X, Y. On both processors.
+C0:BDE4 head Command `result_to` (BB). 8-bit A, 16-bit index, D = 0, DB = bank of the script; out the same. Clobbers A, X,
+C0:BDE4 head Y, $72-$73. On both processors.
+C0:BDF8 head Command `copy` (BC). 8-bit A, 16-bit index, D = 0, DB = bank of the script; out the same. Clobbers A, X, Y,
+C0:BDF8 head $72-$73. On both processors.
+C0:BE0B head Command `swap` (BD). 8-bit A, 16-bit index, D = 0, DB = bank of the script; out the same. Clobbers A, X, Y,
+C0:BE0B head $72-$75. On both processors.
+C0:BE28 head Command `place_keep` (BE): 7016-701B = 7010-7015. 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers
+C0:BE28 head A, X. On both processors.
+C0:BE3C head Command `place_back` (BF): 7010-7015 = 7016-701B. 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers
+C0:BE3C head A, X. On both processors.
+C0:BE50 head Command `result_and` (FD B0). 8-bit A, 16-bit index, D = 0, DB = bank of the script; out the same. Clobbers A,
+C0:BE50 head X, Y. On both processors.
+C0:BE59 head A becomes the value at X, its status the byte at $7A; Y two further.
+C0:BE66 head Command `result_or` (FD B1). 8-bit A, 16-bit index, D = 0, DB = bank of the script; out the same. Clobbers A,
+C0:BE66 head X, Y. On both processors.
+C0:BE71 head Command `result_xor` (FD B2). 8-bit A, 16-bit index, D = 0, DB = bank of the script; out the same. Clobbers A,
+C0:BE71 head X, Y. On both processors.
+C0:BE7C head Command `result_and_var` (FD B3). 8-bit A, 16-bit index, D = 0, DB = bank of the script; out the same.
+C0:BE7C head Clobbers A, X, Y. On both processors.
+C0:BE90 head Command `result_or_var` (FD B4). 8-bit A, 16-bit index, D = 0, DB = bank of the script; out the same. Clobbers
+C0:BE90 head A, X, Y. On both processors.
+C0:BE9B head Command `result_xor_var` (FD B5). 8-bit A, 16-bit index, D = 0, DB = bank of the script; out the same.
+C0:BE9B head Clobbers A, X, Y. On both processors.
+C0:BEA6 head Command `shift` (FD B6). A shift by 0 goes round 256 times and leaves 0. 8-bit A, 16-bit index, D = 0, DB =
+C0:BEA6 head bank of the script; out the same. Clobbers A, X, Y, $80-$81. On both processors.
+C0:BED9 head Command `result_compare` (C0). 8-bit A, 16-bit index, D = 0, DB = bank of the script; out the same. Clobbers
+C0:BED9 head A, X, Y. On both processors.
+C0:BEE2 head The status goes to the byte at $7A; Y two further.
+C0:BEED head Command `result_compare_var` (C1). 8-bit A, 16-bit index, D = 0, DB = bank of the script; out the same.
+C0:BEED head Clobbers A, X, Y, $72-$73. On both processors.
+C0:BF03 head Command `compare` (C2). 8-bit A, 16-bit index, D = 0, DB = bank of the script; out the same. Clobbers A, X, Y.
+C0:BF03 head On both processors.
+C0:BF0D head `result` = x of the object X with its offset, or with bit 7 of $72 its square. 8-bit A, 16-bit index, D = 0,
+C0:BF0D head any DB; out the same. Clobbers A, X, $80-$84, $86, $88-$89. On both processors.
+C0:BF2B head `result` = y of the object X with its offset, or with bit 7 of $72 its square. 8-bit A, 16-bit index, D = 0,
+C0:BF2B head any DB; out the same. Clobbers A, X, $80-$84, $86, $88-$89. On both processors.
+C0:BF49 head `result` = height of the object X, or with bit 7 of $72 in squares of 128. 8-bit A, 16-bit index, D = 0, any
+C0:BF49 head DB; out the same. Clobbers A, X. On both processors.
+C0:BF67 head 7010, 7012, 7014 = x, y and height of the object X, with bit 7 of $72 as squares. 8-bit A, 16-bit index, D =
+C0:BF67 head 0, any DB; out the same. Clobbers A, $80-$84, $86, $88-$89. On both processors.
+C0:BFB4 head 7016, 7018, 701A = x, y and height of the object X, with bit 7 of $72 as squares. 8-bit A, 16-bit index, D =
+C0:BFB4 head 0, any DB; out the same. Clobbers A, $80-$84, $86, $88-$89. On both processors.
+C0:C001 head `result` = the direction the object X shows: +09 when its face is kept, else +08. 8-bit A, 16-bit index, D =
+C0:C001 head 0, any DB; out the same. Clobbers A, X. On both processors.
+C0:C012 head Command `to_places` (FD C4): 7010, 7012 = the place of the square there, 7014 = 128 times its low byte. 8-bit
+C0:C012 head A, 16-bit index, D = 0, any DB; out the same. Clobbers A, $80, $82, $84-$87. On both processors.
+C0:C03F head Command `to_squares` (FD C5): the other way round. 8-bit A, 16-bit index, D = 0, any DB; out the same.
+C0:C03F head Clobbers A, $80-$84, $86, $88-$89. On both processors.
+C0:C076 head Command `to_places2` (FD C6), for 7016-701B. 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A,
+C0:C076 head $80, $82, $84-$87. On both processors.
+C0:C0A3 head Command `to_squares2` (FD C7), for 7016-701B. 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A,
+C0:C0A3 head $80-$84, $86, $88-$89. On both processors.
+C0:C0DA head Command `ground_at` (FD C8) for the main processor: `result` = the word of the map at 7F:B000 for the square
+C0:C0DA head in the next two bytes. 8-bit A, 16-bit index, D = 0, DB = bank of the script; out the same. Clobbers A, X, Y,
+C0:C0DA head $84, $86. On the main processor.
+C0:C0E6 head In: $84, $86 = square.
+C0:C0FC head Command `ground_here` (FD C9) for the main processor. 8-bit A, 16-bit index, D = 0, any DB; out the same.
+C0:C0FC head Clobbers A, X, $84, $86. On the main processor.
+C0:C10A head Command `ground_here2` (FD CA) for the main processor. 8-bit A, 16-bit index, D = 0, any DB; out the same.
+C0:C10A head Clobbers A, X, $84, $86. On the main processor.
+C0:C118 head Command `ground_at` (FD C8) for the SA-1: it cannot see work RAM, so it asks the main processor for the word
+C0:C118 head at $48-$4A (message $0E) and waits for the answer in $50. 8-bit A, 16-bit index, D = 0, DB = bank of the
+C0:C118 head script; out the same. Clobbers A, X, Y, $48-$4B, $84-$86. On the SA-1.
+C0:C124 head In: $84, $86 = square.
+C0:C153 head Command `ground_here` (FD C9) for the SA-1. 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A, X,
+C0:C153 head $48-$4B, $84-$86. On the SA-1.
+C0:C161 head Command `ground_here2` (FD CA) for the SA-1. 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A,
+C0:C161 head X, $48-$4B, $84-$86. On the SA-1.
+C0:C16F head The test of `if_flag` (D8-DA). Out: Z clear when the flag is 1, Y one further. 8-bit A, 16-bit index, D = 0,
+C0:C16F head DB = bank of the script; out the same. Clobbers A, X, $72-$73. On both processors.
+C0:C174 head In: A = the two high bits of the number.
+C0:C177 head In: X = address, $72 = mask.
+C0:C17C head The test of `if_flag_result` (DB). Out: Z clear when the flag is 1. 8-bit A, 16-bit index, D = 0, any DB; out
+C0:C17C head the same. Clobbers A, X, $72-$73. On both processors.
+C0:C188 head The test of `if_not_flag` (DC-DE). Out: Z clear when the flag is 1, Y one further. 8-bit A, 16-bit index, D =
+C0:C188 head 0, DB = bank of the script; out the same. Clobbers A, X, $72-$73. On both processors.
+C0:C18F head The test of `if_byte` (E0, E1). Out: carry clear when the byte is the number at Y (Y is then on it). The byte
+C0:C18F head at $7A gets the status of the variable itself, not of the comparison. 8-bit A, 16-bit index, D = 0, DB = bank
+C0:C18F head of the script; out the same. Clobbers A, X. On both processors.
+C0:C1A8 head The test of `if_result` (E2, E3). Out: carry clear when equal; Y stays on the number. The byte at $7A gets the
+C0:C1A8 head status of the comparison. 8-bit A, 16-bit index, D = 0, DB = bank of the script; out the same. Clobbers A, X.
+C0:C1A8 head On both processors.
+C0:C1AE head The test of `if_var` (E4, E5). Out: carry clear when equal, Y on the number. The byte at $7A gets the status
+C0:C1AE head of the comparison. 8-bit A, 16-bit index, D = 0, DB = bank of the script; out the same. Clobbers A, X. On both
+C0:C1AE head processors.
+C0:C1CB head The test of `if_no_bits`, `if_bits` (E6, E7). Out: carry clear when `result` has none of the bits of the word
+C0:C1CB head at Y. The byte at $7A gets the status of the AND. 8-bit A, 16-bit index, D = 0, DB = bank of the script; out
+C0:C1CB head the same. Clobbers A, X. On both processors.
+C0:C1E9 head Rows of colours from the sets of 15 at F7:A000 into both copies in work RAM (7E:2000, 7E:2200), colour 0
+C0:C1E9 head black. In: $80 = first row, $82 = how many, $84 = first set; the rows are marked in 7E:03EE and 03EF for the
+C0:C1E9 head next copy to the PPU. 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A, X, $80-$87. On the main
+C0:C1E9 head processor.
+C0:C263 head `result` as a colour. Out: $70 = red, $71 = green, $72 = blue, each 0 to 31. 8-bit A, 16-bit index, D = 0, DB
+C0:C263 head = bank of the script; out the same. Clobbers A, X, Y, $70-$72, $80. On the main processor.
+C0:C281 head In: Y = the byte with the number of a colour. Out: X = twice the number, Y one further; its row is marked in
+C0:C281 head 7E:03EE and 03EF. 8-bit A, 16-bit index, D = 0, DB = bank of the script; out the same. Clobbers A, $80. On the
+C0:C281 head main processor.
+C0:C2BE head In: Y = the byte with an object: 0 to 6 a member by its number, from 8 on the member in this place. Out: $72 =
+C0:C2BE head offset of its record of $14 bytes in what a save holds, Y one further. The members are at 7F:F800. 8-bit A,
+C0:C2BE head 16-bit index, D = 0, DB = bank of the script; out the same. Clobbers A, X, $72-$73. On the main processor.
+C0:C2EF head Puts a thing into its bag, 7F:F864, F882 or F8A0. In: $70 = thing. When the bag is full it does not come back,
+C0:C2EF head but leaves the command for page 5 (Script_BagIsFull). 8-bit A, 16-bit index, D = 0, any DB; out the same.
+C0:C2EF head Clobbers A, X, $59, $72, $80-$81. On the main processor.
+C0:C326 head Command `wear` (54): the thing goes to its place at the member (+0C, 0D, 0E of the record), the old one into
+C0:C326 head the bag of things to wear. A full bag: as Script_GiveThing. 8-bit A, 16-bit index, D = 0, DB = bank of the
+C0:C326 head script; out the same. Clobbers A, X, Y, $59, $70, $72-$73, $80-$81. On the main processor.
+C0:C369 head Takes the first of these things out of its bag. In: $70 = thing. 8-bit A, 16-bit index, D = 0, any DB; out the
+C0:C369 head same. Clobbers A, X, $80-$81. On the main processor.
+C0:C39F head `result` = how many of these things its bag has. In: $70 = thing. 8-bit A, 16-bit index, D = 0, any DB; out
+C0:C39F head the same. Clobbers A, X, $80-$82. On the main processor.
+C0:C3D9 head `result` = free places of the bag of things to use, 7F:F882. 8-bit A, 16-bit index, D = 0, any DB; out the
+C0:C3D9 head same. Clobbers A, X, $80-$81. On the main processor.
+C0:C3FA head Command `worn` (FD 5D): `result` = the thing in the place (second byte) of the member (first byte). 8-bit A,
+C0:C3FA head 16-bit index, D = 0, DB = bank of the script; out the same. Clobbers A, X, Y. On the main processor.
+C0:C439 head Coins (7F:F8AF) + the word $70, up to 999. 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A. On
+C0:C439 head the main processor.
+C0:C451 head Coins - the word $70, not below 0. 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A. On the main
+C0:C451 head processor.
+C0:C466 head `result` = coins. 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A, X. On the main processor.
+C0:C475 head The second kind of coins (7F:F8B3) + the word $70, up to 999. 8-bit A, 16-bit index, D = 0, any DB; out the
+C0:C475 head same. Clobbers A. On the main processor.
+C0:C48D head The second kind of coins - the word $70, not below 0. 8-bit A, 16-bit index, D = 0, any DB; out the same.
+C0:C48D head Clobbers A. On the main processor.
+C0:C4A2 head `result` = the second kind of coins. 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A, X. On the
+C0:C4A2 head main processor.
+C0:C4AF head The points for spells (7F:F8B1) + $70, up to the most (7F:F8B2). 8-bit A, 16-bit index, D = 0, any DB; out the
+C0:C4AF head same. Clobbers A. On the main processor.
+C0:C4C5 head The most points for spells + $70, up to 99. 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A. On
+C0:C4C5 head the main processor.
+C0:C4D7 head All members of the party get their most life (+03 of the record) as life (+01). 8-bit A, 16-bit index, D = 0,
+C0:C4D7 head any DB; out the same. Clobbers A, X, $80. On the main processor.
+C0:C50C head The points for spells = the most. 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A. On the main
+C0:C50C head processor.
+C0:C515 head Command `hurt` (56): the member loses `result` life. What is left is at least 1. 8-bit A, 16-bit index, D = 0,
+C0:C515 head DB = bank of the script; out the same. Clobbers A, X, Y, $72-$73, $80-$81. On the main processor.
+C0:C538 head The points for spells less `result`, not below 0. 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers
+C0:C538 head A, X. On the main processor.
+C0:C54A head `result` = the points for spells. 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A, X. On the
+C0:C54A head main processor.
+C0:C555 head In: $70 = thing. Out: A = which bag it goes into: 0 to 2 things to wear (bits 0-1 of its record at FA:[0004]),
+C0:C555 head 3 things to use, 4 things of the story (3 in the record, and its price at FA:[001C] is 0). 8-bit A, 16-bit
+C0:C555 head index, D = 0, any DB; out the same. Clobbers X, $80-$81. On the main processor.
+C0:C592 head For Script_GiveThing. It does not come back to it: as long as a page is wanted already the command runs again
+C0:C592 head in the next frame, else wait state $0B opens the page where the player throws something away. 8-bit A, 16-bit
+C0:C592 head index, D = 0, any DB. Uses $59, $72, $80-$81. On the main processor.
+C0:C59A head The same for Script_Wear, whose command has a byte more. 8-bit A, 16-bit index, D = 0, any DB. Uses $59, $72,
+C0:C59A head $80-$81. On the main processor.
+C0:C5B5 head The picture and the sound go away in front of a page or a battle, when the picture is lit. In: $80 = 8: a
+C0:C5B5 head battle with the pack $48 and the choice $4A: effect $61, the song gets quiet unless the formation says
+C0:C5B5 head otherwise (F9:[000A], [000E]), and the picture shrinks (C9:D2FC); else only the picture gets dark (C0:392E).
+C0:C5B5 head 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $80-$81. On the main processor.
+C0:C637 head In: $80 = number of a place. Out: X = its address, $6F58 + $18 * number. 8-bit A, 16-bit index, D = 0, DB = 0;
+C0:C637 head out the same. Clobbers A. On the main processor.
+C0:C64F head The checks of the wait states 1 to $1B, for Event_RunPlace: the state less 1, twice.
+C0:C685 head The commands F0 to FF behind the number of an object, for Event_ForObject.
+C0:C6A5 head The commands of the events, by code (Event_Run). The codes 00 to 2F are objects.
+C0:C8A5 head Their second page, behind the code FD: 208 entries, for the codes 30 to FF. FD with a lower code would read
+C0:C8A5 head the code behind the table.
+C0:CA45 head The script of one object for a frame, first half, in front of the movement: ends or starts movements. When
+C0:CA45 head none is under way (+29 is 0), its commands run until one of them starts a movement or waits. In: X = object.
+C0:CA45 head 8-bit A, 16-bit index, D = 0, any DB; out the same. The commands that run change the registers and cells. On
+C0:CA45 head the SA-1.
+C0:CA4F head The commands of the object X; the movement they leave in $72-$78 goes to +29 to +2F.
+C0:CA74 head In: A = movement, X = object. Jumps through ObjectMoveStarts with Y = object.
+C0:CA82 head Movements that need nothing at the start of a frame. 8-bit A, 16-bit index, D = 0, any DB; out the same.
+C0:CA82 head Clobbers X. On the SA-1.
+C0:CA85 head The movement of the object X is over: its commands go on in this frame.
+C0:CA89 head The movement of the object X has ended. 8-bit A, 16-bit index, D = 0, any DB; out the same. On the SA-1.
+C0:CA8C head Movement 4: waits until the motions on the axes in +2A have been taken away. 8-bit A, 16-bit index, D = 0, any
+C0:CA8C head DB; out the same. The commands that run change the registers and cells. On the SA-1.
+C0:CAB1 head Movements $10 to $17: a way of +2A pixels in one of the eight directions. When the object goes by squares (+0B
+C0:CAB1 head bit 7) and stands at the start of one, C9:7BEC says whether it may enter the next; if not, it waits and shows
+C0:CAB1 head it (+3C bit 5), or with +0B bit 0 gives the movement up. Gives $94-$97, the way of this frame. 8-bit A, 16-bit
+C0:CAB1 head index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $48-$49, $4B, $4D, $57, $5B, $60-$67, $7C, $7E, $80-$89,
+C0:CAB1 head $94-$97, $9B-$9D, $C1, $CE-$D3, $E0-$E9, $EC-$EF, $F5-$F6. On the SA-1.
+C0:CB9B head Movements $18 and $19: up or down by +2A. Gives $98, the way of this frame. 8-bit A, 16-bit index, D = 0, any
+C0:CB9B head DB; out the same. Clobbers A, X, $80-$81, $98-$99. On the SA-1.
+C0:CBBD head Movement $0E: to the place in +2A, +2C and the height in +2E. 8-bit A, 16-bit index, D = 0, any DB; out the
+C0:CBBD head same. Clobbers A, X, $70-$75, $80-$89, $94-$99, $9B. On the SA-1.
+C0:CBF3 head Movement $0F: to the place in +2A, +2C. It goes along the axis or slantwise, two to the side for one up or
+C0:CBF3 head down, as long as both are to go. When it is there: Map_NoteSquare (C0:F656), and the script goes on. 8-bit A,
+C0:CBF3 head 16-bit index, D = 0, any DB; out the same. Clobbers A, X, $70-$75, $80-$89, $94-$97, $9B. On the SA-1.
+C0:CD09 head The script of one object for a frame, second half, behind the movement: takes the way that was made off the
+C0:CD09 head one that is left. An object that did not get further (+3C bit 5) stays in its movement, with the speed of its
+C0:CD09 head jump and its motions as they were. In: X = object. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. The
+C0:CD09 head commands that run change the registers and cells. On the SA-1.
+C0:CD3B head Movements with nothing to do at the end of a frame. 8-bit A, 16-bit index, D = 0, any DB; out the same.
+C0:CD3B head Clobbers X. On the SA-1.
+C0:CD3E head Movement 1: the frames in +2A, one less each time. 8-bit A, 16-bit index, D = 0, any DB; out the same.
+C0:CD3E head Clobbers X, Y. On the SA-1.
+C0:CD48 head Movements $10 to $19: +2A less the way of this frame (+40); at 0 the movement is over. 8-bit A, 16-bit index,
+C0:CD48 head D = 0, any DB; out the same. Clobbers A, X, $80-$81. On the SA-1.
+C0:CD6C head In: Y = object. Out: X = object, $80 = its way in a frame (+40). 8-bit A, 16-bit index, D = 0, any DB; out the
+C0:CD6C head same. Clobbers A, $80-$81. On the SA-1.
+C0:CD74 head Object_TurnAlongSlope, but not when $9B is $FF. 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers
+C0:CD74 head A, $9B. On the SA-1.
+C0:CD7A head On ground that leads one way (+46 bit 7, direction in the low bits) the way $9B is bent to the nearest of the
+C0:CD7A head two directions along it: 1 and 5 for the slopes 1 and 5, 3 and 7 for 3 and 7. In: X = object, $9B = direction;
+C0:CD7A head out $9B. 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A, $9B. On the SA-1.
+C0:CDBA head $94, the way along x, = - $80. 16-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A, $94-$95. On
+C0:CDBA head the SA-1.
+C0:CDC3 head $94 = $80. 16-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A, $94-$95. On the SA-1.
+C0:CDC8 head $96, the way along y, = - $80. 16-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A, $96-$97. On
+C0:CDC8 head the SA-1.
+C0:CDD1 head $96 = - $82. 16-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A, $96-$97. On the SA-1.
+C0:CDDA head $96 = $80. 16-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A, $96-$97. On the SA-1.
+C0:CDDF head $96 = $82. 16-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A, $96-$97. On the SA-1.
+C0:CDE4 head $98, the way in height, = $80. 16-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A, $98-$99. On
+C0:CDE4 head the SA-1.
+C0:CDE9 head $98 = - $80. 16-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A, $98-$99. On the SA-1.
+C0:CDF2 head $98 = $82. 16-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A, $98-$99. On the SA-1.
+C0:CDF7 head $98 = - $82. 16-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A, $98-$99. On the SA-1.
+C0:CE00 head Runs the commands of the object X until one of them starts a movement, waits or ends the script (Action_Yield,
+C0:CE00 head Action_End). A script from an event or from `run` comes first (+30 bit 7): it goes from +36 in the bank +31 up
+C0:CE00 head to +42. Else the own script goes on in bank E1, at +34 in a call (+30 bit 6) or at +32. Out: $72 = movement,
+C0:CE00 head $74-$79 its values. 8-bit A, 16-bit index, D = 0, any DB. On the SA-1.
+C0:CE36 head Fetches the next command and jumps to its routine; commands from an event end when Y is $6C. For all routines
+C0:CE36 head ActionCmd_: 8-bit A, 16-bit index, D = 0, DB = bank of the script, Y = byte behind the code, $70 = code, $7E =
+C0:CE36 head object, $6F = 1 for a given script, $7A = address of the byte 70A6 for the status, $7C = address of the word
+C0:CE36 head 700C, `result`. They may change A, X and the other cells $60-$8F, and end here, at Action_Yield or at
+C0:CE36 head Action_End.
+C0:CE53 head Command `show` (00): the object is shown.
+C0:CE5D head Command `hide` (01): it is not shown.
+C0:CE65 head Command `steps_on` (02): its feet move when it does.
+C0:CE6F head Command `steps_off` (03): its feet do not move.
+C0:CE77 head Command `steps_always` (04): its feet move also when it stands.
+C0:CE7F head Command `steps_moving` (05): only when it moves.
+C0:CE87 head Command `face_keep` (06): the picture keeps its direction, whichever way it goes.
+C0:CE9A head Command `face_free` (07): the picture has the direction of the movement again.
+C0:CEAF head Command `pose` (08): a picture or a row of pictures: a bits 0-2 part, bit 3 single picture; b number, bit 7
+C0:CEAF head mirrored (+10, +11).
+C0:CEC4 head Command `pose_off` (09): back to the picture for standing.
+C0:CECD head Command `touches_set` (0A): what the object meets (+0A): bit 2 the ground of the map; the others kinds of
+C0:CECD head objects.
+C0:CED8 head Command `touches_add` (0B): sets some of these bits.
+C0:CEE1 head Command `touches_drop` (0C): clears some.
+C0:CEEC head Command `row` (0D): the row of colours, 0 to 7.
+C0:CF1B head Command `row_add` (0E): the row of colours goes on by n.
+C0:CF21 head Command `row_add_result` (0F): by result.
+C0:CF37 head Command `speed` (10): the speed of the movement (walk), of the pictures (steps), or of both; bits 3 to 5 have
+C0:CF37 head no use.
+C0:CF63 head Command `bits_0d` (11): the low four bits of +0D; nothing in the field reads them.
+C0:CF72 head Command `ground_mode` (12): +0B bits 0-1: 0 stops at the ground, 1 gives up a movement that is stopped, 3 goes
+C0:CF72 head through.
+C0:CF81 head Command `in_front` (13): +08 bits 6-7, from 0 to 3: which of two objects is in front.
+C0:CF99 head Command `goes_with` (14): +0E bits 0-3: 0 alone; to 10 the object so many places before it; 11 the first
+C0:CF99 head layer; 12 to 14 the members; 15 the object in 70AB.
+C0:CFA8 head Command `bits_0c` (15): the low three bits of +0C; nothing in the field reads them.
+C0:CFB7 head Command `shadow_on` (FD 00): the object has a shadow (+0D bit 7).
+C0:CFC2 head Command `shadow_off` (FD 01): it has none.
+C0:CFCD head Command `stands_on` (FD 02): it stands on other objects and goes with them (+0C bit 7).
+C0:CFDE head Command `stands_off` (FD 03): it does not, and a jump ends.
+C0:CFEC head Command `bit_0e_4_on` (FD 04): +0E bit 4; nothing in the field reads it.
+C0:CFF7 head Command `bit_0e_4_off` (FD 05): clear.
+C0:CFFF head Command `bit_0e_5_on` (FD 06): +0E bit 5; nothing in the field reads it.
+C0:D007 head Command `bit_0e_5_off` (FD 07): clear.
+C0:D00F head Command `bit_09_7_on` (FD 08): +09 bit 7: squares of some kinds do not stop it (C9:B83C).
+C0:D01A head Command `bit_09_7_off` (FD 09): they do.
+C0:D022 head Command `turns_on` (FD 0A): it looks at the hero when the hero speaks to it (+08 bit 4).
+C0:D02D head Command `turns_off` (FD 0B): it does not.
+C0:D035 head Command `touch_on` (FD 0C): the hero can touch it (+30 bit 4 clear).
+C0:D062 head Command `touch_off` (FD 0D): the hero cannot.
+C0:D06D head Command `cover_free` (FD 0E): the map covers it as the place says (+09 bit 6).
+C0:D07A head Command `cover` (FD 0F): +09 bits 4 to 6: how the map covers it, for good.
+C0:D08E head Command `pictures_go` (FD 10): its pictures move (+12 bit 5 clear).
+C0:D099 head Command `pictures_stop` (FD 11): its picture rests.
+C0:D0A1 head Command `order_random` (FD 12): +58 bits 6-7 = 0, 1 or 2 by chance.
+C0:D0CF head Command `medium_none` (FD 13): +0C bits 3 to 5 clear.
+C0:D0DD head Command `medium_20` (FD 14): +0C bit 5 (C0:1871).
+C0:D0E5 head Command `medium_slow` (FD 15): +0C bit 4: it falls slowly.
+C0:D0F5 head Command `ground_on` (FD 16): its height follows the ground (+0B bit 3 clear).
+C0:D100 head Command `ground_off` (FD 17): it does not.
+C0:D10B head Command `colours_own` (FD 18): the ground does not change its row of colours (+3C bit 6).
+C0:D122 head Command `objects_through` (FD 19): other objects do not stop it (+0D bit 6).
+C0:D12D head Codes 16, 17, 18, 19, 1A, 1B and 4 more: no command. The script ends.
+C0:D130 head Command `motion` (20): gives records for a motion to x (bit 0), y (bit 1) and height (bit 2), and takes the
+C0:D130 head others away.
+C0:D18F head Command `motion_off` (21): takes all of them away.
+C0:D197 head Command `wait_motion` (22): waits until the object has none any more. Gives the processor back.
+C0:D19B head Command `wait_motion_axes` (23): the same for some. Gives the processor back.
+C0:D1A8 head Command `motion_speed` (24): speed for x and y, and nothing else in these records.
+C0:D1ED head Command `motion_speed_z` (25): speed and change of the speed for the height.
+C0:D211 head Commands `motion_x` (26): the whole record for x: speed and its change, in 256ths of a pixel; a swing: the
+C0:D211 head sine of an angle that goes on by `turn` in each frame, times `swing`, which becomes swing * damp / 256 + grow;
+C0:D211 head the swing is a speed, with `place` the distance from the middle. Nothing reads `lead`, `mode` and `bit6`;
+C0:D211 head `motion_y` (27): for y; `motion_z` (28): for the height.
+C0:D27D head Command `motion_to` (29): the motion aims at an object.
+C0:D2CA head Command `motion_to_place` (FD 21): the motion aims at the second place.
+C0:D2E4 head Command `motion_to_square` (FD 20): the motion aims at a square and height.
+C0:D34F head Command `motion_aim` (2A): x and y go to the aim: angle at the start, how fast it turns, speed.
+C0:D3B2 head Command `motion_aim_z` (2B): the same for the height.
+C0:D3E3 head Commands `motion_pull_x` (2C): x is pulled to the aim; `motion_pull_y` (2D): y; `motion_pull_z` (2E): the
+C0:D3E3 head height.
+C0:D414 head Command `motion_chase` (2F): as motion_to and motion_aim, and the speed changes by `faster`.
+C0:D48F head Command `motion_angle_place` (FD 22): the angle of the swing for x and y: towards the second place.
+C0:D4E4 head Command `motion_angle` (FD 23): the direction from one object to another.
+C0:D512 head Command `motion_angle_result` (FD 25): the angle of the swing = result.
+C0:D51C head Command `get_angle` (FD 24): result = the direction from one object to another, 256 to a turn.
+C0:D558 head Command `motion_mark_x` (30): +12 of the record for x = x of the object and this; nothing in the field reads
+C0:D558 head it.
+C0:D567 head Command `motion_mark_y` (31): for y; nothing in the field reads it.
+C0:D577 head Command `motion_mark_z` (32): for the height; nothing in the field reads it.
+C0:D59F head Command `motion_mark_at` (33): +12 of the records = this square; nothing in the field reads it.
+C0:D5D9 head Command `motion_mark_height` (34): +12 of the record for the height; nothing in the field reads it.
+C0:D5F7 head Command `motion_word` (35): word n of the record for this axis = result.
+C0:D62D head Command `motion_mark` (FD 30-32): +12, +14 or +16 of the three records = place of the object and these;
+C0:D62D head nothing in the field reads it; nothing in the field reads them.
+C0:D6AA head Command `motion_marks_z` (FD 33): +12, +14 and +16 of the record for the height, so many squares higher;
+C0:D6AA head nothing in the field reads it; nothing in the field reads them.
+C0:D6F5 head Command `motion_mark_place` (FD 34): +12 of the records = the second place; nothing in the field reads it;
+C0:D6F5 head nothing in the field reads them.
+C0:D70D head Command `motion_mark_square` (FD 35): the same when it holds squares; nothing in the field reads them.
+C0:D766 head Codes FD 36, FD 37: no command. The script ends.
+C0:D769 head Command `motion_stop` (36): the motions rest.
+C0:D786 head Command `motion_go` (37): they go on.
+C0:D7A3 head Codes 38, 39: no command. The script ends.
+C0:D7A6 head Command `if_near` (3A): jumps when the other object is not further away than this on the ground, 16 to a
+C0:D7A6 head pixel.
+C0:D7D5 head Command `if_near_height` (3B): the same with the heights.
+C0:D82F head Command `if_facing` (3C): jumps when this object looks at the other one, not further aside than this, 256 to a
+C0:D82F head turn.
+C0:D878 head Command `if_hero_jumping` (3D): jumps when the hero is in the air.
+C0:D885 head Command `if_jumping` (FD 3D): jumps when the object is in the air (+0C bit 6).
+C0:D89A head Command `create_at` (3E): makes a new object (record kind of DD:B000) where another one is; jumps when there
+C0:D89A head is no room.
+C0:D8C2 head Command `create_with_event` (FD 3E): as `create`, and this event belongs to the object.
+C0:D8F3 head Command `create_follow` (FD 3F): as `create`, and the object goes with the one in 70A8.
+C0:D8F9 head Command `create` (3F): makes a new object at the first place; jumps when there is no room.
+C0:D997 head Commands 40-4B, `step_right` to `step_lower`: one square in the direction of the code. Gives the processor
+C0:D997 head back.
+C0:D99B head Commands 50-5B, `walk_right` to `sink`: so many squares in the direction of the code. Gives the processor
+C0:D99B head back.
+C0:D9A1 head Commands `walk_result` (59): `result` squares ahead; `rise_result` (5C): `result` squares higher;
+C0:D9A1 head `sink_result` (5D): lower. Gives the processor back.
+C0:D9AB head Commands 60-6B, `move_right` to `lower`: so many pixels in the direction of the code. Gives the processor
+C0:D9AB head back.
+C0:D9BE head Commands `move_result` (69): `result` pixels ahead; `lift_result` (6C): `result` pixels higher; `lower_result`
+C0:D9BE head (6D): lower. Gives the processor back.
+C0:DA4D head Codes 49, 4C, 4D, 4E, 4F, 5E and 3 more: no command. The script ends.
+C0:DA50 head Commands 70-77, `turn_right` to `turn_up_right`: the object looks in the direction of the low bits of the
+C0:DA50 head code.
+C0:DA58 head Command `turn_to_hero` (78): looks at the hero.
+C0:DA5D head Command `turn_side` (79): one step more towards the hero.
+C0:DAAC head Command `turn_random` (7A): looks somewhere.
+C0:DAB1 head Command `turn_by` (7B): n eighths of a turn clockwise.
+C0:DAC1 head Command `turn_result` (7C): looks in the direction in `result`.
+C0:DAD5 head Command `turn_to` (7D): looks at another object.
+C0:DB02 head Command `jump` (7E): jumps up with this speed, silently.
+C0:DB1B head Command `jump_sound` (7F): the same, with the sound when it is the hero.
+C0:DB34 head Command `walk_to` (80): walks to a square. Gives the processor back.
+C0:DB40 head Command `walk_by` (81): walks so many squares. Gives the processor back.
+C0:DB6D head Command `put_at` (82): is on this square at once. Gives the processor back.
+C0:DB7B head Command `put_by` (83): so many squares further. Gives the processor back.
+C0:DBCB head Command `shift_by` (84): so many pixels further. Gives the processor back.
+C0:DC26 head Codes 85, 86: no command. The script ends.
+C0:DC29 head Command `put_on` (87): is where another object is. Gives the processor back.
+C0:DC66 head Command `walk_to_place` (88): walks to the second place. Gives the processor back.
+C0:DC75 head Command `put_at_place` (89): is at the second place. Gives the processor back.
+C0:DCA4 head Command `put_at_square` (8A): the same when the second place holds squares. Gives the processor back.
+C0:DCB9 head Codes 8B, 8C, 8D, 8E, 8F: no command. The script ends.
+C0:DCBC head Command `fly_to` (90): goes to a square and height. Gives the processor back.
+C0:DCC8 head Command `fly_by` (91): goes so many squares, to a height. Gives the processor back.
+C0:DD1F head Command `put_at_height` (92): is on this square and height. Gives the processor back.
+C0:DD4C head Command `put_by_height` (93): so many squares further and higher. Gives the processor back.
+C0:DD86 head Command `shift_by_height` (94): so many pixels further and higher. Gives the processor back.
+C0:DDCC head Commands `put_on_height_same` (95-96): other codes of put_on_height, with the same handler; `put_on_height`
+C0:DDCC head (97): is where another object is, also in height. Gives the processor back.
+C0:DDEB head Command `fly_to_place` (98): goes to the second place (squares and height). Gives the processor back.
+C0:DDFE head Command `put_at_place_height` (99): is at the second place, also in height. Gives the processor back.
+C0:DE16 head Command `put_at_square_height` (9A): the same when it holds squares. Gives the processor back.
+C0:DE3F head Command `effects_stop` (9B): the effects of the sound stop.
+C0:DE47 head Command `effect` (9C): an effect of the sound.
+C0:DE55 head Command `effect_at` (9D): the same from a side: 0 left, 128 middle, 255 right.
+C0:DE69 head Command `effects_fade` (9E): the effects go to this loudness.
+C0:DE7F head Command `nothing9f` (9F): no effect.
+C0:DE90 head Command `effect2` (FD 9C): an effect on the second pair of voices.
+C0:DE9E head Command `effect2_at` (FD 9D): the same from a side.
+C0:DEB2 head Command `effect_here` (FD 9E): an effect from the side where the object is on the picture.
+C0:DF1A head Command `flag_set` (A0-A2): the flag becomes 1.
+C0:DF20 head Command `flag_set_result` (A3): the flag with the number in `result` becomes 1.
+C0:DF26 head Command `flag_clear` (A4-A6): the flag becomes 0.
+C0:DF2C head Command `flag_clear_result` (A7): the flag with the number in `result` becomes 0.
+C0:DF32 head Command `byte_set` (A8): byte = n.
+C0:DF38 head Command `byte_add` (A9): byte + n; sets the status.
+C0:DF3E head Command `byte_inc` (AA): byte + 1; sets the status.
+C0:DF44 head Command `byte_dec` (AB): byte - 1; sets the status.
+C0:DF4A head Command `result_set` (AC): result = n.
+C0:DF50 head Command `result_add` (AD): result + n; sets the status.
+C0:DF56 head Command `result_inc` (AE): result + 1; sets the status.
+C0:DF5C head Command `result_dec` (AF): result - 1; sets the status.
+C0:DF62 head Command `set` (B0): word = n.
+C0:DF68 head Command `add` (B1): word + n; sets the status.
+C0:DF6E head Command `inc` (B2): word + 1; sets the status.
+C0:DF74 head Command `dec` (B3): word - 1; sets the status.
+C0:DF7A head Command `result_from_byte` (B4): result = byte.
+C0:DF80 head Command `result_to_byte` (B5): byte = low byte of result.
+C0:DF86 head Command `result_random` (B6): result = a random number from 0 to below - 1.
+C0:DF8C head Command `random` (B7): word = a random number from 0 to below - 1.
+C0:DF92 head Command `result_add_var` (B8): result + word; sets the status.
+C0:DF98 head Command `result_sub_var` (B9): result - word; sets the status.
+C0:DF9E head Command `result_from` (BA): result = word.
+C0:DFA4 head Command `result_to` (BB): word = result.
+C0:DFAA head Command `copy` (BC): the second word = the first.
+C0:DFB0 head Command `swap` (BD): the two words change places.
+C0:DFB6 head Command `place_keep` (BE): the second place (7016, 7018, 701A) = the first (7010, 7012, 7014).
+C0:DFBC head Command `place_back` (BF): the first place = the second.
+C0:DFC2 head Command `result_and` (FD B0): result AND n; sets the status.
+C0:DFC8 head Command `result_or` (FD B1): result OR n; sets the status.
+C0:DFCE head Command `result_xor` (FD B2): result XOR n; sets the status.
+C0:DFD4 head Command `result_and_var` (FD B3): result AND word; sets the status.
+C0:DFDA head Command `result_or_var` (FD B4): result OR word; sets the status.
+C0:DFE0 head Command `result_xor_var` (FD B5): result XOR word; sets the status.
+C0:DFE6 head Command `shift` (FD B6): the word goes to the left by so many bits, with a number below 0 to the right.
+C0:DFEC head Command `result_compare` (C0): sets the status from result - n.
+C0:DFF2 head Command `result_compare_var` (C1): sets the status from result - word.
+C0:DFF8 head Command `compare` (C2): sets the status from word - n.
+C0:DFFE head Command `get_map` (C3): result = number of the map.
+C0:E00B head Command `get_x` (C4): result = x of the object, 16 to a pixel, or its square.
+C0:E014 head Command `get_y` (C5): result = y of the object.
+C0:E01D head Command `get_z` (C6): result = height of the object.
+C0:E026 head Command `get_place` (C7): the first place = x, y, height of the object.
+C0:E02F head Command `get_place2` (C8): the second place = x, y, height of the object.
+C0:E038 head Command `get_way` (C9): result = direction of the object: 0 to the right, then clockwise to 7.
+C0:E041 head Command `get_self` (CA): result = the number of this object.
+C0:E069 head Command `to_places` (FD C4): the first place: squares become the middle of the square, 16 to a pixel.
+C0:E06F head Command `to_squares` (FD C5): the first place: back to squares.
+C0:E075 head Command `to_places2` (FD C6): the second place: squares to places.
+C0:E07B head Command `to_squares2` (FD C7): the second place: places to squares.
+C0:E081 head Command `ground_at` (FD C8): result = the word of the map for this square (7F:B000).
+C0:E087 head Command `ground_here` (FD C9): the same for the square in the first place.
+C0:E08D head Command `ground_here2` (FD CA): for the square in the second place.
+C0:E093 head Codes CB, CC, CD, CE, CF: no command. The script ends.
+C0:E096 head Command `goto_script_result` (FD D0): goes on with the script with the number in `result`.
+C0:E0A2 head Command `goto_script` (D0): goes on with another script of bank E1.
+C0:E0C2 head Code D1: no command. The script ends.
+C0:E0C5 head Command `goto` (D2): goes on there.
+C0:E0CC head Command `call` (D3): runs the commands there up to `return`; one level only, and only in the own script of an
+C0:E0CC head object.
+C0:E0DF head Command `repeat` (D4): what follows up to `again` runs so many times more.
+C0:E0EC head Code D5: no command. The script ends.
+C0:E0EF head Command `repeat_var` (D6): the same with the number in a word less 1.
+C0:E0F9 head Command `again` (D7): back to behind `repeat`.
+C0:E107 head Command `if_flag` (D8-DA): jumps when the flag is 1.
+C0:E118 head Command `if_flag_result` (DB): jumps when the flag with the number in `result` is 1.
+C0:E11F head Command `if_not_flag` (DC-DE): jumps when the flag is 0.
+C0:E126 head Command `if_not_flag_result` (DF): jumps when the flag with the number in `result` is 0.
+C0:E12D head Command `if_byte` (E0): jumps when byte = n; the status shows the byte.
+C0:E138 head Command `if_not_byte` (E1): jumps when byte is not n; the status shows the byte.
+C0:E144 head Command `if_result` (E2): jumps when result = n; sets the status from result - n.
+C0:E157 head Command `if_not_result` (E3): jumps when result is not n; sets the status from result - n.
+C0:E15E head Command `if_var` (E4): jumps when word = n; sets the status from word - n.
+C0:E165 head Command `if_not_var` (E5): jumps when word is not n; sets the status from word - n.
+C0:E16C head Command `if_no_bits` (E6): jumps when result has none of these bits.
+C0:E173 head Command `if_bits` (E7): jumps when result has one of these bits.
+C0:E17A head Command `if_random2` (E8): jumps in one of two cases.
+C0:E197 head Command `if_random3` (E9): jumps to each of the two in one of three cases.
+C0:E1B1 head Command `if_equal` (EA): jumps when the status says zero (Z).
+C0:E1BB head Command `if_not_equal` (EB): jumps when it does not.
+C0:E1C5 head Command `if_not_below` (EC): jumps when the status has the carry (C): not below in a comparison, over $FFFF in
+C0:E1C5 head a sum.
+C0:E1CF head Command `if_below` (ED): jumps when it has not.
+C0:E1D9 head Command `if_plus` (EE): jumps when the status is not negative (N).
+C0:E1E3 head Command `if_minus` (EF): jumps when it is negative.
+C0:E1ED head Command `wait` (F0): waits; 0 is until the next frame. Gives the processor back.
+C0:E1F6 head Command `wait_long` (F1): waits. Gives the processor back.
+C0:E208 head Command `there` (F2): the object of this map is there from now on, or not (bits from 40:2D20).
+C0:E233 head Command `active` (F3): the same for the second row of bits (40:3D80), which only groups of kind 1 have.
+C0:E25E head Command `there_self_off` (FD F2): this object is not there on this map from now on.
+C0:E265 head Command `there_on` (F4): the object in 70A8 is there on this map from now on.
+C0:E26B head Command `there_off` (F5): it is not.
+C0:E284 head Command `active_self_off` (FD F3): the same for the second row of bits.
+C0:E28B head Command `active_on` (F6): the object in 70A8, second row of bits: on.
+C0:E291 head Command `active_off` (F7): off.
+C0:E2AA head Command `if_there` (F8): jumps when the object is there (with `on`), or when it is not.
+C0:E2EC head Codes F9, FA, FB, FC: no command. The script ends.
+C0:E2EE head Code FD: the next byte is a command of the second page (ActionCommands2). 8-bit A, 16-bit index, D = 0, DB =
+C0:E2EE head bank of the script. On the SA-1.
+C0:E300 head Command `return` (FE): back behind the call; the end of a script from an event; the end of the own script.
+C0:E338 head Command `end` (FF): the end of the own script.
+C0:E380 head Gives the processor back; the script goes on at Y. In: $72 = movement or wait, $74-$79 its values. 8-bit A,
+C0:E380 head 16-bit index; back to the caller of Action_Run, with its DB. Clobbers A and X. On the SA-1.
+C0:E396 head Codes of the second page without a command: the script ends. 8-bit A, 16-bit index, D = 0, any DB. On the
+C0:E396 head SA-1.
+C0:E398 head The object that the byte at Y names. Out: X = its address (the object $7E itself for the number 7), Y one
+C0:E398 head further. 8-bit A, 16-bit index, D = 0, DB = bank of the script; out the same. Clobbers A, $80-$81. On the
+C0:E398 head SA-1.
+C0:E3AD head The same for the main processor, without the number 7. 8-bit A, 16-bit index, D = 0, DB = bank of the script;
+C0:E3AD head out the same. Clobbers A, X, Y, $80-$81. On the main processor.
+C0:E3BC head The same for a byte with the bits 6 and 7 for something else: they are in $72. 8-bit A, 16-bit index, D = 0,
+C0:E3BC head DB = bank of the script; out the same. Clobbers A, X, Y, $72, $80-$81. On the SA-1.
+C0:E3DB head The same for the main processor, without the number 7. 8-bit A, 16-bit index, D = 0, DB = bank of the script;
+C0:E3DB head out the same. Clobbers A, X, Y, $72, $80-$81. On the main processor.
+C0:E3F4 head Object_NumberOf for the number in $80. Y stays. 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers
+C0:E3F4 head A, X, $80-$81. On both processors.
+C0:E3F8 head Which object a number of the scripts means. In: Y = the byte with the number. Out: A = its place in the list
+C0:E3F8 head at $6000, carry set for the number 7, the object itself. 0 to 6: the member with this number, 0 when it is not
+C0:E3F8 head in the party; 8 to $0A: the place 0 to 2; $0B: 0; $0C to $0F: the camera and layers, 3 to 6; $10 to $13: the
+C0:E3F8 head number in 70A8 to 70AB counts; from $14 on: the objects of the map, from 7 on. Y one further. 8-bit A, 16-bit
+C0:E3F8 head index, D = 0, DB = bank of the script; out the same. Clobbers X, $80-$81. On both processors.
+C0:E3FC head In: A = number.
+C0:E45A head In: $80 = number in the list. Out: X = address, $6000 + $60 * number, by the arithmetic unit of the SA-1.
+C0:E45A head 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, $81. On the SA-1.
+C0:E478 head The same by the multiplier of the main processor. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers
+C0:E478 head A, X. On the main processor.
+C0:E490 head $80 = number in the list of the object at $7E. 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A,
+C0:E490 head $80-$81. On the SA-1.
+C0:E4B7 head The direction of the object X = $80. An object that is stopped and turned to the hero (+08 bits 5 and 3) only
+C0:E4B7 head keeps it for later, in +58 bits 3 to 5; carry set then, and $80 is 8 times as much. 8-bit A, 16-bit index, D =
+C0:E4B7 head 0, any DB; out the same. Clobbers A, $80. On the SA-1.
+C0:E4DD head Out: A = direction of the object X, also when it is only kept for later. 8-bit A, 16-bit index, D = 0, any DB;
+C0:E4DD head out the same. On both processors.
+C0:E4F5 head Keeps the movement of the object X (+29 to +2F) in the list at $6ECC, seven bytes each, and leaves its number
+C0:E4F5 head and bit 7 in +44. Nothing happens when it has none. $3109 = length of the list. 8-bit A, 16-bit index, D = 0,
+C0:E4F5 head any DB; out the same. Clobbers A, $80-$81. On the main processor.
+C0:E546 head The movement put aside for the object X goes to $72 and $74-$79, and its entry is free; $72 = 0 when there is
+C0:E546 head none. 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A, $72, $74-$79, $80-$81. On the SA-1.
+C0:E5A6 head $72 = direction from the object $7E to the hero, 0 to 7, only the ones it has pictures for. 8-bit A, 16-bit
+C0:E5A6 head index, D = 0, any DB; out the same. Clobbers A, X, $70-$77. On the SA-1.
+C0:E5D5 head $72 = a direction by chance for the object $7E. 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers
+C0:E5D5 head A, X, $2E-$2F, $72, $80-$87. On the SA-1.
+C0:E5E4 head $72, an angle of 256 to a turn, becomes a direction for the object $7E. By the kind of body (+59 bits 0-2) it
+C0:E5E4 head can look in all eight directions, in 0, 2, 4, 6 (kind 3), or only in 1, 3, 5, 7 (kinds 0 and 1). 8-bit A,
+C0:E5E4 head 16-bit index, D = 0, any DB; out the same. Clobbers A, X, $72. On the SA-1.
+C0:E627 head $74 = angle in which the object X looks, 256 to a turn. The slanting ones are $12, $6E, $92 and $EE: squares
+C0:E627 head look half as high as wide. 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A, $74. On both
+C0:E627 head processors.
+C0:E66D head Angle from one place to another. In: $70, $72 = x, y of the first, $74, $76 of the second. Out: $72 = angle, 0
+C0:E66D head to the right, $40 down, 256 to a turn. The low four bits of the places do not count. It divides (C0:6C32) and
+C0:E66D head looks the quotient up in the tangents at C0:72BD. Keeps X. 8-bit A, 16-bit index, D = 0, any DB; out the same.
+C0:E66D head Clobbers A, $70-$77. On both processors.
+C0:E762 head Two squares: $74-$77 = that of the word at Y, $70-$73 = that of the distance of the places $60, $62, $64 and
+C0:E762 head $66, $68, $6A. Y stays. Uses the SA-1. 8-bit A, 16-bit index, D = 0, DB = bank of the script; out the same.
+C0:E762 head Clobbers A, X, $70-$77. On the SA-1.
+C0:E7E6 head The same for the main processor (C0:6BD2). 8-bit A, 16-bit index, D = 0, DB = bank of the script; out the
+C0:E7E6 head same. Clobbers A, X, $70-$77, $80-$87. On the main processor.
+C0:E87D head An rts. 8-bit A, 16-bit index, D = 0, any DB; out the same. On the SA-1.
+C0:E87E head A new record of a motion, cleared: 32 bytes at $7100. Out: $80 = its number and bit 7. $3103, 0103 for the
+C0:E87E head SA-1, = how many there are. The points +12, +14 and +16 are $8000: none. 8-bit A, 16-bit index, D = 0, any DB;
+C0:E87E head out the same. Clobbers A, $80, $82-$83. On the SA-1.
+C0:E8D8 head The given script of the object X ends: its place has one object less, and the movement put aside is dropped.
+C0:E8D8 head In every case its motions are taken away. 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A, $72,
+C0:E8D8 head $74-$79, $80-$84. On the SA-1.
+C0:E8E2 head Takes the motions of the object X away. 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A,
+C0:E8E2 head $80-$84. On the SA-1.
+C0:E8FE head Takes a record of a motion away. In: A = its number. The last one, with its copy, moves into the gap, and the
+C0:E8FE head object it belongs to gets the new number. 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A,
+C0:E8FE head $80-$84. On the SA-1.
+C0:E994 head Looks for the record number $80 at the objects from X on, A of them, and puts $82 there. Out: carry set when
+C0:E994 head found, else X = behind the last. 8-bit A, 16-bit index, D = 0, any DB; out the same. Clobbers A, $84. On the
+C0:E994 head SA-1.
+C0:E9DC head In: A = number of a motion, bits 6 and 7 do not count. Out: X = its address, $7100 + 32 * number. 8-bit A,
+C0:E9DC head 16-bit index, D = 0, DB = 0; out the same. Clobbers A, $80-$81. On the SA-1.
+C0:E9FE head The object X is no longer one of those the place in +30 waits for; +30 keeps only bits 3 to 6. 8-bit A, 16-bit
+C0:E9FE head index, D = 0, any DB; out the same. Clobbers A, $80-$81. On the SA-1.
+C0:EA36 head Adds the motions of the object X to the way of this frame: $94 x, $96 y, $98 height. With +0B bits 0 and 1 set
+C0:EA36 head the records are used as they are, and motions that rest (bit 6) are left out; else each is first copied to the
+C0:EA36 head block for tries (Motion_KeepAndStep). 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y,
+C0:EA36 head $60, $62-$67, $70-$77, $80-$83, $94-$99. On the SA-1.
+C0:EAE0 head The motions of the object X get the state back that Motion_KeepAndStep has kept at 40:7480: it did not get
+C0:EAE0 head further. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, Y, $80-$81. On the SA-1.
+C0:EB2F head Copies the record X to the kept ones, $380 behind, and goes on with Motion_Step. 8-bit A, 16-bit index, D = 0,
+C0:EB2F head DB = 0; out the same. Clobbers A, X, Y, $62-$63, $66-$67, $70-$77, $80-$83. On the SA-1.
+C0:EB47 head One frame of a motion. In: X = record, $60 = axis (0 x, 1 y, 2 height), $64 = object. Out: $62 = the way in
+C0:EB47 head this frame, 16 to a pixel. The way in 256ths of a pixel is the speed +00 and half of its change +02, which is
+C0:EB47 head added to it afterwards; the sine of the angle +06 times the swing +04, with bit 7 of +1E less the one of the
+C0:EB47 head frame before (+10); and with bit 5 of +1E what leads to the aim: the angle +1A turns towards it by at most 16
+C0:EB47 head times +0F, of 65,536 to a turn, and +18 along it is the way, or with bit 3 +18 goes to the speed, towards the
+C0:EB47 head aim. Then the angle goes on by +0C, and the swing becomes +04 * +08 / 256 + +0A. Nothing reads +0E, +12 to
+C0:EB47 head +16, +1F and bits 0 to 2 and 6 of +1E. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y,
+C0:EB47 head $62-$63, $66-$67, $70-$77, $80-$83. On the SA-1.
+C0:EE35 head What a movement of an object does at the start of a frame, by +29 of the object; Object_RunScript.
+C0:EE73 head What it does at the end of the frame; Object_RunMove.
+C0:EEB1 head The commands of the scripts of objects, by code (Action_Run).
+C0:F0B1 head Their second page, behind the code FD.

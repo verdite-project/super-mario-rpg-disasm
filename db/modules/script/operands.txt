@@ -1,0 +1,8 @@
+# Banks of the scripts. Events_600 and Events_C00 lie in the two banks behind: C0:B966 counts the bank up.
+C0:3FC3 ^Actions
+C0:405C ^Actions
+C0:B94C ^Events_000
+C0:CE1F ^Actions
+C0:E0AD Actions
+C0:E0B8 ^Actions
+C0:E32F ^Actions
