@@ -6,11 +6,286 @@ seed 00:82BE m16 x16 t1      # Cop, Brk, EmulationCop
 seed 00:FF90 m8 x8 t1      # Reset
 # The second processor (SA-1): its reset stub beside the one of the main processor
 seed 00:FFA0 m8 x8 t1      # SA-1 reset
+# C3:0044 is the way out of a whole programme of bank C3 (plp, rtl to the caller of C3:0000), and some routines take it from inside. Their own callers go on
+# only after their `rts`, which leaves these widths.
+returns C3:2E8E m16 x16
+returns C3:5339 m16 x16
+returns C3:5A36 m16 x16
+returns C3:ADC1 m8 x16
 # Tables of jump addresses whose end the trace cannot see: code follows at once
-tablelen C3:00BA 18      # rep #$20 at C3:00E1
-tablelen C0:8181 44      # the first target behind the table is C0:83CE
+tablelen C3:00BA 17      # behind it, at C3:00DF, stands the NMI handler that C3:0053 stores
+tablelen C0:8181 28      # commands of the SA-1; the table of C0:06AA (messages from the SA-1 to the main processor) follows at C0:83AE
+tablelen C0:06AA 16      # the message is masked with $0F; the first target behind the table is C0:83CE
 tablelen C3:73F9 16      # rep #$20 at C3:741C
-# The way out of a whole programme of bank C3 (plp, rtl) is no return to the caller of the routine that takes it
-noexit C3:0045
 setmx C3:488C m8 x16      # C3:48D2 comes back with a 16-bit A only when the carry is clear, and then the branch before is taken
 anybank C0:7F90-C0:7FA8      # the two start-up stubs: entered through 00:FF90 and 00:FFA0, and shown in bank C0
+anybank C0:0283-C0:02C3      # only the endless loop of the unused vectors at C0:02BE, entered as 00:82BE; the two handlers in front of it are in the same range of code
+
+# Interrupt vectors in RAM. C0:0104 writes `jml` to 00:0008 (NMI) and 00:000C (IRQ) of the main processor, C0:022D to 00:3004,
+# 00:3008 and 00:300C in I-RAM, which the SA-1 sees as 00:0004 (its command 1 calls it, C0:8184), 00:0008 (NMI) and 00:000C (IRQ).
+# Every handler starts with the REP or SEP it needs or is the target of the call with m8 x16.
+# Whoever stores one of these addresses stores his own bank behind it (C2, C3 and FF with and/ora).
+hook $0009 ptr16 m16 x16
+hook $000D ptr16 m16 x16
+hook $3005 ptr16 m8 x16
+immslot C1:0262-C1:02A0 $3005 m8 x16      # the old address is put back behind it
+hook $3009 ptr16 m16 x16
+hook $300D ptr16 m16 x16
+# Handlers behind the ones in C2:0656-06E9 and FF:A4E2-A575, called with pea and jmp (cell) in 16 bits
+hook $306E ptr16 m16 x16      # program of the SA-1 (C2:06A3, FF:A52F)
+hook $3070 ptr16 m16 x16      # NMI (C2:0668, FF:A4F4)
+hook $3072 ptr16 m16 x16      # IRQ from the SA-1 (C2:0686, FF:A512)
+hook $3074 ptr16 m16 x16      # NMI of the SA-1 (C2:06C0, FF:A54C): nobody sets it
+hook $3076 ptr16 m16 x16      # IRQ of the SA-1 (C2:06DE, FF:A56A)
+# Y = the program in bank C3 that the SA-1 runs with command 1; the main processor waits at 7E:FA00
+immarg C3:0651 Y m8 x16
+
+# Programs copied to RAM as they are: loops in which the main processor waits for the SA-1
+overlay 7F:F760 copy150 C0:09F2      # mvn in C0:09DF
+overlay 00:0460 copy7 C0:B8AF      # mvn in C0:B88B
+overlay 00:04F0 copy9 C1:009D      # mvn in C1:008C, which copies a tenth byte
+overlay 7E:FA00 copy7 C3:0681      # mvn in C3:0670
+overlay 00:0800 copy10 C2:8F51      # word by word at C2:8CCA; the same ten bytes are copied from C2:9C9F and FF:A88F
+
+# Four bytes that the SA-1 builds in its I-RAM: C2:7E8F writes `mvn` and `rtl`, C2:86F7 and its three likes put in the two banks. C2:8757, 87B9, 881B and 887D call it
+skipcall 00:3062
+
+# Command 1 of the SA-1 calls the program whose address the main processor has put behind the `jml` in I-RAM (`hook $3005`, `immarg C3:0651`)
+ijump C0:8188 C2:0692 FF:A51E C1:02A0 C3:0597 C3:06FA C3:0DA1 C3:0E78 C3:10E3 C3:13BF C3:143E C3:1484 C3:5833 C3:5B8E C3:5C84 C3:68DD C3:8354 C3:8B08 C3:8B82 C3:9FF8 C3:A0C8 C3:A0DD C3:A209 C3:A843 C3:D5C8 C3:D6FA C3:D72A
+hook $3098 ptr16 m16 x16      # C1:0262 has the SA-1 call C1:02A0, which jumps here: the routine in A at C1:0262
+immarg C1:0262 A m16 x16
+# Loop over the records of a battle: $68 is the place where it goes on, one for each of two ways to pass over a record
+ptrimm C2:0BF9 bank=C2
+ptrimm C2:0C16 bank=C2
+ijump C2:0D11 C2:0C01 C2:0C1E
+
+# Bank C3. Four cells from $A0 hold routines that the NMI handler calls each frame (C3:013E, by `rts`); C3:015B puts Y into a free one, C3:018A takes it out
+immarg C3:015B Y m8 x16
+ptrarg C3:018A Y bank=C3
+ijump C3:0152 C3:0287 C3:02B5 C3:0CFF C3:0FF0 C3:1F63 C3:4B38 C3:5964 C3:5981 C3:59BF C3:59CD C3:5A6E C3:5ADD C3:5F11 C3:5F30 C3:6012 C3:604C C3:6064 C3:60C9 C3:610E C3:6607 C3:668A C3:6D12 C3:7145 C3:770B C3:8022 C3:8416 C3:861E C3:8B4E C3:8BD6 C3:9FCB C3:AF91 C3:B09D C3:B51E C3:B53E C3:BB13 C3:BB7B C3:BBD2 C3:BC15 C3:BCD6 C3:BD28 C3:BE20 C3:BE74 C3:BFFE C3:C08B C3:C0C9 C3:C35E C3:CA10 C3:CAE6 C3:CB71 C3:CC7D C3:CC94 C3:D001 C3:D04D C3:D2FF C3:D64D
+# States of an object of bank C3: a word for each value of its byte 1, counted from -1; C3:D879 jumps to it (`rts`)
+codetable C3:D894-C3:D89A m8 x16 site=C3:D88D
+ptrimm C3:D88E bank=C3
+codetable C3:D96A-C3:D970 m8 x16 site=C3:D88D
+ptrimm C3:D964 bank=C3
+codetable C3:D99D-C3:D9A3 m8 x16 site=C3:D88D
+ptrimm C3:D997 bank=C3
+codetable C3:DAC3-C3:DAC9 m8 x16 site=C3:D88D
+ptrimm C3:DABD bank=C3
+codetable C3:DB97-C3:DB9F m8 x16 site=C3:D88D
+ptrimm C3:DB91 bank=C3
+codetable C3:DC13-C3:DC19 m8 x16 site=C3:D88D
+ptrimm C3:DC0D bank=C3
+codetable C3:DCF7-C3:DCFF m8 x16 site=C3:D88D
+ptrimm C3:DCF1 bank=C3
+codetable C3:DD59-C3:DD61 m8 x16 site=C3:D88D
+ptrimm C3:DD53 bank=C3
+codetable C3:D869-C3:D879 m8 x16 site=C3:D858      # kinds of objects 1 to 8 (byte 0 of the record less 1); C3:D879 is code
+codetable C3:5E0D-C3:5E2F m8 x16 stride=4 site=C3:5E0A      # steps of a scene: number of frames, routine; the first routine follows the table
+codetable C3:BA9B-C3:BAC9 m8 x16 stride=4 site=C3:BA95      # the same with jsr (table-2,x) and X two higher
+# The other machine of this kind: its state is byte 2, counted from 0 (C3:C61E, `rts`)
+codetable C3:C3C3-C3:C3C9 m8 x16 site=C3:C631
+ptrimm C3:C3BD bank=C3
+codetable C3:C427-C3:C42D m8 x16 site=C3:C631
+ptrimm C3:C421 bank=C3
+codetable C3:C45F-C3:C465 m8 x16 site=C3:C631
+ptrimm C3:C459 bank=C3
+codetable C3:C499-C3:C49F m8 x16 site=C3:C631
+ptrimm C3:C493 bank=C3
+codetable C3:C4D3-C3:C4D7 m8 x16 site=C3:C631
+ptrimm C3:C4CD bank=C3
+codetable C3:C551-C3:C557 m8 x16 site=C3:C631
+ptrimm C3:C54B bank=C3
+codetable C3:C56E-C3:C57C m8 x16 site=C3:C631
+ptrimm C3:C568 bank=C3
+codetable C3:D0C2-C3:D0CA m8 x16 site=C3:C631
+ptrimm C3:D0BC bank=C3
+# Records of ten bytes behind a count (C3:C65E): the last word is the routine of the object, which C3:1353 puts at +3 of its record in I-RAM
+ptrarg C3:C65E $60 bank=C3
+codetable C3:C6BD-C3:C6F1 m8 x16 stride=10 site=C3:145A
+codetable C3:D092-C3:D0BC m8 x16 stride=10 site=C3:145A
+codetable C3:BBF7-C3:BBF9 m8 x16 stride=10 site=C3:145A
+codetable C3:BF3B-C3:BF47 m8 x16 stride=10 site=C3:145A
+seed C0:818C m8 x16 t1 entry      # the called program comes back here (`rtl`): C0:8184 pushes C0 and $818B
+
+# Buttons in the menus of C1: C1:0DDA takes a table in X and the pressed buttons in A, and counts from bit 15 to the first one that is set. The first of the 13
+# words is for no button; $0000 means the same as the first. Every `jmp $0DDA` has the `ldx` of its table in front of it.
+tablelen C1:0DFF 0      # jmp ($0000,x): X is the whole address
+returns C1:0DDA m16 x16      # every routine of the thirteen tables ends with 16 bits
+ijump C1:0DFF C1:5E23 C1:5E6F C1:5F00 C1:5F2B C1:5F60 C1:5F69 C1:5F72 C1:5F93 C1:6E9E C1:6ED0 C1:6F01 C1:6F21 C1:6F2F C1:927F C1:9294 C1:929F C1:92DE C1:92EE C1:92F5 C1:943E C1:9470 C1:9483 C1:948A C1:A056 C1:A05A C1:A064 C1:A06E C1:A077 C1:A09D C1:A0A7 C1:A152 C1:A162 C1:A16B C1:A191 C1:A19B C1:A2B3 C1:A2BC C1:A2DF C1:A2E9 C1:A2FB C1:A307 C1:A4D5 C1:A4FA C1:A503 C1:A51C C1:A526 C1:A5CA C1:A5D3 C1:A5F9 C1:A603 C1:A6B1 C1:A6B5 C1:A6B9 C1:A6C2 C1:A6E8 C1:A6F2 C1:A7B6 C1:A7BA C1:A7BE C1:A7C7 C1:A7ED C1:A7F7 C1:A8F3 C1:A8F5 C1:A8F9 C1:A904 C1:A9EF C1:A9F8 C1:AA0C C1:AA15
+codetable C1:5F46-C1:5F60 m16 x16 site=C1:0DFF
+ptrimm C1:5F40 bank=C1
+codetable C1:6EB6-C1:6ED0 m16 x16 site=C1:0DFF
+ptrimm C1:6EB0 bank=C1
+codetable C1:92C4-C1:92DE m16 x16 site=C1:0DFF
+ptrimm C1:928E bank=C1
+codetable C1:9456-C1:9470 m16 x16 site=C1:0DFF
+ptrimm C1:9450 bank=C1
+codetable C1:A03C-C1:A056 m16 x16 site=C1:0DFF
+ptrimm C1:A036 bank=C1
+codetable C1:A138-C1:A152 m16 x16 site=C1:0DFF
+ptrimm C1:A132 bank=C1
+codetable C1:A299-C1:A2B3 m16 x16 site=C1:0DFF
+ptrimm C1:A293 bank=C1
+codetable C1:A4BB-C1:A4D5 m16 x16 site=C1:0DFF
+ptrimm C1:A4B5 bank=C1
+codetable C1:A5B0-C1:A5CA m16 x16 site=C1:0DFF
+ptrimm C1:A5AA bank=C1
+codetable C1:A697-C1:A6B1 m16 x16 site=C1:0DFF
+ptrimm C1:A691 bank=C1
+codetable C1:A79C-C1:A7B6 m16 x16 site=C1:0DFF
+ptrimm C1:A796 bank=C1
+codetable C1:A8D9-C1:A8F3 m16 x16 site=C1:0DFF
+ptrimm C1:A8D3 bank=C1
+codetable C1:A9D5-C1:A9EF m16 x16 site=C1:0DFF
+ptrimm C1:A9CF bank=C1
+
+# Jump tables whose end the trace does not see
+tablelen C1:7AF9 16      # rep #$30 at C1:7B1C
+tablelen C1:814B 11      # rep #$30 at C1:8164
+tablelen C1:06E4 15      # rep #$30 at C1:0705
+setmx C1:074E m16 x16      # an entry of that table, entered with 8 bits: C1:AFCF, which it calls first, returns with 16
+
+# Two stores to the same cell in one stretch of straight code; the trace keeps the last.
+immslot C2:9ADF-C2:9AE5 $306E m16 x16
+immslot C2:9DF9-C2:9DFF $3076 m16 x16
+
+# What follows a call that the trace sees no return of
+ptrimm C3:5F25 bank=C3
+seed C3:5F30 m8 x16 t1 entry      # C3:5F28 puts it into the list at $A0
+seed C1:02B7 m16 x16 t1 entry      # C1:02C0 is jmp ($3098), a routine that ends with rts
+seed C1:9FF8 m16 x16 t1 entry      # these nine calls end in C1:0DDA, which jumps to a routine of its table
+seed C1:A0F9 m16 x16 t1 entry
+seed C1:A1E2 m16 x16 t1 entry
+seed C1:A44E m16 x16 t1 entry
+seed C1:A567 m16 x16 t1 entry
+seed C1:A65F m16 x16 t1 entry
+seed C1:A74E m16 x16 t1 entry
+seed C1:A8AE m16 x16 t1 entry
+seed C1:A9A6 m16 x16 t1 entry
+seed C3:486C m8 x16 t1 entry      # C3:4030 is a loop; C3:43D6 drops a return address and goes back to its caller
+seed C3:5211 m8 x16 t1 entry      # C3:5259 the same, by C3:52A2
+seed C3:BA98 m8 x16 t1 entry      # after jsr ($BA99,x)
+seed C3:B9FE m8 x16 t1 entry      # C3:BA65 comes back by C3:BA98
+
+# Two programs in ROM with the ten bytes of C2:8F51, copied to 00:0800 like that one (`mvn` at C2:9A3D and FF:A698): an overlay names one source
+notcode C2:9C9F-C2:9CA9
+notcode FF:A88F-FF:A899
+
+# Dead code. No instruction of the traced code (jump, call, branch, address constant) and no jump table names the first address of any of these, nor the
+# address minus 1, and nothing falls into them: each starts behind a return, a jump or a table. What they call is reached only from here where no other line says so.
+# Bank C0
+seed C0:02C2 m8 x16 t2 entry
+seed C0:1110 m8 x16 t2
+seed C0:1111 m8 x16 t2
+seed C0:118B m8 x16 t2 entry
+seed C0:5798 m8 x16 t2      # far entry behind C0:5790 and C0:5794
+seed C0:63B0 m8 x16 t2 entry
+seed C0:6BAC m8 x16 t2      # product of the two bytes of A
+seed C0:6BBC m16 x16 t2     # quotient of X and A
+seed C0:A3BD m8 x16 t2 entry
+seed C0:B87B m8 x16 t2
+seed C0:B886 m8 x16 t2 entry
+seed C0:F4A8 m8 x16 t2 entry      # not in the table of its neighbours
+seed C0:F4E8 m8 x16 t2 entry
+# Bank C1: C1:07F1 is a test menu for magic, C1:9F64, C1:A809 and C1:A91A belong to it
+seed C1:0018 m16 x16 t2      # far entry that nobody calls
+seed C1:07F1 m16 x16 t2
+seed C1:0911 m16 x16 t2
+seed C1:0C7E m16 x16 t2
+seed C1:0CFC m16 x16 t2
+seed C1:0E70 m16 x16 t2
+seed C1:0E95 m16 x16 t2
+seed C1:0EBD m16 x16 t2
+seed C1:0FDB m16 x16 t2
+seed C1:11B2 m8 x16 t2
+seed C1:4D87 m16 x16 t2 entry
+seed C1:4DFA m16 x16 t2
+seed C1:679C m16 x16 t2
+seed C1:67C9 m16 x16 t2
+seed C1:6CA1 m16 x16 t2
+seed C1:778E m16 x16 t2
+seed C1:784A m16 x16 t2
+seed C1:A254 m16 x16 t2
+seed C1:B0B2 m16 x16 t2
+seed C1:B0F8 m8 x16 t2
+# Bank C2
+seed C2:0015 m8 x16 t2      # far entry that nobody calls
+seed C2:0277 m16 x16 t2
+seed C2:02DE m16 x16 t2 entry
+seed C2:030D m16 x16 t2
+seed C2:04D9 m8 x16 t2
+seed C2:0612 m8 x16 t2
+seed C2:0641 m8 x16 t2
+seed C2:06AE m16 x16 t2      # NMI of the SA-1: nobody puts it into the vector or switches this interrupt on
+seed C2:0894 m16 x16 t2
+seed C2:08C9 m16 x16 t2
+seed C2:1616 m16 x16 t2
+seed C2:3E41 m16 x16 t2
+seed C2:509D m16 x16 t2
+seed C2:6E1C m8 x16 t2
+seed C2:6F09 m8 x16 t2
+seed C2:9857 m16 x16 t2
+seed C2:9879 m16 x16 t2
+seed C2:9F73 m8 x16 t2
+seed C2:A00C m16 x16 t2      # far entries that nobody calls
+seed C2:A00F m16 x16 t2
+seed C2:A036 m16 x16 t2
+seed C2:B31F m16 x16 t2
+seed C2:B375 m8 x16 t2
+seed C2:D0CD m16 x16 t2
+seed C2:D1A7 m16 x16 t2
+seed C2:DDC6 m16 x16 t2
+# Bank C3
+seed C3:1952 m8 x16 t2
+seed C3:1E0D m8 x16 t2
+seed C3:2371 m8 x16 t2
+seed C3:2DB2 m8 x16 t2
+seed C3:3F33 m8 x16 t2
+seed C3:4A41 m8 x16 t2
+seed C3:64AA m8 x16 t2
+seed C3:664D m8 x16 t2      # has the form of a routine of the list at $A0 (it takes itself out by $A8)
+seed C3:7114 m8 x16 t2
+seed C3:790A m8 x16 t2
+# Bank C4
+seed C4:0003 m8 x16 t2 entry      # `nop` between the far entries
+seed C4:0007 m8 x16 t2 entry
+seed C4:000B m8 x16 t2 entry
+seed C4:036A m8 x16 t2 entry
+seed C4:05CB m8 x16 t2 entry
+# Bank C9
+seed C9:8472 m8 x16 t2 entry
+seed C9:B263 m8 x16 t2 entry
+seed C9:B694 m8 x16 t2 entry
+seed C9:B704 m8 x16 t2 entry
+seed C9:C052 m8 x16 t2 entry
+seed C9:C401 m8 x16 t2
+seed C9:E2DD m8 x16 t2
+# Bank FF
+seed FF:A1A3 m16 x16 t2 entry
+seed FF:A1CA m16 x16 t2
+seed FF:A1DD m16 x16 t2
+seed FF:A353 m16 x16 t2
+seed FF:A362 m16 x16 t2
+seed FF:A373 m8 x16 t2
+seed FF:A3A9 m8 x16 t2
+seed FF:A3FE m16 x16 t2      # starts the program FF:A426 on the SA-1
+seed FF:A53A m16 x16 t2      # NMI of the SA-1, as C2:06AE
+seed FF:A576 m16 x16 t2
+seed FF:A7FA m16 x16 t2
+seed FF:A80D m16 x16 t2
+
+# Source of the program at 7F:F760 (`overlay` line above)
+notcode C0:09F2-C0:0A88
+
+# What an older build of the bank left there: the same code as today, further down. `python tools/game/leftovers.py` prints the share that stands elsewhere
+# and the distance. The calls and jumps in it use addresses of that older build, and no traced instruction loads from it, calls it or jumps to it.
+filler C0:7797-C0:7F90      # behind the `rtl` of C0:7793; it begins inside a copy of the sine table of C0:70BD
+notcode C0:7797-C0:7F90
+filler C0:FBEE-C1:0000      # behind the last jump table of the bank
+notcode C0:FBEE-C1:0000
+filler C9:FA83-CA:0000      # behind the last `rts`; zeros from C9:FF71
+notcode C9:FA83-CA:0000
+# The same inside data: a piece of code without beginning and end. Its `jsr $E163` fits its place, its `jsr $E130` goes into the data in front, and it calls
+# 7F:F78C, which is no entry of the program that is copied there today.
+notcode FE:E140-FE:E200

@@ -6,17 +6,30 @@
 #   as RTS takes it)
 # immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
 #   (minus1: of the byte before it)
+code 00:0460-00:0467 m16 x16 t1
+code 7F:F760-7F:F7F6 m8 x16 t1
 code C0:0000-C0:0002 m16 x16 t1
-code C0:0004-C0:006D m16 x16 t1
-code C0:0088-C0:0138 m8 x16 t1
+code C0:0002-C0:006D m8 x16 t1
+code C0:006D-C0:0087 m8 x16 t1
+code C0:0087-C0:0138 m8 x16 t1
+immptr C0:010A C0:0283
+immptr C0:010F C0:02A2
 code C0:013A-C0:0283 m8 x16 t1
-code C0:02BE-C0:02C2 m16 x16 t1
-code C0:02C3-C0:0691 m8 x16 t1
-code C0:06AD-C0:096C m8 x16 t1
+immptr C0:021F C0:808F
+immptr C0:0225 C0:80AB
+code C0:0283-C0:02C2 m16 x16 t1
+code C0:02C2-C0:02C3 m8 x16 t2
+code C0:02C3-C0:096C m8 x16 t1
+immptr C0:08A8 C0:0283
+immptr C0:08AD C0:02A2
+immptr C0:08B2 C0:808F
+immptr C0:08B8 C0:80AB
 code C0:096C-C0:09B4 m8 x16 t1
 code C0:09B4-C0:09F2 m8 x16 t1
 code C0:0A88-C0:1110 m8 x16 t1
+code C0:1110-C0:1128 m8 x16 t2
 code C0:1128-C0:118B m8 x16 t1
+code C0:118B-C0:118C m8 x16 t2
 code C0:118C-C0:11CF m8 x16 t1
 code C0:11CF-C0:11D8 m8 x16 t1
 code C0:11D8-C0:11DF m8 x16 t1
@@ -38,13 +51,16 @@ code C0:38BF-C0:42FF m16 x16 t1
 code C0:42FF-C0:5347 m16 x16 t1
 code C0:5347-C0:5495 m16 x16 t1
 code C0:5495-C0:5798 m16 x16 t1
+code C0:5798-C0:579C m8 x16 t2
 code C0:579C-C0:63B0 m8 x16 t1
+code C0:63B0-C0:63B5 m8 x16 t2
 code C0:63B5-C0:65C8 m8 x16 t1
 code C0:65C8-C0:65F0 m16 x16 t1
 code C0:65F0-C0:6905 m8 x16 t1
 jumptable C0:6905-C0:693F site=C0:5F26 bank=C0 m8 x16
 jumptable C0:693F-C0:6953 site=C0:6138 bank=C0 m8 x16
 code C0:6953-C0:6BAC m8 x16 t1
+code C0:6BAC-C0:6BCE m8 x16 t2
 code C0:6BD2-C0:70BD m8 x16 t1
 code C0:733F-C0:7797 m8 x16 t1
 code C0:7F90-C0:7F98 m8 x16 t1
