@@ -1,8 +1,3 @@
-# Numbers that look like addresses.
-C1:0C39 $01C0
-C1:0DFF $0000
-C1:0F20 $0100
-C2:99B5 $0064
 # Fields of the records in bank 40: lda f:$400006,x. A line of context.txt gives such an operand a name only in bank 7E.
 C1:30DF $400000+BattleObject::yPos
 C1:30EC $400000+BattleObject::xPos
