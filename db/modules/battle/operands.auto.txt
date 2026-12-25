@@ -340,13 +340,3 @@ C2:99B5 .loword(data_FA0064)  # mvn source of C2:99C0
 C2:99C0 data_FA0064,$7F0000  # mvn bank of C2:99C0
 C2:9A45 .loword(data_C20369)  # xptr Y holds the address, used as the index of C2:0231
 C2:9A4E .loword(data_C203E6)  # xptr Y holds the address, used as the index of C2:0231
-C2:AE22 .loword(data_C2A1EA)  # ptr24 low word to C2:AE22, used by [$00A6]
-C2:AE27 ^data_C2A1EA  # ptr24 bank byte of the pointer at C2:AE22
-C2:AE32 .loword(data_C2A1EA)  # ptr24 low word to C2:AE32, used by [$00A6]
-C2:AE37 ^data_C2A1EA  # ptr24 bank byte of the pointer at C2:AE32
-C2:AE53 .loword(data_C2A1EA)  # ptr24 low word to C2:AE53, used by [$00A6]
-C2:AE58 ^data_C2A1EA  # ptr24 bank byte of the pointer at C2:AE53
-C2:DED4 .loword(data_C2E654)  # ptr24 low word to C2:DED4, used by [$00EA]
-C2:DED9 ^data_C2E654  # ptr24 bank byte of the pointer at C2:DED4
-C2:E160 .loword(data_C2E654)  # ptr24 low word to C2:E160, used by [$00EA]
-C2:E165 ^data_C2E654  # ptr24 bank byte of the pointer at C2:E160

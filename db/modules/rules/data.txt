@@ -1,0 +1,9 @@
+C2:A1EA-C2:A274 words cols=8
+C2:A274-C2:A27E ptr16 bank=C2
+C2:A27E-C2:A2BD bytes
+C2:B234-C2:B254 bytes cols=8
+C2:D3A5-C2:D3AF ptr16 bank=C2
+C2:D3AF-C2:D3D2 bytes
+C2:D4FE-C2:D52A ptr16 bank=C2
+C2:D52A-C2:D6B0 bytes
+C2:E555-C2:E55D bytes

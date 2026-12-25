@@ -1,0 +1,5 @@
+# Three routines that nothing in the ROM calls or jumps to: no reference to their addresses, and the bytes decode to a copy of the routine behind them
+seed C2:E55D m16 x16 t2
+# The records of the monsters, taken as the list of candidates
+ptrimm C2:AE18 bank=C2
+ptrimm C2:AE49 bank=C2

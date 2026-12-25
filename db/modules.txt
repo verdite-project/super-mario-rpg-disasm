@@ -19,7 +19,16 @@ C1:0000-C2:0000  battle  battle/commands.s
 C2:0000-C2:9EA5  battle  battle/battle.s
 C2:9EA5-C2:9FCA  sound  sound/battle.s
 C2:9FCA-C2:A000  battle  battle/battle_end.s
-C2:A000-C3:0000  battle  battle/rules.s
+C2:A000-C2:A2BD  rules  rules/entries.s
+C2:A2BD-C2:B254  rules  rules/monster_scripts.s
+C2:B254-C2:BB09  rules  rules/records.s
+C2:BB09-C2:BCCA  rules  rules/rewards.s
+C2:BCCA-C2:C779  rules  rules/actions.s
+C2:C779-C2:C894  rules  rules/turns.s
+C2:C894-C2:D237  rules  rules/timing.s
+C2:D237-C2:DC49  rules  rules/messages.s
+C2:DC49-C2:E654  rules  rules/levels.s
+C2:E654-C3:0000  battle  battle/object_scripts.s
 C3:0000-C3:1568  menu  menu/kernel.s
 C3:1568-C3:7ABE  menu  menu/pages.s
 C3:7ABE-C3:7B4C  sound  sound/menu.s
