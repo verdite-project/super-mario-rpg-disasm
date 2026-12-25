@@ -3,7 +3,8 @@
 `screens`: each page and scene of SCREENS runs in the emulator; at one frame the video memory is kept. Then the same screen is drawn here, from nothing but the files:
 the pictures of the tiles, the maps, the colours, and the windows and labels of windows.txt with the words of texts.txt. Every word that the files say must stand
 in the video memory at its place, and each map is drawn twice, once with the tiles, cells and colours of the files, once with those of the console, and the points compared.
-What is not from these files is left out: letters (the font belongs to the module text), names, numbers, sprites.
+The letters of the pages, and one explanation in small letters, are drawn as the game does it, with the edge.
+What is not from these files is left out: names, numbers, sprites.
 """
 import json
 import os
@@ -14,6 +15,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 
 import menufile                          # noqa: F401  (it finds the others)
+import menuletters as L
 import menuscreens as S
 import menutext as T
 import menutree as M
@@ -28,8 +30,9 @@ STATE = "build/states/base/party.mss"
 
 # ---------------------------------------------------------------------------------- what stands where: (screen, action, frame, [items], buttons from frame 150 on)
 # tiles name word [first byte, bytes] | map name word [added, rows, first row] | colours name first-byte first-colour colours | windows TABLE | labels TABLE | film map word bytes | mode7 map tiles
+# letters word | explanation shop word: that of the first thing the shop sells
 MENU = [("tiles", "menu_windows", 0x3000, 0, 0x1400), ("tiles", "menu_back", 0x4000), ("tiles", "menu_frame", 0x5E00), ("tiles", "menu_cursors", 0x6400), ("map", "menu_back", 0x0800),
-        ("colours", "menu", 0, 0x80, 16)]
+        ("colours", "menu", 0, 0x80, 16), ("letters", "menu", 0x1000)]
 FILES = [("tiles", "files", 0x3000), *MENU[1:], ("map", "files", 0), ("tiles", "files_sound", 0x6800), ("colours", "files", 0x20, 0x10, 64), ("colours", "files_back", 0, 0x50, 16),
          ("colours", "menu", 0xC0, 0x60, 32)]
 STAR = [("tiles", "star_show", 0x1000, 0, 0xA00), ("tiles", "star_show_back", 0x2000, 0, 0x1400), ("tiles", "star_show_light", 0x3000, 0, 0x300), ("map", "star_show", 0),
@@ -49,7 +52,7 @@ SCREENS = [
     ("spells", {"menu": 1}, 420, PAGE + [("windows", "SpellsWindows"), ("labels", "SpellsLabels")], "Down Down A - - - - A - - Down"),
     ("equipment", {"menu": 1}, 320, PAGE + [("windows", "EquipWindow")], "Down Down Down A"),
     ("story_things", {"menu": 1}, 320, PAGE + [("windows", "KeyItemsWindows")], "Down Down Down Down A"),
-    ("goods", {"bag": BAG, "shop": "00"}, 420, SHOP + [("windows", "GoodsWindows"), ("labels", "GoodsLabels")], "A"),
+    ("goods", {"bag": BAG, "shop": "00"}, 420, SHOP + [("windows", "GoodsWindows"), ("labels", "GoodsLabels"), ("explanation", 0, 0x5F00)], "A"),
     ("sell_things", {"bag": BAG, "shop": "00"}, 420, SHOP + [("windows", "SellItemsWindows"), ("labels", "SellItemsLabels")], "Down A"),
     ("sell_wear", {"bag": BAG, "shop": "00"}, 420, SHOP + [("windows", "SellWearWindows"), ("labels", "SellWearLabels")], "Down Down A"),
     ("saving", {"menu": 4}, 300, FILES),
@@ -112,11 +115,20 @@ class Files:
     """The tree read back: parts (menuscreens.cut), texts and the lists of windows.txt"""
 
     def __init__(self, rom, tree):
-        self.cuts, self.lists = M.parts(rom, tree), M.build(rom, tree)
+        self.rom, self.cuts, self.lists = rom, M.parts(rom, tree), M.build(rom, tree)
 
     def text(self, number):
         at = u16(self.lists["text_places"], 2 * number)
         return self.lists["texts"][at:self.lists["texts"].index(0, at)]
+
+
+SHOPS, TEXTS = 0x3A44DF, 0x3A001A        # the goods of the shops; the word that leads to the list of the explanations
+
+
+def thing_text(rom, number):
+    """The explanation of a thing, without its end"""
+    at = 0x3A0000 + u16(rom, 0x3A0000 + u16(rom, TEXTS) + 2 * number)
+    return rom[at:rom.index(0, at)]
 
 
 def cells_of(files, kind, name, frame):
@@ -193,6 +205,10 @@ def expected(files, items, frame, have):
             first, number, count = more
             data, where = files.cuts["colours", name], cgram
             new = {number + i: u16(data, first + 2 * i) for i in range(count)}
+        elif kind == "letters":
+            new = dict(enumerate(L.page_tiles(files.lists), more[0]))
+        elif kind == "explanation":
+            new = dict(enumerate(L.explanation(files.lists, thing_text(files.rom, files.rom[SHOPS + 16 * name + 1])), more[0]))
         elif kind in ("windows", "labels"):
             new = cells_of(files, kind, name, frame)
         where.update(new)
@@ -295,6 +311,8 @@ EDITS = [
     ("names.txt", r"^\[8 end of 0\].*\n.*", "[8]\nThe way of the castle"),
     ("colours.txt", r"^(\[menu_back\].*\n(?:\S+ ){3})\S+", r"\1#F80000"),
     ("maps/star_hill.txt", r"^(;.*\n)[0-9A-F]{4}", r"\g<1>1235"),
+    ("letters.txt", r"^(\[menu 65\].*\nwidth )(\d)\n\.{8}", r"\g<1>7\n######.."),
+    ("letters.txt", r"^(\[small 65\].*\nwidth )(\d)\n\.{8}", r"\g<1>8\n######.."),
 ]
 
 

@@ -285,5 +285,3 @@ filler FE:F603-FE:F700      # zeros behind the texts of the pages
 filler FE:F770-FE:F800      # $FF behind the places on the great map
 filler FE:FBB0-FE:FD00      # behind the last point of the world map
 filler FE:FF21-FF:0000      # behind the last name
-filler FF:F105-FF:F800      # an older copy of the letters behind it
-filler FF:FE00-100:0000     # pieces of the parade's scripts, then zeros

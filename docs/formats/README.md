@@ -9,6 +9,7 @@ bytes of the ROM. The build uses the files; without a change it gives the origin
 | `map` | maps for Tiled, ground, tiles, colours, ways out, objects | [map.md](map.md), [graphics.md](graphics.md) |
 | `menu` | texts, windows, world map, colours, tiles and tile maps of pages and scenes | [menu.md](menu.md) |
 | `monster` | scripts of the monsters | [monster-scripts.md](monster-scripts.md) |
+| `battle_script` | scripts of the objects of a battle, of its events and of the parade | [battle-scripts.md](battle-scripts.md) |
 | `packed` | the packed blocks that no other codec has, unpacked | [packing.md](packing.md) |
 | `script` | events and the scripts of objects | [../script.md](../script.md), [script-commands.md](script-commands.md) |
 | `sound` | songs, effects, samples | [sound.md](sound.md) |

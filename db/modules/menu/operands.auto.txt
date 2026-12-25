@@ -11,12 +11,12 @@ C3:1702 MenuLines,$7E0000  # mvn bank of C3:1702
 C3:183C .loword(Frame_MoveBackground)  # ptrarg Y of the call at C3:183F
 C3:19B1 .loword(EquipWindow)  # ptrarg $60 of the call at C3:19B6
 C3:19C4 .loword(BagWindow)  # ptrarg $60 of the call at C3:19C9
-C3:2344 .loword(EquipValueLabels)  # ptrimm, trace.txt:12
+C3:2344 .loword(EquipValueLabels)  # ptrimm, trace.txt:19
 C3:28D6 .loword(ItemsWindows)  # ptrarg $60 of the call at C3:28DB
 C3:28E6 .loword(BagWindow)  # ptrarg $60 of the call at C3:28EB
 C3:2E46 .loword(StatusLabels)  # ptrarg $60 of the call at C3:2E50
-C3:3299 .loword(Battle_MemberNamePointer)  # ptrimm, trace.txt:26
-C3:32B1 .loword(Battle_MemberNamePointer)  # ptrimm, trace.txt:27
+C3:3299 .loword(Battle_MemberNamePointer)  # ptrimm, trace.txt:2
+C3:32B1 .loword(Battle_MemberNamePointer)  # ptrimm, trace.txt:3
 C3:32DD .loword(SpellsWindows)  # ptrarg $60 of the call at C3:32E2
 C3:35CB .loword(SpellsNoneLabels)  # ptrarg $60 of the call at C3:35D5
 C3:3648 .loword(SpellsLabels)  # ptrarg $60 of the call at C3:3652
@@ -50,8 +50,8 @@ C3:51EA .loword(ThrowAwayLabels)  # ptrarg $60 of the call at C3:51F4
 C3:52D7 .loword(KeyItemsWindows)  # ptrarg $60 of the call at C3:52DC
 C3:5659 .loword(PathHopIn)  # ptrarg Y of the call at C3:565C
 C3:5929 .loword(Sprites+328)  # xptr X holds the address, used as the index of C3:592C
-C3:5B3E .loword(PathHopOut)  # ptrimm, trace.txt:22
-C3:5BE4 .loword(PathHopIn)  # ptrimm, trace.txt:23
+C3:5B3E .loword(PathHopOut)  # ptrimm, trace.txt:28
+C3:5BE4 .loword(PathHopIn)  # ptrimm, trace.txt:29
 C3:5CA7 .loword(StarRing)  # ptr24 low word to C3:5CA7, used by [$0062]
 C3:5CAC ^StarRing  # ptr24 bank byte of the pointer at C3:5CA7
 C3:5F25 .loword(Frame_SendFinalePictures)  # ptrimm, seeds.txt:161
@@ -59,7 +59,7 @@ C3:5FEA .loword(Frame_MoveBackground)  # ptrarg Y of the call at C3:5FED
 C3:602E .loword(FinaleWindow)  # ptr24 low word to C3:602E, used by [$4372]
 C3:6034 ^FinaleWindow  # ptr24 bank byte of the pointer at C3:602E
 C3:61B7 .loword(OrderLabels)  # ptrarg $60 of the call at C3:61C1
-C3:6511 .loword(PageTexts)  # ptrimm, trace.txt:9
+C3:6511 .loword(PageTexts)  # ptrimm, trace.txt:16
 C3:6C1C .loword(LabelColours)  # mvn source of C3:6C25
 C3:6C25 LabelColours,$7E0000  # mvn bank of C3:6C25
 C3:6DC9 ^MenuLetterWidths  # ptr24 bank byte of the pointer at C3:6DCD
@@ -70,9 +70,9 @@ C3:6E92 .loword(data_C36F02)  # ptrarg X of the call at C3:6E9C
 C3:6E9F .loword(data_C36F06)  # ptrarg X of the call at C3:6EB2
 C3:71F8 .loword(LessonWindowTable)  # mvn source of C3:7201
 C3:7201 LessonWindowTable,$7E0000  # mvn bank of C3:7201
-C3:7622 .loword(PageTexts)  # ptrimm, trace.txt:10
-C3:79EA .loword(Battle_ThingNamePointer)  # ptrimm, trace.txt:28
-C3:7A33 .loword(Battle_SpellNamePointer)  # ptrimm, trace.txt:29
+C3:7622 .loword(PageTexts)  # ptrimm, trace.txt:17
+C3:79EA .loword(Battle_ThingNamePointer)  # ptrimm, trace.txt:4
+C3:7A33 .loword(Battle_SpellNamePointer)  # ptrimm, trace.txt:5
 C3:7D79 .loword(LabelColours)  # mvn source of C3:7D82
 C3:7D82 LabelColours,$7E0000  # mvn bank of C3:7D82
 C3:7FA5 .loword(WorldZoomScroll)  # mvn source of C3:7FAE

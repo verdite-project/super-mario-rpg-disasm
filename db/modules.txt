@@ -18,7 +18,8 @@ C0:F2B1-C0:F5C0  sound  sound/field.s
 C0:F5C0-C0:F5D5  system  system/sound_call.s
 C0:F5D5-C0:F782  map  map/cells.s
 C0:F782-C1:0000  packing  packing/unpack.s
-C1:0000-C2:0000  battle  battle/commands.s
+C1:0000-C1:001B  battle  battle/window_entries.s  fixed      # C1:0DFF jumps through ($0000,x), which has to stay a number
+C1:001B-C2:0000  battle  battle/commands.s
 C2:0000-C2:9EA5  battle  battle/battle.s
 C2:9EA5-C2:9FCA  sound  sound/battle.s
 C2:9FCA-C2:A000  battle  battle/battle_end.s
@@ -111,8 +112,8 @@ F1:0000-F2:0000  sprites  sprites/pictures_f1.s  fixed
 F2:0000-F3:0000  sprites  sprites/pictures_f2.s  fixed
 F3:0000-F4:0000  sprites  sprites/effects_f3.s
 F4:0000-F4:D000  sprites  sprites/effects_f4.s
-F4:D000-F5:0000  unsorted  unsorted/bank_f4.s
-F5:0000-F6:0000  unsorted  unsorted/bank_f5.s
+F4:D000-F5:0000  battle  battle/ground_colours.s
+F5:0000-F6:0000  battle  battle/fighter_scripts.s
 F6:0000-F7:0000  sprites  sprites/poses_f6.s
 F7:0000-F7:A000  packing  packing/bank_f7.s
 F7:A000-F7:C000  map  map/moving_colours.s
@@ -123,7 +124,7 @@ F8:0000-F8:8000  packing  packing/bank_f8.s
 F8:8000-F9:0000  packing  packing/bank_f8_end.s  fixed
 F9:0000-FA:0000  rules  rules/monster_data.s
 FA:0000-FA:6000  rules  rules/party_data.s
-FA:6000-FB:0000  unsorted  unsorted/bank_fa.s
+FA:6000-FB:0000  battle  battle/event_scripts.s
 FB:0000-FC:0000  packing  packing/bank_fb.s
 FC:0000-FD:0000  packing  packing/bank_fc.s
 FD:0000-FD:C000  packing  packing/bank_fd.s
@@ -137,8 +138,7 @@ FF:0248-FF:A000  packing  packing/bank_ff_packed.s
 FF:A000-FF:A57A  scene  scene/parade.s
 FF:A57A-FF:A638  packing  packing/unpack_parade.s
 FF:A638-FF:BBFF  scene  scene/parade_loop.s
-FF:BBFF-FF:F105  unsorted  unsorted/bank_ff_bbff.s
-FF:F105-100:0000  scene  scene/parade_letters.s
+FF:BBFF-100:0000  battle  battle/parade_scripts.s
 # Programs that run from RAM
 7F:F760-7F:F7F6  system  system/wait_7F.s  image=wait7f
 00:0460-00:0467  system  system/wait_0460.s  image=wait0460

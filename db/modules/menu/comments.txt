@@ -1027,7 +1027,7 @@ C3:7136 head Switches the table of the shifts of the lines on, and all other cha
 C3:7136 head 16-bit index. Clobbers A, X, Y, $70, $9F-$A0. On the main processor.
 C3:713C head Switches HDMA channels with the next vblank. In: A = their bits. Called with jsr. Needs 8-bit A and 16-bit
 C3:713C head index. Clobbers A, X, Y, $70, $9F-$A0. On the main processor.
-C3:7145 head In vblank: HDMAEN from hdmaChannels, once. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers
+C3:7145 head In vblank: HDMAEN from pageHdmaChannels, once. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers
 C3:7145 head A, X, $A0; keeps Y. On the main processor.
 C3:7153 head Sets the HDMA channels 5, 6 and 7 of the menus: the window of a lesson's text, the shift of layer 1 for the
 C3:7153 head letters of the texts, and the opening of the windows; their tables are made in 7E:2640, 2200 and 2400.

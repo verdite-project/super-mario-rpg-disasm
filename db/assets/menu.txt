@@ -65,4 +65,4 @@ FE:F830  +$380  {build}/assets/menu/world_points.bin  label=WorldPoints
 FE:FD00  +$80  {build}/assets/menu/place_name_places.bin  label=PlaceName_Places
 FE:FD80  +$1A1  {build}/assets/menu/place_names.bin  label=PlaceNames
 FF:0000  +$248  {build}/assets/menu/title_colours.bin  label=TitleColours
-FF:F800  +$600  {build}/assets/menu/parade_letters.bin  label=ParadeLetterTiles
+FF:F800  +$600  {build}/assets/menu/parade_letters.bin  label=ParadeLetters

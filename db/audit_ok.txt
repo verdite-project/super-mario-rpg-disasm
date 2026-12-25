@@ -4,5 +4,3 @@ C3:005C the same
 C3:9FC4 the same
 C3:B4E7 the same
 C3:79BB Name_Get takes 14 letters also of names that are shorter; nameLength ends what is shown
-C3:55AF page 8 with parameter 0, which no script gives: the loop runs 65,536 times and reads code
-C3:55B7 the same

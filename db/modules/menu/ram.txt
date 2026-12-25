@@ -50,7 +50,7 @@
 7E:009B 1 fadeCounter            in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
 7E:009D 1 textIsGrey             in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=what is written gets the other colours
 7E:009E 1 pageRowBytes            in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
-7E:009F 1 hdmaChannels           in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
+7E:009F 1 pageHdmaChannels           in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
 7E:00A0 8 frameRoutines          in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=up to four routines of the bank that run in each vblank, 0: free
 7E:00A8 2 frameRoutine           in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=place of the running one in the list
 7E:00B0 2 pageSpriteCount            in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=how many stand in newSprites

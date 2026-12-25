@@ -52,3 +52,50 @@ def letters_in(path):
         got = [seen[name, c] for c in range(FIRST, FIRST + COUNT)]
         out[widths], out[pictures] = bytes(w for w, _p in got), b"".join(p for _w, p in got)
     return out
+
+
+# ---------------------------------------------------------------------------------- as the game draws them (for the comparison with a running game)
+
+def outlined(picture):
+    """Letter_OutlineOnSa1: 32 words, the left and the right column of 16 lines, get an edge of one dot and stand one line lower"""
+    ink = [((a | a >> 8) & 0xFF) << 8 | (b | b >> 8) & 0xFF for a, b in zip(picture[:16], picture[16:])]
+    wide = [(i | i >> 1 | i << 1) & 0xFFFF for i in ink]
+    out = [0] * 32
+    for y in range(16):
+        shape = wide[y] | (wide[y - 1] if y else 0) | (wide[y - 2] if y > 1 else 0)
+        for column, half in ((0, shape >> 8), (16, shape & 0xFF)):
+            p = picture[column + y - 1] if y else 0
+            out[column + y] = half * 0x101 ^ (p >> 8 | (p & 0xFF) << 8)
+    return out
+
+
+def page_tiles(data):
+    """Page_MakeLetters and Page_SendLetters: the words of the 128 letters, two tiles with 16 colours for each"""
+    out = []
+    for n in range(COUNT):
+        left = 8 - data["menu_widths"][n] >> 1
+        lines = [F.u16(data["menu_letters"], 24 * n + 2 * y) >> left for y in range(12)]
+        made = outlined(lines + [0] * 20)
+        for half in (made[:8], made[8:16]):
+            out += half + [0] * 8
+    return out
+
+
+def explanation(data, text):
+    """Info_Step: the words of an explanation in small letters, 6 lines of 13 tiles with four colours"""
+    out, line, x = [0] * (6 * 13 * 8), 0, 0
+    for c in text:
+        if c == 1:
+            line, x = line + 1, 104 * (line + 1)
+            continue
+        n = c - FIRST
+        made = outlined([F.u16(data["small_letters"], 16 * n + 2 * y) for y in range(8)] + [0] * 24)[1:9]
+        for y, w in enumerate(made):
+            for plane in (0, 8):
+                bits = (w >> plane & 0xFF) << 8 >> (x & 7)
+                at = (x >> 3) * 8 + y
+                out[at] |= (bits >> 8) << plane
+                if at + 8 < len(out):
+                    out[at + 8] |= (bits & 0xFF) << plane
+        x += data["small_widths"][n]
+    return out
