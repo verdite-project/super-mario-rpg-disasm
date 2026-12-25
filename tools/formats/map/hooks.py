@@ -22,7 +22,7 @@ def pointer_fields(rom):
     out = []
     for name in WORDS:
         address = L.RANGES[name][0]
-        out += [(address + at, address + to, "maps: %s" % name) for at, to in _fields(name, L.original(rom, name))]
+        out += [(address + at, (address, to), "maps: %s" % name) for at, to in _fields(name, L.original(rom, name))]
     return out
 
 
