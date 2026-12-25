@@ -1,0 +1,13 @@
+# The texts of the field, their words and letters, rebuilt by tools/formats/text/cli.py from assets/text/ (docs/formats/text.md). Offsets count from the start of a
+# block or a bank, and C0:57FD counts the bank up from E2: the files of the banks are `fixed`, and longer texts take the room behind the last one: 803, 3,371 and
+# 24 bytes. No offset leads into it but those of numbers without a text, which lead to its first byte; it is no text, and after an edit what is not needed stays.
+# The same with E4:9140-927F behind the last word.
+!build {python} tools/formats/text/cli.py build --build-dir {build}
+
+E2:0000  +$10000  {build}/assets/text/texts_e2.bin  label=Texts_000
+E3:0000  +$10000  {build}/assets/text/texts_e3.bin  label=Texts_800
+E4:0000  +$9000  {build}/assets/text/texts_e4.bin  label=Texts_C00
+E4:9000  +$280  {build}/assets/text/words.bin  label=TextWordOffsets
+E4:9280  +$80  {build}/assets/text/widths.bin  label=TextLetterWidths
+F7:C000  +$1800  {build}/assets/text/letters.bin  label=TextLetters
+F7:E000  +$2000  {build}/assets/text/offsets.bin  label=TextOffsets

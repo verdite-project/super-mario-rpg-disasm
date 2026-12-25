@@ -13,9 +13,9 @@ C0:7F90-C0:8000  system  system/header.s  fixed
 C0:8000-C0:83CE  system  system/sa1.s
 C0:83CE-C0:B88B  actor  actor/objects.s
 C0:B88B-C0:CA45  script  script/common.s
-C0:CA45-C0:F2B1  actor  actor/scripts.s
+C0:CA45-C0:F2B1  script  script/objects.s
 C0:F2B1-C0:F5C0  sound  sound/field.s
-C0:F5C0-C0:F782  unsorted  unsorted/bank_c0_f5c0.s
+C0:F5C0-C0:F782  unsorted  unsorted/bank_c0.s
 C0:F782-C1:0000  packing  packing/unpack.s
 C1:0000-C2:0000  battle  battle/commands.s
 C2:0000-C2:9EA5  battle  battle/battle.s
@@ -55,7 +55,7 @@ D2:0000-D3:0000  packing  packing/bank_d2.s
 D3:0000-D4:0000  packing  packing/bank_d3.s
 D4:0000-D4:6000  packing  packing/bank_d4.s
 D4:6000-D4:8000  sound  sound/samples_d4.s
-D4:8000-D5:0000  unsorted  unsorted/bank_d4_8000.s
+D4:8000-D5:0000  unsorted  unsorted/bank_d4.s
 D5:0000-D6:0000  packing  packing/bank_d5.s
 D6:0000-D7:0000  packing  packing/bank_d6.s
 D7:0000-D8:0000  packing  packing/bank_d7.s
@@ -66,16 +66,19 @@ DA:8000-DB:0000  packing  packing/bank_da_end.s  fixed
 DB:0000-DC:0000  packing  packing/bank_db.s
 DC:0000-DC:8000  packing  packing/bank_dc.s
 DC:8000-DC:EA00  sound  sound/samples_dc.s
-DC:EA00-DD:0000  unsorted  unsorted/bank_dc_ea00.s
+DC:EA00-DD:0000  unsorted  unsorted/bank_dc.s
 DD:0000-DE:0000  unsorted  unsorted/bank_dd.s
-DE:0000-DF:0000  unsorted  unsorted/bank_de.s
-DF:0000-E0:0000  unsorted  unsorted/bank_df.s
-E0:0000-E1:0000  unsorted  unsorted/bank_e0.s
-E1:0000-E1:C000  unsorted  unsorted/bank_e1.s
+DE:0000-DF:0000  script  script/events_de.s  fixed
+DF:0000-E0:0000  script  script/events_df.s  fixed
+E0:0000-E0:E000  script  script/events_e0.s  fixed
+E0:E000-E1:0000  unsorted  unsorted/bank_e0.s
+E1:0000-E1:C000  script  script/actions.s  fixed
 E1:C000-E2:0000  packing  packing/bank_e1_end.s
-E2:0000-E3:0000  unsorted  unsorted/bank_e2.s
-E3:0000-E4:0000  unsorted  unsorted/bank_e3.s
-E4:0000-E5:0000  unsorted  unsorted/bank_e4.s
+E2:0000-E3:0000  text  text/texts_e2.s fixed
+E3:0000-E4:0000  text  text/texts_e3.s fixed
+E4:0000-E4:9280  text  text/texts_e4.s fixed
+E4:9280-E4:9300  text  text/widths.s
+E4:9300-E5:0000  unsorted  unsorted/bank_e4.s
 E5:0000-E6:0000  unsorted  unsorted/bank_e5.s
 E6:0000-E7:0000  unsorted  unsorted/bank_e6.s
 E7:0000-E8:0000  unsorted  unsorted/bank_e7.s
@@ -95,7 +98,10 @@ F4:0000-F5:0000  unsorted  unsorted/bank_f4.s
 F5:0000-F6:0000  unsorted  unsorted/bank_f5.s
 F6:0000-F7:0000  unsorted  unsorted/bank_f6.s
 F7:0000-F7:A000  packing  packing/bank_f7.s
-F7:A000-F8:0000  unsorted  unsorted/bank_f7_a000.s
+F7:A000-F7:C000  unsorted  unsorted/bank_f7.s
+F7:C000-F7:D800  text  text/letters.s
+F7:D800-F7:E000  unsorted  unsorted/bank_f7_d800.s
+F7:E000-F8:0000  text  text/offsets.s
 F8:0000-F8:8000  packing  packing/bank_f8.s
 F8:8000-F9:0000  packing  packing/bank_f8_end.s  fixed
 F9:0000-FA:0000  unsorted  unsorted/bank_f9.s
@@ -103,9 +109,9 @@ FA:0000-FB:0000  unsorted  unsorted/bank_fa.s
 FB:0000-FC:0000  packing  packing/bank_fb.s
 FC:0000-FD:0000  packing  packing/bank_fc.s
 FD:0000-FD:C000  packing  packing/bank_fd.s
-FD:C000-FE:0000  unsorted  unsorted/bank_fd_c000.s
+FD:C000-FE:0000  unsorted  unsorted/bank_fd.s
 FE:0000-FE:EF00  packing  packing/bank_fe.s
-FE:EF00-FF:0000  unsorted  unsorted/bank_fe_ef00.s
+FE:EF00-FF:0000  unsorted  unsorted/bank_fe.s
 FF:0000-FF:0248  unsorted  unsorted/bank_ff.s
 FF:0248-FF:A000  packing  packing/bank_ff_packed.s
 FF:A000-FF:A57A  scene  scene/parade.s
