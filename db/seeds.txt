@@ -43,7 +43,7 @@ overlay 7F:F760 copy150 C0:09F2      # mvn in C0:09DF
 overlay 00:0460 copy7 C0:B8AF      # mvn in C0:B88B
 overlay 00:04F0 copy9 C1:009D      # mvn in C1:008C, which copies a tenth byte
 overlay 7E:FA00 copy7 C3:0681      # mvn in C3:0670
-overlay 00:0800 copy10 C2:8F51      # word by word at C2:8CCA; the same ten bytes are copied from C2:9C9F and FF:A88F
+overlay 00:0800 copy10 C2:8F51 C2:9C9F FF:A88F      # word by word at C2:8CCA, and the same from the two other places
 
 # Four bytes that the SA-1 builds in its I-RAM: C2:7E8F writes `mvn` and `rtl`, C2:86F7 and its three likes put in the two banks. C2:8757, 87B9, 881B and 887D call it
 skipcall 00:3062
@@ -51,7 +51,8 @@ skipcall 00:3062
 # Command 1 of the SA-1 calls the program whose address the main processor has put behind the `jml` in I-RAM (`hook $3005`, `immarg C3:0651`)
 ijump C0:8188 C2:0692 FF:A51E C1:02A0 C3:0597 C3:06FA C3:0DA1 C3:0E78 C3:10E3 C3:13BF C3:143E C3:1484 C3:5833 C3:5B8E C3:5C84 C3:68DD C3:8354 C3:8B08 C3:8B82 C3:9FF8 C3:A0C8 C3:A0DD C3:A209 C3:A843 C3:D5C8 C3:D6FA C3:D72A
 hook $3098 ptr16 m16 x16      # C1:0262 has the SA-1 call C1:02A0, which jumps here: the routine in A at C1:0262
-immarg C1:0262 A m16 x16
+immarg C1:0262 A slot=$3098 m16 x16
+ijump C1:02C0 slot=$3098
 # Loop over the records of a battle: $68 is the place where it goes on, one for each of two ways to pass over a record
 ptrimm C2:0BF9 bank=C2
 ptrimm C2:0C16 bank=C2
@@ -144,27 +145,12 @@ tablelen C1:814B 11      # rep #$30 at C1:8164
 tablelen C1:06E4 15      # rep #$30 at C1:0705
 setmx C1:074E m16 x16      # an entry of that table, entered with 8 bits: C1:AFCF, which it calls first, returns with 16
 
-# Two stores to the same cell in one stretch of straight code; the trace keeps the last.
-immslot C2:9ADF-C2:9AE5 $306E m16 x16
-immslot C2:9DF9-C2:9DFF $3076 m16 x16
-
 # What follows a call that the trace sees no return of
-ptrimm C3:5F25 bank=C3
+returns C3:4030 m8 x16      # a loop; C3:43D6 drops a return address and goes back to its caller
+returns C3:5259 m8 x16      # the same, by C3:52A2
+returns C3:BA65 m8 x16      # comes back by C3:BA98
 seed C3:5F30 m8 x16 t1 entry      # C3:5F28 puts it into the list at $A0
-seed C1:02B7 m16 x16 t1 entry      # C1:02C0 is jmp ($3098), a routine that ends with rts
-seed C1:9FF8 m16 x16 t1 entry      # these nine calls end in C1:0DDA, which jumps to a routine of its table
-seed C1:A0F9 m16 x16 t1 entry
-seed C1:A1E2 m16 x16 t1 entry
-seed C1:A44E m16 x16 t1 entry
-seed C1:A567 m16 x16 t1 entry
-seed C1:A65F m16 x16 t1 entry
-seed C1:A74E m16 x16 t1 entry
-seed C1:A8AE m16 x16 t1 entry
-seed C1:A9A6 m16 x16 t1 entry
-seed C3:486C m8 x16 t1 entry      # C3:4030 is a loop; C3:43D6 drops a return address and goes back to its caller
-seed C3:5211 m8 x16 t1 entry      # C3:5259 the same, by C3:52A2
-seed C3:BA98 m8 x16 t1 entry      # after jsr ($BA99,x)
-seed C3:B9FE m8 x16 t1 entry      # C3:BA65 comes back by C3:BA98
+ptrimm C3:5F25 bank=C3
 
 # Two programs in ROM with the ten bytes of C2:8F51, copied to 00:0800 like that one (`mvn` at C2:9A3D and FF:A698): an overlay names one source
 notcode C2:9C9F-C2:9CA9
