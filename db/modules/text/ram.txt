@@ -38,7 +38,7 @@
 7E:03D0 1 mapNameText        note=$7F: none
 7E:2A00 512 textMap
 7E:2C00 96 letterTiles
-7E:2D00 15 insertedPiece
+7E:2D00 45 insertedPiece      note=a run of spaces (up to 44) or a number as letters, with 0 behind it
 7F:7C00 128 textLine1
 7F:7C80 128 textLine2
 7F:7D00 128 textLine3
