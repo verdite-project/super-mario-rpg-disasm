@@ -1,5 +1,5 @@
 # Addresses in the code of the battle
-ptrimm C2:73CD bank=C2      # BattleSprite_LeaveBack as sa1Program, like C2:73D2
+ptrimm C2:73CD bank=C2      # BattleSprite_LeaveBack as battleSa1Program, like C2:73D2
 ptrimm C1:2220 bank=F4      # colours of a background, F4:D000 on
 ptrarg C1:8FFC X bank=C1
 ptrarg C1:AD78 X bank=C1

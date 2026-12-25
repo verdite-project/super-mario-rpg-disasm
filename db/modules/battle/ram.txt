@@ -25,12 +25,12 @@
 7E:0B03 1 bg3ScCopy                in=C1:0000-C2:A000
 7E:0B05 1 bg12NbaCopy              in=C1:0000-C2:A000
 7E:0B06 1 bg34NbaCopy              in=C1:0000-C2:A000
-7E:0B07 2 layer1X                  in=C1:0000-C2:A000
-7E:0B09 2 layer1Y                  in=C1:0000-C2:A000
-7E:0B0B 2 layer2X                  in=C1:0000-C2:A000
-7E:0B0D 2 layer2Y                  in=C1:0000-C2:A000
-7E:0B0F 2 layer3X                  in=C1:0000-C2:A000
-7E:0B11 2 layer3Y                  in=C1:0000-C2:A000
+7E:0B07 2 battleLayer1X                  in=C1:0000-C2:A000
+7E:0B09 2 battleLayer1Y                  in=C1:0000-C2:A000
+7E:0B0B 2 battleLayer2X                  in=C1:0000-C2:A000
+7E:0B0D 2 battleLayer2Y                  in=C1:0000-C2:A000
+7E:0B0F 2 battleLayer3X                  in=C1:0000-C2:A000
+7E:0B11 2 battleLayer3Y                  in=C1:0000-C2:A000
 7E:0B13 1 w12SelCopy               in=C1:0000-C2:A000
 7E:0B14 1 w34SelCopy               in=C1:0000-C2:A000
 7E:0B15 1 wObjSelCopy              in=C1:0000-C2:A000
@@ -61,8 +61,8 @@
 7E:0B82 2 nextBattle               in=C1:0000-C2:A000   note=not 0: the battle goes on with battleFormation
 7E:0B84 18 windowArgs               in=C1:0000-C2:A000   note=nine words, their meaning is that of the order
 7E:0B9E 2 orderObject              in=C1:0000-C2:A000   note=object that gave the order
-7F:7040 2 battleResult             note=bits 0-1: 0 won, 1 lost, 2 got away; bit 2: the song of the field goes on
-7E:FA10 2 battleGround             note=number of the background
+7F:7040 2 battleResult part        note=bits 0-1: 0 won, 1 lost, 2 got away; bit 2: the song of the field goes on
+7E:FA10 2 battleBackdrop             note=number of the background
 7E:FA1C 1 lastTargetPlace          note=place in turnOrder of the monster that the cursor showed last
 
 # Cells of the windows; C1 has D = $0400
@@ -72,7 +72,7 @@
 7E:0406 1 targetFlags              in=C1:0000-C2:0000
 7E:0407 1 layerKind                in=C1:0000-C2:0000   note=1 layer 2, 2 layer 3
 7E:0408 2 windowTaskResume         in=C1:0000-C2:0000   note=where WindowTasks goes on in the next frame
-7E:040A 2 groundKind               in=C1:0000-C2:0000   note=way a background moves
+7E:040A 2 backdropMotion               in=C1:0000-C2:0000   note=way a background moves
 7E:0414 12 layerScrollKept          in=C1:0000-C2:0000   note=x and y of the three layers
 7E:0424 12 layerSpeeds              in=C1:0000-C2:0000   note=of the same
 7E:0430 2 sendKind                 in=C1:0000-C2:0000   note=what WindowSend_Now sends
@@ -148,9 +148,9 @@
 7E:7000 64 listValues               in=C1:0000-C2:0000
 
 # I-RAM, which both processors see
-00:3000 2 sa1Order                 in=C1:0000-C2:A000   note=bit 0: run the program at sa1Program
+00:3000 2 sa1Order                 in=C1:0000-C2:A000   note=bit 0: run the program at battleSa1Program
 00:3005 3 sa1Jump                  in=C1:0000-C2:A000
-00:300D 3 sa1IrqJump               in=C1:0000-C2:A000
+00:300D 3 battleSa1IrqJump               in=C1:0000-C2:A000
 00:3010 2 padHeld                  in=C1:0000-C2:A000
 00:3014 2 padPressed               in=C1:0000-C2:A000   note=new in this frame
 00:3018 2 padRepeated              in=C1:0000-C2:A000
@@ -161,7 +161,7 @@
 00:3048 2 spriteListState          in=C1:0000-C2:A000
 00:3050 2 battleKindBits           in=C1:0000-C2:A000
 00:3060 2 sa1Done                  in=C1:0000-C2:A000   note=1 when the program of the SA-1 is over
-00:306E 2 sa1Program               in=C1:0000-C2:A000   note=address in the bank of sa1Jump
+00:306E 2 battleSa1Program               in=C1:0000-C2:A000   note=address in the bank of sa1Jump
 00:3070 2 nmiHandler               in=C1:0000-C2:A000
 00:3072 2 irqHandler               in=C1:0000-C2:A000
 00:3076 2 sa1IrqHandler            in=C1:0000-C2:A000

@@ -60,7 +60,7 @@ members rejoice, shows the rewards (effect 12 of `layer_fx`, with the game of th
 | end of the frame | waits for the NMI | `BattleSa1_BuildFrame`: steps the sequences of all sprites, sorts them, makes the list of the hardware sprites, copies the tiles of new pictures into BW-RAM |
 | vblank | `Battle_NmiFrame`: list, tiles and colours of the sprites; `Windows_Vblank`: layers; registers from their copies at 7E:0B00; one random number; pads | |
 
-A program of the SA-1 in C2 is started by its address in `sa1Program` and bit 0 of `sa1Order`; it sets `sa1Done`. The main processor waits in a loop in work RAM at 00:0800, so that it does not take the ROM from the SA-1.
+A program of the SA-1 in C2 is started by its address in `battleSa1Program` and bit 0 of `sa1Order`; it sets `sa1Done`. The main processor waits in a loop in work RAM at 00:0800, so that it does not take the ROM from the SA-1.
 The windows use `Windows_CallSa1` (C1:0262) with a loop of their own at 00:04F0; there the SA-1 runs with D = `$3000` and DB = `$40`.
 
 When the SA-1 is not done at the NMI, sprites and layers stay as they are for this picture, and only the windows go on.

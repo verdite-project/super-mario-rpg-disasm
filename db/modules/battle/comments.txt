@@ -364,7 +364,7 @@ C1:2072 head The place where the cursor of a list was for this member. In: A = w
 C1:2072 head widths; returns with 16-bit A and index. Clobbers A, Y; keeps X.
 C1:2093 head Keeps it. In: A = which list, X = record, $0480. Any widths; returns with 16-bit A and index. Clobbers A, Y;
 C1:2093 head keeps X.
-C1:20B4 head Loads the background in battleGround. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, D and in
+C1:20B4 head Loads the background in battleBackdrop. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, D and in
 C1:20B4 head what it calls more of the direct page.
 C1:20B9 head In: A = its number. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, D and in what it calls more
 C1:20B9 head of the direct page.
@@ -375,8 +375,10 @@ C1:21EF head Unpacks tiles to 7E:7000. In: A = number of the packed block (bank 
 C1:21EF head index. Clobbers A, X, Y, D, $20-$21 and in what it calls more of the direct page.
 C1:2202 head Unpacks a layer to 7E:7000. In: A = number of the packed block (bank D5). Any widths; returns with 16-bit A and
 C1:2202 head index. Clobbers A, X, Y, D, $20-$21 and in what it calls more of the direct page.
-C1:2214 head Copies the colours of a background to 7E:2000. In: A = number; F4:D000 + 182 n. Any widths; returns with 16-bit
-C1:2214 head A and index. Clobbers A, X, Y.
+C1:2214 head Copies the colours of a background to 7E:2000: the first one, then six rows of 15. In: A = number; GroundColours
+C1:2214 head + 182 n. The first is read from another place: the address of GroundColours is added twice, which leads to
+C1:2214 head F5:A000 + 182 n, into the scripts of the fighters. So the colour behind all layers is chance, and another one
+C1:2214 head when those scripts change. Any widths; returns with 16-bit A and index. Clobbers A, X, Y.
 C1:2264 head 15 colours. Needs 16-bit A and index. Clobbers A, X, Y.
 C1:227D head Up to five blocks of tiles. In: $0486 = place in the record, $0488 = place in the video memory. Needs 16-bit A;
 C1:227D head returns with 16-bit index. Clobbers A, X, Y, D and in what it calls more of the direct page.
@@ -630,13 +632,13 @@ C1:4C29 head Can give the processor back until a later frame (Window_YieldAt): t
 C1:4C35 head Nine kinds.
 C1:4C47 head 0, 8. Any widths. All registers are kept.
 C1:4C48 head 7: layer 1 at 0, then like 3. Needs 16-bit A. Clobbers A; keeps X, Y.
-C1:4C4E head 3: every second frame layer2X gets 1 more and layer2Y 1 less, so the picture goes to the left and down. Needs
-C1:4C4E head 16-bit A. Clobbers A; keeps X, Y.
+C1:4C4E head 3: every second frame battleLayer2X gets 1 more and battleLayer2Y 1 less, so the picture goes to the left and
+C1:4C4E head down. Needs 16-bit A. Clobbers A; keeps X, Y.
 C1:4C69 head 5: when layer 2 has moved far enough its other picture is loaded. Needs 16-bit A. Can give the processor back
 C1:4C69 head until a later frame (Window_YieldAt): then all registers are lost.
 C1:4CA0 head Any widths. All registers are kept.
-C1:4CA1 head 6: layer2Y gets less by $3F4A in each frame, so the picture goes down; below 0 it begins again at $100. Needs
-C1:4CA1 head 16-bit A. Clobbers A; keeps X, Y.
+C1:4CA1 head 6: battleLayer2Y gets less by $3F4A in each frame, so the picture goes down; below 0 it begins again at $100.
+C1:4CA1 head Needs 16-bit A. Clobbers A; keeps X, Y.
 C1:4CB7 head 2: layer 1 moves with a speed that has fractions. Needs 16-bit A. Clobbers A; keeps X, Y.
 C1:4CE4 head 1: layers 1 and 2 follow two objects, layer 3 runs through a picture that is higher than the screen. Needs
 C1:4CE4 head 16-bit A and index. Clobbers A, X, Y.
@@ -1595,8 +1597,8 @@ C2:0656 head NMI of a battle and of the level-up screen: goes on in the handler 
 C2:066B head Behind the handler: gives the registers back and ends the interrupt. Any widths. Clobbers A, X, Y, DB, D.
 C2:0674 head IRQ of the main processor: goes on in the handler in irqHandler.
 C2:0689 head Behind the handler: gives the registers back and ends the interrupt. Any widths. Clobbers A, X, Y, DB, D.
-C2:0692 head What command 1 of the SA-1 calls in a battle: goes on in the program in sa1Program. Every program ends with
-C2:0692 head sa1Done = 1. Runs on the SA-1.
+C2:0692 head What command 1 of the SA-1 calls in a battle: goes on in the program in battleSa1Program. Every program ends
+C2:0692 head with sa1Done = 1. Runs on the SA-1.
 C2:06A6 head Behind the program: gives the registers back and returns to the main loop of the SA-1. Any widths; returns with
 C2:06A6 head 16-bit A and index. Clobbers A, X, Y, DB, D.
 C2:06AE head NMI of the SA-1 through $3074. Nothing sets it, and this interrupt is off.

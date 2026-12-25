@@ -16,6 +16,8 @@ code C0:32AA-C0:38A5 m8 x16 t1
 code C0:38A5-C0:38B6 m16 x16 t1
 code C0:38B6-C0:38BF m16 x16 t1
 code C0:38BF-C0:3C47 m16 x16 t1
+code C0:F5D5-C0:F6A0 m8 x16 t1
+code C0:F6A0-C0:F782 m16 x16 t1
 code C9:4000-C9:4232 m8 x16 t1
 code C9:4232-C9:43C8 m16 x16 t1
 code C9:43C8-C9:45FA m8 x16 t1
@@ -97,3 +99,5 @@ code C9:D8F5-C9:DAF3 m16 x16 t1
 code C9:DAF3-C9:DB11 m16 x16 t1
 code C9:DB11-C9:DBEF m8 x16 t1
 code C9:DBEF-C9:E02E m16 x16 t1
+code DD:A000-DD:A376 m8 x16 t1
+code DD:A37A-DD:AB68 m8 x16 t1

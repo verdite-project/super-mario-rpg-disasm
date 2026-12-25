@@ -1,0 +1,5 @@
+# Places of the objects in the window of BW-RAM at $6000 (mapObjects at 40:2000)
+OBJECT_HERO     $6000
+OBJECT_MEMBERS  $6060
+OBJECT_CAMERA   $6120
+OBJECT_THINGS   $62A0

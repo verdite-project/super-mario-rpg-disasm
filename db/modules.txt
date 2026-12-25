@@ -15,7 +15,8 @@ C0:83CE-C0:B88B  actor  actor/objects.s
 C0:B88B-C0:CA45  script  script/common.s
 C0:CA45-C0:F2B1  script  script/objects.s
 C0:F2B1-C0:F5C0  sound  sound/field.s
-C0:F5C0-C0:F782  unsorted  unsorted/bank_c0.s
+C0:F5C0-C0:F5D5  system  system/sound_call.s
+C0:F5D5-C0:F782  map  map/cells.s
 C0:F782-C1:0000  packing  packing/unpack.s
 C1:0000-C1:001B  battle  battle/window_entries.s  fixed      # C1:0DFF jumps through ($0000,x), which has to stay a number
 C1:001B-C2:0000  battle  battle/commands.s
@@ -76,42 +77,48 @@ DA:8000-DB:0000  packing  packing/bank_da_end.s  fixed
 DB:0000-DC:0000  packing  packing/bank_db.s
 DC:0000-DC:8000  packing  packing/bank_dc.s
 DC:8000-DC:EA00  sound  sound/samples_dc.s
-DC:EA00-DD:0000  unsorted  unsorted/bank_dc.s
-DD:0000-DE:0000  unsorted  unsorted/bank_dd.s
+DC:EA00-DD:0000  map  map/masks.s
+DD:0000-DD:A000  map  map/records.s
+DD:A000-DD:B000  map  map/waves.s
+DD:B000-DD:E000  actor  actor/figures.s
+DD:E000-DE:0000  map  map/mask_pictures.s
 DE:0000-DF:0000  script  script/events_de.s  fixed
 DF:0000-E0:0000  script  script/events_df.s  fixed
 E0:0000-E0:E000  script  script/events_e0.s  fixed
-E0:E000-E1:0000  unsorted  unsorted/bank_e0.s
+E0:E000-E1:0000  map  map/floors.s
 E1:0000-E1:C000  script  script/actions.s  fixed
 E1:C000-E2:0000  packing  packing/bank_e1_end.s
 E2:0000-E3:0000  text  text/texts_e2.s fixed
 E3:0000-E4:0000  text  text/texts_e3.s fixed
 E4:0000-E4:9280  text  text/texts_e4.s fixed
 E4:9280-E4:9300  text  text/widths.s
-E4:9300-E5:0000  unsorted  unsorted/bank_e4.s
-E5:0000-E6:0000  unsorted  unsorted/bank_e5.s
-E6:0000-E7:0000  unsorted  unsorted/bank_e6.s
-E7:0000-E8:0000  unsorted  unsorted/bank_e7.s
-E8:0000-E9:0000  unsorted  unsorted/bank_e8.s
-E9:0000-EA:0000  unsorted  unsorted/bank_e9.s
-EA:0000-EB:0000  unsorted  unsorted/bank_ea.s
-EB:0000-EC:0000  unsorted  unsorted/bank_eb.s
-EC:0000-ED:0000  unsorted  unsorted/bank_ec.s
-ED:0000-EE:0000  unsorted  unsorted/bank_ed.s
-EE:0000-EF:0000  unsorted  unsorted/bank_ee.s
-EF:0000-F0:0000  unsorted  unsorted/bank_ef.s
-F0:0000-F1:0000  unsorted  unsorted/bank_f0.s
-F1:0000-F2:0000  unsorted  unsorted/bank_f1.s
-F2:0000-F3:0000  unsorted  unsorted/bank_f2.s
-F3:0000-F4:0000  unsorted  unsorted/bank_f3.s
-F4:0000-F4:D000  unsorted  unsorted/bank_f4.s
+E4:9300-E4:A000  unsorted  unsorted/bank_e4.s
+E4:A000-E5:0000  map  map/colours.s
+E5:0000-E5:3000  sprites  sprites/tables.s  fixed
+E5:3000-E5:9000  sprites  sprites/colours.s
+E5:9000-E6:0000  sprites  sprites/poses_e5.s
+E6:0000-E7:0000  sprites  sprites/poses_e6.s
+E7:0000-E8:0000  sprites  sprites/poses_e7.s
+E8:0000-E9:0000  sprites  sprites/pictures_e8.s  fixed
+E9:0000-EA:0000  sprites  sprites/pictures_e9.s  fixed
+EA:0000-EB:0000  sprites  sprites/pictures_ea.s  fixed
+EB:0000-EC:0000  sprites  sprites/pictures_eb.s  fixed
+EC:0000-ED:0000  sprites  sprites/pictures_ec.s  fixed
+ED:0000-EE:0000  sprites  sprites/pictures_ed.s  fixed
+EE:0000-EF:0000  sprites  sprites/pictures_ee.s  fixed
+EF:0000-F0:0000  sprites  sprites/pictures_ef.s  fixed
+F0:0000-F1:0000  sprites  sprites/pictures_f0.s  fixed
+F1:0000-F2:0000  sprites  sprites/pictures_f1.s  fixed
+F2:0000-F3:0000  sprites  sprites/pictures_f2.s  fixed
+F3:0000-F4:0000  sprites  sprites/effects_f3.s
+F4:0000-F4:D000  sprites  sprites/effects_f4.s
 F4:D000-F5:0000  battle  battle/ground_colours.s
 F5:0000-F6:0000  battle  battle/fighter_scripts.s
-F6:0000-F7:0000  unsorted  unsorted/bank_f6.s
+F6:0000-F7:0000  sprites  sprites/poses_f6.s
 F7:0000-F7:A000  packing  packing/bank_f7.s
-F7:A000-F7:C000  unsorted  unsorted/bank_f7.s
+F7:A000-F7:C000  map  map/moving_colours.s
 F7:C000-F7:D800  text  text/letters.s
-F7:D800-F7:E000  unsorted  unsorted/bank_f7_d800.s
+F7:D800-F7:E000  unsorted  unsorted/bank_f7.s
 F7:E000-F8:0000  text  text/offsets.s
 F8:0000-F8:8000  packing  packing/bank_f8.s
 F8:8000-F9:0000  packing  packing/bank_f8_end.s  fixed
@@ -121,7 +128,8 @@ FA:6000-FB:0000  battle  battle/event_scripts.s
 FB:0000-FC:0000  packing  packing/bank_fb.s
 FC:0000-FD:0000  packing  packing/bank_fc.s
 FD:0000-FD:C000  packing  packing/bank_fd.s
-FD:C000-FE:0000  unsorted  unsorted/bank_fd.s
+FD:C000-FD:F000  map  map/ground.s
+FD:F000-FE:0000  unsorted  unsorted/bank_fd.s
 FE:0000-FE:EF00  packing  packing/bank_fe.s
 FE:EF00-FF:0000  unsorted  unsorted/bank_fe.s
 FF:0000-FF:0248  unsorted  unsorted/bank_ff.s

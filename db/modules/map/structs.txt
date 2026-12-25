@@ -1,0 +1,103 @@
+# A map: 512 records at MapRecords.
+struct MapRecord size=$12
+  $00 2 graphics          ; bits 0-8 graphics set, bits 9-15 text with the name of the place
+  $02 1 left              ; bits 0-6 left edge in metatiles, bit 7 the camera stays inside
+  $03 1 top
+  $04 1 right             ; the last column
+  $05 1 bottom
+  $06 1 shift2X           ; shift of layer 2 in metatiles, 7 bits with sign
+  $07 1 shift2Y
+  $08 1 shift3X
+  $09 1 shift3Y           ; bit 7: layer 3 stays whole in VRAM
+  $0A 1 kinds             ; bits 0-2 layer 1, 3-5 layer 2, 6-7 layer 3: bit 0 repeats to the sides, 1 up and down, 2 stays whole
+  $0B 1 follows           ; two bits each: layer 2 x, y, layer 3 x, y: 0 as layer 1, 1 double, 2 half, 3 a quarter
+  $0C 1 movement2         ; bits 0-2 speed, 3-5 direction
+  $0D 1 movement3         ; the same, bit 6 layer 2 stays, bit 7 layer 3 stays
+  $0E 1 screens           ; bits 0-3 which screens, bits 4-7 waves
+  $0F 1 movingTiles       ; number of the list + 1, 0 none
+  $10 1 movingColours     ; the same
+  $11 1 unread            ; 0 in all records, nothing reads it
+end
+# A set of graphics: 156 records at GraphicsSets.
+struct GraphicsSet size=$F
+  $00 1 tiles0            ; numbers of packed blocks, $FF none
+  $01 1 tiles1
+  $02 1 tiles2
+  $03 1 tiles3
+  $04 1 tiles4
+  $05 1 metatiles1
+  $06 1 metatiles2        ; bit 7: layer 3 in front
+  $07 1 tilemap1
+  $08 1 tilemap2
+  $09 1 ground
+  $0A 1 colours           ; bits 0-6, bit 7 which ground records
+  $0B 1 tilesOf3
+  $0C 1 metatiles3
+  $0D 1 tilemap3          ; bits 0-5, bits 6-7 shape of all tile maps
+  $0E 1 battles
+end
+# The ground of a cell, spread by Map_SpreadGround. docs/formats/map.md has the bits.
+struct GroundRecord size=$C
+  $00 1 flags
+  $01 1 flags2
+  $02 1 under             ; lower side of the upper part, in levels
+  $03 1 water             ; height of the surface
+  $04 1 lower             ; height of the lower part
+  $05 1 lowerSlope
+  $06 1 lowerConveyor
+  $07 1 lowerQuarters
+  $08 1 upper             ; height of the upper part
+  $09 1 upperSlope
+  $0A 1 upperConveyor
+  $0B 1 upperQuarters
+end
+struct Place size=6
+  $00 2 cell
+  $02 1 height
+  $03 1 kind
+  $04 2 target            ; address of the way out, or number of the event
+end
+struct Mask size=$A
+  $00 2 placeX
+  $02 2 placeY
+  $04 2 height
+  $06 4 pictures          ; bytes of the four sprites: tile and flips, 0 none
+end
+struct MovingTiles size=$E
+  $00 1 flags
+  $01 1 direction
+  $02 1 last
+  $03 1 now
+  $04 1 delay
+  $05 1 count
+  $06 2 first
+  $08 2 source
+  $0A 2 target
+  $0C 2 bytes
+end
+struct MovingColours size=$10
+  $00 1 flags
+  $01 1 picture
+  $02 1 last
+  $03 1 count
+  $04 1 delay
+  $06 1 left
+  $08 1 row
+  $09 1 rowBit
+  $0A 2 target
+  $0C 2 first
+  $0E 2 source
+end
+struct Redraw size=7
+  $00 2 cell
+  $02 1 column
+  $03 1 line
+  $04 1 width
+  $05 1 height
+  $06 1 layers
+end
+struct SendEntry size=6
+  $00 2 target
+  $02 2 source
+  $04 2 bytes
+end

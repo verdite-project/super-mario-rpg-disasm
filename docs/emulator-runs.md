@@ -28,7 +28,7 @@ more or less before the first fight and the fight goes another way.
 ## Where the state is
 
 The field part and the scripts keep their state in memory that both processors see: I-RAM (`00:3000-37FF`) and BW-RAM (`40:0000-7FFF`; the main processor sees `40:2000-3FFF`
-at `00:6000-7FFF`, because it sets BMAPS to 1). The battle keeps it in work RAM. The harness gives a game its work RAM only, so the plug-in adds the two others to it.
+at `00:6000-7FFF`, because it sets BMAPS to 1). The battle keeps it in work RAM. The plug-in reads and writes all three by their address (`snesdis.emu.ram`).
 
 | cell | what | evidence |
 | --- | --- | --- |
@@ -48,10 +48,12 @@ at `00:6000-7FFF`, because it sets BMAPS to 1). The battle keeps it in work RAM.
 | `40:3000-30FF` | words and flags of the scripts, which call them 7000-70FF | C0:BC26 clears them, C0:BC4F finds a bit |
 | `7F:F800-FFFF` | what a save holds; the layout is in `saveslot.py` | C3:4B70, C3:4C99 |
 | `7E:0700`, `0701` | the battle: bit 0 of the first over, bit 1 all monsters beaten; bit 4 of the second a member has the choice, bit 7 the fighters are up | seen in fights, frame by frame |
+| `7E:FA0C` | the points for spells in a battle | C2:9208 writes them at the start, C1:5EEC and C2:C063 after a spell |
+| `40:3062` | bits 0-3: four more entries of the menu, see below | C3:1572 |
 | `7E:0730` | the fighters aimed at, addresses of records, 0 behind the last | seen while the cursor moved between two |
 | `7E:FA0E` | the formation | C2:9130, C2:9325 |
 | `7E:FA80`, `FB00`, `FB80`; `FC00` to `FF80` | three members, eight monsters, `$80` bytes each: +0 bits 6-7 not there or beaten, +1 number, +11 life, +13 most life (words) | C2:0127, C2:012D; seen in fights |
-| `7E:0BA0-1CFF` | not used: no instruction names it but the clearing at the start, and it stayed 0 in all runs | the plug-in puts its scripts at `7E:1000` |
+| `7F:9800-AFFF` | nothing wrote there on any map, in 17 battles, in the shop and in the menus, each watched every 10 to 12 frames | the plug-in puts its scripts at `7F:A000`. `7E:1000` was no such place: the event of map 177 writes from `7E:0C20` on |
 
 **The player has control** when the field part runs, bits 0-3 of `316C` are 0, nothing waits in `3115`, `316D`, `3174`, `3178`, and `3180` is 1 (`MarioRpg.ready`).
 
@@ -76,3 +78,92 @@ loads a made file and compares what the game has read. A made save starts withou
 The scripts of the attacks look at the pad themselves. For the hero without a weapon in the first fight, A pressed 35 to 41 frames after the press that confirms the target gives
 the full effect, 27 to 34 and 42 to 49 frames the half one (counted by pressing at every frame in turn from one saved state). Other weapons and blocks were not measured. The
 profile `fight` and `opening.inp` press A at chance moments, so they meet the window now and then, not each time.
+
+## Job lists
+
+`tools/emu/joblists/make.py` writes the lists from the tables of the ROM and the rules in its head; the lists are tracked, so a change of the generator shows as a change of jobs.
+
+| list | jobs | what they do |
+| --- | --- | --- |
+| `story` | 4 | input scripts from power-on. Two need `build/shop.srm`, made from `inputs/saves/shop.txt` as above |
+| `long` | 3 | four minutes each: `opening.inp`; the show of the title that nobody stops, 14,000 frames with 18 maps; the parade of the end |
+| `maps_a` to `_d` | 468 | a map with its own event, then to its objects, with A and B before each |
+| `scenes` | 43 | the maps whose own event is a scene or a game, 2400 frames |
+| `maps_still` | 43 | the same maps without that event: control and the way to the objects |
+| `groups_a` to `_f` | 398 | a formation; the members attack, cast, use things and defend in turn |
+| `bosses_a`, `_b` | 60 | the monsters with long scripts, in long fights |
+| `skills` | 72 | every spell of the members, every thing for a battle, every weapon; a level gained, run away, lost, a member down and up again, a full bag |
+| `pages` | 124 | shops, menu, world map, saving, all other pages of bank C3 and the two games there (mine cart, shells) |
+| `events_long` | 61 | the events with rare commands, 1200 frames, and fourteen commands alone |
+| `events_a` to `_f` | 624 | six events in a row on a map they belong to, each cut off after 150 frames; the long ones alone |
+
+```
+python tools/emu/mkstate.py --states build/states/base                                                # once, half a minute
+python tools/emu/jobcmp.py run tools/emu/joblists/skills.jsonl OUT --states build/states --workers 4  # one list on the original
+python tools/emu/joblists/outcome.py OUT                                                              # which jobs did what they say
+python tools/emu/joblists/outcome.py OUT --scripts                                                    # how much of the events' and monsters' scripts the game read
+python tools/emu/joblists/coderun.py OUT                                                              # how much code ran, by bank and by processor
+python tools/emu/joblists/never.py OUT                                                                # the routines that never ran, and where the way to them parts from what ran
+python tools/emu/joblists/never.py OUT --tables                                                       # the entries of jump tables that were never taken
+python tools/emu/movedcheck.py build/x --sample                                                       # the sample, on moved ROMs
+```
+
+OUT may be a folder with the folders of several runs in it. The emulator plays about 95 frames a second in each process, so four of them do 20,000 to 27,000 frames in a minute.
+A result of the original is stored: the next run of the same job takes no time as long as neither the plug-in nor the toolkit changed.
+
+| what to run | jobs | frames | time with 4 processes | code bytes run |
+| --- | --- | --- | --- | --- |
+| `sample.txt` (`make sample` plays it on the original and on moved ROMs) | 60 | 55,000 | 2 to 3 minutes for each ROM | 68 % |
+| `cover.txt`: the jobs that together run every byte the lists run, without `story` | 306 | 354,000 | 15 minutes | 85.7 % |
+| all lists | 1900 | 1,712,000 | 70 minutes | 85.9 % |
+
+All 1900 jobs do what they say. They run 84 % of the code of the main processor, 89 % of that of the SA-1 and 93 % of what both run. Of the 4401 pieces of code with a label of their
+own 768 never ran, 22,542 bytes; the rest are branches inside routines that did run.
+
+### Maps
+
+Map 1FF is none: its place in the tables lies behind their end. All the other 511 give control when a job enters them without their own event (`"map event": false`).
+With it, 468 give control as well, 22 of them only after 230 to 1270 frames (`SLOW` in `make.py`). The other 43 (`SCENES`) do not in 1500 frames:
+their event is a scene, a page, a battle or a game, or it leads to another map. Five of these (`DARK`) go on before their picture is lit.
+
+### Battles
+
+- The buttons of the commands also confirm: Y takes a spell from the list, X a thing; A changes to a blow.
+- A list needs about 40 frames to open. The member's turn, the blow and the answer of the monsters take 300 to 500 frames, so a job of 1000 frames has two or three choices.
+- The battle works on copies: life in the records of the fighters, points for spells in `7E:FA0C`, experience from about 20 frames after the command on. A change of the records in
+  `7F:F800` after that is overwritten at the end.
+- Bit 0 of `7E:0700` ends a battle in an orderly way at any time, with bit 1 as if it were won.
+- `C2:CACB` and `C2:D058` jump through a table by the word `7E:072C`. When it is -1 the table entry is the operand of the jump itself, and the processor runs into the table. It happens in battle
+  155 when A is pressed in the first frames of a choice in which the monster takes the hero away: job `event_090` with seed 0 hangs there, with seed 2 it goes on. In battle 158
+  `C2:D058` came to nothing worse than three bytes of the table.
+- A lost battle comes back to the event like a won one: what follows is up to the event.
+- A lucky blow brings the game with the three eggs behind the battle. The wrong egg can take the experience away.
+
+### Menus and pages
+
+- The menu has four more entries, each with a bit of the flag cell `7062`: 0 the map, 1 the star pieces, 2 the order of the members, 3 the game with the shells
+  (C3:1572, C3:D379). With bit 3 the first opening shows a hint, as long as `40:30E3-30E6` are 0.
+- A shop has the entry for the things to wear only when it sells some; the shops for frog coins have no entries at all.
+- Points 00 to 37 of the world map are there. From 38 on the game starts anew.
+- Pages of C3 beside menu, shop, map and saving: 5 a full bag, 7 the lesson about equipment, 8 the star pieces (their number is in `40:30D5`; 0 is not provided for), 9 the ride in the mine cart, 0B its way in, 0D the seven stars, 0E the
+  title, 0F the fall of the party, 10 three flights over the map. 0A loads the slot that was used last (command `FB`). 6 and 0C show nothing by themselves. Command `FD 67` is the parade of the end, `FD F8` the last scene of the title, `FD 65` loads the field again.
+
+### Events
+
+- The 4,096 numbers share 2,128 starts; 583 of these are an end at once. A script that several numbers share is played once.
+- An event is started on the lowest map that starts it, or on that of the number before it. What a choice, a flag or a member asks for is not set, so many events end after a
+  few frames: `outcome.py OUT --events` lists how each one ended, `--scripts` how many of its bytes the game read.
+- All commands one by one, also those that no script has: `python tools/formats/script/playcheck.py --forced` ([script.md](script.md)).
+- `docs/formats/script-commands.md` and `cli.py uses NAME` tell which event has a command.
+
+## What no job reaches
+
+`never.py OUT` lists it routine by routine. The large parts:
+
+- **No way in**, 4,600 bytes: nothing in the ROM is known to call it. None of the code that the database marks as `t2` (4,264 bytes) ran in any job.
+- **The test menu of the battle**, 2,700 bytes (`C1:069E-0880`, `C1:9F64-B0FF`): `C1:069E` asks for `00` in the four bytes at `C0:7FAC`, in front of the header, and for the button Start; this
+  cartridge has other values there. `C2:8EE1`, `C3:43B0`, `C3:484E`, `C3:9A8D`, `C3:AEB5` and `C3:BA20` ask for the same bytes.
+- **Commands of scripts that no script uses**, 2,700 bytes with those that stand behind a choice: 95 of the 566 commands never ran, 81 of them are in no script.
+- **Commands of the figures and effects in a battle**: 37 of the 231 at `C2:0D3D`, 6 of the 22 at `C1:2641`. Every formation, spell, weapon and thing was played, so probably no figure has them.
+- **Rules of the battle**: conditions, targets and record fields that the scripts of the monsters do not use (`never.py --tables`, module `rules`).
+- **Sound**: 28 of the 48 commands to the sound program.

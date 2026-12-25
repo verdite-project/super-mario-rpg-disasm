@@ -29,7 +29,7 @@ import packing as P             # noqa: E402
 import packing_lzss as Z        # noqa: E402
 from snesdis import profile     # noqa: E402
 
-NOISE = ("Tiles137", "Tiles204", "TitleScreen014", "StarScreen001", "Parade001")     # Tiles137: bank CE has 114 bytes of room
+NOISE = ("Tiles145", "Tiles204", "TitleScreen014", "StarScreen001", "Parade001")     # Tiles145: bank CE has 114 bytes of room
 LONGER = ("MineCart001",)
 BYTE = ("MenuScreen000", "IntroScreen000")
 BANKS = "CA CB CC CD CE CF D0 D1 D2 D3 D4 D5 D6 D7 D8 D9 DA DB DC F7 FB FC FD FE".split()

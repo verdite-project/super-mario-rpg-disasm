@@ -1,4 +1,6 @@
 # Which record X and Y point to
+C0:3C47-C0:57FD scope=field
+C0:B88B-C0:F2B1 scope=field
 C0:3CA8-C0:3CFC X=EventPlace
 C0:3D28-C0:3D2A X=EventPlace
 C0:3DB8-C0:3DBA X=EventPlace
