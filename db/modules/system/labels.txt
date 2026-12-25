@@ -1,0 +1,3 @@
+# <address> <kind> <name>
+C0:02BE routine Vector_Cop
+C0:7F90 routine Vector_Reset

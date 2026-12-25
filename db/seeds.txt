@@ -1,0 +1,16 @@
+# Where the trace starts (docs/database.md of the toolkit, "Tracing"): the interrupt vectors.
+# seed <address in the bank it runs in> <A width> <index width> <tier>
+# An interrupt keeps the register widths of the code it interrupts, so those of the handlers other
+# than Reset are a guess until their first instructions set them; check before you rely on it.
+seed 00:82BE m16 x16 t1      # Cop, Brk, EmulationCop
+seed 00:FF90 m8 x8 t1      # Reset
+# The second processor (SA-1): its reset stub beside the one of the main processor
+seed 00:FFA0 m8 x8 t1      # SA-1 reset
+# Tables of jump addresses whose end the trace cannot see: code follows at once
+tablelen C3:00BA 18      # rep #$20 at C3:00E1
+tablelen C0:8181 44      # the first target behind the table is C0:83CE
+tablelen C3:73F9 16      # rep #$20 at C3:741C
+# The way out of a whole programme of bank C3 (plp, rtl) is no return to the caller of the routine that takes it
+noexit C3:0045
+setmx C3:488C m8 x16      # C3:48D2 comes back with a 16-bit A only when the carry is clear, and then the branch before is taken
+anybank C0:7F90-C0:7FA8      # the two start-up stubs: entered through 00:FF90 and 00:FFA0, and shown in bank C0

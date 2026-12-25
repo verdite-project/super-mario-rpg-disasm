@@ -1,0 +1,20 @@
+# What the tools must be told about this cartridge (docs/profile.md of the toolkit).
+[rom]
+name = "smrpg"
+title = "Super Mario RPG"
+file = "baserom.sfc"
+sha1 = "a4f7539054c359fe3f360b0e6b72e394439fe9df"
+size = 0x400000
+map = "sa1"
+canonical = 0xC0
+
+[run]
+# banks in which the same ROM is also seen; SlowROM: code normally runs below $80
+mirrors = []
+
+[sram]
+size = 0x8000
+
+[trace]
+# opcodes that only stop the game, if unused table entries turn out to point at them
+trap = []

@@ -1,0 +1,8 @@
+wait 700
+press Start 4 120
+press Start 4 260
+press A 4 200
+press A 4 60
+press Start 4 60
+press A 4 1500
+random 1500 seed=1 profile=buttons

@@ -1,0 +1,5 @@
+# <range> <type>
+C0:7FE4-C0:7FE6 ptr16 to=code      # Cop
+C0:7FE6-C0:7FE8 ptr16 to=code      # Brk
+C0:7FF4-C0:7FF6 ptr16 to=code      # EmulationCop
+C0:7FFC-C0:7FFE ptr16 to=code      # Reset

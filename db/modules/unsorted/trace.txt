@@ -1,0 +1,7 @@
+# Places of the table of packed pictures in bank DA: C3:D0FF reads lda $DA0000,x
+ptrimm C3:D3BB bank=DA
+ptrimm C3:D3C0 bank=DA
+ptrimm C3:D3C5 bank=DA
+ptrimm C3:D3CC bank=DA
+ptrimm C3:D3D1 bank=DA
+ptrimm C3:D3D6 bank=DA

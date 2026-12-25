@@ -1,0 +1,39 @@
+# Super Mario RPG (USA) disassembly
+
+A disassembly of *Super Mario RPG: Legend of the Seven Stars* (SNES, USA) that builds back into the original ROM, byte for byte. The ROM is not here and cannot be made from what
+is here: you need your own copy, SHA-1 `a4f7539054c359fe3f360b0e6b72e394439fe9df`, as `baserom.sfc` in this directory.
+
+The cartridge holds an SA-1, a second 65816 that runs code from the same ROM beside the main processor.
+
+```
+git clone --recursive https://github.com/verdite-project/super-mario-rpg-disasm
+cd super-mario-rpg-disasm
+cp /path/to/your/rom.sfc baserom.sfc
+python tools/setup.py                          # once: the pinned assembler and linker
+python tools/build.py --build-dir build/x      # must print MATCH
+make check                                     # everything that has to stay true
+```
+
+Needs Python 3.11 or newer and a C compiler (gcc, clang) for `setup.py`.
+
+## How it is made
+
+| Place | Holds |
+|---|---|
+| `db/` | everything known about the game, as text: module map, names, comments, types |
+| `build/` | generated source (`build/x/src`) and ROMs; never committed |
+| `assets/` | the decoded data; never committed |
+| `docs/` | how the game works |
+| `tools/` | the commands, and what is made for this game alone |
+| `toolkit/` | the toolkit [snesdis](https://github.com/verdite-project/snesdis), a git submodule at a fixed commit; not edited here (`python tools/kit.py verify`) |
+
+The source is generated from the ROM and `db/`: change `db/`, not the output. `python tools/show.py <address or name>` shows a routine with its
+callers, or every use of a RAM address.
+
+## Where it stands
+
+| | | Printed by |
+|---|---|---|
+| ROM | byte-identical | `python tools/build.py --build-dir build/x` |
+| Code found | 223,170 bytes for both processors; about 37,000 more look like code | `python tools/dis/trace.py` |
+| Names | not begun | `python tools/lint.py` |
