@@ -578,8 +578,8 @@ FF:A3FD head Waits by its own time only. Nothing that runs calls it. Called with
 FF:A3FD head the main processor.
 FF:A3FE head Has the SA-1 cut a number into digits. Nothing calls it. Called with jsr. Needs 16-bit A and index.
 FF:A3FE head Clobbers A, the 6 bytes of the direct page at X; keeps X, Y. On the main processor.
-FF:A426 head Its program for the SA-1. Called with jsr. Needs 16-bit A and index. Clobbers A, Y, $D0-$D6, $D8-$D9; keeps
-FF:A426 head X. On the SA-1.
+FF:A426 head Its program for the SA-1; at its end it writes 1 to paradeSa1Busy. Called with jsr. Needs 16-bit A and index.
+FF:A426 head Clobbers A, Y, $D0-$D6, $D8-$D9; keeps X. On the SA-1.
 FF:A4BB head Service 0 of C0:0000: reads the pads. X and Y are kept, but change their places. Called with jsr. Needs 16-bit
 FF:A4BB head A. Clobbers A, X, Y, D, $40-$41 and in what it calls more of the direct page. On the main processor.
 FF:A4CB head Service 1 of C0:0000. In: A = how many numbers there are. Out: A = one of them. X and Y are kept. Called with
@@ -699,9 +699,9 @@ FF:B517 head ParadeEffects_Step; ends with a jump to the next effect. Needs 8-bi
 FF:B517 head Clobbers A, X, Y, $A0-$A3, $E0-$ED and in what it calls more of the direct page. On the SA-1.
 FF:B643 head The shades of the sky, 16 between two colours, and the two HDMA tables for them. Called with jsr. Needs 16-bit A
 FF:B643 head and index. Clobbers A, X; keeps Y. On the main processor.
-FF:B6D1 head Program for the SA-1. In: $B8, $BA = first and last colour, $B2 = their number less 1, $E0 = where they go.
-FF:B6D1 head Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $B0-$B1, $B4-$B7, $BC-$BD, $C0-$CB, $D0-$D1.
-FF:B6D1 head On the SA-1.
+FF:B6D1 head Program for the SA-1. In: $B8, $BA = first and last colour, $B2 = their number less 1, $E0 = where they go. At
+FF:B6D1 head its end it writes 1 to paradeSa1Busy. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $B0-$B1,
+FF:B6D1 head $B4-$B7, $BC-$BD, $C0-$CB, $D0-$D1. On the SA-1.
 FF:B750 head In: A = number of a command of the parade; the byte $E3 and this number stand in front of its values, which are
 FF:B750 head read from $60 + 2 on. Out: as Parade_CommandFar. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, D
 FF:B750 head and in what it calls more of the direct page. On the main processor.
