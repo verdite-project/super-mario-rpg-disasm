@@ -32,6 +32,9 @@ def parts(build):
     yield "script", [py, "tools/formats/script/cli.py", "verify", "--build-dir", build + "-script"]
     yield "script-edits", [py, "tools/formats/script/selftest.py", "errors"]
     yield "script-longer", [py, "tools/formats/script/selftest.py", "longer"]
+    yield "text", [py, "tools/formats/text/cli.py", "verify", "--build-dir", build + "-text"]
+    yield "text-edits", [py, "tools/formats/text/selftest.py", "errors"]
+    yield "text-longer", [py, "tools/formats/text/selftest.py", "longer"]
     yield "build", [py, "tools/build.py", "--build-dir", build, "--strict-assets"]
     for name in test_classes():
         yield "unit-" + name.split(".tests.")[-1], [py, "-m", "unittest", name]

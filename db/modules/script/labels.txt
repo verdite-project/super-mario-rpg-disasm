@@ -355,7 +355,7 @@ C0:5798 routine Map_ObjectToSquareFar
 C0:579C routine Map_GetSquareOffsetFar
 C0:57A0 routine Event_GetBattlefield
 C0:B88B routine Sa1_CopyWaitLoop
-C0:B8B6 routine Event_FindFar
+C0:B8B6 routine Event_StartFar
 C0:B8BA routine Event_StartTouchedFar
 C0:B8BE routine Event_StartTouched
 C0:B8E6 routine Event_Start
@@ -477,6 +477,10 @@ C0:C5A1 entry Script_TryGiveAgain
 C0:C5A9 entry Script_OpenFullBag
 C0:C5B5 routine Event_DarkenForBattle
 C0:C637 routine Event_GetPlace
+C0:C64F table EventWaitChecks
+C0:C685 table EventObjectCommands
+C0:C6A5 table EventCommands
+C0:C8A5 table EventCommands2
 C0:CA45 routine Object_RunScript
 C0:CA4F entry Object_RunCommands
 C0:CA74 entry Object_StartMove
@@ -776,3 +780,7 @@ C0:EA36 routine Object_AddMotions
 C0:EAE0 routine Object_TakeMotionsBack
 C0:EB2F routine Motion_KeepAndStep
 C0:EB47 routine Motion_Step
+C0:EE35 table ObjectMoveStarts
+C0:EE73 table ObjectMoveSteps
+C0:EEB1 table ActionCommands
+C0:F0B1 table ActionCommands2

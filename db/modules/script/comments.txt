@@ -468,7 +468,7 @@ C0:57A0 head and one more when the object is not below its height. 8-bit A, 16-b
 C0:57A0 head Clobbers A, $4B, $80-$84, $86, $88-$89. On the main processor.
 C0:B88B head Copies the wait loop Program_000460 (seven bytes) into the memory of the SA-1 at 0460 and clears 0470 to 048F.
 C0:B88B head 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y. On the SA-1.
-C0:B8B6 head Event_Find for another bank. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $84. On the
+C0:B8B6 head Event_Start for another bank. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $84. On the
 C0:B8B6 head main processor.
 C0:B8BA head Event_StartTouched for bank C9. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $80, $84.
 C0:B8BA head On the SA-1.
@@ -728,6 +728,11 @@ C0:C5B5 head otherwise (F9:[000A], [000E]), and the picture shrinks (C9:D2FC); e
 C0:C5B5 head 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $80-$81. On the main processor.
 C0:C637 head In: $80 = number of a place. Out: X = its address, $6F58 + $18 * number. 8-bit A, 16-bit index, D = 0, DB = 0;
 C0:C637 head out the same. Clobbers A. On the main processor.
+C0:C64F head The checks of the wait states 1 to $1B, for Event_RunPlace: the state less 1, twice.
+C0:C685 head The commands F0 to FF behind the number of an object, for Event_ForObject.
+C0:C6A5 head The commands of the events, by code (Event_Run). The codes 00 to 2F are objects.
+C0:C8A5 head Their second page, behind the code FD: 208 entries, 00 to CF. Codes above would read the code behind the
+C0:C8A5 head table.
 C0:CA45 head The script of one object for a frame, first half, in front of the movement: ends or starts movements. When
 C0:CA45 head none is under way (+29 is 0), its commands run until one of them starts a movement or waits. In: X = object.
 C0:CA45 head 8-bit A, 16-bit index, D = 0, any DB; out the same. The commands that run change the registers and cells. On
@@ -1140,3 +1145,7 @@ C0:EB47 head times +0F, of 65,536 to a turn, and +18 along it is the way, or wit
 C0:EB47 head aim. Then the angle goes on by +0C, and the swing becomes +04 * +08 / 256 + +0A. Nothing reads +0E, +12 to
 C0:EB47 head +16, +1F and bits 0 to 2 and 6 of +1E. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y,
 C0:EB47 head $62-$63, $66-$67, $70-$77, $80-$83. On the SA-1.
+C0:EE35 head What a movement of an object does at the start of a frame, by +29 of the object; Object_RunScript.
+C0:EE73 head What it does at the end of the frame; Object_RunMove.
+C0:EEB1 head The commands of the scripts of objects, by code (Action_Run).
+C0:F0B1 head Their second page, behind the code FD.

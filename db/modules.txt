@@ -71,9 +71,11 @@ E0:0000-E0:E000  script  script/events_e0.s  fixed
 E0:E000-E1:0000  unsorted  unsorted/bank_e0_e000.s
 E1:0000-E1:C000  script  script/actions.s  fixed
 E1:C000-E2:0000  unsorted  unsorted/bank_e1_c000.s
-E2:0000-E3:0000  unsorted  unsorted/bank_e2.s
-E3:0000-E4:0000  unsorted  unsorted/bank_e3.s
-E4:0000-E5:0000  unsorted  unsorted/bank_e4.s
+E2:0000-E3:0000  text  text/texts_e2.s fixed
+E3:0000-E4:0000  text  text/texts_e3.s fixed
+E4:0000-E4:9280  text  text/texts_e4.s fixed
+E4:9280-E4:9300  text  text/widths.s
+E4:9300-E5:0000  unsorted  unsorted/bank_e4_9300.s
 E5:0000-E6:0000  unsorted  unsorted/bank_e5.s
 E6:0000-E7:0000  unsorted  unsorted/bank_e6.s
 E7:0000-E8:0000  unsorted  unsorted/bank_e7.s
@@ -92,7 +94,10 @@ F3:0000-F4:0000  unsorted  unsorted/bank_f3.s
 F4:0000-F5:0000  unsorted  unsorted/bank_f4.s
 F5:0000-F6:0000  unsorted  unsorted/bank_f5.s
 F6:0000-F7:0000  unsorted  unsorted/bank_f6.s
-F7:0000-F8:0000  unsorted  unsorted/bank_f7.s
+F7:0000-F7:C000  unsorted  unsorted/bank_f7.s
+F7:C000-F7:D800  text  text/letters.s
+F7:D800-F7:E000  unsorted  unsorted/bank_f7_d800.s
+F7:E000-F8:0000  text  text/offsets.s
 F8:0000-F9:0000  unsorted  unsorted/bank_f8.s
 F9:0000-FA:0000  unsorted  unsorted/bank_f9.s
 FA:0000-FB:0000  unsorted  unsorted/bank_fa.s

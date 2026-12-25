@@ -1,0 +1,44 @@
+# The window for the texts of the field
+7E:0210 1 textState          note=bits 0-2: 0 none, 1 has closed, 2 opens, 3 letters, 4 closes after a time, 5 closes; 08 scrolls, 10 pause, 20 button, 40 choice, 80 on the picture
+7E:0211 1 textWishes         note=bits 0-1 what happens at the end, 10 the event waits, 20 new page, 40 a text is wanted, 80 another window first
+7E:0212 1 textAfterButton    note=0 goes on, 1 ends, 2 new line, 3 new page
+7E:0213 1 textMarks          note=1 the button was pressed, 2 a new page: for the wait states $0D and $0E
+7E:0214 1 textWordStarts
+7E:0215 1 textPlace          note=place of its event, and 1
+7E:0216 1 textFrames
+7E:0217 1 textFrame          note=0 none, 1 with a frame
+7E:0218 1 textIsTall         note=0 one line, else three
+7E:0219 1 textRow            note=0 above, 1 middle, 2 below
+7E:021A 2 textAt             note=where the text goes on
+7E:021C 2 insertAt           note=the same of an inserted piece, bank in insertBank
+7E:021E 1 textBank
+7E:021F 1 insertBank
+7E:0220 1 textSend           note=Text_SendFrame
+7E:0221 1 insertLeft         note=not 0: an inserted piece runs
+7E:0222 2 textPause
+7E:0224 1 answers            note=how many; 80 chosen
+7E:0225 1 answer
+7E:0226 1 answerBefore
+7E:0227 1 lineBytes          note=place in the copy of the line
+7E:0228 1 letterColumn
+7E:0229 1 textLine
+7E:022A 1 letterPixel        note=in the column
+7E:022C 1 linesScrolled
+7E:022E 1 arrowPicture
+7E:022F 1 arrowFrames
+7E:0230 2 textResult         note=word `result` when the text began
+7E:0232 2 textNumber         note=word 7024
+7E:0234 1 textItem           note=byte 70A7
+7E:0238 1 letterBytes        note=what Text_SendLetter sends
+7E:0239 1 letterPlaces
+7E:023A 2 letterTile
+7E:023C 2 letterVram
+7E:023E 2 letterMapAt
+7E:038E 2 textScroll
+7E:03D0 1 mapNameText        note=$7F: none
+7E:2A00 512 textMap
+7E:2C00 96 letterTiles
+7E:2D00 15 insertedPiece
+7F:7C00 128 textLine1
+7F:7C80 128 textLine2
+7F:7D00 128 textLine3
