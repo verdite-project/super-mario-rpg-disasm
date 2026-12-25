@@ -14,7 +14,7 @@ Words of this page:
 | Range | Module | What |
 |---|---|---|
 | C2:0000-9EA5 | `battle`, `battle/battle.s` | start, loop, end, interrupts; the objects and the interpreter of their scripts; sprites; the level-up screen |
-| C2:9EA5-9FFF | `sound` | the songs and effects of a battle |
+| C2:9EA5-9FCA | `sound` | the songs and effects of a battle |
 | C1:0000-FFFF | `battle`, `battle/commands.s` | the "windows", which here means all that is drawn on layers: lists, choice of targets, messages, layer pictures, effects, backgrounds |
 | C2:A000-E654 | `rules` | what an action does; scripts of the monsters |
 | C2:E654, F5, FA:6000, FF:BBFF | `battle`, codec `battle_script` | the scripts of the objects, of the events, of the parade |
@@ -187,6 +187,6 @@ of the bank are behind it. So it is not held. A changed game does better to test
   earlier or later than in the original, or behind the last command by the random number alone; a random number is drawn in each NMI, so what follows can be another battle.
 - `tools/emu/audit.py --moved` over 24 battles of 4000 frames, in the build with those five banks rotated: no read reaches another byte than in the original.
 - With all banks moved, by `--shift rotate` and by `--shift shuffle=1`, 19 battles of the job lists were played (`tools/emu/joblists/sample.txt`). All did what their job asks for, but for two:
-  formation 158 in the shuffled build (see above), and `run`, whose escape is drawn by a random number: over 24 seeds it failed 7 times in the original and 5 times in each of the two moved builds.
+  formation 158 in the shuffled build (see above), and `run`, whose escape is drawn by a random number: with the seeds 0 to 23 the party had not got away after the 900 frames of the job in 13 cases, in the original and in the shuffled build alike.
 - The edited and the two longer scripts of `playedit.py` run in the game also when all banks are moved (`--mod --shift shuffle=2`). Such a build has no `shift-map.tsv`; for this run it was made from the
   labels.

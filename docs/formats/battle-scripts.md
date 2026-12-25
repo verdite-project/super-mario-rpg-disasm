@@ -300,7 +300,7 @@ Four kinds in use never ran. `decrease` stands once, behind the end of a script,
 | AE | `effect2` | `number` (effect) | in the other two voices |
 | AF | `effect2_at` | `number` (effect) `pan` | the same with its place |
 | B0 | `song` | `number` (song) | with the full volume |
-| B1 | `song_fade_in` | `number` (song) `time` `volumes` | a song that gets louder: 1/250 s for each step (lower half of the byte, 0 for none), volume at the start (lower half) and at the end (upper half) |
+| B1 | `song_fade_in` | `number` (song) `time` `volumes` | a song that gets louder: 1/250 s for each step (lower half of the byte, 0: no fade), volume at the start (lower half) and at the end (upper half) |
 | B2 | `effects_stop` |  | the effects stop |
 | B3 | `song_stop` |  | the song stops |
 | B4 | `song_resume` | `time` `volumes` | the stopped song goes on, time and volumes as for song_fade_in |
