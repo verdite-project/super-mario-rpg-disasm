@@ -1,0 +1,6 @@
+# The programs that run from RAM (`overlay` lines of db/seeds.txt), where the ROM has them. The build puts the assembled bytes there.
+C0:09F2 C0:0A88 {build}/assets/programs/7FF760.bin label=Program_7FF760
+C0:B8AF C0:B8B6 {build}/assets/programs/000460.bin label=Program_000460
+C1:009D C1:00A6 {build}/assets/programs/0004F0.bin label=Program_0004F0
+C2:8F51 C2:8F5B {build}/assets/programs/000800.bin label=Program_000800
+C3:0681 C3:0688 {build}/assets/programs/7EFA00.bin label=Program_7EFA00
