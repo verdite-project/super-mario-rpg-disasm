@@ -1,0 +1,224 @@
+# RAM of module map. Values of places have 4 bits behind the point; the size of a cell of the ground is 32 x 16 pixels.
+# Cells in I-RAM that the battle uses for other things have scope=field.
+00:3030 2 currentMap            note=number of the map
+00:3100 1 objectCount           scope=field note=objects in the first list, from 40:62A0
+00:3101 1 freeObjectCount       scope=field note=objects in the second list
+00:3104 1 maskCount             scope=field
+00:3106 1 maskPictureCount      scope=field
+00:310A 1 riderCount            scope=field note=objects that stand on others
+00:3115 1 leavingMap            scope=field note=0: no; 1: the hero has touched a way out; $80 + n: to place n of the scripts
+00:3116 1 arrivalFlags          scope=field note=bits 3, 5 and 7 of the way: 3 shows the name of the place, 7 starts the event of the map
+00:3117 1 cameraStays           scope=field note=not 0: the camera does not follow the hero
+00:3118 1 cameraInEdges         scope=field note=not 0: the camera stays inside the edges
+00:3119 1 layer1Kind            scope=field note=bit 0 repeats to the sides, 1 repeats up and down, 2 stays whole in VRAM (then bits 0, 1: 64 tiles wide, high)
+00:311A 1 layer2Kind            scope=field note=as layer1Kind
+00:311B 1 layer3Kind            scope=field note=as layer1Kind
+00:311C 2 groundKind            scope=field note=as layer1Kind; 0 when the camera stays inside the edges
+00:311E 1 layersOn              scope=field note=bits 0-2 layers 1-3
+00:3120 2 mapLeft               scope=field note=edges, in metatiles
+00:3122 2 mapTop                scope=field
+00:3124 2 mapRight              scope=field
+00:3126 2 mapBottom             scope=field
+00:3128 2 layer2Left            scope=field
+00:312A 2 layer2Top             scope=field
+00:312C 2 layer2Right           scope=field
+00:312E 2 layer2Bottom          scope=field
+00:3130 2 layer3Left            scope=field
+00:3132 2 layer3Top             scope=field
+00:3134 2 layer3Right           scope=field
+00:3136 2 layer3Bottom          scope=field
+00:3138 2 mapWidth              scope=field note=between the edges, in metatiles
+00:313A 2 mapHeight             scope=field
+00:313C 2 mapRowBytes           scope=field note=the width x 2
+00:313E 2 mapHeightTwice        scope=field
+00:3148 2 tilemapWidth          scope=field note=of the whole tile map, in metatiles: 32, 64, 128
+00:314A 2 tilemapHeight         scope=field
+00:314C 2 tilemapRowBytes       scope=field
+00:314E 1 tilemapShape          scope=field note=0: 32 x 128, 1: 64 x 64, 2: 128 x 32
+00:314F 1 tilemapShapeY         scope=field
+00:3150 1 layer2FollowsX        scope=field note=how far it moves with the camera: 0 as layer 1, 1 double, 2 half, 3 a quarter
+00:3151 1 layer2FollowsY        scope=field
+00:3152 1 layer3FollowsX        scope=field
+00:3153 1 layer3FollowsY        scope=field
+00:3154 1 layer2Speed           scope=field note=movement of its own, 0: none
+00:3155 1 layer2Direction       scope=field
+00:3156 1 layer3Speed           scope=field
+00:3157 1 layer3Direction       scope=field
+00:3158 1 layer2Stays           scope=field note=not 0: it does not follow the camera
+00:3159 1 layer3Stays           scope=field
+00:315A 1 struckBlock           scope=field note=bit 7: the hero has struck a block from below, bits 5-6 which kind
+00:315C 2 struckCell            scope=field note=its offset in groundCells
+00:315E 1 buttonPressed         scope=field note=the hero looks for something in front of them
+00:3160 2 scroll1X              scope=field
+00:3162 2 scroll1Y              scope=field
+00:3164 2 scroll2X              scope=field
+00:3166 2 scroll2Y              scope=field
+00:3168 2 scroll3X              scope=field
+00:316A 2 scroll3Y              scope=field
+00:3170 2 touchedFloor          scope=field note=event of the floor that the hero stands on
+00:3172 2 touchedWay            scope=field note=address of the record in bank $DD
+00:3174 1 wayTouched            scope=field
+00:3177 1 heroRides             scope=field note=number of the object that the hero stands on, 0: none
+00:3179 1 layer3WithHero        scope=field note=not 0: layer 3 goes with the hero
+00:317A 1 mapHasWaves           scope=field
+00:317B 1 wavePhase             scope=field
+00:317C 1 waveHalf              scope=field note=which of the two tables is shown
+00:3180 1 lightState            scope=field note=0 dark, 1 light, 2 all one colour, 4 gets light, 5 dark, 6 out of one colour, 7 into it, 8 dark with a circle, $0A on: battle and star (docs/map.md)
+00:3181 1 brightness            scope=field note=copy of INIDISP
+00:3182 1 colourProgress        scope=field note=way to plainColour: bits 0-6 what is left of 15 steps; $FD and more: all is that colour
+00:3183 1 plainColour           scope=field note=0 black, 1 blue, 2 red, 3 magenta, 4 green, 5 cyan, 6 yellow, 7 white
+00:3184 1 dimsFiguresOnly       scope=field
+00:3185 1 undimmedRows          scope=field note=bit n: row n of the colours of the figures stays
+00:318A 1 dimState              scope=field note=bits 0-5 strength of the colours before, 0-50; bit 7 on the way; 0: all colours full
+00:318B 1 dimGoal               scope=field
+00:318C 2 dimStepsLeft          scope=field
+00:318E 2 dimSteps              scope=field
+00:3190 1 objectAbove           scope=field note=one that the object goes through, $FF: none
+00:3191 1 objectBelow           scope=field
+00:3192 2 heightAbove           scope=field
+00:3194 2 heightBelow           scope=field
+00:3196 1 ridden                scope=field note=number of the object below that takes this one along, $FF: none
+00:3198 1 dissolveState         scope=field note=bit 7: tiles to send
+00:319A 2 dissolveFrame         scope=field
+00:319E 1 leavesRidden          scope=field
+00:31D3 1 mapHasWater           scope=field note=not 0: figures below the surface have other colours
+00:31DA 1 shapeObject           scope=field note=bits 0-6: number of the object that the circle goes with, 0: none
+00:31DB 1 shapeRestX            scope=field
+00:31DC 1 shapeRestY            scope=field
+00:31E0 2 shapeX                scope=field note=centre of the circle or star, end of the light
+00:31E2 2 shapeY                scope=field
+00:31E4 2 shapeSize             scope=field
+00:31E6 2 shapeGoal             scope=field
+00:31E8 2 shapeLimit            scope=field note=as large as that the picture is whole
+00:31EA 2 shapeStep             scope=field
+00:31EC 1 shapeState            scope=field note=bit 0 on, bit 1 over, bit 2 ends, bit 6 of a script, bit 7 table ready
+00:31ED 1 zigzagState           scope=field
+00:31EE 1 spotlightState        scope=field
+00:309C 2 movedObject           scope=field note=address of the object that moves
+00:309E 1 movedNumber           scope=field note=its number: 0 the hero, 1 on the party, $10 on objectCount, $80 on freeObjectCount
+00:30A0 2 groundLeft            scope=field note=edges for the places of objects
+00:30A2 2 groundTop             scope=field
+00:30A4 2 groundWidth           scope=field
+00:30A6 2 groundHeight          scope=field
+00:30A8 2 groundRight           scope=field
+00:30AA 2 groundBottom          scope=field
+00:30AC 2 groundRow             scope=field note=bytes to the cell in the next column of the other row
+00:30AE 2 groundRowPair         scope=field note=bytes of two rows of cells
+00:30B0 1 groundWraps           scope=field note=as groundKind
+00:30B2 1 edgesToDraw           scope=field note=rows and columns of layers 1 and 2 that come into the picture
+00:30B3 1 edgesToDraw3          scope=field note=those of layer 3
+00:30C1 1 cellFinds             scope=field note=bit 1 a wall to climb, 2 way out, 3 floor, 5 under water, 6 in shallow water, 7 water
+00:3050 12 groundRecord         in=C9:79C7-C9:CCCE note=the cell that is tested: GroundRecord
+00:3200 16 maskPictures         scope=field note=numbers of the pictures of masks in use
+00:3210 240 masks               scope=field of=Mask
+40:2120 2 cameraX
+40:2122 2 cameraY
+40:2124 2 cameraHeight
+40:2168 2 cameraWayX
+40:216A 2 cameraWayY
+40:2180 2 layer1X
+40:2182 2 layer1Y
+40:2184 2 layer1Height
+40:21E0 2 layer2X
+40:21E2 2 layer2Y
+40:21E4 2 layer2Height
+40:2240 2 layer3X
+40:2242 2 layer3Y
+40:2244 2 layer3Height
+40:2000 2 heroX                 note=place of the hero
+40:2002 2 heroY
+40:2004 2 heroHeight
+40:3DA0 16 tileChangeStates     note=a bit for each change of tiles of all maps
+40:3DB0 64 cellChangeStates     note=a bit for each change of cells
+40:3DF0 136 groundTested        note=quarters of the cells around an object that are done
+40:3E78 136 groundBlocked       note=those that block
+40:4800 1024 tileChangeIndex    note=number of the first change of tiles of each map
+40:4C00 1024 cellChangeIndex
+40:5800 2560 dissolvingTiles
+40:6E00 512 waveTable0
+40:7000 512 waveTable1
+40:7B00 240 masksToDraw         of=Mask
+40:77C0 832 shapeTable
+40:7E00 448 shapeTableWhole
+7E:0100 88 movingTiles          of=MovingTiles
+7E:0158 128 movingColours       of=MovingColours
+7E:01D8 16 scriptColours        of=MovingColours
+7E:0210 1 textWindowState
+7E:0217 1 textWindowKind        note=not 0: layer 2 is the window
+7E:0218 1 textWindowHeight      note=0: low, 1: high
+7E:0219 1 textWindowPlace       note=0 above, 1 middle, 2 below
+7E:0240 1 placeCount
+7E:0258 1 scriptScreens         note=not 0: a script has set the screens
+7E:027F 1 shapeHalf
+7E:03A0 2 columnTarget1         note=VRAM address of the first part of a new column of layer 1
+7E:03A2 2 columnTarget1b        note=of its second part
+7E:03A4 2 columnTarget2
+7E:03A6 2 columnTarget2b
+7E:03A8 2 columnTarget3
+7E:03AA 2 columnTarget3b
+7E:03AC 2 rowTarget1
+7E:03AE 2 rowTarget1b
+7E:03B0 2 rowTarget2
+7E:03B2 2 rowTarget2b
+7E:03B4 2 rowTarget3
+7E:03B6 2 rowTarget3b
+7E:03B8 1 columnBytes1          note=bytes of the first part
+7E:03B9 1 columnBytes2
+7E:03BA 1 columnBytes3
+7E:03BB 1 rowBytes1
+7E:03BC 1 rowBytes2
+7E:03BD 1 rowBytes3
+7E:03C0 5 mapTiles              note=five sets of tiles for layers 1 and 2, $FF: none
+7E:03C5 1 mapTiles3
+7E:03C6 1 mapMetatiles1
+7E:03C7 1 mapMetatiles2
+7E:03C8 1 mapMetatiles3
+7E:03C9 1 mapTilemap1
+7E:03CA 1 mapTilemap2
+7E:03CB 1 mapTilemap3
+7E:03CC 1 mapCells
+7E:03CD 1 previousGroundSet
+7E:03CE 1 groundSet
+7E:03D0 1 placeName             note=text shown on arrival, $7F: none
+7E:03D1 1 mapColours
+7E:03D2 1 battleGround          note=group of battle backgrounds
+7E:03D8 1 mapMainScreen
+7E:03D9 1 mapSubScreen
+7E:03DA 1 mapColourMath
+7E:03DC 1 layer3Before          note=1: layer 3 is in front of all
+7E:03E0 1 sendListCount
+7E:03E1 1 redrawCount
+7E:03E2 2 sendListEnd
+7E:03E4 2 sendDataEnd
+7E:03EA 1 movingTileCount
+7E:03EB 1 movingTileBlock1
+7E:03EC 1 movingTileBlock2
+7E:03ED 1 movingColourCount
+7E:03EE 1 changedRows           note=bit n: row n of the colours of the layers has changed
+7E:03EF 1 changedFigureRows
+7E:2000 512 colours             note=all colours as the map has them
+7E:2200 512 goalColours         note=copy from the start of the map
+7E:2800 512 shownColours        note=dimmed, or on the way to one colour
+7E:4000 4096 movingTileData1
+7E:5000 4096 movingTileData2
+7E:6000 6144 packedGroundRecords note=6 bytes each
+7E:8000 1792 redrawList         of=Redraw
+7E:9000 2048 sendList           of=SendEntry
+7E:A000 4096 sendData
+7F:0000 8192 tilemap1           note=words, numbers of metatiles
+7F:2000 8192 tilemap2
+7F:4000 4096 tilemap3           note=bytes
+7F:5000 4096 metatiles1         note=four words each: left and right above, left and right below
+7F:6000 4096 metatiles2
+7F:7000 1024 metatiles3
+7F:7400 56 newColumn1
+7F:7440 56 newColumn2
+7F:7480 56 newColumn3
+7F:74C0 64 newRow1
+7F:7500 64 newRow2
+7F:7540 64 newRow3
+7F:8000 12288 groundRecords     of=GroundRecord
+7F:B000 8482 groundCells        note=words, numbers of ground records
+7F:D200 4241 placeMarks         note=for each cell bits 0-5 the lowest height of a way out or floor, bit 6 there is one, bit 7 more than one
+7F:E300 4241 placeKinds         note=bits 0-2 levels, bit 3 a floor, bits 4-5 its flags, bit 6 its row direction, bit 7 half a level
+7F:F400 768 places              of=Place
