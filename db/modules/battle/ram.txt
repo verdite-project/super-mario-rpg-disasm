@@ -5,7 +5,7 @@
 7E:0704 2 reactionPlace            note=the same while the monsters are asked for reactions
 7E:0706 2 battleRunFlags           note=RUN_...
 7E:074E 2 chosenMonster            in=C1:0000-C2:A000   note=the monster that the player aimed at last
-7E:0836 2 newGameMembers           in=C1:0000-C2:A000   note=members that Party_StartNewGame gives
+7E:0836 2 levelUpFromBattle        in=C1:0000-C2:A000   note=not 0: the level-up screen comes behind a battle, 0: the field asked for it
 7E:0060 3 objectScript             in=C2:0000-C2:A000   note=address of the command that the interpreter runs
 7E:0066 2 currentObject            in=C2:0000-C2:A000   note=the object whose script runs; address in bank 40
 
@@ -62,8 +62,10 @@
 7E:0B84 18 windowArgs               in=C1:0000-C2:A000   note=nine words, their meaning is that of the order
 7E:0B9E 2 orderObject              in=C1:0000-C2:A000   note=object that gave the order
 7F:7040 2 battleResult part        note=kept copy of 40:3040, the flags f7040.0-2 of the event scripts; bits 0-1: 0 won, 1 lost, 2 got away; bit 2: the song of the field goes on
-7E:FA10 2 battleBackdrop             note=number of the background
-7E:FA1C 1 lastTargetPlace          note=place in turnOrder of the monster that the cursor showed last
+7E:FA10 2 messageMember              note=the member whose name a message shows
+7E:FA1C 1 firstTarget              note=first byte of the formation: bits 3-5 the monster on which the cursor begins
+7E:FA1D 1 formationEvent           note=second byte: the event that belongs to the formation, $FF for none
+7E:FA1E 2 formationFlags           note=third byte: bits 0-1 the chance to run away (RunChances), 3 for none; bits 2-4 the song, bit 6 no other song, bit 7 the song of the field goes on
 
 # Cells of the windows; C1 has D = $0400
 7E:0400 2 listFlags                in=C1:0000-C2:0000   note=$10 the line with the FP, $20 a list is on the screen
@@ -82,16 +84,19 @@
 7E:0462 2 polarY                   in=C1:0000-C2:0000
 7E:0464 2 polarAngle               in=C1:0000-C2:0000
 7E:0466 2 polarRadius              in=C1:0000-C2:0000
-7E:0500 2 swingAngle               in=C1:0000-C2:0000
+7E:0500 2 swingRadius              in=C1:0000-C2:0000   note=for x
+7E:0502 2 swingRadiusY             in=C1:0000-C2:0000
+7E:0504 2 swingAngle               in=C1:0000-C2:0000   note=for x; 1024 is a whole circle
+7E:0506 2 swingAngleY              in=C1:0000-C2:0000
 7E:0508 2 swingStep                in=C1:0000-C2:0000
 7E:050A 2 swingLayer               in=C1:0000-C2:0000
 7E:0510 2 layerEffectsNext         in=C1:0000-C2:0000
-7E:0512 2 layerEffects             in=C1:0000-C2:0000   note=EFFECT_...: waves, lists of the HDMA, cycles held
+7E:0512 2 layerEffects             in=C1:0000-C2:0000   note=a bit for each effect that has a list of the HDMA or a wave; $0800 a list is on the screen
 7E:0516 2 currentLayerPicture      in=C1:0000-C2:0000   note=address of a LayerPicture
-7E:0518 2 tintKind                 in=C1:0000-C2:0000
+7E:0518 2 tintKind                 in=C1:0000-C2:0000   note=lower byte: groups of colours; upper byte: which step comes next (LayerTint_Steps)
 7E:051A 2 tintSteps                in=C1:0000-C2:0000
 7E:051C 2 tintCount                in=C1:0000-C2:0000
-7E:051E 2 tintState                in=C1:0000-C2:0000
+7E:051E 2 tintState                in=C1:0000-C2:0000   note=bits 0-2: red, green, blue go towards white
 7E:052A 2 testChoice               in=C1:0000-C2:0000
 7E:052C 2 testValue                in=C1:0000-C2:0000
 7E:052E 2 testCursor               in=C1:0000-C2:0000
@@ -126,8 +131,9 @@
 7E:0594 2 cursorToSend             in=C1:0000-C2:0000
 7E:0598 2 tintFirst                in=C1:0000-C2:0000
 7E:059A 2 tintEnd                  in=C1:0000-C2:0000
-7E:05A6 2 rewardsStep              in=C1:0000-C2:0000
-7E:05B0 16 cursorMemory             in=C1:0000-C2:0000   note=for each member and list the entry that was chosen last
+7E:05A6 2 rewardWindowCount        in=C1:0000-C2:0000   note=how many windows of rewards there were, up to 999; nothing reads it
+7E:05A8 2 luckyGameCount           in=C1:0000-C2:0000   note=the same for the games of the lucky boxes
+7E:05B0 16 cursorMemory             in=C1:0000-C2:0000   note=entry chosen last: byte 2n the spells of member n, byte 15 the other lists
 7E:05E0 32 messageCopy              in=C1:0000-C2:0000
 
 # Buffers in work RAM
@@ -144,8 +150,14 @@
 7E:3800 512 shapeEdges4              in=C1:0000-C2:0000
 7E:4000 1536 waveLists                in=C1:0000-C2:0000
 7E:4800 1024 lineColours              in=C1:0000-C2:0000
-7E:5000 8192 layer2Buffer             in=C1:0000-C2:0000
+7E:5000 8192 highLayerPicture         in=C1:0000-C2:0000   note=a picture of a layer that is higher or wider than the video memory holds; its rows are sent when it moves
 7E:7000 64 listValues               in=C1:0000-C2:0000
+7E:7040 80 listNumbers              in=C1:0000-C2:0000   note=of each entry of a list: the number of the spell or thing
+7E:7090 80 listCosts                in=C1:0000-C2:0000   note=of each entry: the FP of the spell, or the place of the thing in the bag
+7E:70E0 80 listRefused              in=C1:0000-C2:0000   note=of each entry: not 0 when it cannot be chosen
+7E:7130 32 targetCursors            in=C1:0000-C2:0000   note=the objects of the cursors when all are aimed at, 0 behind the last
+7E:7150 1024 listPicture              in=C1:0000-C2:0000   note=tile numbers of the list, rows of 64 bytes
+7E:7550 576 listMarks                in=C1:0000-C2:0000   note=tile numbers of what lies over it
 
 # I-RAM, which both processors see
 00:3000 2 sa1Order                 in=C1:0000-C2:A000   note=bit 0: run the program at battleSa1Program
@@ -170,8 +182,10 @@
 00:3482 2 conversionReady          in=C1:0000-C2:A000
 
 # BW-RAM
-40:2000 5248 battleObjects            in=C1:0000-C2:A000 of=BattleObject   note=places of $80 bytes; the slot lists name those in use
-40:3C00 128 spritesBehind            in=C1:0000-C2:A000   note=addresses of the sprites to draw, a word of depth between
-40:3C80 128 spritesInFront           in=C1:0000-C2:A000
+40:2000 6144 battleObjects            in=C1:0000-C2:A000 of=BattleObject   note=48 places of $80 bytes (BattleObjectSlots1 to 3)
+40:3C00 128 spritesInFront           in=C1:0000-C2:A000   note=addresses of the sprites to draw, 0 behind the last; they cover those of the other list
+40:3C80 128 spritesBehind            in=C1:0000-C2:A000   note=the same: shadows, and what has SPRITE_BEHIND
 40:3D00 32 turnOrder                note=addresses of the fighters, the fastest first, 0 behind the last
-40:4000 4096 battleSprites            in=C1:0000-C2:A000 of=BattleSprite   note=64 places
+40:4000 3072 battleSprites            in=C1:0000-C2:A000 of=BattleSprite   note=48 places of $40 bytes (BattleSpriteSlots)
+40:7000 2048 layer2Map                in=C1:0000-C2:0000   note=tile numbers of a layer picture on layer 2; the SA-1 also draws letters here
+40:7800 2048 layer3Map                in=C1:0000-C2:0000   note=the same on layer 3

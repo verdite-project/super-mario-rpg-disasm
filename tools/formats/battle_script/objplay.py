@@ -2,6 +2,7 @@
 
     python tools/emu/mkstate.py --states build/states/base
     python tools/formats/battle_script/objplay.py --out build/objplay [--workers 4] [--frames 2400] [--formations 0-1FF | 130,0F2 | cover] [--profile fight]
+    python tools/formats/battle_script/objplay.py --out build/objjobs --jobs tools/emu/joblists/skills.jsonl,tools/emu/joblists/long.jsonl#credits
     python tools/formats/battle_script/objplay.py --out build/objplay --summary
 
 Plays battles (tools/game/emu.py, the actions `formation`) and notes each fetch of a command at C2:0C4F: its address ($60, $62), the object ($66), and the fetch before
@@ -12,6 +13,9 @@ it of the same object. Then:
     again. Other objects can give an object a new script (a hit, a turn): then it has to be the start of a script in one of the tables, or where a script had stopped.
 
 A number that the table of a `call_by` does not have leads the game itself out of the scripts; the summary lists these apart.
+
+`--jobs` plays job lists of tools/emu/joblists instead (LIST#ID one job of it): there a level is gained, the party runs away, somebody is revived, and `credits` is the parade
+at the end of the game. A folder that is there already keeps its results, so several calls with the same --out add up.
 
 `cover` takes formations until each monster and each event of a battle is among them. The summary says how many commands ran, how many went on to the byte behind them
 (their length is seen), and which commands of the scripts did not run.
@@ -107,6 +111,15 @@ def cover(rom):
 
 
 def jobs_for(rom, a):
+    if a.jobs:
+        out = []
+        for part in a.jobs.split(","):
+            path, _, one = part.partition("#")
+            with open(os.path.join(_ROOT, path), encoding="utf-8") as f:
+                out += [j for j in map(json.loads, filter(str.strip, f)) if one in ("", j["id"])]
+        for j in out:
+            j["state"] = j.get("state") and os.path.join(os.path.dirname(os.path.join(_ROOT, a.state)), j["state"])
+        return out
     numbers = []
     for part in ([] if a.formations == "cover" else a.formations.split(",")):
         low, _, high = part.partition("-")
@@ -209,6 +222,7 @@ def main():
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--frames", type=int, default=2400)
     ap.add_argument("--formations", default="cover")
+    ap.add_argument("--jobs", help="job lists in place of formations: FILE or FILE#ID, with commas between")
     ap.add_argument("--profile", default="fight")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--summary", action="store_true", help="only look at what was played")

@@ -186,7 +186,7 @@ class Source(Number):
 
 AXES = {4: "x", 2: "y", 1: "height"}
 WHOSE = {0: "own", 1: "target", 2: "parent"}
-BATTLE = {0x0001: "over", 0x0002: "side_beaten", 0x0020: "demo", 0x0040: "frozen", 0x0080: "reactions", 0x0100: "hit3", 0x0200: "hit2", 0x0400: "hit1",
+BATTLE = {0x0001: "over", 0x0002: "side_beaten", 0x0004: "white", 0x0020: "demo", 0x0040: "frozen", 0x0080: "reactions", 0x0100: "hit3", 0x0200: "hit2", 0x0400: "hit1",
           0x0800: "amount", 0x1000: "choosing", 0x2000: "turn", 0x4000: "event_over", 0x8000: "light"}
 TYPES = {
     "u": Number(1), "s": Number(1, "s"), "h": Number(1, "x"), "u2": Number(2), "s2": Number(2, "s"), "h2": Number(2, "x"),
@@ -209,9 +209,9 @@ TYPES = {
     "raise": Parts({0: "place", 0x10: "place1", 0x20: "goal"}, {4: "half"}, 0xF0),
     "shape": Parts({0: "none", 1: "points1", 2: "points2", 3: "circle", 4: "circle4", 5: "corners", 6: "ellipse", 7: "arc", 8: "arc8", 9: "beam", 10: "low_circle"},
                    {0x80: "second", 0x40: "kept"}, 0x3F),
-    "layers": Parts({0: "plain", 0x10: "half", 0x20: "sum", 0x30: "sum_over"}, {2: "layer2", 4: "layer3", 1: "clipped", 8: "keep"}, 0xF0),
+    "layers": Parts({0: "plain", 0x10: "with_all", 0x20: "on_sprites", 0x30: "on_all"}, {2: "layer2", 4: "layer3", 1: "clipped", 8: "keep"}, 0xF0),
     "light": Parts({0: "above_comes", 1: "above_goes", 2: "below_comes", 3: "below_goes"}, {}, 0xFFFF, 2),
-    "flags": Parts({}, {0x80: "used", 0x40: "front", 0x01: "seen", 0x02: "copy", 0x04: "square16", 0x08: "square8", 0x10: "still"}),
+    "flags": Parts({}, {0x80: "used", 0x40: "behind", 0x01: "seen", 0x02: "copy", 0x04: "square16", 0x08: "square8", 0x10: "still"}),
     "flags2": Parts({}, {0x01: "first", 0x02: "copying", 0x04: "ended", 0x08: "loops", 0x10: "stopped", 0x20: "colours", 0x40: "keep", 0x80: "kept"}),
     "source": Source(), "set": SetNumber("set", 2), "entry": Entry(), "var": Variable(),
     "common": Named("common", 2), "event": Named("event", 2), "sprite": Named("sprite", 2), "effect": Named("effect"), "song": Named("song"),

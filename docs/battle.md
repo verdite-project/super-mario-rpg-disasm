@@ -5,7 +5,8 @@ How a battle runs, from the formation to the end, and which part does what. The 
 
 | Range | Module | What |
 |---|---|---|
-| C2:0000-9FFF | `battle`, `battle/battle.s` | start, loop, end, interrupts; the objects and the interpreter of their scripts; sprites; the level-up screen |
+| C2:0000-9EA5 | `battle`, `battle/battle.s` | start, loop, end, interrupts; the objects and the interpreter of their scripts; sprites; the level-up screen |
+| C2:9EA5-9FFF | `sound` | the songs and effects of a battle |
 | C1:0000-FFFF | `battle`, `battle/commands.s` | the windows: lists, choice of targets, messages, layer pictures, effects on layers, backgrounds |
 | C2:A000-E654 | `rules` | what an action does; scripts of the monsters |
 | C2:E654, F5, FA:6000, FF:BBFF | `battle`, codec `battle_script` | the scripts of the objects, of the events, of the parade |
@@ -69,7 +70,7 @@ When the SA-1 is not done at the NMI, sprites and layers stay as they are for th
 ## Objects
 
 An object is a `BattleObject` of `$80` bytes in BW-RAM from 40:2000 on. The three lists at `BattleObjectSlots1` (C2:01B1) name the places in the order in which they run: 8 for the leader and the
-fighters, 16 for shadows and the like, the rest for effects. A new object gets the first free place from its group on. An object with 0 in `flags` is free.
+fighters, 16 for shadows and the like, 24 for effects. A new object gets the first free place from its group on. An object with 0 in `flags` is free.
 
 `BattleObject_RunCommand` (C2:0C4F) reads a command at `objectScript` and jumps through `BattleCommands` (C2:0C5C). A command goes back to it for the next one, or to
 `BattleObject_EndFrame` when the object is done for this frame. A command that takes several frames keeps its step in `BattleObject::step` and is read again in each frame.
@@ -77,7 +78,8 @@ Calls keep their way back in the record itself, from its end downwards, over the
 
 Mistakes in a script do not stop the game: `Battle_Fault` makes an object that shows their number.
 
-What is seen of an object is a `BattleSprite` of `$40` bytes from 40:4000 on, 64 places. Two lists, `spritesInFront` and `spritesBehind`, name those that are drawn; both are sorted by y in each frame. In a frame only
+What is seen of an object is a `BattleSprite` of `$40` bytes from 40:4000 on, 48 places. Two lists, `spritesInFront` and `spritesBehind`, name those that are drawn: the second one
+is for shadows and the like, and what is in the first covers it. Both are sorted by y in each frame, so that the lower one in the picture covers the higher one. In a frame only
 so many bytes of new tiles are sent as `spriteBudget` allows, another number for even and odd frames. The windows lower it when they have much to send.
 
 ### Pictures of the sprites (bank E5)

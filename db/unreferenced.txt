@@ -44,7 +44,7 @@ C2:02DE  code   Battle_WaitFramesInA
 C2:030D  code   Battle_PutNumber
 C2:04D9  code   Battle_Multiply24By8
 C2:0612  code   Battle_RandomBetween
-C2:0641  code   Battle_IsMonster
+C2:0641  code   Battle_IsMember
 C2:06AE  code   BattleSa1_OnNmi
 C2:0894  code   Battle_AreMembersBeaten
 C2:08C9  code   Battle_AreMonstersBeaten
