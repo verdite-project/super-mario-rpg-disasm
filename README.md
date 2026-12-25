@@ -36,4 +36,5 @@ callers, or every use of a RAM address.
 |---|---|---|
 | ROM | byte-identical | `python tools/build.py --build-dir build/x` |
 | Code found | 266,856 bytes for both processors, about 3 KB of them never used; every jump has its targets, and nothing else looks like code | `python tools/dis/trace.py`, `python tools/dis/dispatch.py --untraced` |
-| Names | the sound is named; the rest has automatic names | `python tools/lint.py` |
+| Names | the sound and the unpackers are named; the rest has automatic names | `python tools/lint.py` |
+| Files to edit | sound, and 957 packed blocks as unpacked files ([docs/formats](docs/formats/README.md)) | `python tools/check.py` |
