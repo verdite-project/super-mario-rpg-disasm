@@ -1,0 +1,12 @@
+# Three routines that nothing in the ROM calls or jumps to: no reference to their addresses, and the bytes decode to a copy of the routine behind them
+seed C2:E55D m16 x16 t2
+# The records of the monsters, taken as the list of candidates
+ptrimm C2:AE18 bank=C2
+ptrimm C2:AE49 bank=C2
+# Room: no address leads into these ranges, and the tables in front of them have their length from their readers.
+filler F9:1C2A-F9:222A
+filler F9:2A2A-F9:2AAA
+filler F9:BC58-F9:C000
+filler F9:F400-FA:0000
+filler FA:1E9F-FA:20F1
+filler FA:55EF-FA:6000

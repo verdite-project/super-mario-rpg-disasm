@@ -21,7 +21,16 @@ C1:0000-C2:0000  battle  battle/commands.s
 C2:0000-C2:9EA5  battle  battle/battle.s
 C2:9EA5-C2:9FCA  sound  sound/battle.s
 C2:9FCA-C2:A000  battle  battle/battle_end.s
-C2:A000-C3:0000  battle  battle/rules.s
+C2:A000-C2:A2BD  rules  rules/entries.s
+C2:A2BD-C2:B254  rules  rules/monster_scripts.s
+C2:B254-C2:BB09  rules  rules/records.s
+C2:BB09-C2:BCCA  rules  rules/rewards.s
+C2:BCCA-C2:C779  rules  rules/actions.s
+C2:C779-C2:C894  rules  rules/turns.s
+C2:C894-C2:D237  rules  rules/timing.s
+C2:D237-C2:DC49  rules  rules/messages.s
+C2:DC49-C2:E654  rules  rules/levels.s
+C2:E654-C3:0000  battle  battle/object_scripts.s
 C3:0000-C3:1568  menu  menu/kernel.s
 C3:1568-C3:7ABE  menu  menu/pages.s
 C3:7ABE-C3:7B4C  sound  sound/menu.s
@@ -104,8 +113,9 @@ F7:D800-F7:E000  unsorted  unsorted/bank_f7_d800.s
 F7:E000-F8:0000  text  text/offsets.s
 F8:0000-F8:8000  packing  packing/bank_f8.s
 F8:8000-F9:0000  packing  packing/bank_f8_end.s  fixed
-F9:0000-FA:0000  unsorted  unsorted/bank_f9.s
-FA:0000-FB:0000  unsorted  unsorted/bank_fa.s
+F9:0000-FA:0000  rules  rules/monster_data.s
+FA:0000-FA:6000  rules  rules/party_data.s
+FA:6000-FB:0000  unsorted  unsorted/bank_fa.s
 FB:0000-FC:0000  packing  packing/bank_fb.s
 FC:0000-FD:0000  packing  packing/bank_fc.s
 FD:0000-FD:C000  packing  packing/bank_fd.s

@@ -170,8 +170,8 @@ def flat(a):
 
 
 def table(r, a, at=flat):
-    """The place in the file of a table whose address is the word at a, in the same bank"""
-    return at(a & 0xFF0000 | word(r, at(a)))
+    """The place in the file of a table whose address is the word at a, in the same bank. In a moved ROM the word has the new address already."""
+    return flat(a & 0xFF0000 | word(r, at(a)))
 
 
 def grown(r, n, record, level, spells=True, at=flat):
