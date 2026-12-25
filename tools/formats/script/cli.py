@@ -5,7 +5,7 @@
     python tools/formats/script/cli.py verify   [--build-dir build/script]  both, in a fresh directory, and the comparison with the ROM
     python tools/formats/script/cli.py docs [--check]           writes docs/formats/script-commands.md; with --check: is it what the tool says?
     python tools/formats/script/cli.py stats                    how many scripts and commands; which commands no script uses
-    python tools/formats/script/cli.py uses battle warp         in which scripts these commands stand
+    python tools/formats/script/cli.py uses battle go_map       in which scripts these commands stand
     python tools/formats/script/cli.py flags [f7044.3]          which scripts set, clear and test a flag; without one: a summary
     python tools/formats/script/cli.py room                     how much longer the scripts can get
 """

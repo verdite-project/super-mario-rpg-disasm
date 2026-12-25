@@ -1,5 +1,8 @@
 # Sound
 
+The console has a second small processor with 64 KB of memory of its own, the sound CPU (SPC700). It plays the songs and effects;
+the game only sends it data and commands through four one-byte ports.
+
 Numbers in this document come from `python tools/formats/sound/cli.py stats`, those about callers from
 `python tools/formats/sound/cli.py uses`, unless another command stands beside them. Code of the main CPU: module `sound`
 (`db/modules/sound/`). Program of the sound CPU: `assets/sound/program/*.s`, made from the ROM with the names of
@@ -36,15 +39,15 @@ routines like those of `FieldSound`, up to C0:FF8B); no traced code enters it.
 The main processor runs everything: the ports $2140-$2143 are its own. `python tools/formats/sound/portlog.py baserom.sfc
 inputs/power_on.inp --count --frames 4000` counts 126,309 writes to them, all by the main processor in bank C4.
 The SA-1 asks by a message: `sub_C0F5C0` (C0:F5C0) waits until I-RAM $317F is 0 (no command is running), writes the kind of
-request to $3050 and its values to $3051, $3052, and interrupts the main processor, which runs `FieldSound_ServeSa1`.
+request to $3050 and its values to $3051, $3052, and interrupts the main processor, which runs `FieldSound_ServeSa1`. Effects are the only sound it can ask for.
 
 | Kind in $3050 | What |
 |---|---|
-| 0, 1 | effect $3051 in the middle, on voices 6 and 7 or 4 and 5 |
+| 0, 1 | effect $3051 on the voices 6 and 7: in the middle, or with the pan in $3052 |
 | 2 | fade of the effects |
 | 3 | command `$16`, which does not exist |
-| 4, 5 | as 0 and 1, with the pan in $3052 |
-| 6 and more | stop the effects |
+| 4, 5 | as 0 and 1, on the voices 4 and 5 |
+| 6 and more | stops the effects; the scripts send 6 |
 
 ## Commands of the player
 
@@ -57,12 +60,17 @@ does stands in the header of its routine. `Sound_Task` (C4:0004) does one piece 
 | `$00`, `$01` | effect, pan | plays it on voices 6 and 7, or 4 and 5; pan 0 left, `$80` middle, `$FF` right |
 | `$04`, `$05` | song, volume; or song, time, volumes | loads and starts a song, at once or with a fade |
 | `$06`, `$07`, `$0E` | as `$04`, `$05`; time, volumes | puts the song aside and plays another; brings the first one back |
-| `$08` | song | the same as tasks, while the game goes on |
+| `$08` | song, volume, not 0: without its instruments | loads and starts a song in small pieces (tasks), while the game goes on |
 | `$0A`, `$0C`, `$0D` | | stops the effects; stops the song; goes on with it |
 | `$11`, `$12`, `$13`, `$15` | time, goal | fades tempo, volume of the effects, volume of the song, pitch |
 | `$1D`, `$1E`, `$1F` | | song faster (unused), slower, normal |
 | `$20`, `$21` | ; volume | stops all; song from its start |
-| `$22` | rounds | when loops with `loop_until` end |
+| `$22`, `$23` | rounds; | when loops with `loop_until` end; reads cue, tempo and rounds of the song |
+| `$24`, `$2C` | 1; bits | mono; turned phases |
+| `$25`, `$26` | mask, bits; limit | how the priorities of the effects are changed, and which are too low |
+| `$27`, `$28`, `$2A` | volume; voices, 1; echo | main volume; voices the song must not use; echo |
+| `$2D`, `$2E` | set, 1: as tasks | loads a set of effects, unless it is there; also then |
+| `$10`, `$14` | | nothing |
 | `$80`-`$90` | | steps of the others, and reading of the state |
 
 Fade times are in 1/250 s for each step. A byte of two volumes has the start in the low and the goal in the high nibble, n * 8 + 7.
@@ -155,8 +163,8 @@ codec writes the short form where there is one, and `c:48!` where the ROM has th
 
 A location has its song in the first byte of its event record (table E0:E000, read to `locationSong` at C9:6E10). The other songs
 (1, 12, 14, 16, 19-21, 23, 24, 28, 36, 40, 46, 49, 52, 58, 63, 64, 69, 70, 72, 73) can only come from a script. The commands
-for them in the scripts of the locations (main processor, table C0:C6A5) are `$90`-`$95`, `$97`, `$98`; with the prefix of the
-second table (C0:C8A5) `$60`-`$6A` and `$6C`-`$76`: replace a song, songs of the locations off, mute voices, wait for a cue or
+for them in the scripts of the locations (main processor, table C0:C6A5) are `$90`-`$95`, `$97`, `$98`; with
+`$FD` in front (table C0:C8A5) `$90`-`$9A` and `$9C`-`$A6`: replace a song, songs of the locations off, mute voices, wait for a cue or
 jump by it, put aside, load, slow down. `$96`, `$99`, `$9A` and `$9F` do nothing.
 
 ## Effects
@@ -166,8 +174,8 @@ Two sets of 256 numbers, of which one is in the sound memory: that of the field 
 has up to two tracks, for two voices next to each other; tracks may share bytes, so that the text has marks (`5.0:`) inside
 them. In the ROM: two addresses for each effect, then the tracks. Priorities are 0-15, two in a byte.
 
-Most calls take the number from a script: `$9C`, `$9D` (main CPU, C0:C6A5; `$6C`, `$6D` of C0:C8A5 for voices 4 and 5) and
-`$9C`-`$9E` in the tables of the SA-1 (C0:EEB1, C0:F0B1; there `$9E` of the first is the fade). `uses` prints the constants in the
+Most calls take the number from a script: `$9C`, `$9D` (main CPU, C0:C6A5; with `$FD` in front, C0:C8A5, for voices 4 and 5) and
+`$9C`-`$9E` in the tables of the SA-1 (C0:EEB1, and with `$FD` in front C0:F0B1; `$9E` of the first is the fade). `uses` prints the constants in the
 code. What some of them are seen to do:
 
 | Effect | Where |
@@ -177,7 +185,7 @@ code. What some of them are seen to do:
 | 2 | such a screen closes (C3:6FBC); a letter is taken back (C3:4347) |
 | 3 | the cursor of a list moves (C3:17D9, C3:38A7) |
 | 4 | a choice in the menu of the saved games (C3:4EE3); also asked for by the SA-1 (C0:17B6) |
-| 88 | nine places of the menus, each with a short wait behind it (C3:1967) |
+| 88 | nine routines of the menus, each time with a short wait behind it (C3:1967) |
 | 93, 111 | the SA-1 for its objects (C0:1A52, C0:17BA) |
 | 97 | the picture goes over into a battle (C0:4B10) |
 | 100 | a screen of the menus, twice in 32 steps of a counter, on the voices 4 and 5 (C3:AF89) |
@@ -199,7 +207,8 @@ The tables of loops, envelopes and tunings are made from these lines. Songs name
 `assets/sound/` is made by the first build. After an edit: `python tools/build.py --build-dir build/x --mod`. The codec lays out
 everything anew and calculates all tables; an object may grow as long as the pool of its bank range has room (214 bytes at the
 end, 1,243 more without the lines `left_over`, and what other objects give up). It refuses what would not play: `python
-tools/formats/sound/selftest.py errors` shows 39 cases. It checks also that the samples of each song end before the echo buffer.
+tools/formats/sound/selftest.py errors` shows the cases. It checks also that the samples of each song end before the echo buffer. A WAV with
+another rate than 32,000 is taken with a note: the values count, not the rate.
 
 `python tools/formats/sound/selftest.py play` builds a tree with a longer song, a changed note, a tuned and a changed instrument
 and a changed effect, plays it beside the original and finds all of it in the registers and the memory of the sound chip, with

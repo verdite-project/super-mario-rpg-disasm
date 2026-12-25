@@ -192,3 +192,10 @@ C4:0A86 Sample_Table+2
 C4:0A8C Sample_Table+1
 C4:0AA8 Sample_Envelopes+1
 C4:0AC2 Sample_Tunings+1
+# The flags of the scripts while a battle runs (the field copies them to 7F:7000)
+C2:9EAB $7F7040
+C2:9EB2 $7F7040
+C2:9EF4 $7F7040
+C2:9EFD $7F7040
+C0:F4A8 soundIsOff
+C0:F4E8 soundIsOff

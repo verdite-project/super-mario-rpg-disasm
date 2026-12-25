@@ -6,3 +6,12 @@ C0:CE1F ^Actions
 C0:E0AD Actions
 C0:E0B8 ^Actions
 C0:E32F ^Actions
+# X = a place in the lists of things at 7F:F882 and 7F:F8A0: the operand is only the bank
+C0:C30F $7F0000
+C0:C321 $7F0000
+C0:C336 $7F0000
+C0:C364 $7F0000
+C0:C38B $7F0000
+C0:C39A $7F0000
+C0:C3C3 $7F0000
+C0:C3E2 $7F0000
