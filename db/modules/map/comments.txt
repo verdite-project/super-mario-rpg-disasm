@@ -62,9 +62,9 @@ C0:2907 head Turns a part of a row by one colour, up or down. In: X = address of
 C0:2907 head D = 0, DB = $7E; out the same. Clobbers A, Y, $82-$85.
 C0:2950 head Command $14 of the SA-1: mixes 16 colours in proportion. In: $3200 and $3220 = the colours, $301C = the
 C0:2950 head steps of the whole way, $301E = the steps left. Out: $3240 = the mixture; colours that are equal stay as
-C0:2950 head they are. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, $3070-$3077, $3080-$3083.
+C0:2950 head they are. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $3070-$3077, $3080-$3083.
 C0:29C6 head Mixes one part of a colour. In: $3080, $3082 = the part in both, $3072 = steps done, $3074 = half of the
-C0:29C6 head whole. Out: A = the rounded mixture. 16-bit A and index, D = $3000, DB = 0; out the same. Clobbers A. SA-1.
+C0:29C6 head whole. Out: A = the rounded mixture. 16-bit A and index, D = 0, DB = 0; out the same. Clobbers A. SA-1.
 C0:2A14 head In vblank: sends the colours to CGRAM. While the picture goes through one colour, or with colours of another
 C0:2A14 head light, that is the changed copy; else only the rows that have changed. 8-bit A, 16-bit index, D = 0, DB = 0;
 C0:2A14 head out the same. Clobbers A, X, Y, $80, $82, $84-$85.
@@ -94,12 +94,12 @@ C0:2CBF head Unpacks one tile map. In: X = number in MapTilemap, Y = target in b
 C0:2CBF head half as long. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y.
 C0:2CF0 head Command $12 of the SA-1: unpacks the metatiles of up to three layers and puts them in order. In: $301C =
 C0:2CF0 head layers, $301D-$301F = numbers of the metatiles. Out: 40:5000 layer 1, 40:6000 layer 2, 40:7000 layer 3.
-C0:2CF0 head 8-bit A, 16-bit index, D = $3000; out the same. Clobbers A, X, Y, $3070-$3073, $20-$24, $26-$27.
-C0:2D55 head Puts 512 metatiles of layer 1 or 2 in order: a packed block is a picture of 32 x 64 tiles, a metatile in use
-C0:2D55 head has its four words one after the other. $0100 is added to each word: these tiles start at VRAM $3000. In: Y
-C0:2D55 head = target in bank $40; source 40:4000. 8-bit A, 16-bit index, D = $3000; out the same. Clobbers A, X, Y,
+C0:2CF0 head 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X, Y, $3070-$3073, $20-$24, $26-$27.
+C0:2D55 head Puts 512 metatiles of layer 1 or 2 in order: a packed block is a picture of 32 x 64 tiles, a metatile in
+C0:2D55 head use has its four words one after the other. $0100 is added to each word: these tiles start at VRAM $3000.
+C0:2D55 head In: Y = target in bank $40; source 40:4000. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X, Y,
 C0:2D55 head $3070-$3073. SA-1.
-C0:2DAF head The same for the 128 metatiles of layer 3, without the addition. 8-bit A, 16-bit index, D = $3000; out the
+C0:2DAF head The same for the 128 metatiles of layer 3, without the addition. 8-bit A, 16-bit index, D = 0; out the
 C0:2DAF head same. Clobbers A, X, Y, $3070-$3073. SA-1.
 C0:2DF9 head Unpacks the cells of the ground, 65 columns of 65 double rows, to groundCells. 8-bit A, 16-bit index, D = 0,
 C0:2DF9 head DB = 0; out the same. Clobbers A, X, Y.
@@ -189,10 +189,11 @@ C0:3682 head = 0, DB = 0; out the same. Clobbers A, X, Y, $23-$24, $26-$27, $42-
 C0:3682 head $98-$99, $B0-$B2, $BA, $C0-$CB, $F0-$F1, $F4-$F7, $309F-$30B1, $30F0-$30F3.
 C0:37A3 head Writes the registers that a script can change: mosaic, screens, colour arithmetic, fixed colour. 8-bit A,
 C0:37A3 head 16-bit index, D = 0, DB = 0; out the same. Clobbers A (low byte).
-C0:37E6 head Once a frame on the SA-1: the next step of the way from dark to light or back, by lightState: 4 lighter, 5
-C0:37E6 head darker, 6 through one colour to that colour, 7 back, 8 in a zigzag, $A and $B a circle, $C and $D a star.
-C0:37E6 head Out: brightness, or colourProgress; lightState 0 dark, 1 light, 2 one colour when the way has ended. 8-bit
-C0:37E6 head A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, Y, $3060-$306B, $3070-$307B, $3080-$3087.
+C0:37E6 head Once a frame on the SA-1: the next step of the way from dark to light or back, by lightState: 4 lighter,
+C0:37E6 head 5 darker, 6 through one colour to that colour, 7 back, 8 in a zigzag, $A and $B a circle, $C and $D a
+C0:37E6 head star. Out: brightness, or colourProgress; lightState 0 dark, 1 light, 2 one colour when the way has
+C0:37E6 head ended. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $3060-$306B, $3070-$307B,
+C0:37E6 head $3080-$3087.
 C0:38F1 head Runs frames until the picture is light or dark. With $42 set, B or Start sets $43, which skips the scene.
 C0:38F1 head 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $42-$43, $58-$5A, $60-$8F, $91,
 C0:38F1 head $94-$95, $98-$99, $B0-$B2, $BA, $C0-$CB, $F0-$F1, $F4-$F7, $309F, $30F0-$30F3.
@@ -209,18 +210,18 @@ C0:3947 head = 0, DB = 0; out the same. Clobbers A, X, Y, $60-$64, $70.
 C0:3A60 head Makes shownColours from the colours of the map, dimmed: the SA-1 finds the strength (command $15) and mixes
 C0:3A60 head each row with black (command $14). Rows as in Map_SendDimmedColours. 8-bit A, 16-bit index, D = 0, DB = 0;
 C0:3A60 head out the same. Clobbers A, X, Y, $60-$64, $70.
-C0:3B47 head Command $15 of the SA-1: the strength of the colours in this frame, on the way from the old one, bits 0-5 of
-C0:3B47 head dimState, to dimGoal; 50 is the full colour, 0 black. In: dimStepsLeft, dimSteps. Out: $301C = 50, $301E =
-C0:3B47 head the strength, $3220-$323F = black. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X,
-C0:3B47 head $3080-$3081, $3084-$3087.
+C0:3B47 head Command $15 of the SA-1: the strength of the colours in this frame, on the way from the old one, bits 0-5
+C0:3B47 head of dimState, to dimGoal; 50 is the full colour, 0 black. In: dimStepsLeft, dimSteps. Out: $301C = 50,
+C0:3B47 head $301E = the strength, $3220-$323F = black. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers
+C0:3B47 head A, X, $3080-$3081, $3084-$3087.
 C0:3BB5 head Loads the colours of the figures and of row 0, which windows for text use, starts the moving colours, and
 C0:3BB5 head keeps a copy of all colours in goalColours. When they are dimmed, makes those at once. 8-bit A, 16-bit
 C0:3BB5 head index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $60-$64, $70, $80-$83.
 C0:3C14 head Sends all colours to CGRAM, with the picture dark. Not when the picture is one colour. 8-bit A, 16-bit
 C0:3C14 head index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $80, $82, $84-$85.
-C0:F5D5 head The way from the place of an object to the middle of what it covers, from its width and depth. In: X = the
-C0:F5D5 head object. Out: its fields $5C, $5E; bit 6 of $0B when it is larger than 7. 8-bit A, 16-bit index, D = $3000;
-C0:F5D5 head out the same. Clobbers A, $3084-$3087. SA-1.
+C0:F5D5 head The way from the place of an object to the middle of what it covers, from its width and depth. In: X =
+C0:F5D5 head the object. Out: its fields $5C, $5E; bit 6 of $0B when it is larger than 7. 8-bit A, 16-bit index, D =
+C0:F5D5 head 0; out the same. Clobbers A, $3084-$3087. SA-1.
 C0:F62E head Puts an object on the middle of a cell. Both processors. In: X = the object, $80, $82 = the cell. 8-bit A,
 C0:F62E head 16-bit index, D = 0 or $3000; out the same. Clobbers A, $84-$87.
 C0:F656 head Notes the cell of an object when its middle lies just on the middle of a cell. Both processors. In: X = the
@@ -232,94 +233,96 @@ C0:F6BD head The place of the middle of a cell. Both processors. In: $80, $82 = 
 C0:F6BD head place, 4 bits behind the point. 8-bit A, 16-bit index, D = 0 or $3000; out the same. Clobbers A (low byte).
 C0:F6DA head The cell of a place. Both processors. In: $80, $82 = the place, 4 bits behind the point. Out: $84, $86 = x
 C0:F6DA head and y of the cell. 8-bit A, 16-bit index, D = 0 or $3000; out the same. Clobbers A, $88-$89.
-C0:F71C head On the SA-1: fetches the ground record of a cell through the main processor (message 6). In: $3084, $3086 =
-C0:F71C head the cell. Out: groundRecord. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A,
+C0:F71C head On the SA-1: fetches the ground record of a cell through the main processor (message 6). In: $3084, $3086
+C0:F71C head = the cell. Out: groundRecord. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A,
 C0:F71C head $3084-$3085.
-C0:F72B head On the SA-1: the offset of a cell in groundCells. In: $3084, $3086 = the cell. Out: $3048. 8-bit A, 16-bit
-C0:F72B head index, D = $3000, DB = 0; out the same. Clobbers A, $3084-$3085.
+C0:F72B head On the SA-1: the offset of a cell in groundCells. In: $3084, $3086 = the cell. Out: $3048. 8-bit A,
+C0:F72B head 16-bit index, D = 0, DB = 0; out the same. Clobbers A, $3084-$3085.
 C0:F75A head The same on the main processor. In: $84, $86 = the cell. Out: X. 8-bit A, 16-bit index, D = 0, DB = 0; out
 C0:F75A head the same. Clobbers A, X.
-C9:4000 head Once a frame on the SA-1: moves the camera and the layers that are on, and marks the rows and columns that
-C9:4000 head come into the picture. In: cameraStays: not 0 while the camera does not follow the hero. Out: scroll values
-C9:4000 head of the layers, $30B2 and $B3 = edges to draw. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same.
+C9:4000 head Once a frame on the SA-1: moves the camera and the layers that are on, and marks the rows and columns
+C9:4000 head that come into the picture. In: cameraStays: not 0 while the camera does not follow the hero. Out: scroll
+C9:4000 head values of the layers, $30B2 and $B3 = edges to draw. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.
 C9:4000 head Clobbers A, X, Y, $3060-$306B, $3070-$3071, $307A-$3083, $3094-$3099.
-C9:4063 head Moves the object of the camera by the way it has to go in this frame, at most 8 pixels unless layer 1 stays
-C9:4063 head whole in VRAM, and holds it inside the edges when the map wants that. In: $307E = cameraInEdges. Out: $3094,
-C9:4063 head $3096 = the way that is done, x and y on the screen. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same.
-C9:4063 head Clobbers A, X, $3080-$3083. SA-1.
-C9:4185 head Adds to the way of the camera what it needs to follow the hero, who can move inside a window of the picture
-C9:4185 head before it does. In the air the window is taller. In: $307E = cameraInEdges. 8-bit A, 16-bit index, D =
-C9:4185 head $3000, DB = 0; out the same. Clobbers A, X, $3060-$306B, $307A-$307D, $3080-$3081, $3094-$3099. SA-1.
-C9:4232 head The hero goes right: the camera goes with them as soon as they are more than 144 pixels from its left. In:
-C9:4232 head X = object of the camera, $3060 = x of the hero, $3094 = way of the hero, D = I-RAM. All values have 4
-C9:4232 head bits behind the point. Also reads $307E. 16-bit A and index, D = $3000, DB = 0; out the same. Clobbers A.
+C9:4063 head Moves the object of the camera by the way it has to go in this frame, at most 8 pixels unless layer 1
+C9:4063 head stays whole in VRAM, and holds it inside the edges when the map wants that. In: $307E = cameraInEdges.
+C9:4063 head Out: $3094, $3096 = the way that is done, x and y on the screen. 8-bit A, 16-bit index, D = 0, DB = 0;
+C9:4063 head out the same. Clobbers A, X, $3080-$3083. SA-1.
+C9:4185 head Adds to the way of the camera what it needs to follow the hero, who can move inside a window of the
+C9:4185 head picture before it does. In the air the window is taller. In: $307E = cameraInEdges. 8-bit A, 16-bit
+C9:4185 head index, D = 0, DB = 0; out the same. Clobbers A, X, $3060-$306B, $307A-$307D, $3080-$3081, $3094-$3099.
+C9:4185 head SA-1.
+C9:4232 head The hero goes right: the camera goes with them as soon as they are more than 144 pixels from its left.
+C9:4232 head In: X = object of the camera, $3060 = x of the hero, $3094 = way of the hero, D = I-RAM. All values have
+C9:4232 head 4 bits behind the point. Also reads $307E. 16-bit A and index, D = 0, DB = 0; out the same. Clobbers A.
 C9:4232 head SA-1.
 C9:4270 head The hero goes left: the camera goes with them when they are less than 112 pixels from its left. In: as
-C9:4270 head Map_FollowRight. Also reads $3060, $307E, $3094. 16-bit A and index, D = $3000, DB = 0; out the same.
+C9:4270 head Map_FollowRight. Also reads $3060, $307E, $3094. 16-bit A and index, D = 0, DB = 0; out the same.
 C9:4270 head Clobbers A. SA-1.
-C9:42B0 head The hero goes up on the ground: the camera goes with them when they are less than 109 pixels from its top.
-C9:42B0 head In: X = object of the camera, $3062, $3064 = y and height of the hero, $3068 = y of the camera on the
-C9:42B0 head screen, $306A = way of the hero on the screen. Also reads $307E. 16-bit A and index, D = $3000, DB = 0;
+C9:42B0 head The hero goes up on the ground: the camera goes with them when they are less than 109 pixels from its
+C9:42B0 head top. In: X = object of the camera, $3062, $3064 = y and height of the hero, $3068 = y of the camera on
+C9:42B0 head the screen, $306A = way of the hero on the screen. Also reads $307E. 16-bit A and index, D = 0, DB = 0;
 C9:42B0 head out the same. Clobbers A. SA-1.
 C9:42EA head The hero goes down on the ground: the camera goes with them when they are more than 125 pixels from its
-C9:42EA head top. In: as Map_FollowUp. Also reads $3062-$3065, $3068-$306B, $307E. 16-bit A and index, D = $3000, DB =
-C9:42EA head 0; out the same. Clobbers A. SA-1.
+C9:42EA head top. In: as Map_FollowUp. Also reads $3062-$3065, $3068-$306B, $307E. 16-bit A and index, D = 0, DB = 0;
+C9:42EA head out the same. Clobbers A. SA-1.
 C9:4324 head The hero rises in the air: the camera goes with them when they are less than 61 pixels from its top. In:
-C9:4324 head as Map_FollowUp, and $66, $3096 for Map_FollowOnGround. Also reads $3062-$3065, $3068-$306B, $307E. 16-bit
-C9:4324 head A and index, D = $3000, DB = 0; out the same. Clobbers A, $3080-$3081. SA-1.
+C9:4324 head as Map_FollowUp, and $66, $3096 for Map_FollowOnGround. Also reads $3062-$3065, $3068-$306B, $307E.
+C9:4324 head 16-bit A and index, D = 0, DB = 0; out the same. Clobbers A, $3080-$3081. SA-1.
 C9:435E head The hero falls: the camera goes with them when they are more than 149 pixels from its top. In: as
-C9:435E head Map_FollowUpInAir. Also reads $3062-$306B, $307E, $3096. 16-bit A and index, D = $3000, DB = 0; out the
-C9:435E head same. Clobbers A, $3080-$3081. SA-1.
-C9:439E head While the hero is in the air and goes down the map on the ground at the same time, the camera makes up for
-C9:439E head the way on the ground, so that it does not have to jump when they land. In: A = distance from the edge of
-C9:439E head the window, $3064 = height of the hero, $3066 = height of the ground below, $3096 = way on the ground.
-C9:439E head 16-bit A and index, D = $3000; out the same. Clobbers A, $3080-$3081. SA-1.
-C9:43C7 head 16-bit A and index, D = $3000; out the same. Clobbers nothing. SA-1.
-C9:43C8 head The way of layer 2 or 3 in this frame: that of the camera, or 2, 1/2, 1/4 of it, or none, and the movement
-C9:43C8 head of its own. In: X = 0 for layer 2, 2 for layer 3; $3094, $3096 = way of the camera. Out: $3060, $3062 =
-C9:43C8 head way in x and y, $3065, $3067 = the part of it behind the point. Also reads $3064. 8-bit A, 16-bit index, D
-C9:43C8 head = $3000, DB = 0; out the same. Clobbers A, Y, $3060-$3067, $3080-$3083. SA-1.
+C9:435E head Map_FollowUpInAir. Also reads $3062-$306B, $307E, $3096. 16-bit A and index, D = 0, DB = 0; out the same.
+C9:435E head Clobbers A, $3080-$3081. SA-1.
+C9:439E head While the hero is in the air and goes down the map on the ground at the same time, the camera makes up
+C9:439E head for the way on the ground, so that it does not have to jump when they land. In: A = distance from the
+C9:439E head edge of the window, $3064 = height of the hero, $3066 = height of the ground below, $3096 = way on the
+C9:439E head ground. 16-bit A and index, D = 0; out the same. Clobbers A, $3080-$3081. SA-1.
+C9:43C7 head 16-bit A and index, D = 0; out the same. Clobbers nothing. SA-1.
+C9:43C8 head The way of layer 2 or 3 in this frame: that of the camera, or 2, 1/2, 1/4 of it, or none, and the
+C9:43C8 head movement of its own. In: X = 0 for layer 2, 2 for layer 3; $3094, $3096 = way of the camera. Out: $3060,
+C9:43C8 head $3062 = way in x and y, $3065, $3067 = the part of it behind the point. Also reads $3064. 8-bit A, 16-bit
+C9:43C8 head index, D = 0, DB = 0; out the same. Clobbers A, Y, $3060-$3067, $3080-$3083. SA-1.
 C9:4505 head Scrolls layer 1 sideways and marks a new column. In: X = object of layer 1, $3060 = way, $307E =
-C9:4505 head cameraInEdges. Out: $30B2 bit 0 a column on the right, bit 2 on the left. 8-bit A, 16-bit index, D = $3000,
+C9:4505 head cameraInEdges. Out: $30B2 bit 0 a column on the right, bit 2 on the left. 8-bit A, 16-bit index, D = 0,
 C9:4505 head DB = 0; out the same. Clobbers A, $3060-$3061, $3070-$3071, $3080-$3081. SA-1.
 C9:45FD head The same for layer 2, whose way can have a part behind the point. In: X = object of layer 2, $3060, $3065
-C9:45FD head = way. Out: $30B2 bit 1 a column on the right, bit 3 on the left. Also reads $307E. 8-bit A, 16-bit index,
-C9:45FD head D = $3000, DB = 0; out the same. Clobbers A, $3060-$3061, $3070-$3071, $3080-$3081. SA-1.
+C9:45FD head = way. Out: $30B2 bit 1 a column on the right, bit 3 on the left. Also reads $307E. 8-bit A, 16-bit
+C9:45FD head index, D = 0, DB = 0; out the same. Clobbers A, $3060-$3061, $3070-$3071, $3080-$3081. SA-1.
 C9:4705 head The same for layer 3. In: X = object of layer 3, $3060, $3065 = way. Out: $30B3 bit 0 a column on the
-C9:4705 head right, bit 1 on the left. Also reads $307E. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same.
-C9:4705 head Clobbers A, $3060-$3061, $3070-$3071, $3080-$3081. SA-1.
+C9:4705 head right, bit 1 on the left. Also reads $307E. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers
+C9:4705 head A, $3060-$3061, $3070-$3071, $3080-$3081. SA-1.
 C9:480D head Scrolls layer 1 up or down and marks a new row. In: X = object of layer 1, $3062 = way, $307E =
-C9:480D head cameraInEdges. Out: $30B2 bit 4 a row at the bottom, bit 6 at the top. 8-bit A, 16-bit index, D = $3000, DB
-C9:480D head = 0; out the same. Clobbers A, $3062-$3063, $3070-$3071, $3080-$3081. SA-1.
-C9:4908 head The same for layer 2. In: X = object of layer 2, $3062, $3067 = way. Out: $30B2 bit 5 a row at the bottom,
-C9:4908 head bit 7 at the top. Also reads $307E. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A,
-C9:4908 head $3062-$3063, $3070-$3071, $3080-$3081. SA-1.
-C9:4A13 head The same for layer 3. In: X = object of layer 3, $3062, $3067 = way. Out: $30B3 bit 2 a row at the bottom,
-C9:4A13 head bit 3 at the top. Also reads $307E. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A,
-C9:4A13 head $3062-$3063, $3070-$3071, $3080-$3081. SA-1.
-C9:4B1E head Sets the scroll values of layer 3 so that it goes with the hero: the middle of its screen map lies on them.
-C9:4B1E head 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A. SA-1.
-C9:4B47 head On the SA-1 while a map loads: reads the list of the masks of the map, sprites that hide the figures behind
-C9:4B47 head something of the scenery, and makes their tiles. Out: maskCount, maskPictureCount, the masks from 00:3210,
-C9:4B47 head 10 bytes each: x, y, height, the four sprite tiles. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same.
-C9:4B47 head Clobbers A, X, Y, $3060-$3061, $3070-$3073, $3080-$3085, $84-$87.
-C9:4BFC head Finds the number of one of the four pictures of a mask among those in use, or adds it. In: A = number of the
-C9:4BFC head picture + 1, 0: none; $3072 = pictures in use; $3082 = the flips of the four, two bits each from the top.
-C9:4BFC head Out: A = the byte of the sprite, 0: none; $3082 = the flips of the rest. 8-bit A, 16-bit index, D = $3000;
-C9:4BFC head out the same. Clobbers A (low byte), $3072, $3080, $3084-$3085. SA-1.
-C9:4C3D head Makes the tiles of all masks in use at 40:6000. In: maskPictureCount, their numbers from 00:3200. 8-bit A,
-C9:4C3D head 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, Y, $3060, $3080. SA-1.
-C9:4C6D head Makes a tile of 16 x 16 in one colour, 15, from a picture with one bit for a point. In: X = address of its
-C9:4C6D head number, Y = target in bank $40. 8-bit A, 16-bit index, D = $3000; out the same. Clobbers A, Y, $3080. SA-1.
+C9:480D head cameraInEdges. Out: $30B2 bit 4 a row at the bottom, bit 6 at the top. 8-bit A, 16-bit index, D = 0, DB =
+C9:480D head 0; out the same. Clobbers A, $3062-$3063, $3070-$3071, $3080-$3081. SA-1.
+C9:4908 head The same for layer 2. In: X = object of layer 2, $3062, $3067 = way. Out: $30B2 bit 5 a row at the
+C9:4908 head bottom, bit 7 at the top. Also reads $307E. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers
+C9:4908 head A, $3062-$3063, $3070-$3071, $3080-$3081. SA-1.
+C9:4A13 head The same for layer 3. In: X = object of layer 3, $3062, $3067 = way. Out: $30B3 bit 2 a row at the
+C9:4A13 head bottom, bit 3 at the top. Also reads $307E. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers
+C9:4A13 head A, $3062-$3063, $3070-$3071, $3080-$3081. SA-1.
+C9:4B1E head Sets the scroll values of layer 3 so that it goes with the hero: the middle of its screen map lies on
+C9:4B1E head them. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A. SA-1.
+C9:4B47 head On the SA-1 while a map loads: reads the list of the masks of the map, sprites that hide the figures
+C9:4B47 head behind something of the scenery, and makes their tiles. Out: maskCount, maskPictureCount, the masks from
+C9:4B47 head 00:3210, 10 bytes each: x, y, height, the four sprite tiles. 8-bit A, 16-bit index, D = 0, DB = 0; out
+C9:4B47 head the same. Clobbers A, X, Y, $3060-$3061, $3070-$3073, $3080-$3085, $84-$87.
+C9:4BFC head Finds the number of one of the four pictures of a mask among those in use, or adds it. In: A = number of
+C9:4BFC head the picture + 1, 0: none; $3072 = pictures in use; $3082 = the flips of the four, two bits each from the
+C9:4BFC head top. Out: A = the byte of the sprite, 0: none; $3082 = the flips of the rest. 8-bit A, 16-bit index, D =
+C9:4BFC head 0; out the same. Clobbers A (low byte), $3072, $3080, $3084-$3085. SA-1.
+C9:4C3D head Makes the tiles of all masks in use at 40:6000. In: maskPictureCount, their numbers from 00:3200. 8-bit
+C9:4C3D head A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $3060, $3080. SA-1.
+C9:4C6D head Makes a tile of 16 x 16 in one colour, 15, from a picture with one bit for a point. In: X = address of
+C9:4C6D head its number, Y = target in bank $40. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, Y, $3080.
+C9:4C6D head SA-1.
 C9:4CF9 head Copies the list of the masks from I-RAM to 40:7B00, where the drawing of the figures reads it. 8-bit A,
 C9:4CF9 head 16-bit index; out the same. Clobbers A, X, Y.
 C9:4D0C head On the SA-1 at the start of a game: clears the states of the changes of tiles and of cells, and makes the
 C9:4D0C head tables that hold the number of the first change of each map: 40:4800 tiles, 40:4C00 cells. Only a change
 C9:4D0C head with bit 7 in its first byte has a state; the others last until the map is loaded again. Out:
-C9:4D0C head tileChangeStates, cellChangeStates. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X,
-C9:4D0C head Y, $3060-$3067, $306C-$3070, $3080-$3081, $3085-$3087, $80-$87.
+C9:4D0C head tileChangeStates, cellChangeStates. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y,
+C9:4D0C head $3060-$3067, $306C-$3070, $3080-$3081, $3085-$3087, $80-$87.
 C9:4E02 head Goes to the next record of a list of changes of tiles; on the SA-1. In: Y = the record. Out: Y = the next
-C9:4E02 head one. 8-bit A, 16-bit index, D = $3000, DB = $DD; out the same. Clobbers A, Y, $3085-$3087, $80-$87.
+C9:4E02 head one. 8-bit A, 16-bit index, D = 0, DB = $DD; out the same. Clobbers A, Y, $3085-$3087, $80-$87.
 C9:4E34 head The rest of it for a change of a rectangle. In: A = width x height, $85 = layers in bits 5-7, $86 = not 0
 C9:4E34 head when there are two versions, D = the scratch cells of the processor that runs it. Out: Y = the next record.
 C9:4E34 head 16-bit A and index, D = 0 or $3000; out 8-bit A, 16-bit index. Clobbers A, Y, $80-$85. Both processors run
@@ -333,7 +336,7 @@ C9:4E8E head Clobbers A, Y, $80-$81. Both processors run it.
 C9:4E9F head As Map_SkipTileChangeSa1, on the main processor. 8-bit A, 16-bit index, D = 0, DB = $DD; out the same.
 C9:4E9F head Clobbers A, Y, $85-$87, $80-$87.
 C9:4ED2 head Goes to the next record of a list of changes of cells; on the SA-1. In: Y = the record. Out: Y = the next
-C9:4ED2 head one. 8-bit A, 16-bit index, D = $3000, DB = $DD; out the same. Clobbers A, Y, $80-$81.
+C9:4ED2 head one. 8-bit A, 16-bit index, D = 0, DB = $DD; out the same. Clobbers A, Y, $80-$81.
 C9:4EFA head The rest of it. In: A = width x height, Y = the record. 16-bit A and index, D = 0 or $3000; out 8-bit A,
 C9:4EFA head 16-bit index. Clobbers A, Y, $80-$81. Both processors run it.
 C9:4F13 head The rest of it for a single cell: 4 bytes. In: Y = the record. Out: Y = the next one. 8-bit A, 16-bit index,
@@ -490,23 +493,23 @@ C9:6FB7 head Finds the way out and the floor that the hero touches: message $0A 
 C9:6FB7 head $3048 = the cell, $30D2, $30D3 = height of the hero's feet and head in levels, $30CE = the height, $3050 =
 C9:6FB7 head marks of the cell, $3052 = 0: only what comes from below. Out: $30C1 bit 2 and touchedWay, bit 3 and
 C9:6FB7 head touchedFloor. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $A0-$A8.
-C9:7062 head On the SA-1 when the player presses A: looks for an object in front of the hero, first along the direction
-C9:7062 head they face, and starts its event. Across ground that lets speech through, such as a counter, it looks
-C9:7062 head further. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, $3060, $3070-$3077, $307C,
-C9:7062 head $307E-$308F, $30C2-$30C9, $30CE-$30D1, $30D6-$30D9, $70-$77, $84, $86, $88-$89.
+C9:7062 head On the SA-1 when the player presses A: looks for an object in front of the hero, first along the
+C9:7062 head direction they face, and starts its event. Across ground that lets speech through, such as a counter, it
+C9:7062 head looks further. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $3060, $3070-$3077,
+C9:7062 head $307C, $307E-$308F, $30C2-$30C9, $30CE-$30D1, $30D6-$30D9, $70-$77, $84, $86, $88-$89.
 C9:729E head Reads the ground of the cell in front of the hero. In: $30C6, $30C8 = its place. Out: C = 1 when bit 4 of
 C9:729E head byte 5 of the packed record says that the player can speak across it. Outside the edges C = 0. 8-bit A,
-C9:729E head 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, $3080-$3085, $84, $86, $88-$89. SA-1.
+C9:729E head 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $3080-$3085, $84, $86, $88-$89. SA-1.
 C9:72CD head Goes through a list of objects and starts the event of the first that lies in a box along the axes of the
-C9:72CD head screen. In: X = first object, A = how many, $307C = number of the first, $30C2, $30C4 = left top and $30C6,
-C9:72CD head $30C8 = right bottom of the box, $30CE, $30D0 = feet and head of the hero. Out: C = 1 when found. 8-bit A,
-C9:72CD head 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, $3070-$3077, $307C, $307E-$308F, $70-$77, $84.
-C9:72CD head SA-1.
-C9:73A2 head The same for a box along the diagonals. In: as Map_FindObjectStraight, but $3070-$3077 = the bounds of y - x
-C9:73A2 head and x + y. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, $3070-$3077, $307C,
+C9:72CD head screen. In: X = first object, A = how many, $307C = number of the first, $30C2, $30C4 = left top and
+C9:72CD head $30C6, $30C8 = right bottom of the box, $30CE, $30D0 = feet and head of the hero. Out: C = 1 when found.
+C9:72CD head 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $3070-$3077, $307C, $307E-$308F,
+C9:72CD head $70-$77, $84. SA-1.
+C9:73A2 head The same for a box along the diagonals. In: as Map_FindObjectStraight, but $3070-$3077 = the bounds of y
+C9:73A2 head - x and x + y. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $3070-$3077, $307C,
 C9:73A2 head $307E-$3086, $308A-$308B, $70-$77, $84. SA-1.
-C9:743B head Starts the event of the object found. In: X = its address, $307C = its number, D = I-RAM. Out: C = 1. 8-bit
-C9:743B head A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, $3070-$3077, $307E-$3086, $308A-$308B,
+C9:743B head Starts the event of the object found. In: X = its address, $307C = its number, D = I-RAM. Out: C = 1.
+C9:743B head 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $3070-$3077, $307E-$3086, $308A-$308B,
 C9:743B head $70-$77, $84. SA-1.
 C9:7450 head Lets HDMA channel 1 write the bounds of window 1 from the table at 7F:7E00. 8-bit A, 16-bit index, D = 0, DB
 C9:7450 head = 0; out the same. Clobbers A, X.
@@ -543,576 +546,577 @@ C9:7999 head Finds the vertical scroll value of layer 3 for the text, by place a
 C9:7999 head index, D = 0, DB = 0; out the same. Clobbers A (low byte), X.
 C9:79C7 head On the SA-1: moves an object by the way it wants to go, as far as ground and other objects let it, and
 C9:79C7 head sets it on the ground or lets it fall. In: X = the object, $3094, $3096, $3098 = way in x, y, height,
-C9:79C7 head $309E = its number. Out: $3094, $3096, $3098 = the way that is left of it. Also reads $3061, $3063, $3066,
-C9:79C7 head $306E, $307A-$307F, $309B-$309D, $30A0, $30F6. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same.
+C9:79C7 head $309E = its number. Out: $3094, $3096, $3098 = the way that is left of it. Also reads $3061, $3063,
+C9:79C7 head $3066, $306E, $307A-$307F, $309B-$309D, $30A0, $30F6. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.
 C9:79C7 head Clobbers A, X, Y, $3060-$308B, $309A, $309C-$309E, $30B4-$30F7, $70-$77, $80-$84, $86, $88-$89.
 C9:7BEC head Tests whether an object can go from the middle of its cell to the next cell. In: X = the object, $309B =
-C9:7BEC head direction 0-7. Out: C = 1 blocked. For a direction along an axis it tests three cells, for a diagonal one.
-C9:7BEC head 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, Y, $3060-$3067, $307C, $307E,
+C9:7BEC head direction 0-7. Out: C = 1 blocked. For a direction along an axis it tests three cells, for a diagonal
+C9:7BEC head one. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $3060-$3067, $307C, $307E,
 C9:7BEC head $3080-$3085, $3087, $309C-$309D, $30C1, $30CE-$30D3, $30E0-$30E9, $30EC-$30EF, $30F5-$30F6, $84, $86,
 C9:7BEC head $88-$89. SA-1.
 C9:7E58 head Tests one cell of Map_TestStep: its ground when the object heeds that, and the objects on it. In: $3060,
 C9:7E58 head $3062 = a place in it, $30E6 = its mark. Out: C = 1 blocked. Also reads $30CE, $30D2, $30E0-$30E3, $30E8,
-C9:7E58 head $30EC-$30EF. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, Y, $3064-$3065, $307C,
+C9:7E58 head $30EC-$30EF. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $3064-$3065, $307C,
 C9:7E58 head $307E, $3080-$3085, $3087, $30C1, $30E4-$30E5, $30F5-$30F6, $84, $86, $88-$89. SA-1.
 C9:7E7F head Copies place, height and sizes of an object into the cells for the tests. In: X = the object. Out: $30C2,
-C9:7E7F head $30C4 = place, $30CE, $30D0 = feet and head, $30D2, $30D3 = both in levels, $30D4, $30D5 = width and depth,
-C9:7E7F head $30D6-$30DF = lengths of its sides, $30E0-$30E3 = its flags. 8-bit A, 16-bit index, D = $3000; out the same.
-C9:7E7F head Clobbers A, $3080-$3083. SA-1.
-C9:7F04 head The part of it for height and flags only. In: X = the object. 8-bit A, 16-bit index, D = $3000; out the
-C9:7F04 head same. Clobbers A, $30CE-$30D3, $30E0-$30E3. SA-1.
+C9:7E7F head $30C4 = place, $30CE, $30D0 = feet and head, $30D2, $30D3 = both in levels, $30D4, $30D5 = width and
+C9:7E7F head depth, $30D6-$30DF = lengths of its sides, $30E0-$30E3 = its flags. 8-bit A, 16-bit index, D = 0; out the
+C9:7E7F head same. Clobbers A, $3080-$3083. SA-1.
+C9:7F04 head The part of it for height and flags only. In: X = the object. 8-bit A, 16-bit index, D = 0; out the same.
+C9:7F04 head Clobbers A, $30CE-$30D3, $30E0-$30E3. SA-1.
 C9:7F38 head Finds the mark of the cell that the middle of an object is in, among the marks around it. In: X = the
 C9:7F38 head object, $3080, $3082 = place, $30C2, $30C4 = place before. Out: $30E8 = the mark, $30EC, $30EE = place in
-C9:7F38 head the cell, $30F0, $30F2 = the middle. 8-bit A, 16-bit index, D = $3000; out the same. Clobbers A, X,
+C9:7F38 head the cell, $30F0, $30F2 = the middle. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X,
 C9:7F38 head $3080-$3083, $30C6-$30C9. SA-1.
-C9:8003 head The mark for a place in a pair of cells: the middle cell or one of the four that have a corner there. In: X
-C9:8003 head = place in the pair, 16 x 16 pixels in steps of one row. Out: $30E8. 8-bit A, 16-bit index, D = $3000; out
+C9:8003 head The mark for a place in a pair of cells: the middle cell or one of the four that have a corner there. In:
+C9:8003 head X = place in the pair, 16 x 16 pixels in steps of one row. Out: $30E8. 8-bit A, 16-bit index, D = 0; out
 C9:8003 head the same. Clobbers A (low byte). SA-1.
 C9:802A head Puts an object that has just come to the ground below it, or lets it fall when that is more than half a
 C9:802A head unit lower. In: X = the object, $309E = its number. Also reads $3061, $306E, $307A-$307F, $309B. 8-bit A,
-C9:802A head 16-bit index, D = $3000; out the same. Clobbers A, X, Y, $3060-$3061, $3068-$3089, $3094-$309A,
-C9:802A head $309C-$309D, $30B4-$30C9, $30CE-$30F4, $30F7. SA-1.
+C9:802A head 16-bit index, D = 0; out the same. Clobbers A, X, Y, $3060-$3061, $3068-$3089, $3094-$309A, $309C-$309D,
+C9:802A head $30B4-$30C9, $30CE-$30F4, $30F7. SA-1.
 C9:80F0 head Finds the priority of the sprites of an object from the ground at its place. In: X = the object. 8-bit A,
-C9:80F0 head 16-bit index, D = $3000; out the same. Clobbers A, X, Y, $3070-$3072, $3074, $3076, $3080-$3087,
-C9:80F0 head $309C-$309D, $30B4-$30B9, $30BC-$30C9, $30CE-$30F4. SA-1.
-C9:8114 head The same for its shadow, which lies on the ground. 8-bit A, 16-bit index, D = $3000; out the same.
-C9:8114 head Clobbers A, X, Y, $3070-$3072, $3074, $3076, $3080-$3087, $309C-$309D, $30B4-$30B9, $30BC-$30C9,
-C9:8114 head $30CE-$30F4. SA-1.
+C9:80F0 head 16-bit index, D = 0; out the same. Clobbers A, X, Y, $3070-$3072, $3074, $3076, $3080-$3087, $309C-$309D,
+C9:80F0 head $30B4-$30B9, $30BC-$30C9, $30CE-$30F4. SA-1.
+C9:8114 head The same for its shadow, which lies on the ground. 8-bit A, 16-bit index, D = 0; out the same. Clobbers
+C9:8114 head A, X, Y, $3070-$3072, $3074, $3076, $3080-$3087, $309C-$309D, $30B4-$30B9, $30BC-$30C9, $30CE-$30F4.
+C9:8114 head SA-1.
 C9:813C head On the SA-1 once a frame: looks for ways out and floors that the hero touches. Starts the event of a
-C9:813C head floor, or notes that the hero goes out. Out: wayTouched, leavingMap. 8-bit A, 16-bit index, D = $3000, DB
-C9:813C head = 0; out the same. Clobbers A, X, Y, $3070-$3072, $3074, $3076, $3080-$3087, $309C-$309D, $30B0,
+C9:813C head floor, or notes that the hero goes out. Out: wayTouched, leavingMap. 8-bit A, 16-bit index, D = 0, DB =
+C9:813C head 0; out the same. Clobbers A, X, Y, $3070-$3072, $3074, $3076, $3080-$3087, $309C-$309D, $30B0,
 C9:813C head $30B4-$30B9, $30BC-$30C9, $30CE-$30F4, $84.
-C9:81A7 head The movement in height after a step on the ground. In: $3064 = way in height, $309A bit 2 = downward. 8-bit
-C9:81A7 head A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, Y, $3060-$308B, $3094-$309A, $309C-$309E,
-C9:81A7 head $30B4-$30C9, $30CE-$30F4, $30F7, $70-$77, $80-$84, $86, $88-$89. SA-1.
-C9:81CF head The same for an object that does not go anywhere: it does something only in the air, on another object, or
-C9:81CF head with a way in height. Also reads $3060-$306F, $307A-$307F, $3094-$309E. 8-bit A, 16-bit index, D = $3000,
+C9:81A7 head The movement in height after a step on the ground. In: $3064 = way in height, $309A bit 2 = downward.
+C9:81A7 head 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $3060-$308B, $3094-$309A,
+C9:81A7 head $309C-$309E, $30B4-$30C9, $30CE-$30F4, $30F7, $70-$77, $80-$84, $86, $88-$89. SA-1.
+C9:81CF head The same for an object that does not go anywhere: it does something only in the air, on another object,
+C9:81CF head or with a way in height. Also reads $3060-$306F, $307A-$307F, $3094-$309E. 8-bit A, 16-bit index, D = 0,
 C9:81CF head DB = 0; out the same. Clobbers A, X, Y, $3060-$308B, $3094-$309A, $309C-$309E, $30B4-$30C9, $30CE-$30F4,
 C9:81CF head $30F7, $70-$77, $80-$84, $86, $88-$89. SA-1.
-C9:81E7 head Goes to Map_MoveInAir. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, Y,
-C9:81E7 head $3060-$308B, $3094-$309A, $309C-$309E, $30B4-$30C9, $30CE-$30F4, $30F7, $70-$77, $80-$84, $86, $88-$89.
-C9:81E7 head SA-1.
-C9:81EA head Fetches the object first, then as Map_StandOnGround. In: X = the object. 8-bit A, 16-bit index, D = $3000,
-C9:81EA head DB = 0; out the same. Clobbers A, X, Y, $3060-$3061, $306C-$308B, $309A, $30B4-$30C9, $30CE-$30F4, $30F7,
+C9:81E7 head Goes to Map_MoveInAir. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $3060-$308B,
+C9:81E7 head $3094-$309A, $309C-$309E, $30B4-$30C9, $30CE-$30F4, $30F7, $70-$77, $80-$84, $86, $88-$89. SA-1.
+C9:81EA head Fetches the object first, then as Map_StandOnGround. In: X = the object. 8-bit A, 16-bit index, D = 0, DB
+C9:81EA head = 0; out the same. Clobbers A, X, Y, $3060-$3061, $306C-$308B, $309A, $30B4-$30C9, $30CE-$30F4, $30F7,
 C9:81EA head $70-$77, $84. SA-1.
-C9:81ED head An object on the ground: finds the ground at its new place and what it stands on, and goes up or down to it,
-C9:81ED head or begins to fall when it is more than 4 pixels lower. 8-bit A, 16-bit index, D = $3000, DB = 0; out the
+C9:81ED head An object on the ground: finds the ground at its new place and what it stands on, and goes up or down to
+C9:81ED head it, or begins to fall when it is more than 4 pixels lower. 8-bit A, 16-bit index, D = 0, DB = 0; out the
 C9:81ED head same. Clobbers A, X, Y, $3060-$3061, $306C-$308B, $309A, $30B4-$30C1, $30C6-$30C9, $30E4-$30F4, $30F7,
 C9:81ED head $70-$77, $84. SA-1.
-C9:82A4 head The end of it: sets height and slope from the ground below. In: X = the object. 8-bit A, 16-bit index, D =
-C9:82A4 head $3000, DB = 0; out the same. Clobbers A, X, Y, $3060-$3061, $306C-$3077, $307A-$3086, $308A-$308B, $309A,
+C9:82A4 head The end of it: sets height and slope from the ground below. In: X = the object. 8-bit A, 16-bit index, D
+C9:82A4 head = 0, DB = 0; out the same. Clobbers A, X, Y, $3060-$3061, $306C-$3077, $307A-$3086, $308A-$308B, $309A,
 C9:82A4 head $70-$77, $84. SA-1.
-C9:8350 head An object in the air: finds ground, ceiling and objects at its place, then rises or falls as far as they let
-C9:8350 head it. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, Y, $3060-$308B, $3094-$309A,
+C9:8350 head An object in the air: finds ground, ceiling and objects at its place, then rises or falls as far as they
+C9:8350 head let it. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $3060-$308B, $3094-$309A,
 C9:8350 head $309C-$309E, $30B4-$30C9, $30CE-$30F4, $30F7, $70-$77, $80-$84, $86, $88-$89. SA-1.
 C9:8472 head Two bytes that nothing reaches: the branches go to the instruction behind.
-C9:8474 head Takes the whole way in height. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X,
+C9:8474 head Takes the whole way in height. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X,
 C9:8474 head $3060-$3061, $306C-$3077, $307A-$3086, $308A-$308B, $70-$77, $84. SA-1.
 C9:8488 head An object falls: on the ground it stops, and lands there or in the water. In: X = the object. 8-bit A,
-C9:8488 head 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, Y, $3060-$308B, $3094-$309A, $309C-$309E,
+C9:8488 head 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $3060-$308B, $3094-$309A, $309C-$309E,
 C9:8488 head $30B4-$30C9, $30CE-$30F4, $30F7, $70-$77, $80-$84, $86, $88-$89. SA-1.
 C9:8526 head Notes the object that the object stands on, whose movement it takes from then on. In: X = the object,
-C9:8526 head ridden: its number, $FF none. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A (low byte),
+C9:8526 head ridden: its number, $FF none. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A (low byte),
 C9:8526 head $3080. SA-1.
 C9:8552 head When the object has taken hold of a wall that can be climbed, or has lost it, changes its state. In: X =
-C9:8552 head the object, $30E1 = its flags before. Out: C = 1 when it has just taken hold or let go, C = 0 when nothing
-C9:8552 head has changed. Also reads $3061, $306E, $307A-$307F. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same.
-C9:8552 head Clobbers A, $3060-$3061, $3068-$3089, $3094-$309A, $309C-$309E, $30B4-$30C0, $30C2-$30C9, $30CE-$30F4,
-C9:8552 head $30F7. SA-1.
+C9:8552 head the object, $30E1 = its flags before. Out: C = 1 when it has just taken hold or let go, C = 0 when
+C9:8552 head nothing has changed. Also reads $3061, $306E, $307A-$307F. 8-bit A, 16-bit index, D = 0, DB = 0; out the
+C9:8552 head same. Clobbers A, $3060-$3061, $3068-$3089, $3094-$309A, $309C-$309E, $30B4-$30C0, $30C2-$30C9,
+C9:8552 head $30CE-$30F4, $30F7. SA-1.
 C9:8580 head The object has hit another one with its head: notes in the other one that it stands on this one, when it
 C9:8580 head can ride. Then the hero starts the event of the other one, and an object of the map that has hit the hero
-C9:8580 head its own. In: X = the object, $30BA = number of the other one, $FF none. 8-bit A, 16-bit index, D = $3000,
-C9:8580 head DB = 0; out the same. Clobbers A, X, $3070-$3077, $307E-$3086, $308A-$308B, $70-$77, $84. SA-1.
+C9:8580 head its own. In: X = the object, $30BA = number of the other one, $FF none. 8-bit A, 16-bit index, D = 0, DB
+C9:8580 head = 0; out the same. Clobbers A, X, $3070-$3077, $307E-$3086, $308A-$308B, $70-$77, $84. SA-1.
 C9:860F head Starts the event of the object that the object has landed on, when it is the one it rode before. Also
-C9:860F head reads $30BB. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, $3070-$3077, $307E-$3086,
+C9:860F head reads $30BB. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, $3070-$3077, $307E-$3086,
 C9:860F head $308A-$308B, $70-$77, $84. SA-1.
 C9:8630 head The object stands on another one: notes that, and starts the event for landing on it. In: X = the object,
-C9:8630 head $30BB = number of the other one, $FF none. Also reads $30E2. 8-bit A, 16-bit index, D = $3000, DB = 0; out
+C9:8630 head $30BB = number of the other one, $FF none. Also reads $30E2. 8-bit A, 16-bit index, D = 0, DB = 0; out
 C9:8630 head the same. Clobbers A, X, $3070-$3077, $307E-$3086, $308A-$308B, $70-$77, $84. SA-1.
-C9:869D head The hero has landed on an object: starts its event. In: $30BB = its number. 8-bit A, 16-bit index, D =
-C9:869D head $3000, DB = 0; out the same. Clobbers A, $3070-$3077, $307E-$3086, $308A-$308B, $70-$77, $84. SA-1.
-C9:86BF head The end of Map_LandOnObject. 8-bit A, 16-bit index, D = $3000; out the same. Clobbers nothing. SA-1.
+C9:869D head The hero has landed on an object: starts its event. In: $30BB = its number. 8-bit A, 16-bit index, D = 0,
+C9:869D head DB = 0; out the same. Clobbers A, $3070-$3077, $307E-$3086, $308A-$308B, $70-$77, $84. SA-1.
+C9:86BF head The end of Map_LandOnObject. 8-bit A, 16-bit index, D = 0; out the same. Clobbers nothing. SA-1.
 C9:86C0 head Starts the events of objects that the hero goes through, when they are above or below: as if hit from
 C9:86C0 head below or landed on. In: X = the object, objectAbove and objectBelow, numbers, $FF none, with their
-C9:86C0 head heights. Also reads $306C, $309A, $30CE-$30D1. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same.
+C9:86C0 head heights. Also reads $306C, $309A, $30CE-$30D1. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.
 C9:86C0 head Clobbers A, X, $3070-$3077, $307E-$3086, $308A-$308B, $70-$77, $84. SA-1.
-C9:87AA head Puts the priority of the shadow into the object, then its colours. In: $30BD, $309C = the object. Out: X =
-C9:87AA head the object. Also reads $30B8. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A (low
+C9:87AA head Puts the priority of the shadow into the object, then its colours. In: $30BD, $309C = the object. Out: X
+C9:87AA head = the object. Also reads $30B8. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A (low
 C9:87AA head byte), X, Y, $3080. SA-1.
 C9:87C3 head The same for object and shadow. In: $30BC, $30BD, $309C = the object. Out: X = the object. Also reads
-C9:87C3 head $30B8. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A (low byte), X, Y, $3080. SA-1.
-C9:87E7 head Notes the height of the ground for the shadow, and gives the object other colours while it is under water,
-C9:87E7 head where the map wants that. In: X = the object, $30B8 = the height, $30C1 bit 5 = under water. 8-bit A, 16-bit
-C9:87E7 head index, D = $3000, DB = 0; out the same. Clobbers A (low byte), Y. SA-1.
+C9:87C3 head $30B8. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A (low byte), X, Y, $3080. SA-1.
+C9:87E7 head Notes the height of the ground for the shadow, and gives the object other colours while it is under
+C9:87E7 head water, where the map wants that. In: X = the object, $30B8 = the height, $30C1 bit 5 = under water. 8-bit
+C9:87E7 head A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A (low byte), Y. SA-1.
 C9:8809 head Notes in the object whether it holds a wall that can be climbed, and turns it to that. In: $309C = the
-C9:8809 head object, $30C1 bit 1, $30F6 = direction. Out: X = the object. 8-bit A, 16-bit index, D = $3000; out the same.
+C9:8809 head object, $30C1 bit 1, $30F6 = direction. Out: X = the object. 8-bit A, 16-bit index, D = 0; out the same.
 C9:8809 head Clobbers A (low byte), X. SA-1.
 C9:8826 head Clears that note when there is no such wall. In: X = the object, $30C1 bit 1. 8-bit A, 16-bit index, D =
-C9:8826 head $3000; out the same. Clobbers A (low byte). SA-1.
+C9:8826 head 0; out the same. Clobbers A (low byte). SA-1.
 C9:8833 head Reads only the cell that the middle of the hero is in, for ways out and floors. In: $309C = the hero,
-C9:8833 head $30C0 = 4. Also reads $30C2-$30C5, $30CE-$30DB, $30DE, $30E2. 8-bit A, 16-bit index, D = $3000; out the
-C9:8833 head same. Clobbers A, X, Y, $3070-$3072, $3074, $3076, $3080-$3087, $30B0, $30B4-$30B9, $30BC-$30BF, $30C1,
+C9:8833 head $30C0 = 4. Also reads $30C2-$30C5, $30CE-$30DB, $30DE, $30E2. 8-bit A, 16-bit index, D = 0; out the same.
+C9:8833 head Clobbers A, X, Y, $3070-$3072, $3074, $3076, $3080-$3087, $30B0, $30B4-$30B9, $30BC-$30BF, $30C1,
 C9:8833 head $30C6-$30C9, $30E4-$30F4. SA-1.
 C9:885F head Finds the ground below an object where it is. In: $309C = the object, $30C0 = what for: 0 stand, 1 in the
 C9:885F head air, 2 priority only, 4 ways and floors, bit 3 only the cell of its middle, $18 shadow. Out: $30B4 =
 C9:885F head height of the ceiling, $30B6 = of the ground, $30B8 = of the ground for the shadow, $30BC, $30BD =
 C9:885F head priority, $30BE = slope, $30BF = conveyor, $30C1 = water, ways and floors. Also reads $30C3-$30C5,
-C9:885F head $30CE-$30DB, $30DE, $30E2. 8-bit A, 16-bit index, D = $3000; out the same. Clobbers A, X, Y, $3070-$3072,
+C9:885F head $30CE-$30DB, $30DE, $30E2. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X, Y, $3070-$3072,
 C9:885F head $3074, $3076, $3080-$3087, $30C6-$30C9, $30E4-$30F4. SA-1.
-C9:886C head The same for the place in $3080, $3082. In: X = the object. 8-bit A, 16-bit index, D = $3000, DB = 0; out
-C9:886C head the same. Clobbers A, X, $3070-$3072, $3074, $3076, $3080-$3087, $30B4-$30B9, $30BC-$30BF, $30C1,
+C9:886C head The same for the place in $3080, $3082. In: X = the object. 8-bit A, 16-bit index, D = 0, DB = 0; out the
+C9:886C head same. Clobbers A, X, $3070-$3072, $3074, $3076, $3080-$3087, $30B4-$30B9, $30BC-$30BF, $30C1,
 C9:886C head $30C6-$30C9, $30E4-$30F4. SA-1.
 C9:8875 head The same for the place that the object goes to in this frame. In: as Map_FindGroundHere, $3068, $306A =
 C9:8875 head way done, $3094, $3096 = way to the next step. Also reads $309A, $30C0, $30C2-$30C5, $30CE-$30DB, $30DE,
-C9:8875 head $30E2. 8-bit A, 16-bit index, D = $3000; out the same. Clobbers A, X, Y, $3070-$3072, $3074, $3076,
+C9:8875 head $30E2. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X, Y, $3070-$3072, $3074, $3076,
 C9:8875 head $3080-$3087, $30B4-$30B9, $30BC-$30BF, $30C1, $30C6-$30C9, $30E4-$30F4. SA-1.
-C9:88BD head The search on a map that does not wrap. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A,
-C9:88BD head X, $3070-$3072, $3074, $3076, $3080-$3085, $3087, $30B4-$30B9, $30BC-$30BF, $30C1, $30E4-$30E7, $30EA-$30EB,
-C9:88BD head $30EF-$30F4. SA-1.
-C9:88D1 head The end of Map_FindGroundPlain and Map_FindGroundWrapped. 8-bit A, 16-bit index, D = $3000; out the same.
+C9:88BD head The search on a map that does not wrap. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A,
+C9:88BD head X, $3070-$3072, $3074, $3076, $3080-$3085, $3087, $30B4-$30B9, $30BC-$30BF, $30C1, $30E4-$30E7,
+C9:88BD head $30EA-$30EB, $30EF-$30F4. SA-1.
+C9:88D1 head The end of Map_FindGroundPlain and Map_FindGroundWrapped. 8-bit A, 16-bit index, D = 0; out the same.
 C9:88D1 head Clobbers nothing. SA-1.
-C9:88D2 head Puts the place back inside the edges first. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers
+C9:88D2 head Puts the place back inside the edges first. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers
 C9:88D2 head A, X, $3070-$3072, $3074, $3076, $3080-$3087, $30B4-$30B9, $30BC-$30BF, $30C1, $30C6-$30C9, $30E4-$30F4.
 C9:88D2 head SA-1.
-C9:88DA head The search on a map that wraps. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X,
+C9:88DA head The search on a map that wraps. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X,
 C9:88DA head $3070-$3072, $3074, $3076, $3080-$3087, $30B4-$30B9, $30BC-$30BF, $30C1, $30E4-$30E7, $30EA-$30EB,
 C9:88DA head $30EF-$30F4. SA-1.
 C9:88EF head Moves an object to the right on the ground, 1 pixel after the other. When it is blocked by a corner and
 C9:88EF head may slide, it goes around it. In: X = the object, $3060 = way after the first step. Out: $3068, $306A =
-C9:88EF head way done. Also reads $3062-$3067, $306C-$306F, $307A-$307F, $3094-$30A0, $30F6. 8-bit A, 16-bit index, D =
-C9:88EF head $3000; out the same. Clobbers A, X, Y, $3060-$3067, $306C-$308B, $3094-$309A, $309C-$309E, $30B4-$30F7,
+C9:88EF head way done. Also reads $3062-$3067, $306C-$306F, $307A-$307F, $3094-$30A0, $30F6. 8-bit A, 16-bit index, D
+C9:88EF head = 0; out the same. Clobbers A, X, Y, $3060-$3067, $306C-$308B, $3094-$309A, $309C-$309E, $30B4-$30F7,
 C9:88EF head $70-$77, $80-$84, $86, $88-$89. SA-1.
 C9:890E head The steps of it. In: $3060 = way. Out: $3068, $306A = way done. Also reads $3096, $309A, $309F-$30A0,
-C9:890E head $30C2-$30C5, $30CE, $30D2-$30DD, $30E0-$30E3, $30E8, $30EC-$30EE. 8-bit A, 16-bit index, D = $3000, DB =
-C9:890E head 0; out the same. Clobbers A, X, $3060-$3061, $3070-$3072, $307C-$3085, $3087, $309A, $30C1, $30C6-$30CD,
+C9:890E head $30C2-$30C5, $30CE, $30D2-$30DD, $30E0-$30E3, $30E8, $30EC-$30EE. 8-bit A, 16-bit index, D = 0, DB = 0;
+C9:890E head out the same. Clobbers A, X, $3060-$3061, $3070-$3072, $307C-$3085, $3087, $309A, $30C1, $30C6-$30CD,
 C9:890E head $30E4-$30E7, $30EF-$30F6. SA-1.
 C9:8C40 head As Map_MoveRight, to the left. Also reads $3060-$306F, $307A-$307F, $3094-$30A0, $30F6. 8-bit A, 16-bit
-C9:8C40 head index, D = $3000; out the same. Clobbers A, X, Y, $3060-$308B, $3094-$309A, $309C-$309E, $30B4-$30F7,
+C9:8C40 head index, D = 0; out the same. Clobbers A, X, Y, $3060-$308B, $3094-$309A, $309C-$309E, $30B4-$30F7,
 C9:8C40 head $70-$77, $80-$84, $86, $88-$89. SA-1.
 C9:8C5F head As Map_StepRight, to the left. Also reads $3060, $3068-$306B, $3096, $309A, $309F-$30A0, $30C2-$30C5,
-C9:8C5F head $30CE, $30D2-$30E3, $30E8, $30EC-$30EE. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers
-C9:8C5F head A, X, $3060-$3061, $3068-$306B, $3070-$3072, $307C-$3085, $3087, $309A, $30C1, $30C6-$30CD, $30E4-$30E7,
+C9:8C5F head $30CE, $30D2-$30E3, $30E8, $30EC-$30EE. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A,
+C9:8C5F head X, $3060-$3061, $3068-$306B, $3070-$3072, $307C-$3085, $3087, $309A, $30C1, $30C6-$30CD, $30E4-$30E7,
 C9:8C5F head $30EF-$30F6. SA-1.
 C9:8FB1 head As Map_MoveRight, up. Also reads $3060-$306F, $307A-$307F, $3094-$30A0, $30F6. 8-bit A, 16-bit index, D =
-C9:8FB1 head $3000; out the same. Clobbers A, X, Y, $3060-$308B, $3094-$309A, $309C-$309E, $30B4-$30F7, $70-$77,
-C9:8FB1 head $80-$84, $86, $88-$89. SA-1.
+C9:8FB1 head 0; out the same. Clobbers A, X, Y, $3060-$308B, $3094-$309A, $309C-$309E, $30B4-$30F7, $70-$77, $80-$84,
+C9:8FB1 head $86, $88-$89. SA-1.
 C9:8FD0 head As Map_StepRight, up. Also reads $3062, $3068-$306B, $3094, $309A, $309F-$30A0, $30C2-$30C5, $30CE,
-C9:8FD0 head $30D2-$30E3, $30E8, $30EC-$30EE. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X,
+C9:8FD0 head $30D2-$30E3, $30E8, $30EC-$30EE. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X,
 C9:8FD0 head $3062-$3063, $3068-$306B, $3070-$3072, $307A-$3085, $3087, $309A, $30C1, $30C6-$30CD, $30E4-$30E7,
 C9:8FD0 head $30EF-$30F6. SA-1.
 C9:9525 head As Map_MoveRight, down. Also reads $3060-$306F, $307A-$307F, $3094-$30A0, $30F6. 8-bit A, 16-bit index, D
-C9:9525 head = $3000; out the same. Clobbers A, X, Y, $3060-$308B, $3094-$309A, $309C-$309E, $30B4-$30F7, $70-$77,
+C9:9525 head = 0; out the same. Clobbers A, X, Y, $3060-$308B, $3094-$309A, $309C-$309E, $30B4-$30F7, $70-$77,
 C9:9525 head $80-$84, $86, $88-$89. SA-1.
 C9:9544 head As Map_StepRight, down. Also reads $3062, $3068-$306B, $3094, $309A, $309F-$30A0, $30C2-$30C5, $30CE,
-C9:9544 head $30D2-$30E3, $30E8, $30EC-$30EE. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X,
+C9:9544 head $30D2-$30E3, $30E8, $30EC-$30EE. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X,
 C9:9544 head $3062-$3063, $3068-$306B, $3070-$3072, $307A-$3085, $3087, $309A, $30C1, $30C6-$30CD, $30E4-$30E7,
 C9:9544 head $30EF-$30F6. SA-1.
 C9:9B79 head The rest of a way along an axis, after a diagonal: to the right, 1 pixel after the other, until something
 C9:9B79 head blocks. In: $30C6, $30C8 = upper corner of the object, $30CA, $30CC = its right corner, $3060 = way. Out:
 C9:9B79 head $3068 = way done. Also reads $30C3, $30C5, $30CE, $30D2-$30DD, $30E0-$30E3, $30E8, $30EC-$30EE. 8-bit A,
-C9:9B79 head 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, $3060-$3061, $3070-$3072, $3080-$3085,
-C9:9B79 head $3087, $30C1, $30C6-$30C7, $30CA-$30CB, $30E4-$30E7, $30EF-$30F6. SA-1.
-C9:9B7B head One step of it. 16-bit A and index, D = $3000, DB = 0; out 8-bit A, 16-bit index. Clobbers A, X,
-C9:9B7B head $3060-$3061, $3068-$3069, $3070-$3072, $3080-$3085, $3087, $30C1, $30C6-$30C7, $30CA-$30CB, $30E4-$30E7,
-C9:9B7B head $30EF-$30F6. SA-1.
-C9:9BA7 head Counts a step that the caller has tested, and goes on. 8-bit A, 16-bit index, D = $3000, DB = 0; out the
+C9:9B79 head 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $3060-$3061, $3070-$3072, $3080-$3085, $3087,
+C9:9B79 head $30C1, $30C6-$30C7, $30CA-$30CB, $30E4-$30E7, $30EF-$30F6. SA-1.
+C9:9B7B head One step of it. 16-bit A and index, D = 0, DB = 0; out 8-bit A, 16-bit index. Clobbers A, X, $3060-$3061,
+C9:9B7B head $3068-$3069, $3070-$3072, $3080-$3085, $3087, $30C1, $30C6-$30C7, $30CA-$30CB, $30E4-$30E7, $30EF-$30F6.
+C9:9B7B head SA-1.
+C9:9BA7 head Counts a step that the caller has tested, and goes on. 8-bit A, 16-bit index, D = 0, DB = 0; out the
 C9:9BA7 head same. Clobbers A, X, $3060-$3061, $3068-$3069, $3070-$3072, $3080-$3085, $3087, $30C1, $30C6-$30C7,
 C9:9BA7 head $30CA-$30CB, $30E4-$30E7, $30EF-$30F6. SA-1.
-C9:9BC5 head Its end. 8-bit A, 16-bit index, D = $3000; out the same. Clobbers nothing. SA-1.
+C9:9BC5 head Its end. 8-bit A, 16-bit index, D = 0; out the same. Clobbers nothing. SA-1.
 C9:9BC6 head The same on a map that wraps. Also reads $3060, $3068, $309F-$30A0, $30C3, $30C5-$30CF, $30D2-$30DD,
-C9:9BC6 head $30E0-$30E3, $30E8, $30EC-$30EE. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X,
+C9:9BC6 head $30E0-$30E3, $30E8, $30EC-$30EE. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X,
 C9:9BC6 head $3060-$3061, $3068-$3069, $3070-$3072, $3080-$3085, $3087, $30C1, $30C6-$30C7, $30CA-$30CB, $30E4-$30E7,
 C9:9BC6 head $30EF-$30F6. SA-1.
-C9:9BC8 head One step of it. 16-bit A and index, D = $3000, DB = 0; out 8-bit A, 16-bit index. Clobbers A, X,
-C9:9BC8 head $3060-$3061, $3068-$3069, $3070-$3072, $3080-$3085, $3087, $30C1, $30C6-$30C7, $30CA-$30CB, $30E4-$30E7,
-C9:9BC8 head $30EF-$30F6. SA-1.
-C9:9C02 head Counts a step that the caller has tested, and goes on. 8-bit A, 16-bit index, D = $3000, DB = 0; out the
+C9:9BC8 head One step of it. 16-bit A and index, D = 0, DB = 0; out 8-bit A, 16-bit index. Clobbers A, X, $3060-$3061,
+C9:9BC8 head $3068-$3069, $3070-$3072, $3080-$3085, $3087, $30C1, $30C6-$30C7, $30CA-$30CB, $30E4-$30E7, $30EF-$30F6.
+C9:9BC8 head SA-1.
+C9:9C02 head Counts a step that the caller has tested, and goes on. 8-bit A, 16-bit index, D = 0, DB = 0; out the
 C9:9C02 head same. Clobbers A, X, $3060-$3061, $3068-$3069, $3070-$3072, $3080-$3085, $3087, $30C1, $30C6-$30C7,
 C9:9C02 head $30CA-$30CB, $30E4-$30E7, $30EF-$30F6. SA-1.
-C9:9C20 head Its end. 8-bit A, 16-bit index, D = $3000; out the same. Clobbers nothing. SA-1.
+C9:9C20 head Its end. 8-bit A, 16-bit index, D = 0; out the same. Clobbers nothing. SA-1.
 C9:9C21 head As Map_WalkRight, to the left. In: $30C6, $30C8 = upper corner of the object, $30CA, $30CC = its left
 C9:9C21 head corner, $3060 = way. Out: $3068 = way done. Also reads $30C3, $30C5, $30CE, $30D2-$30DD, $30E0-$30E3,
-C9:9C21 head $30E8, $30EC-$30EE. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, $3060-$3061,
+C9:9C21 head $30E8, $30EC-$30EE. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $3060-$3061,
 C9:9C21 head $3070-$3072, $3080-$3085, $3087, $30C1, $30C6-$30C7, $30CA-$30CB, $30E4-$30E7, $30EF-$30F6. SA-1.
-C9:9C23 head One step of it. 16-bit A and index, D = $3000, DB = 0; out 8-bit A, 16-bit index. Clobbers A, X,
-C9:9C23 head $3060-$3061, $3068-$3069, $3070-$3072, $3080-$3085, $3087, $30C1, $30C6-$30C7, $30CA-$30CB, $30E4-$30E7,
-C9:9C23 head $30EF-$30F6. SA-1.
-C9:9C4F head Counts a step that the caller has tested, and goes on. 8-bit A, 16-bit index, D = $3000, DB = 0; out the
+C9:9C23 head One step of it. 16-bit A and index, D = 0, DB = 0; out 8-bit A, 16-bit index. Clobbers A, X, $3060-$3061,
+C9:9C23 head $3068-$3069, $3070-$3072, $3080-$3085, $3087, $30C1, $30C6-$30C7, $30CA-$30CB, $30E4-$30E7, $30EF-$30F6.
+C9:9C23 head SA-1.
+C9:9C4F head Counts a step that the caller has tested, and goes on. 8-bit A, 16-bit index, D = 0, DB = 0; out the
 C9:9C4F head same. Clobbers A, X, $3060-$3061, $3068-$3069, $3070-$3072, $3080-$3085, $3087, $30C1, $30C6-$30C7,
 C9:9C4F head $30CA-$30CB, $30E4-$30E7, $30EF-$30F6. SA-1.
-C9:9C6D head Its end. 8-bit A, 16-bit index, D = $3000; out the same. Clobbers nothing. SA-1.
+C9:9C6D head Its end. 8-bit A, 16-bit index, D = 0; out the same. Clobbers nothing. SA-1.
 C9:9C6E head The same on a map that wraps. Also reads $3060, $3068, $309F-$30A0, $30C3, $30C5-$30CF, $30D2-$30DD,
-C9:9C6E head $30E0-$30E3, $30E8, $30EC-$30EE. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X,
+C9:9C6E head $30E0-$30E3, $30E8, $30EC-$30EE. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X,
 C9:9C6E head $3060-$3061, $3068-$3069, $3070-$3072, $3080-$3085, $3087, $30C1, $30C6-$30C7, $30CA-$30CB, $30E4-$30E7,
 C9:9C6E head $30EF-$30F6. SA-1.
-C9:9C70 head One step of it. 16-bit A and index, D = $3000, DB = 0; out 8-bit A, 16-bit index. Clobbers A, X,
-C9:9C70 head $3060-$3061, $3068-$3069, $3070-$3072, $3080-$3085, $3087, $30C1, $30C6-$30C7, $30CA-$30CB, $30E4-$30E7,
-C9:9C70 head $30EF-$30F6. SA-1.
-C9:9CAA head Counts a step that the caller has tested, and goes on. 8-bit A, 16-bit index, D = $3000, DB = 0; out the
+C9:9C70 head One step of it. 16-bit A and index, D = 0, DB = 0; out 8-bit A, 16-bit index. Clobbers A, X, $3060-$3061,
+C9:9C70 head $3068-$3069, $3070-$3072, $3080-$3085, $3087, $30C1, $30C6-$30C7, $30CA-$30CB, $30E4-$30E7, $30EF-$30F6.
+C9:9C70 head SA-1.
+C9:9CAA head Counts a step that the caller has tested, and goes on. 8-bit A, 16-bit index, D = 0, DB = 0; out the
 C9:9CAA head same. Clobbers A, X, $3060-$3061, $3068-$3069, $3070-$3072, $3080-$3085, $3087, $30C1, $30C6-$30C7,
 C9:9CAA head $30CA-$30CB, $30E4-$30E7, $30EF-$30F6. SA-1.
-C9:9CC8 head Its end. 8-bit A, 16-bit index, D = $3000; out the same. Clobbers nothing. SA-1.
-C9:9CC9 head As Map_WalkRight, up. In: $30C6, $30C8 = upper corner of the object, $30CA = x of the upper corner for the
-C9:9CC9 head left side, $3062 = way. Out: $306A = way done. Also reads $30C3, $30C5, $30CE, $30D2-$30DD, $30E0-$30E3,
-C9:9CC9 head $30E8, $30EC-$30EE. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, $3062-$3063,
-C9:9CC9 head $3070-$3072, $3080-$3085, $3087, $30C1, $30C8-$30C9, $30E4-$30E7, $30EF-$30F6. SA-1.
+C9:9CC8 head Its end. 8-bit A, 16-bit index, D = 0; out the same. Clobbers nothing. SA-1.
+C9:9CC9 head As Map_WalkRight, up. In: $30C6, $30C8 = upper corner of the object, $30CA = x of the upper corner for
+C9:9CC9 head the left side, $3062 = way. Out: $306A = way done. Also reads $30C3, $30C5, $30CE, $30D2-$30DD,
+C9:9CC9 head $30E0-$30E3, $30E8, $30EC-$30EE. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X,
+C9:9CC9 head $3062-$3063, $3070-$3072, $3080-$3085, $3087, $30C1, $30C8-$30C9, $30E4-$30E7, $30EF-$30F6. SA-1.
 C9:9D0C head The same on a map that wraps. Also reads $3062, $306A, $309F-$30A0, $30C3, $30C5-$30CB, $30CE,
-C9:9D0C head $30D2-$30DD, $30E0-$30E3, $30E8, $30EC-$30EE. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same.
-C9:9D0C head Clobbers A, X, $3062-$3063, $306A-$306B, $3070-$3072, $3080-$3085, $3087, $30C1, $30C8-$30C9, $30E4-$30E7,
-C9:9D0C head $30EF-$30F6. SA-1.
+C9:9D0C head $30D2-$30DD, $30E0-$30E3, $30E8, $30EC-$30EE. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.
+C9:9D0C head Clobbers A, X, $3062-$3063, $306A-$306B, $3070-$3072, $3080-$3085, $3087, $30C1, $30C8-$30C9,
+C9:9D0C head $30E4-$30E7, $30EF-$30F6. SA-1.
 C9:9D56 head As Map_WalkRight, down. In: $30C6, $30C8 = right corner of the object, $30CA, $30CC = its left corner,
 C9:9D56 head $3062 = way. Out: $306A = way done. Also reads $30C3, $30C5, $30CE, $30D2-$30DD, $30E0-$30E3, $30E8,
-C9:9D56 head $30EC-$30EE. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, $3062-$3063,
-C9:9D56 head $3070-$3072, $3080-$3085, $3087, $30C1, $30C8-$30C9, $30CC-$30CD, $30E4-$30E7, $30EF-$30F6. SA-1.
+C9:9D56 head $30EC-$30EE. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $3062-$3063, $3070-$3072,
+C9:9D56 head $3080-$3085, $3087, $30C1, $30C8-$30C9, $30CC-$30CD, $30E4-$30E7, $30EF-$30F6. SA-1.
 C9:9DA3 head The same on a map that wraps. Also reads $3062, $306A, $309F-$30A0, $30C3, $30C5-$30CF, $30D2-$30DD,
-C9:9DA3 head $30E0-$30E3, $30E8, $30EC-$30EE. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X,
+C9:9DA3 head $30E0-$30E3, $30E8, $30EC-$30EE. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X,
 C9:9DA3 head $3062-$3063, $306A-$306B, $3070-$3072, $3080-$3085, $3087, $30C1, $30C8-$30C9, $30CC-$30CD, $30E4-$30E7,
 C9:9DA3 head $30EF-$30F6. SA-1.
 C9:9DFE head As Map_MoveRight, up and to the right. In: $3060, $3062 = way after the first step. Also reads
-C9:9DFE head $3064-$306F, $307A-$307F, $3094-$30A0, $30F6. 8-bit A, 16-bit index, D = $3000; out the same. Clobbers A,
-C9:9DFE head X, Y, $3060-$308B, $3094-$309A, $309C-$309E, $30B4-$30F7, $70-$77, $80-$84, $86, $88-$89. SA-1.
+C9:9DFE head $3064-$306F, $307A-$307F, $3094-$30A0, $30F6. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X,
+C9:9DFE head Y, $3060-$308B, $3094-$309A, $309C-$309E, $30B4-$30F7, $70-$77, $80-$84, $86, $88-$89. SA-1.
 C9:9E1D head The steps of it. Also reads $3060-$3063, $3068-$306B, $309F-$30A0, $30C2-$30C5, $30CE, $30D2-$30DD,
-C9:9E1D head $30E0-$30E3, $30E8, $30EC-$30EE. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X,
+C9:9E1D head $30E0-$30E3, $30E8, $30EC-$30EE. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X,
 C9:9E1D head $3060-$3063, $3068-$306B, $3070-$3072, $307A-$3085, $3087, $30C1, $30C6-$30CD, $30E4-$30E7, $30EF-$30F6.
 C9:9E1D head SA-1.
 C9:A160 head As Map_MoveUpRight, up and to the left. Also reads $3060-$306F, $307A-$307F, $3094-$30A0, $30F6. 8-bit A,
-C9:A160 head 16-bit index, D = $3000; out the same. Clobbers A, X, Y, $3060-$308B, $3094-$309A, $309C-$309E,
-C9:A160 head $30B4-$30F7, $70-$77, $80-$84, $86, $88-$89. SA-1.
-C9:A17F head The steps of it. Also reads $3060-$3063, $3068-$306B, $309F-$30A0, $30C2-$30C5, $30CE, $30D2-$30E3, $30E8,
-C9:A17F head $30EC-$30EE. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, $3060-$3063,
+C9:A160 head 16-bit index, D = 0; out the same. Clobbers A, X, Y, $3060-$308B, $3094-$309A, $309C-$309E, $30B4-$30F7,
+C9:A160 head $70-$77, $80-$84, $86, $88-$89. SA-1.
+C9:A17F head The steps of it. Also reads $3060-$3063, $3068-$306B, $309F-$30A0, $30C2-$30C5, $30CE, $30D2-$30E3,
+C9:A17F head $30E8, $30EC-$30EE. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $3060-$3063,
 C9:A17F head $3068-$306B, $3070-$3072, $307A-$3085, $3087, $30C1, $30C6-$30CD, $30E4-$30E7, $30EF-$30F6. SA-1.
 C9:A4D9 head As Map_MoveUpRight, down and to the right. Also reads $3060-$306F, $307A-$307F, $3094-$30A0, $30F6. 8-bit
-C9:A4D9 head A, 16-bit index, D = $3000; out the same. Clobbers A, X, Y, $3060-$308B, $3094-$309A, $309C-$309E,
+C9:A4D9 head A, 16-bit index, D = 0; out the same. Clobbers A, X, Y, $3060-$308B, $3094-$309A, $309C-$309E,
 C9:A4D9 head $30B4-$30F7, $70-$77, $80-$84, $86, $88-$89. SA-1.
-C9:A4F8 head The steps of it. Also reads $3060-$3063, $3068-$306B, $309F-$30A0, $30C2-$30C5, $30CE, $30D2-$30E3, $30E8,
-C9:A4F8 head $30EC-$30EE. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, $3060-$3063,
+C9:A4F8 head The steps of it. Also reads $3060-$3063, $3068-$306B, $309F-$30A0, $30C2-$30C5, $30CE, $30D2-$30E3,
+C9:A4F8 head $30E8, $30EC-$30EE. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $3060-$3063,
 C9:A4F8 head $3068-$306B, $3070-$3072, $307A-$3085, $3087, $30C1, $30C6-$30CD, $30E4-$30E7, $30EF-$30F6. SA-1.
 C9:A8C4 head As Map_MoveUpRight, down and to the left. Also reads $3060-$306F, $307A-$307F, $3094-$30A0, $30F6. 8-bit
-C9:A8C4 head A, 16-bit index, D = $3000; out the same. Clobbers A, X, Y, $3060-$308B, $3094-$309A, $309C-$309E,
+C9:A8C4 head A, 16-bit index, D = 0; out the same. Clobbers A, X, Y, $3060-$308B, $3094-$309A, $309C-$309E,
 C9:A8C4 head $30B4-$30F7, $70-$77, $80-$84, $86, $88-$89. SA-1.
-C9:A8E3 head The steps of it. Also reads $3060-$3063, $3068-$306B, $309F-$30A0, $30C2-$30C5, $30CE, $30D2-$30E3, $30E8,
-C9:A8E3 head $30EC-$30EE. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, $3060-$3063,
+C9:A8E3 head The steps of it. Also reads $3060-$3063, $3068-$306B, $309F-$30A0, $30C2-$30C5, $30CE, $30D2-$30E3,
+C9:A8E3 head $30E8, $30EC-$30EE. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $3060-$3063,
 C9:A8E3 head $3068-$306B, $3070-$3072, $3078-$3085, $3087, $30C1, $30C6-$30CD, $30E4-$30E7, $30EF-$30F6. SA-1.
 C9:AC7D head Clears the marks of the cells around an object: 17 to a row, at groundTested those that are done, at
-C9:AC7D head groundBlocked those that block. 8-bit A, 16-bit index, D = $3000; out the same. Clobbers A, X, Y. SA-1.
+C9:AC7D head groundBlocked those that block. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X, Y. SA-1.
 C9:ACBB head Looks at all cells below an object on a map that wraps, for ground, ceiling and priority. Not when a part
 C9:ACBB head of it lies over an edge. In: $30F0, $30F2 = its upper corner, $30D4-$30DF = its sizes. Also reads
 C9:ACBB head $30B4-$30B7, $30BC, $30BE-$30C0, $30C3, $30C5, $30CE, $30D0-$30D3, $30E8, $30EA, $30EC-$30EE. 8-bit A,
-C9:ACBB head 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, $3070-$3072, $3074, $3076, $3080-$3087,
+C9:ACBB head 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $3070-$3072, $3074, $3076, $3080-$3087,
 C9:ACBB head $30B4-$30B7, $30BC, $30BE-$30BF, $30C1, $30E4-$30E7, $30EA-$30EB, $30EF, $30F2-$30F4. SA-1.
 C9:AD25 head The same on a map that does not wrap. In: as Map_ScanGroundWrapped. Also reads $30B4-$30B7, $30BC,
 C9:AD25 head $30BE-$30C0, $30C3, $30C5, $30CE, $30D0-$30DB, $30DE, $30E8, $30EA, $30EC-$30EE, $30F0-$30F3. 8-bit A,
-C9:AD25 head 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, $3070-$3072, $3074, $3076, $3080-$3085,
-C9:AD25 head $3087, $30B4-$30B7, $30BC, $30BE-$30BF, $30C1, $30E4-$30E7, $30EA-$30EB, $30EF, $30F2-$30F4. SA-1.
-C9:AD5E head Goes through the cells below an object: two passes, since the cells of every second row are shifted by half
-C9:AD5E head a cell. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, $3070-$3072, $3074, $3076,
-C9:AD5E head $3080-$3085, $3087, $30B4-$30B7, $30BC, $30BE-$30BF, $30C1, $30E4-$30E7, $30EA-$30EB, $30EF, $30F2-$30F4.
-C9:AD5E head SA-1.
+C9:AD25 head 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $3070-$3072, $3074, $3076, $3080-$3085, $3087,
+C9:AD25 head $30B4-$30B7, $30BC, $30BE-$30BF, $30C1, $30E4-$30E7, $30EA-$30EB, $30EF, $30F2-$30F4. SA-1.
+C9:AD5E head Goes through the cells below an object: two passes, since the cells of every second row are shifted by
+C9:AD5E head half a cell. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $3070-$3072, $3074,
+C9:AD5E head $3076, $3080-$3085, $3087, $30B4-$30B7, $30BC, $30BE-$30BF, $30C1, $30E4-$30E7, $30EA-$30EB, $30EF,
+C9:AD5E head $30F2-$30F4. SA-1.
 C9:AD73 head One pass of it: goes down the left side of the object. In: $30E4 = cell, $30E6 = its mark, $30EF =
 C9:AD73 head quarters, $3070, $3072 = place in the cell. Also reads $30B4-$30B7, $30BC, $30BE-$30C0, $30CE,
-C9:AD73 head $30D0-$30D5, $30E8, $30EA, $30EC-$30EE. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers
-C9:AD73 head A, X, $3074, $3076, $3080, $3082-$3085, $3087, $30B4-$30B7, $30BC, $30BE-$30BF, $30C1, $30E4-$30E7,
+C9:AD73 head $30D0-$30D5, $30E8, $30EA, $30EC-$30EE. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A,
+C9:AD73 head X, $3074, $3076, $3080, $3082-$3085, $3087, $30B4-$30B7, $30BC, $30BE-$30BF, $30C1, $30E4-$30E7,
 C9:AD73 head $30EA-$30EB, $30EF, $30F4. SA-1.
 C9:AE2F head Map_ScanRow, but leaves cell, mark and quarters as they are. Also reads $3074, $30B4-$30B7, $30BC,
-C9:AE2F head $30BE-$30C0, $30CE, $30D0-$30D4, $30E4-$30E8, $30EA, $30EC-$30EF. 8-bit A, 16-bit index, D = $3000, DB =
-C9:AE2F head 0; out the same. Clobbers A, X, $3076, $3080, $3082-$3085, $3087, $30B4-$30B7, $30BC, $30BE-$30BF, $30C1,
+C9:AE2F head $30BE-$30C0, $30CE, $30D0-$30D4, $30E4-$30E8, $30EA, $30EC-$30EF. 8-bit A, 16-bit index, D = 0, DB = 0;
+C9:AE2F head out the same. Clobbers A, X, $3076, $3080, $3082-$3085, $3087, $30B4-$30B7, $30BC, $30BE-$30BF, $30C1,
 C9:AE2F head $30E4-$30E7, $30EA-$30EB, $30EF. SA-1.
 C9:AE45 head Goes along the width of an object from a cell and reads each. In: $30E4 = cell, $30E6 = its mark, $30EF =
 C9:AE45 head quarters, $30D4 = width, $3074 = what of it lies in the first cell. Also reads $30B4-$30B7, $30BC,
-C9:AE45 head $30BE-$30C0, $30CE, $30D0-$30D3, $30E8, $30EA, $30EC-$30EE. 8-bit A, 16-bit index, D = $3000, DB = 0; out
-C9:AE45 head the same. Clobbers A, X, $3076, $3080, $3082-$3085, $3087, $30B4-$30B7, $30BC, $30BE-$30BF, $30C1,
+C9:AE45 head $30BE-$30C0, $30CE, $30D0-$30D3, $30E8, $30EA, $30EC-$30EE. 8-bit A, 16-bit index, D = 0, DB = 0; out the
+C9:AE45 head same. Clobbers A, X, $3076, $3080, $3082-$3085, $3087, $30B4-$30B7, $30BC, $30BE-$30BF, $30C1,
 C9:AE45 head $30E4-$30E7, $30EA-$30EB, $30EF. SA-1.
 C9:AEA3 head Reads the ground of the cell that the upper corner of an object is in, on a map that does not wrap:
 C9:AEA3 head outside the edges there is none. In: $30F0, $30F2 = the place. Also reads $30B8, $30C0, $30C3, $30C5,
-C9:AEA3 head $30CE-$30D3, $30E2, $30EC-$30EE. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X,
+C9:AEA3 head $30CE-$30D3, $30E2, $30EC-$30EE. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X,
 C9:AEA3 head $3070-$3072, $3080-$3085, $3087, $30B4-$30B9, $30BC-$30BF, $30C1, $30E4-$30E7, $30EF. SA-1.
 C9:AEB7 head The same on a map that wraps. Also reads $30B8, $30C0, $30C3, $30C5, $30CE-$30D3, $30E2, $30EC-$30EE,
-C9:AEB7 head $30F0-$30F3. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, $3070-$3072,
-C9:AEB7 head $3080-$3085, $3087, $30B4-$30B9, $30BC-$30BF, $30C1, $30E4-$30E7, $30EF. SA-1.
-C9:AEBE head No ground, no ceiling, no object. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A,
+C9:AEB7 head $30F0-$30F3. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $3070-$3072, $3080-$3085,
+C9:AEB7 head $3087, $30B4-$30B9, $30BC-$30BF, $30C1, $30E4-$30E7, $30EF. SA-1.
+C9:AEBE head No ground, no ceiling, no object. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A,
 C9:AEBE head $30B4-$30B9, $30BC-$30BF, $30C1. SA-1.
 C9:AEDB head Tests the cells along a side of an object that runs down to the right, where the object is now: it may
 C9:AEDB head stand in front of a wall that can be climbed. For maps that wrap. In: $30F0, $30F2 = upper end of the
 C9:AEDB head side, $30D4 = its length. Out: C = 1 blocked. Also reads $309F-$30A0, $30C3, $30C5, $30CE, $30D2, $30D6,
-C9:AEDB head $30DA, $30E0-$30E3, $30E8, $30EC-$30EE. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers
-C9:AEDB head A, X, $3070-$3072, $3080-$3085, $3087, $30C1, $30E4-$30E7, $30EF-$30F6. SA-1.
+C9:AEDB head $30DA, $30E0-$30E3, $30E8, $30EC-$30EE. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A,
+C9:AEDB head X, $3070-$3072, $3080-$3085, $3087, $30C1, $30E4-$30E7, $30EF-$30F6. SA-1.
 C9:AEE1 head The same for a place the object wants to go to. Also reads $309F-$30A0, $30C3, $30C5, $30CE, $30D2-$30D4,
-C9:AEE1 head $30D6, $30DA, $30E0-$30E3, $30E8, $30EC-$30EE, $30F0-$30F3. 8-bit A, 16-bit index, D = $3000, DB = 0; out
-C9:AEE1 head the same. Clobbers A, X, $3070-$3072, $3080-$3085, $3087, $30C1, $30E4-$30E7, $30EF-$30F6. SA-1.
-C9:AEE3 head Cuts the side where it goes over an edge of the map, and tests the parts. In: $30F5 = 1 for the place where
-C9:AEE3 head the object is. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, $3070-$3072,
+C9:AEE1 head $30D6, $30DA, $30E0-$30E3, $30E8, $30EC-$30EE, $30F0-$30F3. 8-bit A, 16-bit index, D = 0, DB = 0; out the
+C9:AEE1 head same. Clobbers A, X, $3070-$3072, $3080-$3085, $3087, $30C1, $30E4-$30E7, $30EF-$30F6. SA-1.
+C9:AEE3 head Cuts the side where it goes over an edge of the map, and tests the parts. In: $30F5 = 1 for the place
+C9:AEE3 head where the object is. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $3070-$3072,
 C9:AEE3 head $3080-$3085, $3087, $30C1, $30E4-$30E7, $30EF-$30F4, $30F6. SA-1.
 C9:B17F head As Map_TestRightSideHereWrapped, for maps that do not wrap. Outside the edges is blocked. Also reads
 C9:B17F head $30C3, $30C5, $30CE, $30D2-$30D4, $30D6, $30DA, $30E0-$30E3, $30E8, $30EC-$30EE, $30F0-$30F3. 8-bit A,
-C9:B17F head 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, $3070-$3072, $3080-$3085, $3087, $30C1,
+C9:B17F head 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $3070-$3072, $3080-$3085, $3087, $30C1,
 C9:B17F head $30E4-$30E7, $30EF, $30F4-$30F6. SA-1.
 C9:B185 head As Map_TestRightSideWrapped, for maps that do not wrap. Also reads $30C3, $30C5, $30CE, $30D2-$30D4,
-C9:B185 head $30D6, $30DA, $30E0-$30E3, $30E8, $30EC-$30EE, $30F0-$30F3. 8-bit A, 16-bit index, D = $3000, DB = 0; out
-C9:B185 head the same. Clobbers A, X, $3070-$3072, $3080-$3085, $3087, $30C1, $30E4-$30E7, $30EF, $30F4-$30F6. SA-1.
-C9:B187 head Blocked when the side goes over an edge of the map, else goes on into the test of the cells. In: as the two
-C9:B187 head above, $30F5 = 1 for the place where the object is. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same.
-C9:B187 head Clobbers A, X, $3070-$3072, $3080-$3085, $3087, $30C1, $30E4-$30E7, $30EF, $30F4, $30F6. SA-1.
+C9:B185 head $30D6, $30DA, $30E0-$30E3, $30E8, $30EC-$30EE, $30F0-$30F3. 8-bit A, 16-bit index, D = 0, DB = 0; out the
+C9:B185 head same. Clobbers A, X, $3070-$3072, $3080-$3085, $3087, $30C1, $30E4-$30E7, $30EF, $30F4-$30F6. SA-1.
+C9:B187 head Blocked when the side goes over an edge of the map, else goes on into the test of the cells. In: as the
+C9:B187 head two above, $30F5 = 1 for the place where the object is. 8-bit A, 16-bit index, D = 0, DB = 0; out the
+C9:B187 head same. Clobbers A, X, $3070-$3072, $3080-$3085, $3087, $30C1, $30E4-$30E7, $30EF, $30F4, $30F6. SA-1.
 C9:B1BB head Goes down to the right and tests the cells on the way. In: $30F0, $30F2 = place, $30F4 = length, $30E8 =
 C9:B1BB head mark of the middle. Out: C = 1 blocked. Also reads $30C3, $30C5, $30CE, $30D2, $30E0-$30E3, $30EC-$30EE.
-C9:B1BB head 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, $3070-$3072, $3080-$3085, $3087,
+C9:B1BB head 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $3070-$3072, $3080-$3085, $3087,
 C9:B1BB head $30C1, $30E4-$30E7, $30EF, $30F4, $30F6. SA-1.
-C9:B261 head End of Map_TestRightCells: C = 0, free. 8-bit A, 16-bit index, D = $3000; out the same. Clobbers nothing.
+C9:B261 head End of Map_TestRightCells: C = 0, free. 8-bit A, 16-bit index, D = 0; out the same. Clobbers nothing.
 C9:B261 head SA-1.
-C9:B262 head End of Map_TestRightCells with C as it is. 8-bit A, 16-bit index, D = $3000; out the same. Clobbers nothing.
+C9:B262 head End of Map_TestRightCells with C as it is. 8-bit A, 16-bit index, D = 0; out the same. Clobbers nothing.
 C9:B262 head SA-1.
 C9:B263 head Two bytes that nothing reaches: a return with C = 1.
-C9:B265 head The same when the side runs just along the corners of cells: then two cells are tested for each step. 8-bit
-C9:B265 head A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, $3080-$3085, $3087, $30C1, $30E4-$30E7,
-C9:B265 head $30EF, $30F4, $30F6. SA-1.
+C9:B265 head The same when the side runs just along the corners of cells: then two cells are tested for each step.
+C9:B265 head 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $3080-$3085, $3087, $30C1,
+C9:B265 head $30E4-$30E7, $30EF, $30F4, $30F6. SA-1.
 C9:B2D7 head Tests a cell and the one to its lower left. In: $30E4, $30E6, $30EF. Out: when one blocks, it returns for
 C9:B2D7 head its caller too, with C = 1. Also reads $30CE, $30D2, $30E0-$30E3, $30E8, $30EC-$30EE, $30F5. 8-bit A,
-C9:B2D7 head 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, $3080-$3085, $3087, $30C1, $30E4-$30E7,
-C9:B2D7 head $30EF, $30F6. SA-1.
+C9:B2D7 head 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $3080-$3085, $3087, $30C1, $30E4-$30E7, $30EF,
+C9:B2D7 head $30F6. SA-1.
 C9:B2F9 head As Map_TestRightSideHereWrapped, for a side that runs down to the left. In: $30F0, $30F2 = upper end of
 C9:B2F9 head the side, $30D5 = its length. Out: C = 1 blocked. Also reads $309F-$30A0, $30C3, $30C5, $30CE, $30D2,
-C9:B2F9 head $30D8, $30DC, $30E0-$30E3, $30E8, $30EC-$30EE. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same.
+C9:B2F9 head $30D8, $30DC, $30E0-$30E3, $30E8, $30EC-$30EE. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.
 C9:B2F9 head Clobbers A, X, $3070-$3072, $3080-$3085, $3087, $30C1, $30E4-$30E7, $30EF-$30F6. SA-1.
-C9:B2FF head The same for a place the object wants to go to. Also reads $309F-$30A0, $30C3, $30C5, $30CE, $30D2, $30D5,
-C9:B2FF head $30D8, $30DC, $30E0-$30E3, $30E8, $30EC-$30EE, $30F0-$30F3. 8-bit A, 16-bit index, D = $3000, DB = 0; out
-C9:B2FF head the same. Clobbers A, X, $3070-$3072, $3080-$3085, $3087, $30C1, $30E4-$30E7, $30EF-$30F6. SA-1.
-C9:B301 head As Map_TestRightSideCut, for a side that runs down to the left. 8-bit A, 16-bit index, D = $3000, DB = 0;
-C9:B301 head out the same. Clobbers A, X, $3070-$3072, $3080-$3085, $3087, $30C1, $30E4-$30E7, $30EF-$30F4, $30F6. SA-1.
-C9:B5B5 head As Map_TestLeftSideHereWrapped, for maps that do not wrap. Outside the edges is blocked. Also reads $30C3,
-C9:B5B5 head $30C5, $30CE, $30D2, $30D5, $30D8, $30DC, $30E0-$30E3, $30E8, $30EC-$30EE, $30F0-$30F3. 8-bit A, 16-bit
-C9:B5B5 head index, D = $3000, DB = 0; out the same. Clobbers A, X, $3070-$3072, $3080-$3085, $3087, $30C1,
+C9:B2FF head The same for a place the object wants to go to. Also reads $309F-$30A0, $30C3, $30C5, $30CE, $30D2,
+C9:B2FF head $30D5, $30D8, $30DC, $30E0-$30E3, $30E8, $30EC-$30EE, $30F0-$30F3. 8-bit A, 16-bit index, D = 0, DB = 0;
+C9:B2FF head out the same. Clobbers A, X, $3070-$3072, $3080-$3085, $3087, $30C1, $30E4-$30E7, $30EF-$30F6. SA-1.
+C9:B301 head As Map_TestRightSideCut, for a side that runs down to the left. 8-bit A, 16-bit index, D = 0, DB = 0; out
+C9:B301 head the same. Clobbers A, X, $3070-$3072, $3080-$3085, $3087, $30C1, $30E4-$30E7, $30EF-$30F4, $30F6. SA-1.
+C9:B5B5 head As Map_TestLeftSideHereWrapped, for maps that do not wrap. Outside the edges is blocked. Also reads
+C9:B5B5 head $30C3, $30C5, $30CE, $30D2, $30D5, $30D8, $30DC, $30E0-$30E3, $30E8, $30EC-$30EE, $30F0-$30F3. 8-bit A,
+C9:B5B5 head 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $3070-$3072, $3080-$3085, $3087, $30C1,
 C9:B5B5 head $30E4-$30E7, $30EF, $30F4-$30F6. SA-1.
 C9:B5BB head The same for a place the object wants to go to. Also reads $30C3, $30C5, $30CE, $30D2, $30D5, $30D8,
-C9:B5BB head $30DC, $30E0-$30E3, $30E8, $30EC-$30EE, $30F0-$30F3. 8-bit A, 16-bit index, D = $3000, DB = 0; out the
-C9:B5BB head same. Clobbers A, X, $3070-$3072, $3080-$3085, $3087, $30C1, $30E4-$30E7, $30EF, $30F4-$30F6. SA-1.
-C9:B5BD head Blocked when the side goes over an edge of the map, else goes on into the test of the cells. In: as the two
-C9:B5BD head above, $30F5 = 1 for the place where the object is. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same.
-C9:B5BD head Clobbers A, X, $3070-$3072, $3080-$3085, $3087, $30C1, $30E4-$30E7, $30EF, $30F4, $30F6. SA-1.
+C9:B5BB head $30DC, $30E0-$30E3, $30E8, $30EC-$30EE, $30F0-$30F3. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.
+C9:B5BB head Clobbers A, X, $3070-$3072, $3080-$3085, $3087, $30C1, $30E4-$30E7, $30EF, $30F4-$30F6. SA-1.
+C9:B5BD head Blocked when the side goes over an edge of the map, else goes on into the test of the cells. In: as the
+C9:B5BD head two above, $30F5 = 1 for the place where the object is. 8-bit A, 16-bit index, D = 0, DB = 0; out the
+C9:B5BD head same. Clobbers A, X, $3070-$3072, $3080-$3085, $3087, $30C1, $30E4-$30E7, $30EF, $30F4, $30F6. SA-1.
 C9:B5F1 head As Map_TestRightCells, down to the left. Also reads $30C3, $30C5, $30CE, $30D2, $30E0-$30E3, $30E8,
-C9:B5F1 head $30EC-$30EE, $30F0-$30F5. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X,
-C9:B5F1 head $3070-$3072, $3080-$3085, $3087, $30C1, $30E4-$30E7, $30EF, $30F4, $30F6. SA-1.
-C9:B692 head End of Map_TestLeftCells: C = 0, free. 8-bit A, 16-bit index, D = $3000; out the same. Clobbers nothing.
+C9:B5F1 head $30EC-$30EE, $30F0-$30F5. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $3070-$3072,
+C9:B5F1 head $3080-$3085, $3087, $30C1, $30E4-$30E7, $30EF, $30F4, $30F6. SA-1.
+C9:B692 head End of Map_TestLeftCells: C = 0, free. 8-bit A, 16-bit index, D = 0; out the same. Clobbers nothing.
 C9:B692 head SA-1.
-C9:B693 head End of Map_TestLeftCells with C as it is. 8-bit A, 16-bit index, D = $3000; out the same. Clobbers nothing.
+C9:B693 head End of Map_TestLeftCells with C as it is. 8-bit A, 16-bit index, D = 0; out the same. Clobbers nothing.
 C9:B693 head SA-1.
 C9:B694 head Two bytes that nothing reaches: a return with C = 1.
-C9:B696 head As Map_TestRightCorners, down to the left. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers
+C9:B696 head As Map_TestRightCorners, down to the left. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers
 C9:B696 head A, X, $3080-$3085, $3087, $30C1, $30E4-$30E7, $30EF, $30F4, $30F6. SA-1.
 C9:B704 head Two bytes that nothing reaches: a return with C = 0.
 C9:B706 head Tests a cell and the one to its upper left. In: $30E4, $30E6, $30EF. Out: when one blocks, it returns for
 C9:B706 head its caller too, with C = 1. Also reads $30CE, $30D2, $30E0-$30E3, $30E8, $30EC-$30EE, $30F5. 8-bit A,
-C9:B706 head 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, $3080-$3085, $3087, $30C1, $30E4-$30E7,
-C9:B706 head $30EF, $30F6. SA-1.
+C9:B706 head 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $3080-$3085, $3087, $30C1, $30E4-$30E7, $30EF,
+C9:B706 head $30F6. SA-1.
 C9:B72B head Finds the cell of a place and tests it. In: $30F0, $30F2 = the place. Out: C = 1 blocked. Also reads
-C9:B72B head $30C3, $30C5, $30CE, $30D2, $30E0-$30E3, $30E8, $30EC-$30EE, $30F5. 8-bit A, 16-bit index, D = $3000, DB =
-C9:B72B head 0; out the same. Clobbers A, X, $3070-$3072, $3080-$3085, $3087, $30C1, $30E4-$30E7, $30EF, $30F6. SA-1.
+C9:B72B head $30C3, $30C5, $30CE, $30D2, $30E0-$30E3, $30E8, $30EC-$30EE, $30F5. 8-bit A, 16-bit index, D = 0, DB = 0;
+C9:B72B head out the same. Clobbers A, X, $3070-$3072, $3080-$3085, $3087, $30C1, $30E4-$30E7, $30EF, $30F6. SA-1.
 C9:B732 head Tests whether the object can be in some quarters of a cell. In: $30E4 = offset of the cell, $30E6 = its
 C9:B732 head mark, $30EF = quarters. Out: C = 1 blocked. Also reads $30CE, $30D2, $30E0-$30E3, $30E8, $30EC-$30EE,
-C9:B732 head $30F5. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, $3080-$3085, $3087, $30C1,
+C9:B732 head $30F5. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $3080-$3085, $3087, $30C1,
 C9:B732 head $30F6. SA-1.
 C9:B766 head Reads the ground of a cell for what $30C0 asks: height, priority, shadow, or ways and floors. In: $30E4 =
 C9:B766 head offset of the cell, $30E6 = its mark, $30EF = quarter. Also reads $30B8, $30CE-$30D3, $30E2, $30EC-$30EE.
-C9:B766 head 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, $3080-$3085, $3087, $30B4-$30B9,
+C9:B766 head 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $3080-$3085, $3087, $30B4-$30B9,
 C9:B766 head $30BC-$30BF, $30C1. SA-1.
 C9:B7B3 head Reads one more cell below the object: the highest ground, the lowest ceiling. Does nothing when these
 C9:B7B3 head quarters are done. In: as Map_ReadCell. Also reads $30B4-$30B7, $30BC, $30BE-$30C0, $30CE, $30D0-$30D3,
-C9:B7B3 head $30E4-$30E8, $30EA, $30EC-$30EF. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X,
+C9:B7B3 head $30E4-$30E8, $30EA, $30EC-$30EF. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X,
 C9:B7B3 head $3080, $3082-$3085, $3087, $30B4-$30B7, $30BC, $30BE-$30BF, $30C1, $30EA-$30EB. SA-1.
 C9:B805 head Fetches the ground of a cell and tests whether the object can go there. In: $30E4 = offset of the cell,
 C9:B805 head $30E6 = its mark. Out: C = 1 blocked. Also reads $30CE, $30D2, $30E0-$30E3, $30E8, $30EC-$30EF. 8-bit A,
-C9:B805 head 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, $3080-$3085, $3087, $30C1, $30F5-$30F6.
-C9:B805 head SA-1.
+C9:B805 head 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $3080-$3085, $3087, $30C1, $30F5-$30F6. SA-1.
 C9:B82C head Tests the two parts of the ground record against feet and head of the object, notes for the cell what is
 C9:B82C head free and what blocks, and notes a block that the hero has struck. In: groundRecord, $30E6 = mark of the
-C9:B82C head cell, $30EF = quarters. Out: C = 1 blocked. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers
+C9:B82C head cell, $30EF = quarters. Out: C = 1 blocked. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers
 C9:B82C head A, X, $3080-$3085, $3087, $30C1, $30F6. SA-1.
 C9:B91D head Tests whether an object can stand at a height, with the slope it stands on taken into account. An object
-C9:B91D head that heeds only its own height needs exactly that. In: A = the height in levels. Out: C = 1 blocked, $30C1
-C9:B91D head bit 1 = a wall that can be climbed. Also reads $30CE, $30D2, $30E0, $30E3, $30E6, $30E8, $30F5. 8-bit A,
-C9:B91D head 16-bit index, D = $3000; out the same. Clobbers A, $3081-$3085, $30F6. SA-1.
+C9:B91D head that heeds only its own height needs exactly that. In: A = the height in levels. Out: C = 1 blocked,
+C9:B91D head $30C1 bit 1 = a wall that can be climbed. Also reads $30CE, $30D2, $30E0, $30E3, $30E6, $30E8, $30F5.
+C9:B91D head 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, $3081-$3085, $30F6. SA-1.
 C9:B9EA head Tests an upper part that is a slope or fills only some quarters. In: groundRecord, $30EF = quarters. Out:
 C9:B9EA head C = 1 blocked, A = the quarters that block; C = 0: A = 0 free, $FF: free here, the lower part has to be
-C9:B9EA head tested. Also reads $30CE, $30D2, $30E0, $30E3, $30E6, $30E8, $30EC-$30EE, $30F5. 8-bit A, 16-bit
-C9:B9EA head index, D = $3000; out the same. Clobbers A, X, $3080-$3085, $3087, $30C1. SA-1.
+C9:B9EA head tested. Also reads $30CE, $30D2, $30E0, $30E3, $30E6, $30E8, $30EC-$30EE, $30F5. 8-bit A, 16-bit index, D
+C9:B9EA head = 0; out the same. Clobbers A, X, $3080-$3085, $3087, $30C1. SA-1.
 C9:BAF7 head The same for the lower part. Also reads $30CE, $30D2, $30E0, $30E3, $30E6, $30E8, $30EC-$30EF, $30F5.
-C9:BAF7 head 8-bit A, 16-bit index, D = $3000; out the same. Clobbers A, X, $3080-$3085, $3087, $30C1. SA-1.
+C9:BAF7 head 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X, $3080-$3085, $3087, $30C1. SA-1.
 C9:BC04 head Some ground must not be entered together with one of the four cells beside it. In: A bits 4-7 = which.
 C9:BC04 head Out: C = 1 when one of them has been entered; else they are marked as blocked. Also reads $30E6. 8-bit A,
-C9:BC04 head 16-bit index, D = $3000, DB = 0; out the same. Clobbers A (low byte), X, $3082-$3083. SA-1.
+C9:BC04 head 16-bit index, D = 0, DB = 0; out the same. Clobbers A (low byte), X, $3082-$3083. SA-1.
 C9:BC50 head Sets height of ground and ceiling, slope, conveyor, water and priority from the first cell. In:
-C9:BC50 head groundRecord, $30EF = quarter. Out: as Map_FindGroundHere. 8-bit A, 16-bit index, D = $3000, DB = 0; out the
+C9:BC50 head groundRecord, $30EF = quarter. Out: as Map_FindGroundHere. 8-bit A, 16-bit index, D = 0, DB = 0; out the
 C9:BC50 head same. Clobbers A, X, $3080-$3081, $3084-$3085, $3087, $30B4-$30B9, $30BC-$30BF, $30C1. SA-1.
-C9:BE1F head Finds only the priority of the object: that of the second flags when its head is higher than the lower side
-C9:BE1F head of the upper part. Out: $30BC. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X. SA-1.
-C9:BE47 head The same for the shadow. Out: $30BD. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X.
+C9:BE1F head Finds only the priority of the object: that of the second flags when its head is higher than the lower
+C9:BE1F head side of the upper part. Out: $30BC. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X.
+C9:BE1F head SA-1.
+C9:BE47 head The same for the shadow. Out: $30BD. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X.
 C9:BE47 head SA-1.
 C9:BE6F head Ways out and floors: tests whether the height fits, and lets the main processor look for them. 8-bit A,
-C9:BE6F head 16-bit index, D = $3000, DB = 0; out the same. Clobbers A (low byte), X, $3082-$3083, $30C1. SA-1.
-C9:BE75 head The same for one more cell; there a place that must be stepped on does not count. 8-bit A, 16-bit index, D =
-C9:BE75 head $3000, DB = 0; out the same. Clobbers A (low byte), X, $3082-$3083. SA-1.
-C9:BE7F head The test of both. In: the marks of the cell in $3050, $3051; $3052 = 0 for the first cell. 8-bit A, 16-bit
-C9:BE7F head index, D = $3000, DB = 0; out the same. Clobbers A (low byte), X, $3082-$3083. SA-1.
-C9:BEBD head The end of it: the cell is done. In: $30E6 = its mark. 8-bit A, 16-bit index, D = $3000, DB = 0; out the
+C9:BE6F head 16-bit index, D = 0, DB = 0; out the same. Clobbers A (low byte), X, $3082-$3083, $30C1. SA-1.
+C9:BE75 head The same for one more cell; there a place that must be stepped on does not count. 8-bit A, 16-bit index,
+C9:BE75 head D = 0, DB = 0; out the same. Clobbers A (low byte), X, $3082-$3083. SA-1.
+C9:BE7F head The test of both. In: the marks of the cell in $3050, $3051; $3052 = 0 for the first cell. 8-bit A,
+C9:BE7F head 16-bit index, D = 0, DB = 0; out the same. Clobbers A (low byte), X, $3082-$3083. SA-1.
+C9:BEBD head The end of it: the cell is done. In: $30E6 = its mark. 8-bit A, 16-bit index, D = 0, DB = 0; out the
 C9:BEBD head same. Clobbers A (low byte), X. SA-1.
 C9:BEC5 head Adds one more cell: raises the ground, lowers the ceiling, and takes slope, conveyor and priority from it
-C9:BEC5 head when it is the highest. In: as Map_SetGround. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same.
+C9:BEC5 head when it is the highest. In: as Map_SetGround. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.
 C9:BEC5 head Clobbers A, X, $3080, $3082-$3085, $3087, $30B4-$30B7, $30BC, $30BE-$30BF, $30C1, $30EA-$30EB. SA-1.
-C9:BF97 head The same for the priority only. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X,
-C9:BF97 head $30BC. SA-1.
+C9:BF97 head The same for the priority only. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $30BC.
+C9:BF97 head SA-1.
 C9:BFCB head Raises the ground to a height when it is higher than what has been found. In: A = the height in levels.
 C9:BFCB head Out: C = 1 when it is at least as high. Also reads $30B6, $30BE, $30D2, $30E6-$30E8. 8-bit A, 16-bit
-C9:BFCB head index, D = $3000; out the same. Clobbers A, X, $3082-$3085, $3087, $30B6-$30B7, $30BE-$30BF, $30C1,
+C9:BFCB head index, D = 0; out the same. Clobbers A, X, $3082-$3085, $3087, $30B6-$30B7, $30BE-$30BF, $30C1,
 C9:BFCB head $30EA-$30EB. SA-1.
-C9:BFF6 head Takes the height and the slope of this cell. In: A = the height, 16-bit, $3087 = slope. 16-bit A and index,
-C9:BFF6 head D = $3000; out 8-bit A, 16-bit index. Clobbers A, X, $30B6-$30B7, $30BE-$30BF, $30C1, $30EA-$30EB. SA-1.
-C9:C00C head The same height without a slope: takes away the slope. Out: C = 1. 16-bit A and index, D = $3000; out 8-bit
+C9:BFF6 head Takes the height and the slope of this cell. In: A = the height, 16-bit, $3087 = slope. 16-bit A and
+C9:BFF6 head index, D = 0; out 8-bit A, 16-bit index. Clobbers A, X, $30B6-$30B7, $30BE-$30BF, $30C1, $30EA-$30EB.
+C9:BFF6 head SA-1.
+C9:C00C head The same height without a slope: takes away the slope. Out: C = 1. 16-bit A and index, D = 0; out 8-bit
 C9:C00C head A, 16-bit index. Clobbers $30BE. SA-1.
-C9:C012 head The cell is lower: nothing changes. Out: C = 0. 16-bit A and index, D = $3000; out 8-bit A, 16-bit index.
+C9:C012 head The cell is lower: nothing changes. Out: C = 0. 16-bit A and index, D = 0; out 8-bit A, 16-bit index.
 C9:C012 head Clobbers nothing. SA-1.
-C9:C016 head The same when a slope has been found before. 8-bit A, 16-bit index, D = $3000; out the same. Clobbers A, X,
+C9:C016 head The same when a slope has been found before. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X,
 C9:C016 head $3084-$3085, $30B6-$30B7, $30BE-$30BF, $30C1, $30EA-$30EB. SA-1.
-C9:C01B head Compares with the ground found so far. In: $3083 = the height. Out: C = 1 when it is at least as high. 8-bit
-C9:C01B head A, 16-bit index, D = $3000; out the same. Clobbers A, X, $30B6-$30B7, $30BE-$30BF, $30C1, $30EA-$30EB. SA-1.
-C9:C026 head The same height: nothing changes. Out: C = 1. 16-bit A and index, D = $3000; out 8-bit A, 16-bit index.
+C9:C01B head Compares with the ground found so far. In: $3083 = the height. Out: C = 1 when it is at least as high.
+C9:C01B head 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X, $30B6-$30B7, $30BE-$30BF, $30C1, $30EA-$30EB.
+C9:C01B head SA-1.
+C9:C026 head The same height: nothing changes. Out: C = 1. 16-bit A and index, D = 0; out 8-bit A, 16-bit index.
 C9:C026 head Clobbers nothing. SA-1.
 C9:C02A head Compares with the height that the slope has at this cell. In: A = the height of the slope there. 8-bit A,
-C9:C02A head 16-bit index, D = $3000; out the same. Clobbers A, X, $3084-$3085, $30B6-$30B7, $30BE-$30BF, $30C1,
+C9:C02A head 16-bit index, D = 0; out the same. Clobbers A, X, $3084-$3085, $30B6-$30B7, $30BE-$30BF, $30C1,
 C9:C02A head $30EA-$30EB. SA-1.
 C9:C052 head Two bytes that nothing reaches: sep #$20 in front of the next routine.
 C9:C054 head As Map_RaiseGround for a cell that is a slope. In: A = the height, $3087 = the slope. Also reads $30B6,
-C9:C054 head $30BE, $30D2, $30E6-$30E8, $30EA, $30EC-$30EE. 8-bit A, 16-bit index, D = $3000; out the same. Clobbers A,
-C9:C054 head X, $3082-$3085, $3087, $30B6-$30B7, $30BE-$30BF, $30C1, $30EA-$30EB. SA-1.
-C9:C0BC head As Map_TestGround for Map_TestStep: marks the cell only when it is free. Out: C = 1 blocked. 8-bit A, 16-bit
-C9:C0BC head index, D = $3000, DB = 0; out the same. Clobbers A, X, $3080-$3085, $3087, $30C1, $30F5-$30F6. SA-1.
-C9:C15C head The height in a slope at the middle of the object. In: $3087 = slope: bits 1-2 to which side it rises, bits
-C9:C15C head 5, 6 it rises by half a unit only; $30EC, $30EE = place in the cell. Out: $3084 = height above the foot, 4
-C9:C15C head bits behind the point. 8-bit A, 16-bit index, D = $3000; out the same. Clobbers A, X. SA-1.
+C9:C054 head $30BE, $30D2, $30E6-$30E8, $30EA, $30EC-$30EE. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X,
+C9:C054 head $3082-$3085, $3087, $30B6-$30B7, $30BE-$30BF, $30C1, $30EA-$30EB. SA-1.
+C9:C0BC head As Map_TestGround for Map_TestStep: marks the cell only when it is free. Out: C = 1 blocked. 8-bit A,
+C9:C0BC head 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $3080-$3085, $3087, $30C1, $30F5-$30F6. SA-1.
+C9:C15C head The height in a slope at the middle of the object. In: $3087 = slope: bits 1-2 to which side it rises,
+C9:C15C head bits 5, 6 it rises by half a unit only; $30EC, $30EE = place in the cell. Out: $3084 = height above the
+C9:C15C head foot, 4 bits behind the point. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X. SA-1.
 C9:C1B5 head Where the cell lies to the slope that has been found. In: A = slope. Out: as Map_SideOfSlope. Also reads
-C9:C1B5 head $30E8, $30EA. 8-bit A, 16-bit index, D = $3000; out the same. Clobbers A (low byte). SA-1.
+C9:C1B5 head $30E8, $30EA. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A (low byte). SA-1.
 C9:C1DC head Where a cell lies to a slope. In: A = slope, $30E6 = mark of the cell, $30E8 = mark of the middle of the
 C9:C1DC head object. Out: C = 1, A = 0: on the slope line, C = 1, A = $FF: on its low side; C = 0: A = distance on its
-C9:C1DC head high side. 8-bit A, 16-bit index, D = $3000; out the same. Clobbers A (low byte). SA-1.
-C9:C1EC head Branch of Map_SideOfSlope and Map_SideOfFoundSlope. In: A = the difference of the two marks, C = 0 when it
-C9:C1EC head is negative, Z. 8-bit A, 16-bit index, D = $3000; out the same. Clobbers A (low byte). SA-1.
-C9:C1F5 head Branch of Map_SideOfSlope. In: $30E6, $30E8 = marks of the cell and of the middle. 8-bit A, 16-bit index, D
-C9:C1F5 head = $3000; out the same. Clobbers A (low byte). SA-1.
-C9:C1FA head Branch of Map_SideOfSlope and Map_SideOfFoundSlope. In: A = the difference of the two marks, C = 0 when it
-C9:C1FA head is negative, Z. 8-bit A, 16-bit index, D = $3000; out the same. Clobbers A (low byte). SA-1.
-C9:C201 head Branch of Map_SideOfSlope. In: $30E6, $30E8 = marks of the cell and of the middle. 8-bit A, 16-bit index, D
-C9:C201 head = $3000; out the same. Clobbers A (low byte). SA-1.
-C9:C206 head Branch of Map_SideOfSlope and Map_SideOfFoundSlope. In: A = the difference of the two marks, C = 0 when it
-C9:C206 head is negative, Z. 8-bit A, 16-bit index, D = $3000; out the same. Clobbers A (low byte). SA-1.
-C9:C20A head Branch of Map_SideOfSlope. In: A = the difference of the marks without its sign. 8-bit A, 16-bit index, D =
-C9:C20A head $3000; out the same. Clobbers A (low byte). SA-1.
-C9:C21F head Branch of Map_SideOfSlope. In: A = a negative difference of the marks. 8-bit A, 16-bit index, D = $3000; out
+C9:C1DC head high side. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A (low byte). SA-1.
+C9:C1EC head Branch of Map_SideOfSlope and Map_SideOfFoundSlope. In: A = the difference of the two marks, C = 0 when
+C9:C1EC head it is negative, Z. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A (low byte). SA-1.
+C9:C1F5 head Branch of Map_SideOfSlope. In: $30E6, $30E8 = marks of the cell and of the middle. 8-bit A, 16-bit index,
+C9:C1F5 head D = 0; out the same. Clobbers A (low byte). SA-1.
+C9:C1FA head Branch of Map_SideOfSlope and Map_SideOfFoundSlope. In: A = the difference of the two marks, C = 0 when
+C9:C1FA head it is negative, Z. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A (low byte). SA-1.
+C9:C201 head Branch of Map_SideOfSlope. In: $30E6, $30E8 = marks of the cell and of the middle. 8-bit A, 16-bit index,
+C9:C201 head D = 0; out the same. Clobbers A (low byte). SA-1.
+C9:C206 head Branch of Map_SideOfSlope and Map_SideOfFoundSlope. In: A = the difference of the two marks, C = 0 when
+C9:C206 head it is negative, Z. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A (low byte). SA-1.
+C9:C20A head Branch of Map_SideOfSlope. In: A = the difference of the marks without its sign. 8-bit A, 16-bit index, D
+C9:C20A head = 0; out the same. Clobbers A (low byte). SA-1.
+C9:C21F head Branch of Map_SideOfSlope. In: A = a negative difference of the marks. 8-bit A, 16-bit index, D = 0; out
 C9:C21F head the same. Clobbers A (low byte). SA-1.
-C9:C222 head Branch of Map_SideOfSlope. In: A = the difference of the marks without its sign. 8-bit A, 16-bit index, D =
-C9:C222 head $3000; out the same. Clobbers A (low byte). SA-1.
-C9:C232 head Branch of Map_SideOfSlope. In: $30E6, $30E8 = marks of the cell and of the middle. 8-bit A, 16-bit index, D
-C9:C232 head = $3000; out the same. Clobbers A (low byte). SA-1.
-C9:C237 head Branch of Map_SideOfSlope and Map_SideOfFoundSlope. In: A = the difference of the two marks, C = 0 when it
-C9:C237 head is negative, Z. 8-bit A, 16-bit index, D = $3000; out the same. Clobbers A (low byte). SA-1.
-C9:C239 head Branch of Map_SideOfSlope. In: A = the difference of the marks without its sign. 8-bit A, 16-bit index, D =
-C9:C239 head $3000; out the same. Clobbers A (low byte). SA-1.
-C9:C243 head Branch of Map_SideOfSlope. In: A = a negative difference of the marks. 8-bit A, 16-bit index, D = $3000; out
+C9:C222 head Branch of Map_SideOfSlope. In: A = the difference of the marks without its sign. 8-bit A, 16-bit index, D
+C9:C222 head = 0; out the same. Clobbers A (low byte). SA-1.
+C9:C232 head Branch of Map_SideOfSlope. In: $30E6, $30E8 = marks of the cell and of the middle. 8-bit A, 16-bit index,
+C9:C232 head D = 0; out the same. Clobbers A (low byte). SA-1.
+C9:C237 head Branch of Map_SideOfSlope and Map_SideOfFoundSlope. In: A = the difference of the two marks, C = 0 when
+C9:C237 head it is negative, Z. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A (low byte). SA-1.
+C9:C239 head Branch of Map_SideOfSlope. In: A = the difference of the marks without its sign. 8-bit A, 16-bit index, D
+C9:C239 head = 0; out the same. Clobbers A (low byte). SA-1.
+C9:C243 head Branch of Map_SideOfSlope. In: A = a negative difference of the marks. 8-bit A, 16-bit index, D = 0; out
 C9:C243 head the same. Clobbers A (low byte). SA-1.
-C9:C246 head Branch of Map_SideOfSlope. In: A = the difference of the marks without its sign. 8-bit A, 16-bit index, D =
-C9:C246 head $3000; out the same. Clobbers A (low byte). SA-1.
-C9:C251 head End of Map_SideOfSlope: C = 0, A = the distance on the high side. 8-bit A, 16-bit index, D = $3000; out the
+C9:C246 head Branch of Map_SideOfSlope. In: A = the difference of the marks without its sign. 8-bit A, 16-bit index, D
+C9:C246 head = 0; out the same. Clobbers A (low byte). SA-1.
+C9:C251 head End of Map_SideOfSlope: C = 0, A = the distance on the high side. 8-bit A, 16-bit index, D = 0; out the
 C9:C251 head same. Clobbers nothing. SA-1.
-C9:C253 head End of Map_SideOfSlope: C = 1, A = 0, on the slope line. 8-bit A, 16-bit index, D = $3000; out the same.
+C9:C253 head End of Map_SideOfSlope: C = 1, A = 0, on the slope line. 8-bit A, 16-bit index, D = 0; out the same.
 C9:C253 head Clobbers A (low byte). SA-1.
-C9:C257 head End of Map_SideOfSlope: C = 1, A = $FF, on the low side. 8-bit A, 16-bit index, D = $3000; out the same.
+C9:C257 head End of Map_SideOfSlope: C = 1, A = $FF, on the low side. 8-bit A, 16-bit index, D = 0; out the same.
 C9:C257 head Clobbers A (low byte). SA-1.
 C9:C25B head Adds to a height what a slope has at the middle of the object, or the whole height of the slope when the
 C9:C25B head cell lies on the low side of it. In: $3082 = height with 9 bits behind the point, $3087 = the slope. Out:
 C9:C25B head $3082, bit 4 of $3087 set when the middle is on the slope. Also reads $30E6, $30E8, $30EC-$30EE. 8-bit A,
-C9:C25B head 16-bit index, D = $3000; out the same. Clobbers A, X, $3084-$3085. SA-1.
+C9:C25B head 16-bit index, D = 0; out the same. Clobbers A, X, $3084-$3085. SA-1.
 C9:C284 head The direction from the middle of the object to a cell that it wants to climb. In: $30E6, $30E8 = marks of
-C9:C284 head both. Out: $30F6 = 1, 3, 5 or 7. 8-bit A, 16-bit index, D = $3000; out the same. Clobbers A (low byte).
-C9:C284 head SA-1.
+C9:C284 head both. Out: $30F6 = 1, 3, 5 or 7. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A (low byte). SA-1.
 C9:C2CB head Finds the cell of a place on the ground: the cells are diamonds of 32 x 16 pixels. In: $30F0, $30F2 = the
 C9:C2CB head place. Out: $30E4 = offset of the cell, $30E6 = its mark, $30EF = the quarter as a bit, $3070, $3072 =
-C9:C2CB head column and row in 16 x 16. Also reads $30C3, $30C5. 8-bit A, 16-bit index, D = $3000, DB = 0; out the
-C9:C2CB head same. Clobbers A, X, $3080-$3081. SA-1.
+C9:C2CB head column and row in 16 x 16. Also reads $30C3, $30C5. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.
+C9:C2CB head Clobbers A, X, $3080-$3081. SA-1.
 C9:C392 head The same without mark and quarter. In: $3080, $3082 = the place. Out: $30E4. 8-bit A, 16-bit index, D =
-C9:C392 head $3000, DB = 0; out the same. Clobbers A, X, $3084-$3085. SA-1.
+C9:C392 head 0, DB = 0; out the same. Clobbers A, X, $3084-$3085. SA-1.
 C9:C401 head Four bytes that nothing reaches: a call of the next routine with rtl.
 C9:C405 head Brings a place back inside the edges, in the directions in which the map wraps. In: $3080, $3082 = the
-C9:C405 head place. Out: the same. 8-bit A, 16-bit index, D = $3000; out the same. Clobbers A (low byte), $3081, $3083.
+C9:C405 head place. Out: the same. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A (low byte), $3081, $3083.
 C9:C405 head SA-1.
-C9:C423 head The end of the routines around it. 8-bit A, 16-bit index, D = $3000; out the same. Clobbers nothing. SA-1.
-C9:C424 head The same for x only. 8-bit A, 16-bit index, D = $3000; out the same. Clobbers A (low byte), $3081. SA-1.
-C9:C42A head The same for x without a look at the kind of map. 8-bit A, 16-bit index, D = $3000; out the same. Clobbers A
+C9:C423 head The end of the routines around it. 8-bit A, 16-bit index, D = 0; out the same. Clobbers nothing. SA-1.
+C9:C424 head The same for x only. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A (low byte), $3081. SA-1.
+C9:C42A head The same for x without a look at the kind of map. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A
 C9:C42A head (low byte), $3081. SA-1.
-C9:C441 head The same for y only. 8-bit A, 16-bit index, D = $3000; out the same. Clobbers A (low byte), $3083. SA-1.
-C9:C447 head The same for y without a look at the kind of map. 8-bit A, 16-bit index, D = $3000; out the same. Clobbers A
+C9:C441 head The same for y only. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A (low byte), $3083. SA-1.
+C9:C447 head The same for y without a look at the kind of map. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A
 C9:C447 head (low byte), $3083. SA-1.
 C9:C45E head Looks for an object that is in the way after the step. When there is one the object does not go: $3068,
 C9:C45E head $306A = 0, and the event for touching it starts. In: $309C = the object, $309E = its number, $30E0 = its
-C9:C45E head flags: which others it heeds. Also reads $3094-$3097, $309A, $30CE-$30D1. 8-bit A, 16-bit index, D =
-C9:C45E head $3000, DB = 0; out the same. Clobbers A, X, Y, $3068-$306B, $3070-$3086, $308A-$308B, $30C1, $30C6-$30C9,
+C9:C45E head flags: which others it heeds. Also reads $3094-$3097, $309A, $30CE-$30D1. 8-bit A, 16-bit index, D = 0,
+C9:C45E head DB = 0; out the same. Clobbers A, X, Y, $3068-$306B, $3070-$3086, $308A-$308B, $30C1, $30C6-$30C9,
 C9:C45E head $70-$77, $84. SA-1.
-C9:C4EA head Looks for objects above and below the object at its new place. The top of one below it becomes the ground,
-C9:C4EA head the lower side of one above it the ceiling. In: as Map_TestObjects. Out: $30BA = number of the one above,
-C9:C4EA head $30BB = of the one below, $FF none; objectAbove, objectBelow: the same for those it goes through. Also
-C9:C4EA head reads $3068-$306B, $3094-$3097, $309A, $30B4, $30B6, $30CE-$30D1, $30E0. 8-bit A, 16-bit index, D = $3000,
-C9:C4EA head DB = 0; out the same. Clobbers A, X, $3070-$307E, $3080-$3089, $30B4-$30B9, $30BE-$30BF, $30C1,
-C9:C4EA head $30C6-$30C9, $30F7. SA-1.
-C9:C59B head Looks for an object that has its place on a cell or is on the way to it. In: $3064, $3065 = the cell. Out:
-C9:C59B head C = 1 found. Also reads $30E0. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X,
+C9:C4EA head Looks for objects above and below the object at its new place. The top of one below it becomes the
+C9:C4EA head ground, the lower side of one above it the ceiling. In: as Map_TestObjects. Out: $30BA = number of the
+C9:C4EA head one above, $30BB = of the one below, $FF none; objectAbove, objectBelow: the same for those it goes
+C9:C4EA head through. Also reads $3068-$306B, $3094-$3097, $309A, $30B4, $30B6, $30CE-$30D1, $30E0. 8-bit A, 16-bit
+C9:C4EA head index, D = 0, DB = 0; out the same. Clobbers A, X, $3070-$307E, $3080-$3089, $30B4-$30B9, $30BE-$30BF,
+C9:C4EA head $30C1, $30C6-$30C9, $30F7. SA-1.
+C9:C59B head Looks for an object that has its place on a cell or is on the way to it. In: $3064, $3065 = the cell.
+C9:C59B head Out: C = 1 found. Also reads $30E0. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X,
 C9:C59B head $307C, $307E, $3080, $3082. SA-1.
 C9:C5C4 head Tests the hero as an obstacle for another object. In: X = the hero, $307D = bit of their flags that must
-C9:C5C4 head be set. Also reads $3070, $3073-$307C, $307F, $30E0. 8-bit A, 16-bit index, D = $3000, DB = 0; out the
-C9:C5C4 head same. Clobbers A, X, Y, $3068-$306B, $3070-$3077, $307E-$3086, $308A-$308B, $30C1, $70-$77, $84. SA-1.
+C9:C5C4 head be set. Also reads $3070, $3073-$307C, $307F, $30E0. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.
+C9:C5C4 head Clobbers A, X, Y, $3068-$306B, $3070-$3077, $307E-$3086, $308A-$308B, $30C1, $70-$77, $84. SA-1.
 C9:C5F0 head Tests the objects of a list as obstacles. In: X = the first, A = how many, $307C = number of the first,
 C9:C5F0 head $307D = bit of their flags that must be set, $307F = number of the one it stands on. Also reads $3070,
-C9:C5F0 head $3073-$307B, $30E0. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, Y, $3068-$306B,
+C9:C5F0 head $3073-$307B, $30E0. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $3068-$306B,
 C9:C5F0 head $3070-$3077, $307C, $307E-$3086, $308A-$308B, $30C1, $70-$77, $84. SA-1.
 C9:C666 head The same for the second list of objects, of which some can be free. Also reads $3070, $3073-$307D, $307F,
-C9:C666 head $30E0. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, Y, $3068-$306B, $3070-$3077,
+C9:C666 head $30E0. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $3068-$306B, $3070-$3077,
 C9:C666 head $307C, $307E-$3086, $308A-$308B, $30C1, $70-$77, $84. SA-1.
 C9:C6E4 head The object has run into another: starts the event for that and stops it, unless one of them lets the hero
 C9:C6E4 head through. When it stops, it returns for its caller too, with C = 1. In: X = the other one, $307C = its
-C9:C6E4 head number, $309E = number of the object. Also reads $30E0. 8-bit A, 16-bit index, D = $3000, DB = 0; out the
+C9:C6E4 head number, $309E = number of the object. Also reads $30E0. 8-bit A, 16-bit index, D = 0, DB = 0; out the
 C9:C6E4 head same. Clobbers A, X, Y, $3068-$306B, $3070-$3077, $307E-$3086, $308A-$308B, $30C1, $70-$77, $84. SA-1.
 C9:C74B head Tests whether two objects overlap. In: X = the other one, $3070-$307A = bounds of the object. Out: C = 1
-C9:C74B head when they do. 8-bit A, 16-bit index, D = $3000; out the same. Clobbers A, $3080-$3085. SA-1.
+C9:C74B head when they do. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, $3080-$3085. SA-1.
 C9:C7B3 head The part of Map_FindObjectsBelow for the hero. In: X = the hero. Also reads $3070, $3073-$307D, $30B4,
-C9:C7B3 head $30B6, $30C6-$30C9, $30E0, $30F7. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A,
+C9:C7B3 head $30B6, $30C6-$30C9, $30E0, $30F7. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A,
 C9:C7B3 head $3080-$3089, $30B4-$30BB, $30BE-$30BF, $30C1. SA-1.
 C9:C7D5 head The part of it for a list of objects. In: as Map_TestObjectList. Also reads $3070, $3073-$307D, $30B4,
-C9:C7D5 head $30B6, $30C6-$30C9, $30E0, $30F7. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X,
+C9:C7D5 head $30B6, $30C6-$30C9, $30E0, $30F7. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X,
 C9:C7D5 head $307C, $307E, $3080-$3089, $30B4-$30BB, $30BE-$30BF, $30C1. SA-1.
 C9:C835 head The part of it for the second list of objects, of which some can be free. In: as Map_TestObjectList. Also
-C9:C835 head reads $3070, $3073-$307D, $30B4, $30B6, $30C6-$30C9, $30E0, $30F7. 8-bit A, 16-bit index, D = $3000, DB =
-C9:C835 head 0; out the same. Clobbers A, X, $307C, $307E, $3080-$3089, $30B4-$30BB, $30BE-$30BF, $30C1. SA-1.
-C9:C89D head Tests one object: is it above or below. In: X = the other one, $307C = its number, $3070-$307A = bounds of
-C9:C89D head the object. Out: as Map_FindObjectsBelow, $30B4 and $30B6 = ceiling and ground. Also reads $30C6-$30C9,
-C9:C89D head $30E0, $30F7. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, $3080-$3089,
+C9:C835 head reads $3070, $3073-$307D, $30B4, $30B6, $30C6-$30C9, $30E0, $30F7. 8-bit A, 16-bit index, D = 0, DB = 0;
+C9:C835 head out the same. Clobbers A, X, $307C, $307E, $3080-$3089, $30B4-$30BB, $30BE-$30BF, $30C1. SA-1.
+C9:C89D head Tests one object: is it above or below. In: X = the other one, $307C = its number, $3070-$307A = bounds
+C9:C89D head of the object. Out: as Map_FindObjectsBelow, $30B4 and $30B6 = ceiling and ground. Also reads
+C9:C89D head $30C6-$30C9, $30E0, $30F7. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, $3080-$3089,
 C9:C89D head $30B8-$30BB, $30BE-$30BF, $30C1. SA-1.
 C9:CA38 head When the middle of the object lies over the other one, takes its height for the shadow and notes that the
 C9:CA38 head object can ride on it. In: X = the other one. Out: ridden. Also reads $307C, $30B6, $30C6-$30C9. 8-bit A,
-C9:CA38 head 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, $3080-$3089, $30B8-$30B9. SA-1.
+C9:CA38 head 16-bit index, D = 0, DB = 0; out the same. Clobbers A, $3080-$3089, $30B8-$30B9. SA-1.
 C9:CAB1 head In: X = the other object, $307C = its number, $309E = number of the object. Out: C = 0 when one is the
-C9:CAB1 head hero and the other one lets them through. Also reads $30E0. 8-bit A, 16-bit index, D = $3000; out the
-C9:CAB1 head same. Clobbers A (low byte). SA-1.
-C9:CAD7 head Goes through a list of objects for one whose cell, or whose next cell while it goes a way of its own, is the
-C9:CAD7 head one wanted. In: X = the first, A = how many, $307C = number of the first, $3064, $3065 = the cell. Out: C =
-C9:CAD7 head 1 found. 8-bit A, 16-bit index, D = $3000; out the same. Clobbers A, X, $307C, $307E, $3080, $3082. SA-1.
-C9:CC4C head Compares a cell with the one wanted. In: $3080, $3082 and $3064, $3065. When they are the same, it returns
-C9:CC4C head for its caller too, with C = 1. 8-bit A, 16-bit index, D = $3000; out the same. Clobbers A (low byte), X.
-C9:CC4C head SA-1.
+C9:CAB1 head hero and the other one lets them through. Also reads $30E0. 8-bit A, 16-bit index, D = 0; out the same.
+C9:CAB1 head Clobbers A (low byte). SA-1.
+C9:CAD7 head Goes through a list of objects for one whose cell, or whose next cell while it goes a way of its own, is
+C9:CAD7 head the one wanted. In: X = the first, A = how many, $307C = number of the first, $3064, $3065 = the cell.
+C9:CAD7 head Out: C = 1 found. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X, $307C, $307E, $3080, $3082.
+C9:CAD7 head SA-1.
+C9:CC4C head Compares a cell with the one wanted. In: $3080, $3082 and $3064, $3065. When they are the same, it
+C9:CC4C head returns for its caller too, with C = 1. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A (low
+C9:CC4C head byte), X. SA-1.
 C9:CC5C head The bounds of an object after its step, along the diagonals. In: X = the object, $3068, $306A, $3094,
 C9:CC5C head $3096 = way. Out: $3070, $3072 = bounds of x - y, $3074, $3076 = of x + y, $3078, $307A = of the height;
-C9:CC5C head $30C6, $30C8 = the new place. Also reads $309A, $30CE-$30D1. 8-bit A, 16-bit index, D = $3000; out the
-C9:CC5C head same. Clobbers A, $3080-$3083. SA-1.
+C9:CC5C head $30C6, $30C8 = the new place. Also reads $309A, $30CE-$30D1. 8-bit A, 16-bit index, D = 0; out the same.
+C9:CC5C head Clobbers A, $3080-$3083. SA-1.
 C9:CCCE head On the SA-1: starts the event or the script of an object that the hero has pressed or touched, when the
 C9:CCCE head player has control and the object wants to be started that way. In: $308A = number of the object, X = its
-C9:CCCE head address, $308B = 0 pressed, 1 touched, 2 landed on, 3 hit from below. 8-bit A, 16-bit index, D = $3000, DB =
+C9:CCCE head address, $308B = 0 pressed, 1 touched, 2 landed on, 3 hit from below. 8-bit A, 16-bit index, D = 0, DB =
 C9:CCCE head 0; out the same. Clobbers A, X, $3070-$3077, $307E-$3086, $70-$77, $84.
 C9:CE5D head Command $13 of the SA-1: makes 12 bytes from each of the 1,024 ground records, which are packed in 6. In:
 C9:CE5D head $301C = 0 or 1, which of the two sets. After each quarter it waits until the main processor has copied it
-C9:CE5D head from 40:6000. docs/formats/map.md has the fields. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same.
+C9:CE5D head from 40:6000. docs/formats/map.md has the fields. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.
 C9:CE5D head Clobbers A, X, Y, $3070-$3075, $3080, $3082-$308A.
 C9:D0AE head Adds one letter of a text to the tiles at 7E:2C00, and what goes over into the next tiles behind them. In:
 C9:D0AE head $60 = the letter, $67 = where it begins in the tile, 0-7 pixels. 8-bit A, 16-bit index, D = 0; out the same.
@@ -1162,52 +1166,52 @@ C9:D602 head The same for a star, whose table has four bytes for a line. 8-bit A
 C9:D602 head same. Clobbers A.
 C9:D62E head On the SA-1: draws a beam of light: two lines from the top and half an ellipse at the end. It becomes one
 C9:D62E head step wider until its radius is 12. In: shapeX, shapeY = the end, shapeSize = 16 x the radius. 8-bit A,
-C9:D62E head 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, Y, $3060-$3069, $3070-$307B, $3080-$3087.
-C9:D6E3 head On the SA-1: draws half an ellipse of 32 x 8 pixels at the upper edge of the picture. 8-bit A, 16-bit index,
-C9:D6E3 head D = $3000, DB = 0; out the same. Clobbers A, X, Y, $3060-$3069, $3070-$3077, $307A-$307B, $3080-$3087.
+C9:D62E head 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $3060-$3069, $3070-$307B, $3080-$3087.
+C9:D6E3 head On the SA-1: draws half an ellipse of 32 x 8 pixels at the upper edge of the picture. 8-bit A, 16-bit
+C9:D6E3 head index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $3060-$3069, $3070-$3077, $307A-$307B, $3080-$3087.
 C9:D758 head On the SA-1: the next step of the zigzag: a band between two zigzag lines that go to the two corners. In:
-C9:D758 head shapeX, shapeY. Out: C = 1 when the picture is dark. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same.
+C9:D758 head shapeX, shapeY. Out: C = 1 when the picture is dark. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.
 C9:D758 head Clobbers A, X, $3060-$3067, $3070-$307B, $3080-$3087.
 C9:D85F head On the SA-1: the next size of a star. In: shapeSize, shapeGoal, shapeStep. Out: C = 1 when it is over;
-C9:D85F head lightState then is 0 dark or 1 light. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X,
+C9:D85F head lightState then is 0 dark or 1 light. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X,
 C9:D85F head Y, $3060-$306B, $3070-$3077, $3080-$3087.
 C9:D8B6 head On the SA-1: the next radius of a circle. When it is over, the circle goes on with the object that
 C9:D8B6 head shapeObject names. In: shapeSize, shapeGoal, shapeStep. Out: C = 1 when it is over; lightState then is 0
-C9:D8B6 head dark or 1 light. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, Y, $3060-$3069,
+C9:D8B6 head dark or 1 light. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $3060-$3069,
 C9:D8B6 head $3070-$3077, $3080-$3087.
-C9:D97E head Draws a circle of 64 lines into the table of the window at 40:77C0. In: shapeX, shapeY, shapeSize. 8-bit A,
-C9:D97E head 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, Y, $3060-$3069, $3070-$3077, $3080-$3087.
+C9:D97E head Draws a circle of 64 lines into the table of the window at 40:77C0. In: shapeX, shapeY, shapeSize. 8-bit
+C9:D97E head A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $3060-$3069, $3070-$3077, $3080-$3087.
 C9:D97E head SA-1.
-C9:D9E5 head The same for a picture of 224 lines, into 40:7E00. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same.
+C9:D9E5 head The same for a picture of 224 lines, into 40:7E00. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.
 C9:D9E5 head Clobbers A, X, Y, $3060-$3069, $3070-$3077, $3080-$3087. SA-1.
 C9:DA4C head Draws a star with five points: the outer bounds of all lines, and for the lower lines the gap between two
-C9:DA4C head points. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, Y, $3060-$306B, $3070-$3077,
+C9:DA4C head points. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $3060-$306B, $3070-$3077,
 C9:DA4C head $3080-$3087. SA-1.
-C9:DAF3 head Draws one side of the star. In: A = the angle of its end, $306A = the table, $3060, $3062 = where it begins.
-C9:DAF3 head Out: $3060, $3062 = the end. 16-bit A and index, D = $3000, DB = $40; out the same. Clobbers A, X,
+C9:DAF3 head Draws one side of the star. In: A = the angle of its end, $306A = the table, $3060, $3062 = where it
+C9:DAF3 head begins. Out: $3060, $3062 = the end. 16-bit A and index, D = 0, DB = $40; out the same. Clobbers A, X,
 C9:DAF3 head $3064-$3069, $3070-$3073, $3080-$3087. SA-1.
-C9:DB11 head Makes 208 lines empty in the table at 40:77C0. 8-bit A, 16-bit index, D = $3000; out the same. Clobbers A,
-C9:DB11 head X. SA-1.
-C9:DB4D head Makes 224 lines empty in the table at 40:7E00. 8-bit A, 16-bit index, D = $3000; out the same. Clobbers A,
-C9:DB4D head X. SA-1.
-C9:DB8C head Makes 208 lines empty for both windows in the table at 40:77C0. 8-bit A, 16-bit index, D = $3000; out the
+C9:DB11 head Makes 208 lines empty in the table at 40:77C0. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X.
+C9:DB11 head SA-1.
+C9:DB4D head Makes 224 lines empty in the table at 40:7E00. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X.
+C9:DB4D head SA-1.
+C9:DB8C head Makes 208 lines empty for both windows in the table at 40:77C0. 8-bit A, 16-bit index, D = 0; out the
 C9:DB8C head same. Clobbers A, X. SA-1.
-C9:DBEF head In: A = angle, 256 are a circle, $3076 = y of the centre, the radius in the multiplier of the SA-1. Out: A =
-C9:DBEF head y of the point. 16-bit A and index, D = $3000; out the same. Clobbers A, X.
-C9:DC04 head The same for x, with $3074. 16-bit A and index, D = $3000; out the same. Clobbers A, X. SA-1.
+C9:DBEF head In: A = angle, 256 are a circle, $3076 = y of the centre, the radius in the multiplier of the SA-1. Out:
+C9:DBEF head A = y of the point. 16-bit A and index, D = 0; out the same. Clobbers A, X.
+C9:DC04 head The same for x, with $3074. 16-bit A and index, D = 0; out the same. Clobbers A, X. SA-1.
 C9:DC1D head Draws a line into the table at 40:77C0, for each line of the picture the smallest and the largest x. In:
-C9:DC1D head $3060, $3062 and $3064, $3066 = the ends. 16-bit A and index, D = $3000, DB = $40; out the same. Clobbers A,
+C9:DC1D head $3060, $3062 and $3064, $3066 = the ends. 16-bit A and index, D = 0, DB = $40; out the same. Clobbers A,
 C9:DC1D head X, $3060-$3063, $3080-$3087. SA-1.
-C9:DD43 head The same for the table at 40:7E00. 16-bit A and index, D = $3000, DB = $40; out the same. Clobbers A, X,
+C9:DD43 head The same for the table at 40:7E00. 16-bit A and index, D = 0, DB = $40; out the same. Clobbers A, X,
 C9:DD43 head $3060-$3063, $3080-$3087. SA-1.
-C9:DE69 head The same for the table of a star. In: $306A = the table, + 2 for the second window. 16-bit A and index, D =
-C9:DE69 head $3000, DB = $40; out the same. Clobbers A, X, $3060-$3063, $3080-$3087. SA-1.
-C9:DF8F head Adds one point: x is held between 8 and 247, y must be less than 208. In: $3060, $3062 = x, y. 16-bit A and
-C9:DF8F head index, D = $3000, DB = $40; out the same. Clobbers A, X. SA-1.
-C9:DFC5 head The same for the table at 40:7E00: x between 0 and 255, y less than 224. 16-bit A and index, D = $3000, DB =
+C9:DE69 head The same for the table of a star. In: $306A = the table, + 2 for the second window. 16-bit A and index, D
+C9:DE69 head = 0, DB = $40; out the same. Clobbers A, X, $3060-$3063, $3080-$3087. SA-1.
+C9:DF8F head Adds one point: x is held between 8 and 247, y must be less than 208. In: $3060, $3062 = x, y. 16-bit A
+C9:DF8F head and index, D = 0, DB = $40; out the same. Clobbers A, X. SA-1.
+C9:DFC5 head The same for the table at 40:7E00: x between 0 and 255, y less than 224. 16-bit A and index, D = 0, DB =
 C9:DFC5 head $40; out the same. Clobbers A, X. SA-1.
-C9:DFF8 head The same as Map_AddPoint with four bytes for a line. In: $306A = the table. 16-bit A and index, D = $3000,
-C9:DFF8 head DB = $40; out the same. Clobbers A, X. SA-1.
+C9:DFF8 head The same as Map_AddPoint with four bytes for a line. In: $306A = the table. 16-bit A and index, D = 0, DB
+C9:DFF8 head = $40; out the same. Clobbers A, X. SA-1.
 DC:F200 head A font of 8 x 8 pixels with 4 colours, 16 bytes a letter, for the codes $20 to $5F as ASCII has them.
 DC:F200 head Nothing reads it: no instruction names an address between DC:EF00 and DC:F600 and no pointer leads there.
 DD:0030 head The addresses of the tables in this bank. The game reads all of them through these words.
@@ -1216,25 +1220,25 @@ DD:A000 head unless a window for text of another kind is there. 8-bit A, 16-bit 
 DD:A000 head Clobbers A, X.
 DD:A01E head Lets HDMA channel 5 write the scroll values of layer 3 from the table of the waves. In: waveHalf. 8-bit A,
 DD:A01E head 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X.
-DD:A067 head Command $1A of the SA-1: the next step of the waves: 128 lines with x moved along a sine curve, four times,
-DD:A067 head so that the table holds more than a picture. In: scroll values of layer 3, wavePhase. Out: 40:6E00 or
-DD:A067 head 40:7000, waveHalf. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, Y, $3070-$3071,
+DD:A067 head Command $1A of the SA-1: the next step of the waves: 128 lines with x moved along a sine curve, four
+DD:A067 head times, so that the table holds more than a picture. In: scroll values of layer 3, wavePhase. Out: 40:6E00
+DD:A067 head or 40:7000, waveHalf. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $3070-$3071,
 DD:A067 head $3080-$3083.
 DD:A10E head In vblank: lets the HDMA list take the half of the table that is finished, with the rows of a window for
 DD:A10E head text left out. In: waveHalf, textIsTall, textRow. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.
 DD:A10E head Clobbers A, X, Y, $80-$81.
-DD:A185 head On the SA-1: a picture of 64 x 80 pixels in 40:5800 falls apart grain by grain: every second frame one step,
-DD:A185 head until frame 420. In: dissolveFrame. Out: bit 7 of dissolveState: tiles to send. 8-bit A, 16-bit index, D =
-DD:A185 head $3000, DB = 0; out the same. Clobbers A, X, Y, $3070-$3076, $3078-$307B, $3080-$3084, $3089-$308D.
+DD:A185 head On the SA-1: a picture of 64 x 80 pixels in 40:5800 falls apart grain by grain: every second frame one
+DD:A185 head step, until frame 420. In: dissolveFrame. Out: bit 7 of dissolveState: tiles to send. 8-bit A, 16-bit
+DD:A185 head index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $3070-$3076, $3078-$307B, $3080-$3084, $3089-$308D.
 DD:A1A8 head One step of it for all tiles, from the bottom. The rows that move become more: $308A = how many of the 32
-DD:A1A8 head steps of height. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, Y, $3070-$3076,
+DD:A1A8 head steps of height. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $3070-$3076,
 DD:A1A8 head $3078-$307B, $3080-$3084, $3089-$308D. SA-1.
 DD:A3AF head Moves the grains of 8 pixels of the picture: by chance one or two lines down, and one pixel to the right.
 DD:A3AF head In: X = the line in the tile, Y = its mask, $3083 = grains that are there, $3082 = line in the tile from
-DD:A3AF head below. 8-bit A, 16-bit index, D = $3000, DB = $40; out the same. Clobbers A, $3070-$3075, $3083-$3084,
+DD:A3AF head below. 8-bit A, 16-bit index, D = 0, DB = $40; out the same. Clobbers A, $3070-$3075, $3083-$3084,
 DD:A3AF head $308B-$308D. SA-1.
 DD:A6DE head The same for a tile of which only a part moves. In: as Map_DissolveRow, $3076, $307A = which. 8-bit A,
-DD:A6DE head 16-bit index, D = $3000, DB = $40; out the same. Clobbers A, $3070-$3075, $3078-$3079, $307B, $3081,
+DD:A6DE head 16-bit index, D = 0, DB = $40; out the same. Clobbers A, $3070-$3075, $3078-$3079, $307B, $3081,
 DD:A6DE head $3083-$3084, $308B-$308D. SA-1.
 DD:AB46 head In vblank: sends the picture to VRAM. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A (low
 DD:AB46 head byte), X.
