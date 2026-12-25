@@ -1,0 +1,4 @@
+# Tables of the sprites. The readers add an index to them in bank E5: C0:9BEE, C2:7109, C2:7301, C3:0B77 (sprites), C1:89F8 (effects).
+ptrfield E5:1802 ptr16 bank=E5 stride=4 count=338      # colours of a set of pictures; the word in front is its address in a form of its own (docs/formats/sprites.md)
+ptrfield E5:2000 ptr24 stride=3 count=444      # poses
+ptrfield E5:2C00 ptr24 stride=3 count=64      # effects behind the fighters
