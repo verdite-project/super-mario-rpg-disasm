@@ -174,6 +174,10 @@ def build(top, out):
         packed.update(pack_all([(n, d, False) for n, d in new.items() if n not in second]))
     except P.PackError as e:
         raise TreeError(str(e))
+    for b in lst:
+        more = len(new[key(b)]) - len(content(rom, b)) if key(b) in new else 0
+        if more > 0:
+            notes.append("%s unpacks to %d bytes, %d more than before: nothing tests whether the game has room for them in its memory" % (key(b), len(new[key(b)]), more))
     for name, b in second.items():
         if name in new:
             packed[name] = Z.pack(new[name])

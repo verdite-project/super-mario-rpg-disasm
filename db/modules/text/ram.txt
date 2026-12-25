@@ -2,9 +2,9 @@
 7E:0210 1 textState          note=bits 0-2: 0 none, 1 has closed, 2 opens, 3 letters, 4 closes after a time, 5 closes; 08 scrolls, 10 pause, 20 button, 40 choice, 80 on the picture
 7E:0211 1 textWishes         note=bits 0-1 what happens at the end, 10 the event waits, 20 new page, 40 a text is wanted, 80 another window first
 7E:0212 1 textAfterButton    note=0 goes on, 1 ends, 2 new line, 3 new page
-7E:0213 1 textMarks          note=1 the button was pressed, 2 a new page: for the wait states $0D and $0E
+7E:0213 1 textMarks          note=bit 0 an event waits for the button (state $0D), 1 for a new page (state $0E); cleared when it has come
 7E:0214 1 textWordStarts
-7E:0215 1 textPlace          note=place of its event, and 1
+7E:0215 1 textPlace          note=place of its event plus 1
 7E:0216 1 textFrames
 7E:0217 1 textFrame          note=0 none, 1 with a frame
 7E:0218 1 textIsTall         note=0 one line, else three
@@ -38,7 +38,7 @@
 7E:03D0 1 mapNameText        note=$7F: none
 7E:2A00 512 textMap
 7E:2C00 96 letterTiles
-7E:2D00 15 insertedPiece
+7E:2D00 45 insertedPiece      note=a run of spaces or a number as letters, 0 behind it; 29 spaces at most in the ROM, the codec writes up to 44
 7F:7C00 128 textLine1
 7F:7C80 128 textLine2
 7F:7D00 128 textLine3

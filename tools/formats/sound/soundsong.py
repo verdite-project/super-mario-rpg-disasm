@@ -70,7 +70,7 @@ def decode(rom, at, title):
 def fields(line, pattern, names, where):
     m = re.fullmatch(pattern + "".join(r"\s+%s=(\S+)" % n for n in names), line)
     if not m:
-        raise SoundError("%s: want `%s`" % (where, " ".join([re.sub(r"\\s\+|\(.*\)", " ..", pattern)] + [n + "=.." for n in names])))
+        raise SoundError("%s: want `%s`" % (where, " ".join([re.sub(r"\\s\+\(.*\)", " ..", pattern)] + [n + "=.." for n in names])))
     return m.groups()
 
 
@@ -86,9 +86,7 @@ def encode(text, name):
             if echo is not None:
                 raise SoundError("%s: a second line `echo`" % where)
             d, f, v = fields(line, "echo", ("delay", "feedback", "volume"), where)
-            echo = bytes([events.number(d, 0, 255, where), events.number(f, -128, 127, where) & 0xFF, events.number(v, -128, 127, where) & 0xFF])
-            if echo[0] & 0x10:
-                raise SoundError("%s: delay: want bits 0-3 (time) and 5-7 (filter)" % where)
+            echo = bytes([events.number(d, 0, 15, where), events.number(f, -128, 127, where) & 0xFF, events.number(v, -128, 127, where) & 0xFF])
         elif first == "instrument" and current is None:
             n, v = fields(line, r"instrument\s+(\S+)", ("volume",), where)
             instruments.append((events.number(n, 0, 127, where), events.number(v, 0, 255, where)))
