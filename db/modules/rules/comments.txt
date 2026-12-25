@@ -683,59 +683,60 @@ C2:D220 head In, out: any state. Clobbers nothing.
 C2:D221 head battleTargets = all monsters that the spell has hit, out of formerTargets. In: 16-bit A and index, D = DB = 0;
 C2:D221 head out the same. Clobbers A, X.
 C2:D237 head Runs on the SA-1. Judges one press by the ring of the pads: there must be one frame only with a new press
-C2:D237 head of A, B, X or Y between the outer limits. In a demonstration every press is good. In: $D0, $D2, $D4, $D6
-C2:D237 head = twice the frames from padRingPosition to the outer start, inner start, inner end and outer end; 16-bit
-C2:D237 head A and index, D = 0, DB = 0; out the same, $DE = 0 none, 1 good, 2 between the inner limits; $3060 = 1.
-C2:D237 head Clobbers A, X, Y, $D8, $DA.
+C2:D237 head of A, B, X or Y between the outer limits. In a demonstration every press is good. In: $30D0, $30D2,
+C2:D237 head $30D4, $30D6 = twice the frames from padRingPosition to the outer start, inner start, inner end and outer
+C2:D237 head end; 16-bit A and index, D = 0, DB = 0; out the same, $30DE = 0 none, 1 good, 2 between the inner limits;
+C2:D237 head $3060 = 1. Clobbers A, X, Y, $30D8, $30DA.
 C2:D28F head Runs on the SA-1. Counts the frames with a new press in the time behind, and the oldest place of the ring
-C2:D28F head with them. In: $D0 = twice the number of frames; 16-bit A and index, D = 0, DB = 0; out the same, $DE;
-C2:D28F head $3060 = 1. Clobbers A, X, Y, $D8, $DA.
-C2:D2AB head Runs on the SA-1. In: $D8 = first place in the ring, $DA = frames less 1; 16-bit A and index, D = 0; out
-C2:D2AB head the same, Y = frames with a new press. Clobbers A, X, $DA.
+C2:D28F head with them. In: $30D0 = twice the number of frames; 16-bit A and index, D = 0, DB = 0; out the same,
+C2:D28F head $30DE; $3060 = 1. Clobbers A, X, Y, $30D8, $30DA.
+C2:D2AB head Runs on the SA-1. In: $30D8 = first place in the ring, $30DA = frames less 1; 16-bit A and index, D = 0;
+C2:D2AB head out the same, Y = frames with a new press. Clobbers A, X, $30DA.
 C2:D2C6 head Runs on the SA-1. Puts a message into the queue of letters, each with its font and place. With bit 15 of
-C2:D2C6 head the number it is set in the middle of the line. In: $F0 = message, $F2 = place, $3498-$349C = its
+C2:D2C6 head the number it is set in the middle of the line. In: $30F0 = message, $30F2 = place, $3498-$349C = its
 C2:D2C6 head parameters; any A, 16-bit index, D = 0, DB = 0; out: 16-bit A and index; $3060 = 1. Clobbers A, X, Y,
-C2:D2C6 head $D0-$FF, BMAP.
-C2:D2FB head One byte of the message: a letter, a command below $0C, or 0, the end. In: Y = place in it, $E8 = its
-C2:D2FB head address, $EC = place on the screen; 16-bit index, any A, D = 0. Out, clobbers: as BattleText_Build.
+C2:D2C6 head $30D0-$30FF, BMAP.
+C2:D2FB head One byte of the message: a letter, a command below $0C, or 0, the end. In: Y = place in it, $30E8 = its
+C2:D2FB head address, $30EC = place on the screen; 16-bit index, any A, D = 0. Out, clobbers: as BattleText_Build.
 C2:D324 head In: A = the letter, else as BattleText_NextByte.
 C2:D32D head Ends the message and moves it to the middle. In, out, clobbers: as BattleText_NextByte.
 C2:D361 head Commands 1 and all without another meaning: clears the picture of the text in bank 40. In: Y; 16-bit
 C2:D361 head index, any A, D = 0. Clobbers A, X.
 C2:D372 head Command 2, 2 bytes: the name of the member in a parameter. In: Y; 16-bit index, any A, D = 0. Clobbers A,
-C2:D372 head X, Y, $E4-$E6, $EE and what a letter clobbers.
+C2:D372 head X, Y, $30E4-$30E6, $30EE and what a letter clobbers.
 C2:D3A5 head The names of the five members, each with a 0 behind it.
-C2:D3D2 head Command 3, 2 bytes: the name of the spell in a parameter, without its first letter and the spaces behind it. In,
-C2:D3D2 head clobbers: as BattleTextCommand_Name, and $E0.
-C2:D428 head Command 4, 2 bytes: goes to the right. In: Y; 16-bit index, any A, D = 0. Clobbers A, Y, $EE.
+C2:D3D2 head Command 3, 2 bytes: the name of the spell in a parameter, without its first letter and the spaces behind
+C2:D3D2 head it. In, clobbers: as BattleTextCommand_Name, and $30E0.
+C2:D428 head Command 4, 2 bytes: goes to the right. In: Y; 16-bit index, any A, D = 0. Clobbers A, Y, $30EE.
 C2:D43B head Command 8, 3 bytes: a parameter and its places, at most 4. Places that a short number does not fill stay
-C2:D43B head empty in front of it; with bit 7 they are left out. In, clobbers: as BattleTextCommand_Name, and $D0-$E3.
+C2:D43B head empty in front of it; with bit 7 they are left out. In, clobbers: as BattleTextCommand_Name, and
+C2:D43B head $30D0-$30E3.
 C2:D49E head Command 9, 3 bytes: the same with the large digits.
 C2:D4FE head Addresses of the messages.
 C2:D6B0 head Runs on the SA-1. Puts a letter behind the queue and goes on by its width. In: A = letter and font << 8,
-C2:D6B0 head $EC = place; 16-bit A and index, D = 0, bank 00-3F as DB; out the same. Clobbers A, X, $FC.
-C2:D6D6 head Font 0: ten points. In: $EC; any A; out 16-bit A. Clobbers A.
-C2:D6DF head Font 1, the large digits. In: $EC, $FC; 16-bit index, any A; out 16-bit A. Clobbers A, X.
-C2:D6FC head Font 2: the letters of all other texts; from $80 on, the picture of $3F. In: $EC, $FC; 16-bit index, any A; out
-C2:D6FC head 16-bit A. Clobbers A, X.
+C2:D6B0 head $30EC = place; 16-bit A and index, D = 0, bank 00-3F as DB; out the same. Clobbers A, X, $30FC.
+C2:D6D6 head Font 0: ten points. In: $30EC; any A; out 16-bit A. Clobbers A.
+C2:D6DF head Font 1, the large digits. In: $30EC, $30FC; 16-bit index, any A; out 16-bit A. Clobbers A, X.
+C2:D6FC head Font 2: the letters of all other texts; from $80 on, the picture of $3F. In: $30EC, $30FC; 16-bit index,
+C2:D6FC head any A; out 16-bit A. Clobbers A, X.
 C2:D729 head Runs on the SA-1. Draws letters from the end of the queue into the picture in bank 40, as many as one
 C2:D729 head frame allows: 8 small ones or their like. In: 16-bit index, any A, D = 0, DB = 0; out 16-bit A; $3060 =
-C2:D729 head 1. Clobbers A, X, Y, $E0-$FF, BMAP.
-C2:D769 head Font 0. In: $F0 = letter, $F2 = place; 16-bit index, any A, D = 0; out 16-bit A. Clobbers A, X, Y,
-C2:D769 head $E0-$EF.
-C2:D77F head Font 1. In, out, clobbers: as BattleText_DrawIcon; when the frame has no time left $FE becomes 0 and the letter
-C2:D77F head stays.
+C2:D729 head 1. Clobbers A, X, Y, $30E0-$30FF, BMAP.
+C2:D769 head Font 0. In: $30F0 = letter, $30F2 = place; 16-bit index, any A, D = 0; out 16-bit A. Clobbers A, X, Y,
+C2:D769 head $30E0-$30EF.
+C2:D77F head Font 1. In, out, clobbers: as BattleText_DrawIcon; when the frame has no time left $30FE becomes 0 and
+C2:D77F head the letter stays.
 C2:D7A0 head Font 2. In, out, clobbers: as BattleText_DrawDigit.
-C2:D7BB head Turns the picture of a letter, 8 by 12 points in two planes, into one byte for each point. In: $F0;
-C2:D7BB head 16-bit index, any A, D = 0; out 16-bit A. Clobbers A, X, Y, $E8, $ED, BMAP.
+C2:D7BB head Turns the picture of a letter, 8 by 12 points in two planes, into one byte for each point. In: $30F0;
+C2:D7BB head 16-bit index, any A, D = 0; out 16-bit A. Clobbers A, X, Y, $30E8, $30ED, BMAP.
 C2:D86A head The same for a large digit, 16 by 24 points.
-C2:D99C head The same for a letter of 8 or 16 by 12 points. Takes its cost from $FE, and does nothing more when that falls
-C2:D99C head below 0. In, out, clobbers: as BattleText_LoadIcon, and $EA, $EC, $FE.
-C2:DB2C head Puts the points of the letter that are set into the picture. In: $F2 = place; 16-bit index, any A, D = 0;
-C2:DB2C head out 16-bit A. Clobbers A, X, Y, $E0-$E3, $E8, $ED, BMAP.
+C2:D99C head The same for a letter of 8 or 16 by 12 points. Takes its cost from $30FE, and does nothing more when that
+C2:D99C head falls below 0. In, out, clobbers: as BattleText_LoadIcon, and $30EA, $30EC, $30FE.
+C2:DB2C head Puts the points of the letter that are set into the picture. In: $30F2 = place; 16-bit index, any A, D =
+C2:DB2C head 0; out 16-bit A. Clobbers A, X, Y, $30E0-$30E3, $30E8, $30ED, BMAP.
 C2:DB6B head Puts colour 3 around these points. In, out, clobbers: as BattleText_CopyLetter.
-C2:DBB8 head Runs on the SA-1. In: $D0 = number up to 9,999; 16-bit index, any A, D = 0, DB = 0; out 16-bit A, $D2-$D5
-C2:DBB8 head = its digits, $FF for a leading 0, $D8 = how many. Clobbers A, X, $D0, $D6.
+C2:DBB8 head Runs on the SA-1. In: $30D0 = number up to 9,999; 16-bit index, any A, D = 0, DB = 0; out 16-bit A,
+C2:DBB8 head $30D2-$30D5 = its digits, $FF for a leading 0, $30D8 = how many. Clobbers A, X, $30D0, $30D6.
 C2:DC49 head Shares an amount of experience outside a battle. With memberLevels = 0, the first call of the field
 C2:DC49 head (C0:07E2), it only notes the members and their levels; each later call (C0:07D8) gives the entry of
 C2:DC49 head Battle_FieldExperience. In: $4C = its number, memberLevels; 16-bit A and index, D = DB = 0. Out: $4F =

@@ -199,7 +199,7 @@ C0:8703 head Sends 4 KB by DMA. In: X = source in bank 40, Y = VRAM address. In 
 C0:8703 head out the same. Clobbers A (low byte), X.
 C0:8724 head Which half of the picture buffer goes to VRAM in the next vblank: the two take turns. Where the first place
 C0:8724 head for objects is $41, both have 4 rows of 512 bytes, else 6 rows. While the moving tiles of the map are sent
-C0:8724 head together with the second half (7E:0248 not 0), only its first two rows go. Out: $3107 = 1 for the first
+C0:8724 head together with the second half (figuresSent not 0), only its first two rows go. Out: $3107 = 1 for the first
 C0:8724 head half, 7E:024A-024F = bytes, source, VRAM address. 8-bit A, 16-bit index, DB = 0; out the same. Clobbers A
 C0:8724 head (low byte), X.
 C0:8785 head Sends the half that Actor_ChooseHalf has chosen, and the extra row. In vblank. 8-bit A, 16-bit index, DB =
