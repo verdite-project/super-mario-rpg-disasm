@@ -11,6 +11,8 @@ it of the same object. Then:
   * the command before must lead there: by its length, by a label or a table in it, or as one of TRANSFERS, which go back or into another script. A command that waits comes
     again. Other objects can give an object a new script (a hit, a turn): then it has to be the start of a script in one of the tables, or where a script had stopped.
 
+A number that the table of a `call_by` does not have leads the game itself out of the scripts; the summary lists these apart.
+
 `cover` takes formations until each monster and each event of a battle is among them. The summary says how many commands ran, how many went on to the byte behind them
 (their length is seen), and which commands of the scripts did not run.
 """
@@ -34,6 +36,7 @@ from snesdis import profile     # noqa: E402
 FETCH = 0xC20C4F
 TRANSFERS = {"return", "end_lent", "resume_after_hit", "return_event", "call_event", "end", "member_turn", "monster_turn", "choose_action", "choose_other", "choose_enemy",
              "choose_special", "choose_thing", "show_members", "end_battle", "run_away", "level_up", "lead_battle"}
+BY_NUMBER = ("call_by", "jump_by", "call_by_first", "jump_by_first", "create_own", "create_by_variables")
 LUA = r"""
 local seen, last = {}, {}
 local function word(a) return emu.read(a, emu.memType.snesDebug) | emu.read(a + 1, emu.memType.snesDebug) << 8 end
@@ -141,7 +144,7 @@ def play(number, a, queue, done):
 
 def summary(rom, a):
     known, begins = commands(rom), starts(rom)
-    faults, ran, length, places, given = collections.Counter(), collections.Counter(), collections.Counter(), set(), 0
+    faults, ran, length, places, given, strays = collections.Counter(), collections.Counter(), collections.Counter(), set(), 0, set()
     folder, files, fetches = os.path.join(_ROOT, a.out), 0, 0
     for name in sorted(os.listdir(folder)):
         if not name.endswith(".txt"):
@@ -150,8 +153,18 @@ def summary(rom, a):
         with open(os.path.join(folder, name), encoding="utf-8") as f:
             lines = [tuple(map(int, line.split())) for line in f]
         been = {was for was, _at, _n in lines}
+        lost = {at for was, at, _n in lines if at not in known and was in known and known[was][0].command.name in BY_NUMBER}
+        while True:                     # what an object reads after a number that is not in its table, until it is back in a script
+            more = {at for was, at, _n in lines if was in lost and at not in known} - lost
+            if not more:
+                break
+            lost |= more
+        strays.update("%s: `%s` at %06X, by a number that the table does not have, to %06X" % (name, known[was][0].command.name, was, at)
+                      for was, at, _n in lines if at in lost and was in known)
         for was, at, n in lines:
             fetches += n
+            if at in lost or was in lost:
+                continue
             if at not in known:
                 faults["%s: no command begins at %06X (behind %06X)" % (name, at, max(was, 0))] += n
                 continue
@@ -181,6 +194,8 @@ def summary(rom, a):
     print("kinds of commands in the scripts: %d; run: %d; gone on to the next one: %d" % (len(stand), len(stand) - len(never), len([n for n in stand if length[n]])))
     print("run, but never to the byte behind: " + ", ".join(unseen))
     print("not run: " + ", ".join(never))
+    for text in sorted(strays):
+        print("the game leaves the scripts, " + text)
     for text, n in faults.most_common(40):
         print("FAULT %s (%d times)" % (text, n))
     return int(bool(faults))

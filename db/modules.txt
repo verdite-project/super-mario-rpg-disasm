@@ -104,7 +104,8 @@ F0:0000-F1:0000  unsorted  unsorted/bank_f0.s
 F1:0000-F2:0000  unsorted  unsorted/bank_f1.s
 F2:0000-F3:0000  unsorted  unsorted/bank_f2.s
 F3:0000-F4:0000  unsorted  unsorted/bank_f3.s
-F4:0000-F5:0000  unsorted  unsorted/bank_f4.s
+F4:0000-F4:D000  unsorted  unsorted/bank_f4.s
+F4:D000-F5:0000  battle  battle/ground_colours.s
 F5:0000-F6:0000  battle  battle/fighter_scripts.s
 F6:0000-F7:0000  unsorted  unsorted/bank_f6.s
 F7:0000-F7:A000  packing  packing/bank_f7.s

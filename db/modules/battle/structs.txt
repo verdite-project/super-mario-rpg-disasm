@@ -20,7 +20,7 @@ struct BattleObject size=$80
   $22 2 heightSpeedGoal
   $24 2 heightSpeedStep
   $26 2 heightWay
-  $2A 2 figure             # kind of number that BattleObject_EndFrame shows, 0 for none
+  $2A 2 shapeKind          # shape that goes with the object (BattleObject_ShapeKinds), $FFFF for none; bit 8: the second pair of windows
   $2C 2 layerPicture       # place of a layer picture that goes with the object, $FFFF for none; bit 15: in each frame
   $2E 2 colourObject       # object of an effect of colours on this one
   $30 2 xFraction          # the upper byte counts
@@ -34,8 +34,8 @@ struct BattleObject size=$80
   $40 2 xGoal              # $8000 for none
   $42 2 yGoal
   $44 2 heightGoal
-  $47 1 figureShown
-  $48 2 value1             # of the figure; a colour effect keeps its own things here
+  $47 1 shownFlags         # not 0: the shape is put down in each frame; for the shadow bit 0 seen, 0 in all ends it
+  $48 2 value1             # of the shape; a colour effect keeps its own things here
   $4A 2 value2
   $4C 2 value3
   $4E 2 value4

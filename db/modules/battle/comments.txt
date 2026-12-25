@@ -52,41 +52,43 @@ C1:030C head The end of an order: windowTask is 0 again. Any widths; returns wit
 C1:030C head X, Y.
 C1:0311 head The same without clearing the order. Needs 16-bit A; returns with 16-bit index. Clobbers A, $03; keeps X, Y.
 C1:0318 head Gives the processor back until the next frame; the coroutine goes on behind the address in X. In: X = address -
-C1:0318 head 1. All registers are lost. Any widths; returns with 16-bit A and index. Clobbers A, $03, $08-$09; keeps X, Y.
+C1:0318 head 1. All registers are lost. Any widths; returns with 16-bit A and index.
 C1:031D head Puts the stack of the order aside. In: A = it. Needs 16-bit A; returns with 16-bit index. Clobbers A, $03; keeps
 C1:031D head X, Y.
 C1:0320 head Says how much of the time in vblank the sprites get in this frame ($3045), and goes back to the caller of
 C1:0320 head Windows_RunFrame. Any widths; returns with 16-bit A and index. Clobbers A, $03; keeps X, Y.
 C1:035E head Has a picture part sent in the next vblank and waits until it is done. In: A = number in Window_SendKinds. A
-C1:035E head coroutine: other work goes on meanwhile. Any widths; returns with 16-bit A and index. Clobbers A, X, $03,
-C1:035E head $08-$09, $30-$31; keeps Y.
+C1:035E head coroutine: other work goes on meanwhile. Any widths; returns with 16-bit A and index. Can give the processor
+C1:035E head back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
 C1:038E head Goes on with the order that waits, or takes a new one. Needs 16-bit A and index. Clobbers A, X, Y, D and in what
 C1:038E head it calls more of the direct page.
-C1:039A head In: windowTask = number of the order. Needs 16-bit A and index. Clobbers A, X, Y, D and in what it calls more of
-C1:039A head the direct page.
+C1:039A head In: windowTask = number of the order. Needs 16-bit A and index. Can give the processor back until a later frame
+C1:039A head (Window_YieldAt): then all registers are lost.
 C1:03A5 head What the script of a battle object can have the windows do.
-C1:03CB head 0: nothing; if there is an order after all it runs it. Needs 16-bit A and index. Clobbers A, X, Y, D and in what
-C1:03CB head it calls more of the direct page.
-C1:03D6 head 4: loads, starts, stops or drops a layer picture. Any widths; returns with 16-bit A and index. Clobbers A, X, Y
-C1:03D6 head and in what it calls more of the direct page.
+C1:03CB head 0: nothing; if there is an order after all it runs it. Needs 16-bit A and index. Can give the processor back
+C1:03CB head until a later frame (Window_YieldAt): then all registers are lost.
+C1:03D6 head 4: loads, starts, stops or drops a layer picture. Any widths; returns with 16-bit A and index. Can give the
+C1:03D6 head processor back until a later frame (Window_YieldAt): then all registers are lost.
 C1:03DC head 5: the window with a list of things or spells, from which the player chooses. Needs 16-bit A; returns with
-C1:03DC head 16-bit index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:03E8 head 3: a text in the window for messages. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03,
-C1:03E8 head $08-$09, $30-$31.
+C1:03DC head 16-bit index. Can give the processor back until a later frame (Window_YieldAt): then all registers are lost, and
+C1:03DC head $03, $08-$09, $30-$31.
+C1:03E8 head 3: a text in the window for messages. Any widths; returns with 16-bit A and index. Can give the processor back
+C1:03E8 head until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
 C1:03EE head 6: changes one of the first two colour cycles. Any widths; returns with 16-bit A and index. Clobbers A, X, $03;
 C1:03EE head keeps Y.
 C1:03F4 head 7: fades the colours of a layer picture, a sprite or the background. Any widths; returns with 16-bit A and
-C1:03F4 head index. Clobbers A, X, Y, $03, $08-$09.
+C1:03F4 head index. Can give the processor back until a later frame (Window_YieldAt): then all registers are lost, and $03,
+C1:03F4 head $08-$09.
 C1:03FA head 8: layers swing to and fro. Any widths; returns with 16-bit A and index. Clobbers A, X, $03; keeps Y.
 C1:0400 head $0A: the colours of the background go to another colour and back. Any widths; returns with 16-bit A and index.
 C1:0400 head Clobbers A, $03; keeps X, Y.
 C1:0406 head $0B: a wave runs through a layer. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03.
-C1:040C head $0C: light or dark that comes in from above or below. Any widths; returns with 16-bit A and index. Clobbers A,
-C1:040C head X, Y, D and in what it calls more of the direct page.
-C1:0412 head $0D: one of the large effects on the layers. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, D
-C1:0412 head and in what it calls more of the direct page.
-C1:0418 head $0E: the name of the monster that is chosen. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03,
-C1:0418 head $08-$09, $30-$31.
+C1:040C head $0C: light or dark that comes in from above or below. Any widths; returns with 16-bit A and index. Can give the
+C1:040C head processor back until a later frame (Window_YieldAt): then all registers are lost.
+C1:0412 head $0D: one of the large effects on the layers. Any widths; returns with 16-bit A and index. Can give the processor
+C1:0412 head back until a later frame (Window_YieldAt): then all registers are lost.
+C1:0418 head $0E: the name of the monster that is chosen. Any widths; returns with 16-bit A and index. Can give the processor
+C1:0418 head back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
 C1:041E head $10: starts a colour cycle. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03.
 C1:0424 head $11: a shape cut out by the windows of the picture. Any widths; returns with 16-bit A and index. Clobbers A, X,
 C1:0424 head Y, $03.
@@ -100,7 +102,8 @@ C1:0443 head By the lower two bits.
 C1:0449 head 2: ends the wave. Needs 16-bit A. Clobbers A; keeps X, Y.
 C1:046A head 1. Any widths. All registers are kept.
 C1:046B head In: windowArgs = what, the next word = goal, the third = frames for a step. Any widths; returns with 16-bit A
-C1:046B head and index. Clobbers A, X, Y, $03, $08-$09.
+C1:046B head and index. Can give the processor back until a later frame (Window_YieldAt): then all registers are lost, and
+C1:046B head $03, $08-$09.
 C1:0478 head By the lower three bits.
 C1:0482 head 1: 16 colours at 7E:2180 (the row of a sprite). Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y.
 C1:04B1 head 0: the colours of the layer picture layerPictureNumber. Needs 16-bit A and index. Clobbers A, X, Y.
@@ -112,66 +115,80 @@ C1:0514 head In: $0B86 = kind of the goal. Needs 16-bit A; returns with 16-bit i
 C1:051A head Any widths. All registers are kept.
 C1:051B head 4: both layer pictures. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y.
 C1:0544 head 2: the colours of the background, after a copy to 7E:3A40; then waits. Not while the third colour cycle runs.
-C1:0544 head Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09.
-C1:0565 head 3: from the copy back. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09.
-C1:0584 head In: A = kind of the goal. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09.
+C1:0544 head Needs 16-bit A and index. Can give the processor back until a later frame (Window_YieldAt): then all registers
+C1:0544 head are lost, and $03, $08-$09.
+C1:0565 head 3: from the copy back. Needs 16-bit A and index. Can give the processor back until a later frame
+C1:0565 head (Window_YieldAt): then all registers are lost, and $03, $08-$09.
+C1:0584 head In: A = kind of the goal. Any widths; returns with 16-bit A and index. Can give the processor back until a later
+C1:0584 head frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
 C1:059C head Says that it is done. Needs 16-bit A. Clobbers A; keeps X, Y.
 C1:05A3 head 192 bytes of colours from 7E:2040. Needs 16-bit A. Clobbers A; keeps X, Y.
-C1:05CB head In: windowArgs = what, layerPictureNumber = which. Any widths; returns with 16-bit A and index. Clobbers A, X, Y
-C1:05CB head and in what it calls more of the direct page.
+C1:05CB head In: windowArgs = what, layerPictureNumber = which. Any widths; returns with 16-bit A and index. Can give the
+C1:05CB head processor back until a later frame (Window_YieldAt): then all registers are lost.
 C1:05D5 head Seven orders: 0 remove, 1 the boxes of the test menus, 2 load, 3 start, 4 stop, 5 wipe layer 2, 6 start now.
-C1:05E3 head 0: frees the layer picture and wipes its layer. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09,
-C1:05E3 head $30-$33.
+C1:05E3 head 0: frees the layer picture and wipes its layer. Needs 16-bit A and index. Can give the processor back until a
+C1:05E3 head later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$33.
 C1:05F6 head 2: loads the layer picture; it does not run yet. In: $0602 = what happens at its end (0 it goes, 1 it begins
 C1:05F6 head again, 2 it stops at the first picture, 4 its last picture stays). Needs 16-bit A; returns with 16-bit index.
-C1:05F6 head Clobbers A, X, Y, $03, $07-$09, $30-$33, $80-$85, $9D-$9F.
+C1:05F6 head Can give the processor back until a later frame (Window_YieldAt): then all registers are lost, and $03, $07-$09,
+C1:05F6 head $30-$33, $80-$85, $9D-$9F.
 C1:0603 head The first place is free again, with a new rule for the end. Needs 16-bit A. Clobbers A, $32-$33; keeps X, Y.
 C1:0616 head The second one. Needs 16-bit A. Clobbers A, $32-$33; keeps X, Y.
 C1:0627 head Any widths. All registers are kept.
 C1:0628 head 3: the layer picture that is loaded begins to run. Needs 16-bit A and index. Clobbers A, X; keeps Y.
 C1:062B head As above, without a change of $0B8C. Needs 16-bit A and index. Clobbers A, X; keeps Y.
 C1:0658 head 4: stops it and wipes its layer; picture $4E wipes layer 3 with order $14 of the uploads. Needs 16-bit A and
-C1:0658 head index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
+C1:0658 head index. Can give the processor back until a later frame (Window_YieldAt): then all registers are lost, and $03,
+C1:0658 head $08-$09, $30-$31.
 C1:068B head 6: gives the current layer picture the fixed number of a picture from $0608 and starts it. Needs 16-bit A and
 C1:068B head index. Clobbers A, X, Y, $07, $9D-$9F.
 C1:069E head 1: a menu for tests, when Start is pressed and the cartridge has 0 in four bytes of its header. This cartridge
-C1:069E head has not: nothing behind it is ever reached. Needs 16-bit A and index. Clobbers A, X, Y, D and in what it calls
-C1:069E head more of the direct page.
+C1:069E head has not: nothing behind it is ever reached. Needs 16-bit A and index. Can give the processor back until a later
+C1:069E head frame (Window_YieldAt): then all registers are lost.
 C1:06E7 head Fifteen entries. Not reached.
-C1:0705 head Turns $0B7E over. Not reached. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09.
-C1:071A head Not reached. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09.
-C1:071F head Not reached. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09.
-C1:0725 head Not reached. Any widths; returns with 16-bit A and index. Clobbers A, X, Y and in what it calls more of the
-C1:0725 head direct page.
-C1:0730 head HP of the members are full again. Not reached. Any widths; returns with 16-bit A and index. Clobbers A, X, Y,
-C1:0730 head $03, $08-$09, $30-$31, $80-$81, $86-$87, $8A-$8F.
-C1:073B head A song by its number. Not reached. Any widths; returns with 16-bit A and index. Clobbers A, X, Y and in what it
-C1:073B head calls more of the direct page.
-C1:0743 head An effect of the sound by its number. Not reached. Any widths; returns with 16-bit A and index. Clobbers A, X, Y
-C1:0743 head and in what it calls more of the direct page.
-C1:074B head The battle begins anew with the formation $110. Not reached. Any widths; returns with 16-bit A and index.
-C1:074B head Clobbers A, X, Y, $03, $08-$09, $4B.
-C1:076C head Not reached. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09.
+C1:0705 head Turns $0B7E over. Not reached. Any widths; returns with 16-bit A and index. Can give the processor back until a
+C1:0705 head later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
+C1:071A head Not reached. Any widths; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:071A head (Window_YieldAt): then all registers are lost, and $03, $08-$09.
+C1:071F head Not reached. Any widths; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:071F head (Window_YieldAt): then all registers are lost, and $03, $08-$09.
+C1:0725 head Not reached. Any widths; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:0725 head (Window_YieldAt): then all registers are lost.
+C1:0730 head HP of the members are full again. Not reached. Any widths; returns with 16-bit A and index. Can give the
+C1:0730 head processor back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31,
+C1:0730 head $80-$81, $86-$87, $8A-$8F.
+C1:073B head A song by its number. Not reached. Any widths; returns with 16-bit A and index. Can give the processor back
+C1:073B head until a later frame (Window_YieldAt): then all registers are lost.
+C1:0743 head An effect of the sound by its number. Not reached. Any widths; returns with 16-bit A and index. Can give the
+C1:0743 head processor back until a later frame (Window_YieldAt): then all registers are lost.
+C1:074B head The battle begins anew with the formation $110. Not reached. Any widths; returns with 16-bit A and index. Can
+C1:074B head give the processor back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09,
+C1:074B head $4B.
+C1:076C head Not reached. Any widths; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:076C head (Window_YieldAt): then all registers are lost, and $03, $08-$09.
 C1:077A head The battle begins anew with a formation that is chosen. Not reached. Any widths; returns with 16-bit A and
-C1:077A head index. Clobbers A, X, Y and in what it calls more of the direct page.
+C1:077A head index. Can give the processor back until a later frame (Window_YieldAt): then all registers are lost.
 C1:0790 head Size and words of the test menu, letter codes with $2F between the lines. Not reached.
-C1:07EE head Not reached. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $4B.
-C1:07F1 head A second menu for tests. Nothing calls it. Any widths; returns with 16-bit A and index. Clobbers A, X, Y and in
-C1:07F1 head what it calls more of the direct page.
+C1:07EE head Not reached. Any widths; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:07EE head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $4B.
+C1:07F1 head A second menu for tests. Nothing calls it. Any widths; returns with 16-bit A and index. Can give the processor
+C1:07F1 head back until a later frame (Window_YieldAt): then all registers are lost.
 C1:0806 head Six entries; the first and the last two only leave. Not reached.
 C1:0812 head Size and words of it. Not reached.
-C1:084B head Not reached. Any widths; returns with 16-bit A and index. Clobbers A, X, Y and in what it calls more of the
-C1:084B head direct page.
-C1:0854 head Not reached. Any widths; returns with 16-bit A and index. Clobbers A, X, Y and in what it calls more of the
-C1:0854 head direct page.
-C1:085D head Not reached. Any widths; returns with 16-bit A and index. Clobbers A, X, Y and in what it calls more of the
-C1:085D head direct page.
-C1:0866 head The effect $13 with the first monster. Not reached. Any widths; returns with 16-bit A and index. Clobbers A, X,
-C1:0866 head Y, D and in what it calls more of the direct page.
+C1:084B head Not reached. Any widths; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:084B head (Window_YieldAt): then all registers are lost.
+C1:0854 head Not reached. Any widths; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:0854 head (Window_YieldAt): then all registers are lost.
+C1:085D head Not reached. Any widths; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:085D head (Window_YieldAt): then all registers are lost.
+C1:0866 head The effect $13 with the first monster. Not reached. Any widths; returns with 16-bit A and index. Can give the
+C1:0866 head processor back until a later frame (Window_YieldAt): then all registers are lost.
 C1:087D head Three bytes behind it. Nothing reads them.
-C1:0880 head Not reached. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $4B.
-C1:0887 head The battle begins anew with the formation $134. Not reached. Any widths; returns with 16-bit A and index.
-C1:0887 head Clobbers A, X, Y, $03, $08-$09, $4B.
+C1:0880 head Not reached. Any widths; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:0880 head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $4B.
+C1:0887 head The battle begins anew with the formation $134. Not reached. Any widths; returns with 16-bit A and index. Can
+C1:0887 head give the processor back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09,
+C1:0887 head $4B.
 C1:089F head The same with the formation $166. Not reached. Needs 16-bit A; returns with 16-bit index. Clobbers A, $03, $4B;
 C1:089F head keeps X, Y.
 C1:08AE head Not reached. Needs 16-bit A; returns with 16-bit index. Clobbers A, $03; keeps X, Y.
@@ -200,14 +217,15 @@ C1:0B5D head $0B88 = its length, $0B8A = colour, $0B8C = lines for each step, $0
 C1:0B5D head 16-bit A and index. Clobbers A, X, Y.
 C1:0C1B head A band of colours, there and back again, to the list Y. In: A = number of the band. Needs 16-bit A and index.
 C1:0C1B head Clobbers A, X, Y.
-C1:0C7E head Two orders one after the other. Nothing calls it. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y
-C1:0C7E head and in what it calls more of the direct page.
-C1:0CFC head Another one. Nothing calls it. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, D and in what it
-C1:0CFC head calls more of the direct page.
+C1:0C7E head Two orders one after the other. Nothing calls it. Needs 16-bit A; returns with 16-bit index. Can give the
+C1:0C7E head processor back until a later frame (Window_YieldAt): then all registers are lost.
+C1:0CFC head Another one. Nothing calls it. Any widths; returns with 16-bit A and index. Can give the processor back until a
+C1:0CFC head later frame (Window_YieldAt): then all registers are lost.
 C1:0D6C head In: $0B84 = 1: they stand still, else they go on. Any widths; returns with 16-bit A and index. Clobbers A, X;
 C1:0D6C head keeps Y.
 C1:0D80 head 5 of LayerPicture_Orders, and called from many places: has layer 2 sent empty. Any widths; returns with 16-bit A
-C1:0D80 head and index. Clobbers A, X, $03, $08-$09, $30-$31; keeps Y.
+C1:0D80 head and index. Can give the processor back until a later frame (Window_YieldAt): then all registers are lost, and
+C1:0D80 head $03, $08-$09, $30-$31.
 C1:0D88 head Sends empty layers 2 and 3, with DMA at once: the picture is dark. Any widths; returns with 16-bit A and index.
 C1:0D88 head Clobbers A, X; keeps Y.
 C1:0DDA head Jumps to the routine of a table with the number of the highest bit that is set in A, counted from the upper end.
@@ -221,9 +239,10 @@ C1:0E3C head In: Y, A = factors, 8 bits each. Out: A = product. Needs 16-bit ind
 C1:0E3C head X, Y.
 C1:0E53 head In: Y = 16-bit number, A = 8-bit divisor. Out: A = quotient; the rest is in RDMPY. Any widths; returns with
 C1:0E53 head 16-bit A and index. Clobbers A; keeps X, Y.
-C1:0E70 head Makes the picture dark in 15 steps. Nothing calls it. Any widths; returns with 16-bit A and index. Clobbers A,
-C1:0E70 head X, Y, $03, $08-$09.
-C1:0E95 head Makes it light. Nothing calls it. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09.
+C1:0E70 head Makes the picture dark in 15 steps. Nothing calls it. Any widths; returns with 16-bit A and index. Can give the
+C1:0E70 head processor back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
+C1:0E95 head Makes it light. Nothing calls it. Any widths; returns with 16-bit A and index. Can give the processor back until
+C1:0E95 head a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
 C1:0EBD head Nothing calls it. Any widths; returns with 16-bit A and index. Clobbers A, $88-$8B; keeps X, Y.
 C1:0EDF head Splits the way between two points into steps. Out: $0484, $0486 = steps, $0572, $0574 = signs. Any widths;
 C1:0EDF head returns with 16-bit A and index. Clobbers A; keeps X, Y.
@@ -295,12 +314,15 @@ C1:19AB head A list for TM: other layers in the lower part of the picture. Start
 C1:19AB head returns with 16-bit A and index. Clobbers A, X; keeps Y.
 C1:19E2 head HDMA list for TM.
 C1:19ED head One step of everything that runs beside the orders: layer pictures, fades of colours, swinging, shapes, colour
-C1:19ED head cycles. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $07-$09, $30-$31, $9D-$9F.
+C1:19ED head cycles. Any widths; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:19ED head (Window_YieldAt): then all registers are lost, and $03, $07-$09, $30-$31, $9D-$9F.
 C1:1A6E head One step of a colour cycle. In: X = its record. Kinds 0, 1, 3 turn a row of colours round by one; kind 2 takes
 C1:1A6E head the next of the rows at F7:A000, or the kept one. Needs 16-bit A and index. Clobbers A, X, Y.
 C1:1B69 head One step of the first layer picture, when it runs: the next picture when its time is over; at its end what $3F56
-C1:1B69 head says (see LayerPicture_LoadIt). Needs 16-bit A and index. Clobbers A, X, Y, $03, $07-$09, $30-$31, $9D-$9F.
-C1:1BD2 head The same for the second one ($3F58). Needs 16-bit A and index. Clobbers A, X, Y, $03, $07-$09, $9D-$9F.
+C1:1B69 head says (see LayerPicture_LoadIt). Needs 16-bit A and index. Can give the processor back until a later frame
+C1:1B69 head (Window_YieldAt): then all registers are lost, and $03, $07-$09, $30-$31, $9D-$9F.
+C1:1BD2 head The same for the second one ($3F58). Needs 16-bit A and index. Can give the processor back until a later frame
+C1:1BD2 head (Window_YieldAt): then all registers are lost, and $03, $07-$09, $9D-$9F.
 C1:1C3B head One step of the first fade; at its end bit $0400 of windowFlags. Any widths; returns with 16-bit A and index.
 C1:1C3B head Clobbers A, X, Y.
 C1:1C5A head The second; bit $0800. Any widths; returns with 16-bit A and index. Clobbers A, X, Y.
@@ -374,41 +396,47 @@ C1:23CA head index. Clobbers A, X, Y.
 C1:2425 head By the kind.
 C1:242D head A row that turns round. Needs 16-bit A and index. Clobbers A, X; keeps Y.
 C1:2454 head Rows one after the other; keeps the row as it is. Needs 16-bit A and index. Clobbers A, X, Y.
-C1:249E head Like LayerLight_Order, for a larger part of the picture. Any widths; returns with 16-bit A and index. Clobbers
-C1:249E head A, X, Y, D and in what it calls more of the direct page.
+C1:249E head Like LayerLight_Order, for a larger part of the picture. Any widths; returns with 16-bit A and index. Can give
+C1:249E head the processor back until a later frame (Window_YieldAt): then all registers are lost.
 C1:24A5 head In: $0B84 = 0, 1: from above, 2, 3: from below; even: comes, odd: goes; $0B86 = speed, $0B88 = colour, $0B8A =
-C1:24A5 head line. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, D and in what it calls more of the direct
-C1:24A5 head page.
-C1:24AA head In: A = how far. Needs 16-bit A and index. Clobbers A, X, Y, D and in what it calls more of the direct page.
+C1:24A5 head line. Any widths; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:24A5 head (Window_YieldAt): then all registers are lost.
+C1:24AA head In: A = how far. Needs 16-bit A and index. Can give the processor back until a later frame (Window_YieldAt):
+C1:24AA head then all registers are lost.
 C1:24F9 head By $0B84.
 C1:2501 head Bits for red, green and blue in COLDATA.
-C1:250F head Grows by a step in each round. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09,
-C1:250F head $30-$31.
-C1:2532 head Gets smaller, then darker, and ends. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03,
-C1:2532 head $08-$09, $30-$31.
-C1:2574 head How many lines for each brightness. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09,
-C1:2574 head $30-$31.
-C1:2592 head In: A. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:2595 head Has the SA-1 make the list for COLDATA and sends it. Any widths; returns with 16-bit A and index. Clobbers A, X,
-C1:2595 head Y, $03, $08-$09, $30-$31.
+C1:250F head Grows by a step in each round. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a
+C1:250F head later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:2532 head Gets smaller, then darker, and ends. Any widths; returns with 16-bit A and index. Can give the processor back
+C1:2532 head until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:2574 head How many lines for each brightness. Any widths; returns with 16-bit A and index. Can give the processor back
+C1:2574 head until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:2592 head In: A. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:2592 head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:2595 head Has the SA-1 make the list for COLDATA and sends it. Any widths; returns with 16-bit A and index. Can give the
+C1:2595 head processor back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
 C1:25D0 head A line has a word: how many, and brightness with the colour bits. Runs on the SA-1. Any widths; returns with
-C1:25D0 head 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
+C1:25D0 head 16-bit A and index. Can give the processor back until a later frame (Window_YieldAt): then all registers are
+C1:25D0 head lost, and $03, $08-$09, $30-$31.
 C1:2622 head A large effect. In: $0B84 = its number. Bit 0 of windowDone is set while it runs, bit 1 at its end. Any widths;
-C1:2622 head returns with 16-bit A and index. Clobbers A, X, Y, D and in what it calls more of the direct page.
+C1:2622 head returns with 16-bit A and index. Can give the processor back until a later frame (Window_YieldAt): then all
+C1:2622 head registers are lost.
 C1:2641 head 22 effects.
 C1:266D head Bit 1 of windowDone. Also the effects 4 and $15, which are nothing else. Needs 16-bit A. Clobbers A; keeps X, Y.
-C1:267A head Waits. In: A = frames. Needs 16-bit A and index. Clobbers A, X, $03, $08-$09; keeps Y.
+C1:267A head Waits. In: A = frames. Needs 16-bit A and index. Can give the processor back until a later frame
+C1:267A head (Window_YieldAt): then all registers are lost, and $03, $08-$09.
 C1:2689 head 1: a ball and its light: layer pictures, a circle, letters as objects. Any widths; returns with 16-bit A and
-C1:2689 head index. Clobbers A, X, Y and in what it calls more of the direct page.
-C1:26BB head The course of it. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y and in what it calls more of the
-C1:26BB head direct page.
-C1:2A07 head In: A = way in y. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $DA-$DD, $E0-$E5,
-C1:2A07 head $EA-$ED.
-C1:2A2A head A frame; at two of 58 frames an effect of the sound. Needs 16-bit index; returns with 16-bit A. Clobbers A, X,
-C1:2A2A head $03, $08-$09; keeps Y.
+C1:2689 head index. Can give the processor back until a later frame (Window_YieldAt): then all registers are lost.
+C1:26BB head The course of it. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:26BB head (Window_YieldAt): then all registers are lost.
+C1:2A07 head In: A = way in y. Any widths; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:2A07 head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $DA-$DD, $E0-$E5, $EA-$ED.
+C1:2A2A head A frame; at two of 58 frames an effect of the sound. Needs 16-bit index; returns with 16-bit A. Can give the
+C1:2A2A head processor back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
 C1:2A55 head Points of the first shape. Needs 16-bit A. Clobbers A; keeps X, Y.
 C1:2A74 head Points of the second shape. Needs 16-bit A. Clobbers A; keeps X, Y.
-C1:2A94 head Layer 2 moves by a line in eight frames. Needs 16-bit A and index. Clobbers A, X, $03, $08-$09; keeps Y.
+C1:2A94 head Layer 2 moves by a line in eight frames. Needs 16-bit A and index. Can give the processor back until a later
+C1:2A94 head frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
 C1:2AAD head Two objects. Needs 16-bit A and index. Clobbers A, X, Y, $DA-$DD, $E0-$E5, $EA-$ED.
 C1:2ABA head Frees them. Needs 16-bit index. Clobbers A, X, $E0-$E1; keeps Y.
 C1:2AC9 head The left spark: an object 12 pixels left of the middle at 7E:3F86, 3F88. Out: X = object. Needs 16-bit A.
@@ -420,19 +448,20 @@ C1:2B27 head A list for CGADD at 7E:9000. Needs 16-bit A and index. Clobbers A, 
 C1:2B3E head $18: HDMA for one colour that gets darker from line to line. Any widths; returns with 8-bit A and 16-bit index.
 C1:2B3E head Clobbers A, X; keeps Y.
 C1:2B7E head HDMA list for CGDATA.
-C1:2B9D head 3: a picture and a circle that opens at the target. Any widths; returns with 16-bit A and index. Clobbers A, X,
-C1:2B9D head Y and in what it calls more of the direct page.
-C1:2BA6 head The course of it. Any widths; returns with 16-bit A and index. Clobbers A, X, Y and in what it calls more of the
-C1:2BA6 head direct page.
+C1:2B9D head 3: a picture and a circle that opens at the target. Any widths; returns with 16-bit A and index. Can give the
+C1:2B9D head processor back until a later frame (Window_YieldAt): then all registers are lost.
+C1:2BA6 head The course of it. Any widths; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:2BA6 head (Window_YieldAt): then all registers are lost.
 C1:2D59 head Points of the shape. Needs 16-bit A. Clobbers A; keeps X, Y.
-C1:2D78 head One tile in the whole second part of layer 2. Needs 16-bit A and index. Clobbers A, X, $03, $08-$09, $30-$31;
-C1:2D78 head keeps Y.
+C1:2D78 head One tile in the whole second part of layer 2. Needs 16-bit A and index. Can give the processor back until a
+C1:2D78 head later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
 C1:2DA5 head No speeds, layers 2 and 3 at 0, then Windows_StopShapes. Any widths; returns with 16-bit A and index. Clobbers
 C1:2DA5 head A; keeps X, Y.
 C1:2DBB head The registers of the windows and of the colour sum as in a quiet battle. Any widths; returns with 16-bit A and
 C1:2DBB head index. Clobbers A; keeps X, Y.
 C1:2DE0 head 5: a star over the target that gets smaller. In: $0B86 = radius, $0B88, $0B8A = place. Any widths; returns with
-C1:2DE0 head 16-bit A and index. Clobbers A, X, Y, $03, $08-$09.
+C1:2DE0 head 16-bit A and index. Can give the processor back until a later frame (Window_YieldAt): then all registers are
+C1:2DE0 head lost, and $03, $08-$09.
 C1:2EF4 head Corners by angle and radius, mirrored; the SA-1 fills it. Needs 16-bit A and index. Clobbers A, X, Y.
 C1:2F61 head Out: Y, A = corner. Needs 16-bit A and index. Clobbers A, X, Y.
 C1:2F8D head In: X = place in 40:6800. Needs 16-bit A and index. All registers are kept.
@@ -449,25 +478,29 @@ C1:3010 head Y, D and in what it calls more of the direct page.
 C1:304D head 2: speed in $0B88. Any widths; returns with 16-bit A and index. Clobbers A; keeps X, Y.
 C1:3066 head $0D: another background at a place. In: $0B86 = number, $0B88, $0B8A = place. Any widths; returns with 16-bit A
 C1:3066 head and index. Clobbers A, X, Y, D and in what it calls more of the direct page.
-C1:3095 head 8: a column of light over the target. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, $03, $08-$09.
-C1:309E head The course of it. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, $03, $08-$09.
+C1:3095 head 8: a column of light over the target. Needs 16-bit index; returns with 16-bit A. Can give the processor back
+C1:3095 head until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
+C1:309E head The course of it. Needs 16-bit index; returns with 16-bit A. Can give the processor back until a later frame
+C1:309E head (Window_YieldAt): then all registers are lost, and $03, $08-$09.
 C1:31D3 head Points of the first shape. Needs 16-bit A and index. Clobbers A, X, Y.
 C1:3242 head Points of the second shape. Needs 16-bit A. Clobbers A; keeps X, Y.
-C1:326B head 9: a ray from the fighter that acts. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y and in what it
-C1:326B head calls more of the direct page.
-C1:3274 head The course of it. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y and in what it calls more of the
-C1:3274 head direct page.
+C1:326B head 9: a ray from the fighter that acts. Needs 16-bit index; returns with 16-bit A. Can give the processor back
+C1:326B head until a later frame (Window_YieldAt): then all registers are lost.
+C1:3274 head The course of it. Needs 16-bit index; returns with 16-bit A. Can give the processor back until a later frame
+C1:3274 head (Window_YieldAt): then all registers are lost.
 C1:33A1 head Place of the fighter that acts. Needs 16-bit A and index. Clobbers A, X; keeps Y.
 C1:33F2 head Points of the second shape. Needs 16-bit A. Clobbers A; keeps X, Y.
 C1:3426 head Points of the first shape; the SA-1 fills it. Needs 16-bit A and index. Clobbers A, X, Y.
-C1:3512 head $0A: rays from above, one after the other. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, $03,
-C1:3512 head $08-$09, $30-$31.
-C1:351B head The course of it. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, $03, $08-$09, $30-$31.
+C1:3512 head $0A: rays from above, one after the other. Needs 16-bit index; returns with 16-bit A. Can give the processor
+C1:3512 head back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:351B head The course of it. Needs 16-bit index; returns with 16-bit A. Can give the processor back until a later frame
+C1:351B head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
 C1:3622 head A random place that is not too near to $0484. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, D and
 C1:3622 head in what it calls more of the direct page.
-C1:3664 head The first ray: place, light, end. Needs 16-bit A and index. Clobbers A, X, Y, D and in what it calls more of the
-C1:3664 head direct page.
-C1:3729 head The second ray. Needs 16-bit A and index. Clobbers A, X, Y, D and in what it calls more of the direct page.
+C1:3664 head The first ray: place, light, end. Needs 16-bit A and index. Can give the processor back until a later frame
+C1:3664 head (Window_YieldAt): then all registers are lost.
+C1:3729 head The second ray. Needs 16-bit A and index. Can give the processor back until a later frame (Window_YieldAt): then
+C1:3729 head all registers are lost.
 C1:37F4 head Which row of colours comes next. Out: A. Needs 16-bit A. Clobbers A; keeps X, Y.
 C1:3807 head In: A = place in the table. Needs 16-bit A and index. Clobbers A, X; keeps Y.
 C1:38B1 head Points of the first shape. Needs 16-bit A and index. Clobbers A; keeps X, Y.
@@ -478,13 +511,14 @@ C1:39A4 head The object where the first ray ends. Needs 16-bit A and index. Clob
 C1:39AC head The same for the second ray. Needs 16-bit A and index. Clobbers A, X, Y, $DA-$DD, $E0-$E5, $EA-$ED.
 C1:39B2 head In: A = place in the video memory, X = place x. Out: X = object. Needs 16-bit A and index. Clobbers A, X, Y,
 C1:39B2 head $DA-$DD, $E0-$E5, $EA-$ED.
-C1:39E4 head Two tiles with one colour each, and layers 2 and 3 with a column of them. Needs 16-bit A and index. Clobbers A,
-C1:39E4 head X, Y, $03, $08-$09, $30-$31.
+C1:39E4 head Two tiles with one colour each, and layers 2 and 3 with a column of them. Needs 16-bit A and index. Can give the
+C1:39E4 head processor back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
 C1:3A4B head $19 of Window_SendKinds: tiles and picture of layer 2 for LayerFx10. Needs 16-bit index; returns with 8-bit A.
 C1:3A4B head Clobbers A, X; keeps Y.
 C1:3A86 head $1A: the same for layer 3. Needs 16-bit index; returns with 8-bit A. Clobbers A, X; keeps Y.
 C1:3AC1 head $0B: with 0 in $0B86 layer 2 shows the background a second time, to be moved alone; else ends it. Needs 16-bit A
-C1:3AC1 head and index. Clobbers A, X, $03, $08-$09, $30-$31; keeps Y.
+C1:3AC1 head and index. Can give the processor back until a later frame (Window_YieldAt): then all registers are lost, and
+C1:3AC1 head $03, $08-$09, $30-$31.
 C1:3AFF head Makes the wave for the edge of shape 6. In: $0616, $0618 = step of the angle and height. Any widths; returns
 C1:3AFF head with 16-bit A and index. Clobbers A, X, Y.
 C1:3B40 head Shape 6: an ellipse whose edge can wave. In: $0610 = half height, $0612, $0614 = middle. Any widths; returns
@@ -492,18 +526,20 @@ C1:3B40 head with 16-bit A and index. Clobbers A, X, Y.
 C1:3BCD head The edges for 224 lines at 00:3300. Runs on the SA-1. Any widths; returns with 16-bit A and index. Clobbers A,
 C1:3BCD head X; keeps Y.
 C1:3C2A head 112 lines. Runs on the SA-1. Needs 16-bit A and index. Clobbers A, X; keeps Y.
-C1:3CEF head In: A = frames. Needs 16-bit A and index. Clobbers A, X, $03, $08-$09; keeps Y.
+C1:3CEF head In: A = frames. Needs 16-bit A and index. Can give the processor back until a later frame (Window_YieldAt): then
+C1:3CEF head all registers are lost, and $03, $08-$09.
 C1:3CFE head 2: something falls into the picture on layer 3, with a burst when it has landed. Any widths; returns with 16-bit
-C1:3CFE head A and index. Clobbers A, X, Y and in what it calls more of the direct page.
-C1:3D07 head The course of it. Any widths; returns with 16-bit A and index. Clobbers A, X, Y and in what it calls more of the
-C1:3D07 head direct page.
-C1:3E8D head A list for the place of layer 3 in x, by the sine: it looks bent. Needs 16-bit A and index. Clobbers A, X, Y,
-C1:3E8D head $03, $08-$09, $30-$31.
+C1:3CFE head A and index. Can give the processor back until a later frame (Window_YieldAt): then all registers are lost.
+C1:3D07 head The course of it. Any widths; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:3D07 head (Window_YieldAt): then all registers are lost.
+C1:3E8D head A list for the place of layer 3 in x, by the sine: it looks bent. Needs 16-bit A and index. Can give the
+C1:3E8D head processor back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
 C1:3ECA head 0: a star that grows on the fighter that acts, flies to the middle and falls. Any widths; returns with 16-bit A
-C1:3ECA head and index. Clobbers A, X, Y and in what it calls more of the direct page.
-C1:3ED3 head The course of it. Any widths; returns with 16-bit A and index. Clobbers A, X, Y and in what it calls more of the
-C1:3ED3 head direct page.
-C1:4172 head Two frames, one for each shape. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, $03, $08-$09; keeps Y.
+C1:3ECA head and index. Can give the processor back until a later frame (Window_YieldAt): then all registers are lost.
+C1:3ED3 head The course of it. Any widths; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:3ED3 head (Window_YieldAt): then all registers are lost.
+C1:4172 head Two frames, one for each shape. Needs 16-bit index; returns with 16-bit A. Can give the processor back until a
+C1:4172 head later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
 C1:418B head Points of the first shape. Needs 16-bit A. Clobbers A; keeps X, Y.
 C1:41AA head Points of the second shape: three corners that turn. Needs 16-bit A; returns with 16-bit index. Clobbers A, X,
 C1:41AA head Y.
@@ -511,21 +547,21 @@ C1:41EE head In: A = angle. Out: Y = x, A = y. Needs 16-bit A; returns with 16-b
 C1:4207 head Frees the object. Needs 16-bit index. Clobbers A, X, $E0-$E1; keeps Y.
 C1:420F head In: A = its script. Needs 16-bit A and index. Clobbers A, X, Y, $DA-$DD, $E0-$E5, $EA-$ED.
 C1:4249 head $11: a layer seen through shapes whose list is at LayerFx17_Steps. Any widths; returns with 16-bit A and index.
-C1:4249 head Clobbers A, X, Y and in what it calls more of the direct page.
-C1:4252 head The course of it. Any widths; returns with 16-bit A and index. Clobbers A, X, Y and in what it calls more of the
-C1:4252 head direct page.
-C1:4316 head Thirty stars after each other, each with another size. Any widths; returns with 16-bit A and index. Clobbers A,
-C1:4316 head X, Y and in what it calls more of the direct page.
+C1:4249 head Can give the processor back until a later frame (Window_YieldAt): then all registers are lost.
+C1:4252 head The course of it. Any widths; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:4252 head (Window_YieldAt): then all registers are lost.
+C1:4316 head Thirty stars after each other, each with another size. Any widths; returns with 16-bit A and index. Can give the
+C1:4316 head processor back until a later frame (Window_YieldAt): then all registers are lost.
 C1:4429 head Points of the shape. Needs 16-bit A. Clobbers A; keeps X, Y.
 C1:4457 head Size of each star, a word; $FFFF: from the start again.
 C1:446D head 6: the ground in three layers of the battle that goes down from floor to floor; below $80 a step, else $0B86 &
-C1:446D head $0F with its sign = speed of layer 3. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03,
-C1:446D head $08-$09.
+C1:446D head $0F with its sign = speed of layer 3. Any widths; returns with 16-bit A and index. Can give the processor back
+C1:446D head until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
 C1:4482 head By $0B86.
-C1:4490 head Loads pictures, two layers and colours of it, and shows it after the fade. Needs 16-bit A and index. Clobbers A,
-C1:4490 head X, Y, $03, $08-$09.
-C1:45BD head Sends a part of the pictures. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, $03, $08-$09, $30-$31;
-C1:45BD head keeps Y.
+C1:4490 head Loads pictures, two layers and colours of it, and shows it after the fade. Needs 16-bit A and index. Can give
+C1:4490 head the processor back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
+C1:45BD head Sends a part of the pictures. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a
+C1:45BD head later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
 C1:45C3 head 1: layer 1 follows the object of the first member's place, from FA80. Needs 16-bit A. Clobbers A; keeps X, Y.
 C1:45CA head 2: not any more. Needs 16-bit A. Clobbers A; keeps X, Y.
 C1:45D1 head 3: layer 2 follows the object of the monster at FD80. Needs 16-bit A. Clobbers A; keeps X, Y.
@@ -534,65 +570,73 @@ C1:45DF head 5: layer 1 is moved out of the picture. Needs 16-bit A. Clobbers A;
 C1:45F0 head A step that does nothing. Any widths. All registers are kept.
 C1:45F1 head In: A = number. Needs 16-bit A. Clobbers A; keeps X, Y.
 C1:45FF head Puts the layer at 7E:7000 in the order of the video memory and sends it. Needs 16-bit index; returns with 16-bit
-C1:45FF head A. Clobbers A, X, $03, $08-$09; keeps Y.
-C1:4668 head Sends 2 KB from $058E to $0590. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, $03, $08-$09, $30-$31;
-C1:4668 head keeps Y.
+C1:45FF head A. Can give the processor back until a later frame (Window_YieldAt): then all registers are lost, and $03,
+C1:45FF head $08-$09.
+C1:4668 head Sends 2 KB from $058E to $0590. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a
+C1:4668 head later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
 C1:4675 head Two blocks of 32 by 32 tiles from 7E:7000 into a row of 64 at 7E:5000. Needs 16-bit A and index. Clobbers A, X,
 C1:4675 head Y.
 C1:4683 head Four of them. Needs 16-bit A and index. Clobbers A, X, Y.
 C1:469B head 32 by 32 tiles. In: Y = from 7E:7000, X = to 7E:5000 (rows of 64). Needs 16-bit A and index. Clobbers A, X, Y.
 C1:46BF head $0F: a background whose layers are fighters. In: $0B86 = step, $0B9E = object. Any widths; returns with 16-bit A
-C1:46BF head and index. Clobbers A, X, Y, $03, $08-$09.
+C1:46BF head and index. Can give the processor back until a later frame (Window_YieldAt): then all registers are lost, and
+C1:46BF head $03, $08-$09.
 C1:46CF head By $0B86.
-C1:46DB head 0: two monsters are drawn as layers 1 and 2. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09.
+C1:46DB head 0: two monsters are drawn as layers 1 and 2. Needs 16-bit A and index. Can give the processor back until a later
+C1:46DB head frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
 C1:46EA head 2: layer 1 follows this object. Needs 16-bit A. Clobbers A; keeps X, Y.
 C1:46F1 head 3: none. Needs 16-bit A. All registers are kept.
 C1:46F5 head 4: layer 2 follows this object. Needs 16-bit A. Clobbers A; keeps X, Y.
 C1:46FC head 5: none. Needs 16-bit A. All registers are kept.
-C1:4700 head $10: the last battle: its backgrounds one after the other. Any widths; returns with 16-bit A and index. Clobbers
-C1:4700 head A, X, Y, D and in what it calls more of the direct page.
+C1:4700 head $10: the last battle: its backgrounds one after the other. Any widths; returns with 16-bit A and index. Can give
+C1:4700 head the processor back until a later frame (Window_YieldAt): then all registers are lost.
 C1:470D head By $0B86.
-C1:4717 head 0: layers $37 and $38; from then on layer 2 is moved with layer 3. Needs 16-bit A and index. Clobbers A, X, Y, D
-C1:4717 head and in what it calls more of the direct page.
-C1:47BB head 3: pictures and colours of the background $2D. Needs 16-bit A and index. Clobbers A, X, Y, D and in what it
-C1:47BB head calls more of the direct page.
-C1:4858 head 4: the background $2D in full, with two colour cycles. Needs 16-bit A and index. Clobbers A, X, Y, D, $4B and in
-C1:4858 head what it calls more of the direct page.
+C1:4717 head 0: layers $37 and $38; from then on layer 2 is moved with layer 3. Needs 16-bit A and index. Can give the
+C1:4717 head processor back until a later frame (Window_YieldAt): then all registers are lost.
+C1:47BB head 3: pictures and colours of the background $2D. Needs 16-bit A and index. Can give the processor back until a
+C1:47BB head later frame (Window_YieldAt): then all registers are lost.
+C1:4858 head 4: the background $2D in full, with two colour cycles. Needs 16-bit A and index. Can give the processor back
+C1:4858 head until a later frame (Window_YieldAt): then all registers are lost.
 C1:48E2 head 1, 2. Any widths. All registers are kept.
-C1:48E3 head The next block of the record at $0486. Needs 16-bit A and index. Clobbers A, X, Y, D and in what it calls more
-C1:48E3 head of the direct page.
-C1:4900 head Sends the next 2 KB. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, $03, $08-$09, $30-$31; keeps Y.
+C1:48E3 head The next block of the record at $0486. Needs 16-bit A and index. Can give the processor back until a later frame
+C1:48E3 head (Window_YieldAt): then all registers are lost.
+C1:4900 head Sends the next 2 KB. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:4900 head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
 C1:4920 head Any widths. All registers are kept.
-C1:4921 head The new background comes out of white (LayerTint_Order). Needs 16-bit A; returns with 16-bit index. Clobbers A,
-C1:4921 head X, $03, $08-$09; keeps Y.
-C1:4943 head The first colour white. Needs 16-bit A and index. Clobbers A, X, $03, $08-$09; keeps Y.
+C1:4921 head The new background comes out of white (LayerTint_Order). Needs 16-bit A; returns with 16-bit index. Can give the
+C1:4921 head processor back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
+C1:4943 head The first colour white. Needs 16-bit A and index. Can give the processor back until a later frame
+C1:4943 head (Window_YieldAt): then all registers are lost, and $03, $08-$09.
 C1:4959 head $12: a star that grows from the fighter that acts, turns, and gets smaller. Needs 16-bit A; returns with 16-bit
-C1:4959 head index. Clobbers A, X, Y and in what it calls more of the direct page.
-C1:4962 head The course of it. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y and in what it calls more of the
-C1:4962 head direct page.
-C1:4A4D head Points of the shape, and a frame. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, $03, $08-$09; keeps
-C1:4A4D head Y.
+C1:4959 head index. Can give the processor back until a later frame (Window_YieldAt): then all registers are lost.
+C1:4962 head The course of it. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:4962 head (Window_YieldAt): then all registers are lost.
+C1:4A4D head Points of the shape, and a frame. Needs 16-bit index; returns with 16-bit A. Can give the processor back until a
+C1:4A4D head later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
 C1:4A84 head Layer picture $24 in one colour, as a layer that shapes let through. In: A = colour. Takes the place of the
-C1:4A84 head fighter that acts. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y and in what it calls more of the
-C1:4A84 head direct page.
+C1:4A84 head fighter that acts. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:4A84 head (Window_YieldAt): then all registers are lost.
 C1:4B0E head $13: with 0 in $0B86 a star that jumps in size over the monster that leads, until the picture is white; else the
-C1:4B0E head fade after it. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, D and in what it calls more of the
-C1:4B0E head direct page.
-C1:4BAA head Fades the layer. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09.
-C1:4BDA head Points of the shape, and a frame. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, $03, $08-$09; keeps
-C1:4BDA head Y.
-C1:4C11 head $14: fades both layer pictures to black. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03,
-C1:4C11 head $08-$09.
+C1:4B0E head fade after it. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:4B0E head (Window_YieldAt): then all registers are lost.
+C1:4BAA head Fades the layer. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:4BAA head (Window_YieldAt): then all registers are lost, and $03, $08-$09.
+C1:4BDA head Points of the shape, and a frame. Needs 16-bit index; returns with 16-bit A. Can give the processor back until a
+C1:4BDA head later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
+C1:4C11 head $14: fades both layer pictures to black. Needs 16-bit A; returns with 16-bit index. Can give the processor back
+C1:4C11 head until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
 C1:4C29 head One step of the background that moves by itself. In: $040A = kind. Any widths; returns with 16-bit A and index.
-C1:4C29 head Clobbers A, X, Y, D and in what it calls more of the direct page.
+C1:4C29 head Can give the processor back until a later frame (Window_YieldAt): then all registers are lost.
 C1:4C35 head Nine kinds.
 C1:4C47 head 0, 8. Any widths. All registers are kept.
 C1:4C48 head 7: layer 1 at 0, then like 3. Needs 16-bit A. Clobbers A; keeps X, Y.
-C1:4C4E head 3: layer 2 moves by one point to the right and up, every second frame. Needs 16-bit A. Clobbers A; keeps X, Y.
-C1:4C69 head 5: when layer 2 has moved far enough its other picture is loaded. Needs 16-bit A. Clobbers A, X, Y, D and in
-C1:4C69 head what it calls more of the direct page.
+C1:4C4E head 3: every second frame layer2X gets 1 more and layer2Y 1 less, so the picture goes to the left and down. Needs
+C1:4C4E head 16-bit A. Clobbers A; keeps X, Y.
+C1:4C69 head 5: when layer 2 has moved far enough its other picture is loaded. Needs 16-bit A. Can give the processor back
+C1:4C69 head until a later frame (Window_YieldAt): then all registers are lost.
 C1:4CA0 head Any widths. All registers are kept.
-C1:4CA1 head 6: layer 2 goes up to line $100. Needs 16-bit A. Clobbers A; keeps X, Y.
+C1:4CA1 head 6: layer2Y gets less by $3F4A in each frame, so the picture goes down; below 0 it begins again at $100. Needs
+C1:4CA1 head 16-bit A. Clobbers A; keeps X, Y.
 C1:4CB7 head 2: layer 1 moves with a speed that has fractions. Needs 16-bit A. Clobbers A; keeps X, Y.
 C1:4CE4 head 1: layers 1 and 2 follow two objects, layer 3 runs through a picture that is higher than the screen. Needs
 C1:4CE4 head 16-bit A and index. Clobbers A, X, Y.
@@ -636,13 +680,14 @@ C1:51A7 head Address of the text; with a length in $0B8A it is copied to 7E:05E0
 C1:51A7 head Any widths; returns with 16-bit A and index. Clobbers A, X, Y.
 C1:51F3 head Shows a text in the window for messages. In: $0B84 bit 0 = a new window in any case, bit 1 = two lines, bit 2 =
 C1:51F3 head all letters at once, bit 3 = in the lower part of the picture; $0B86-$0B88 = address of the text, $0B8A =
-C1:51F3 head length, 0 = up to its end. Bits 0 and 1 of windowMarks. Any widths; returns with 16-bit A and index. Clobbers A,
-C1:51F3 head X, Y, $03, $08-$09, $30-$31.
-C1:5216 head Colours, frame and an empty picture, then the letters. Any widths; returns with 16-bit A and index. Clobbers A,
-C1:5216 head X, Y, $03, $08-$09, $30-$31.
-C1:526F head Has the frame sent. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, $03, $08-$09, $30-$31; keeps Y.
-C1:5276 head Has the picture sent, and the channels of the HDMA started. Needs 16-bit A; returns with 16-bit index. Clobbers
-C1:5276 head A, X, $03, $08-$09, $30-$31; keeps Y.
+C1:51F3 head length, 0 = up to its end. Bits 0 and 1 of windowMarks. Any widths; returns with 16-bit A and index. Can give
+C1:51F3 head the processor back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:5216 head Colours, frame and an empty picture, then the letters. Any widths; returns with 16-bit A and index. Can give the
+C1:5216 head processor back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:526F head Has the frame sent. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:526F head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:5276 head Has the picture sent, and the channels of the HDMA started. Needs 16-bit A; returns with 16-bit index. Can give
+C1:5276 head the processor back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
 C1:527D head 8: tiles of the frame and its places. Any widths; returns with 8-bit A and 16-bit index. Clobbers A, X; keeps Y.
 C1:52DF head 9: the picture of the letters, then five channels of HDMA for the window: layers, layer 3 and its place, line by
 C1:52DF head line. Four sets of lists by the lower bits of the order. Any widths; returns with 8-bit A and 16-bit index.
@@ -650,49 +695,65 @@ C1:52DF head Clobbers A, X; keeps Y.
 C1:551B head In vblank: ends the HDMA of the window when bit 1 of windowMarks is set. Any widths; returns with 8-bit A.
 C1:551B head Clobbers A; keeps X, Y.
 C1:552E head An empty picture and its tiles, one or two lines. Leaves Y as it was. Any widths; returns with 16-bit A and
-C1:552E head index. Clobbers A, X, Y, $03, $08-$09.
+C1:552E head index. Can give the processor back until a later frame (Window_YieldAt): then all registers are lost, and $03,
+C1:552E head $08-$09.
 C1:557A head 30 pairs of tiles with numbers one after the other. Any widths; returns with 16-bit A and index. Clobbers A, X;
 C1:557A head keeps Y.
 C1:5598 head Writes the text up to a 0. In: $04A4 = place in it, Y = place in the picture, $0488 = pixel in the tile. Any
-C1:5598 head widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:55A7 head A letter or, below $20, a code. In: A. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:55B7 head The end of the text: the picture is sent. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, $03,
-C1:55B7 head $08-$09, $30-$31; keeps Y.
+C1:5598 head widths; returns with 16-bit A and index. Can give the processor back until a later frame (Window_YieldAt): then
+C1:5598 head all registers are lost, and $03, $08-$09, $30-$31.
+C1:55A7 head A letter or, below $20, a code. In: A. Needs 16-bit A and index. Can give the processor back until a later frame
+C1:55A7 head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:55B7 head The end of the text: the picture is sent. Needs 16-bit A; returns with 16-bit index. Can give the processor back
+C1:55B7 head until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
 C1:55BB head The next byte of the text. Out: A. Needs 16-bit A and index. Clobbers A; keeps X, Y.
 C1:55C8 head Codes $01 to $1F; those without a meaning are drawn as letters.
-C1:5606 head An empty window again. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09.
-C1:5614 head $01: goes on in an empty window at once. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03,
-C1:5614 head $08-$09, $30-$31.
-C1:561E head $02: waits for a button, then an empty window. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, $03,
-C1:561E head $08-$09, $30-$31; keeps Y.
-C1:5637 head $0C: waits 60 frames. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, $03, $08-$09, $30-$31; keeps Y.
-C1:563D head In: A = frames. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, $03, $08-$09; keeps Y.
-C1:5649 head $03: waits 60 frames or for a button. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, $03, $08-$09,
-C1:5649 head $30-$31; keeps Y.
-C1:5668 head $0D: the next byte times ten frames. Needs 16-bit A and index. Clobbers A, X, $03, $08-$09; keeps Y.
-C1:5678 head $1B or another code with a kind of value behind it. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09,
-C1:5678 head $30-$31.
+C1:5606 head An empty window again. Any widths; returns with 16-bit A and index. Can give the processor back until a later
+C1:5606 head frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
+C1:5614 head $01: goes on in an empty window at once. Needs 16-bit A; returns with 16-bit index. Can give the processor back
+C1:5614 head until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:561E head $02: waits for a button, then an empty window. Needs 16-bit A; returns with 16-bit index. Can give the processor
+C1:561E head back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:5637 head $0C: waits 60 frames. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:5637 head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:563D head In: A = frames. Needs 16-bit index; returns with 16-bit A. Can give the processor back until a later frame
+C1:563D head (Window_YieldAt): then all registers are lost, and $03, $08-$09.
+C1:5649 head $03: waits 60 frames or for a button. Needs 16-bit A; returns with 16-bit index. Can give the processor back
+C1:5649 head until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:5668 head $0D: the next byte times ten frames. Needs 16-bit A and index. Can give the processor back until a later frame
+C1:5668 head (Window_YieldAt): then all registers are lost, and $03, $08-$09.
+C1:5678 head $1B or another code with a kind of value behind it. Needs 16-bit A and index. Can give the processor back until
+C1:5678 head a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
 C1:5683 head Kinds 0 to 15.
-C1:56A3 head 0, and all without a meaning: battleExperience. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09,
-C1:56A3 head $30-$31.
-C1:56A8 head 1: the name of the thing that was won. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:56BF head 2: battleCoins. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:56C4 head 3: the name of the member in 7E:FA10. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:56DA head 4 to 6: the number in 7E:FA12. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:56DF head 7: the name of the spell in 7E:FA14. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:56F6 head Writes a number without zeros in front. In: A, up to 9,999. Needs 16-bit A and index. Clobbers A, X, Y, $03,
-C1:56F6 head $08-$09, $30-$31.
-C1:5719 head In: A = divisor, $0494 = number. Out: $0494 = the rest. Needs 16-bit index; returns with 16-bit A. Clobbers A,
-C1:5719 head X, Y, $03, $08-$09, $30-$31.
-C1:5728 head In: A = digit; a 0 in front is left out. Needs 16-bit A. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:5733 head In: A. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
+C1:56A3 head 0, and all without a meaning: battleExperience. Needs 16-bit A and index. Can give the processor back until a
+C1:56A3 head later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:56A8 head 1: the name of the thing that was won. Needs 16-bit A and index. Can give the processor back until a later frame
+C1:56A8 head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:56BF head 2: battleCoins. Needs 16-bit A and index. Can give the processor back until a later frame (Window_YieldAt): then
+C1:56BF head all registers are lost, and $03, $08-$09, $30-$31.
+C1:56C4 head 3: the name of the member in 7E:FA10. Needs 16-bit A and index. Can give the processor back until a later frame
+C1:56C4 head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:56DA head 4 to 6: the number in 7E:FA12. Needs 16-bit A and index. Can give the processor back until a later frame
+C1:56DA head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:56DF head 7: the name of the spell in 7E:FA14. Needs 16-bit A and index. Can give the processor back until a later frame
+C1:56DF head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:56F6 head Writes a number without zeros in front. In: A, up to 9,999. Needs 16-bit A and index. Can give the processor
+C1:56F6 head back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:5719 head In: A = divisor, $0494 = number. Out: $0494 = the rest. Needs 16-bit index; returns with 16-bit A. Can give the
+C1:5719 head processor back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:5728 head In: A = digit; a 0 in front is left out. Needs 16-bit A. Can give the processor back until a later frame
+C1:5728 head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:5733 head In: A. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:5733 head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
 C1:573B head Any widths. All registers are kept.
-C1:573C head Writes a name of bank FA up to a space. In: A = its place, X = most letters. Needs 16-bit A and index. Clobbers
-C1:573C head A, X, Y, $03, $08-$09, $30-$31.
+C1:573C head Writes a name of bank FA up to a space. In: A = its place, X = most letters. Needs 16-bit A and index. Can give
+C1:573C head the processor back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
 C1:575A head Codes $1C to $1E: the next byte with 0, 256 or 512 more: letters behind the first 256. Needs 16-bit A and index.
-C1:575A head Clobbers A, X, Y, $03, $08-$09, $30-$31.
+C1:575A head Can give the processor back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09,
+C1:575A head $30-$31.
 C1:5769 head Draws a letter, and sends the picture unless bit 2 of the order is set. In: A. Any widths; returns with 16-bit A
-C1:5769 head and index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
+C1:5769 head and index. Can give the processor back until a later frame (Window_YieldAt): then all registers are lost, and
+C1:5769 head $03, $08-$09, $30-$31.
 C1:577F head Draws a letter with its own width into the picture at 40:7100. In: A = letter, Y = place, $0488 = pixel in the
 C1:577F head tile. Out: both behind it. Any widths; returns with 16-bit A and index. Clobbers A, Y; keeps X.
 C1:57E1 head Lays the letter over the picture, 8 lines of three tiles for the upper half, then the lower. Runs on the SA-1.
@@ -713,7 +774,8 @@ C1:5BC3 head Copies the HDMA lists for the window to 7E:3000. Any widths; return
 C1:5BC3 head keeps Y.
 C1:5BD8 head Lists for the layers, the start of layer 3, and its place.
 C1:5CA6 head HP of the three members in a frame. Only the test menus reach it. Any widths; returns with 16-bit A and index.
-C1:5CA6 head Clobbers A, X, Y, $03, $08-$09, $30-$31, $80-$81, $86-$87, $8A-$8F.
+C1:5CA6 head Can give the processor back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09,
+C1:5CA6 head $30-$31, $80-$81, $86-$87, $8A-$8F.
 C1:5CF2 head In: X = record, A = place. Needs 16-bit A and index. Clobbers A, X, Y, $80-$81, $86-$87, $8A-$8F.
 C1:5D1A head In: X = row. Needs 16-bit A and index. Clobbers A, X, Y, $80-$81, $8A-$8B.
 C1:5D3E head Three rows of nine tiles.
@@ -724,43 +786,57 @@ C1:5D6A head keeps X.
 C1:5D98 head In: A = digit. Needs 16-bit A and index. Clobbers A, X, $80-$81, $86-$87; keeps Y.
 C1:5DB5 head The lists from which the player chooses. In: $0B84 = 0: spells, 1: things, 2: the third menu (BattleOther_Open);
 C1:5DB5 head actingFighter. Out: actionNumber, and battleTargets; actionValue = the button that ended it, when nothing was
-C1:5DB5 head chosen. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:5DCC head Opens the list with the entry of the last time. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09.
-C1:5E23 head A: takes the spell when there are FP enough and it is allowed, then the target. Needs 16-bit A and index.
-C1:5E23 head Clobbers A, X, Y, $03, $08-$09, $30-$31, $DA-$DD, $E0-$E5, $EA-$ED.
-C1:5E66 head A sound, and the list goes on. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, $03, $08-$09; keeps Y.
-C1:5E6F head Y or A in the list of things: takes the thing when the member may use it, then the target. Needs 16-bit A and
-C1:5E6F head index. Clobbers A, X, Y, $03, $08-$09, $30-$31, $DA-$DD, $E0-$E5, $EA-$ED.
+C1:5DB5 head chosen. Any widths; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:5DB5 head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:5DCC head Opens the list with the entry of the last time. Needs 16-bit A and index. Can give the processor back until a
+C1:5DCC head later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
+C1:5E23 head Y: takes the spell when there are FP enough and it is allowed, then the target. In the list of things it leaves.
+C1:5E23 head Needs 16-bit A and index. Can give the processor back until a later frame (Window_YieldAt): then all registers
+C1:5E23 head are lost, and $03, $08-$09, $30-$31, $DA-$DD, $E0-$E5, $EA-$ED.
+C1:5E66 head A sound, and the list goes on. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a
+C1:5E66 head later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
+C1:5E6F head X: takes the thing when the member may use it, then the target. In the list of spells it leaves. Needs 16-bit A
+C1:5E6F head and index. Can give the processor back until a later frame (Window_YieldAt): then all registers are lost, and
+C1:5E6F head $03, $08-$09, $30-$31, $DA-$DD, $E0-$E5, $EA-$ED.
 C1:5EA8 head Closes the list and lets the player aim; without a target the list comes again. In: $0480 = kinds of targets.
-C1:5EA8 head Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09, $30-$31, $DA-$DD, $E0-$E5, $EA-$ED.
-C1:5F00 head Another button: closes the list and says which button it was. Needs 16-bit A and index. Clobbers A, X, Y, $03,
-C1:5F00 head $08-$09, $30-$31.
-C1:5F2B head Waits for a button, frame by frame; the marks blink. Needs 16-bit index; returns with 16-bit A. Clobbers A, X,
-C1:5F2B head $03, $08-$09; keeps Y.
+C1:5EA8 head Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame (Window_YieldAt):
+C1:5EA8 head then all registers are lost, and $03, $08-$09, $30-$31, $DA-$DD, $E0-$E5, $EA-$ED.
+C1:5F00 head A or B, or the button of the other list: closes the list and says which button it was. Needs 16-bit A and index.
+C1:5F00 head Can give the processor back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09,
+C1:5F00 head $30-$31.
+C1:5F2B head Waits for a button, frame by frame; the marks blink. Needs 16-bit index; returns with 16-bit A. Can give the
+C1:5F2B head processor back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
 C1:5F46 head Routine for each button, from the highest bit of the pads on; the first is for none.
-C1:5F60 head The page before. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09.
-C1:5F69 head The next page. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09.
-C1:5F72 head The entry above, from the first to the last. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03,
-C1:5F72 head $08-$09.
-C1:5F93 head The entry below. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09.
-C1:5FA2 head In: A = entry; behind the end the first. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03,
-C1:5FA2 head $08-$09.
-C1:5FAF head In: $0480 = entry. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09.
+C1:5F60 head Right: the next page. Any widths; returns with 16-bit A and index. Can give the processor back until a later
+C1:5F60 head frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
+C1:5F69 head Left: the page before. Any widths; returns with 16-bit A and index. Can give the processor back until a later
+C1:5F69 head frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
+C1:5F72 head The entry above, from the first to the last. Needs 16-bit A; returns with 16-bit index. Can give the processor
+C1:5F72 head back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
+C1:5F93 head The entry below. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:5F93 head (Window_YieldAt): then all registers are lost, and $03, $08-$09.
+C1:5FA2 head In: A = entry; behind the end the first. Needs 16-bit A; returns with 16-bit index. Can give the processor back
+C1:5FA2 head until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
+C1:5FAF head In: $0480 = entry. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:5FAF head (Window_YieldAt): then all registers are lost, and $03, $08-$09.
 C1:5FC4 head Out: the entry under the cursor in $0539, kept for the next time; A = 0, or 1 for none. Needs 16-bit A and
 C1:5FC4 head index. Clobbers A, X, Y.
-C1:5FFE head Frame, heading and marks of the list, in parts over some frames. Needs 16-bit index; returns with 16-bit A.
-C1:5FFE head Clobbers A, X, Y, $03, $08-$09.
+C1:5FFE head Frame, heading and marks of the list, in parts over some frames. Needs 16-bit index; returns with 16-bit A. Can
+C1:5FFE head give the processor back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
 C1:6102 head Ends the list for TM. Any widths; returns with 16-bit A and index. Clobbers A; keeps X, Y.
 C1:6110 head Rows of 17 tiles from bank C1. In: X = tiles, Y = place, $0482 = rows. Needs 16-bit A and index. Clobbers A, X,
 C1:6110 head Y.
 C1:6135 head $E0 bytes of 1 at 7E:7EF8. Needs 16-bit index; returns with 16-bit A. Clobbers A, X; keeps Y.
-C1:6148 head Like BattleList_Close, but the entries stay as they are. Any widths; returns with 16-bit A and index. Clobbers
-C1:6148 head X, Y, $03, $08-$09, $30-$31; keeps A.
-C1:614E head Takes the list from the picture. Any widths; returns with 16-bit A and index. Clobbers X, Y, $03, $08-$09,
-C1:614E head $30-$31; keeps A.
-C1:6155 head Layers, windows and colour sum as in a quiet battle. Any widths. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:6195 head Empties the picture of the list. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09.
-C1:61BA head Has it sent. Any widths; returns with 16-bit A and index. Clobbers A, X, $03, $08-$09, $30-$31; keeps Y.
+C1:6148 head Like BattleList_Close, but the entries stay as they are. Any widths; returns with 16-bit A and index. Can give
+C1:6148 head the processor back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:614E head Takes the list from the picture. Any widths; returns with 16-bit A and index. Can give the processor back until
+C1:614E head a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:6155 head Layers, windows and colour sum as in a quiet battle. Any widths. Can give the processor back until a later frame
+C1:6155 head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:6195 head Empties the picture of the list. Any widths; returns with 16-bit A and index. Can give the processor back until
+C1:6195 head a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
+C1:61BA head Has it sent. Any widths; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:61BA head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
 C1:61C2 head $0C: windows and colour sum for a list, its picture and marks. Needs 16-bit index; returns with 8-bit A.
 C1:61C2 head Clobbers A, X; keeps Y.
 C1:6259 head The picture alone. Needs 16-bit index; returns with 8-bit A. Clobbers A, X; keeps Y.
@@ -790,8 +866,8 @@ C1:6610 head but the first. Out: 7E:7006 = how many, 7E:7008 = to the full page,
 C1:6610 head returns with 16-bit A and index. Clobbers A, X, Y.
 C1:66F4 head Out: page, first entry of it, and the cursor. Needs 8-bit A and 16-bit index; returns with 16-bit A. Clobbers A,
 C1:66F4 head Y; keeps X.
-C1:6742 head The names of six entries, over some frames, and has them sent. Needs 16-bit index; returns with 16-bit A.
-C1:6742 head Clobbers A, X, $03, $08-$09; keeps Y.
+C1:6742 head The names of six entries, over some frames, and has them sent. Needs 16-bit index; returns with 16-bit A. Can
+C1:6742 head give the processor back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
 C1:6753 head $0B: to one of two places by bit 0 of 7E:7004: pages take turns. Any widths; returns with 8-bit A and 16-bit
 C1:6753 head index. Clobbers A, X; keeps Y.
 C1:6799 head See BattleList_ShowCursor. Any widths; returns with 16-bit A and index. Clobbers A, X, Y.
@@ -802,18 +878,22 @@ C1:67C9 head Nothing calls it. Any widths; returns with 16-bit A and index. Clob
 C1:67DE head The channels 1 to 3 end with the next frame. Needs 16-bit A. Clobbers A; keeps X, Y.
 C1:67E6 head Only the two unused routines call it. Any widths; returns with 16-bit A and index. Clobbers A, Y, $80-$81; keeps
 C1:67E6 head X.
-C1:6802 head The page before slides in, if there is one. Any widths; returns with 16-bit A and index. Clobbers A, X, $03,
-C1:6802 head $08-$09; keeps Y.
+C1:6802 head The page before slides in, if there is one. Any widths; returns with 16-bit A and index. Can give the processor
+C1:6802 head back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
 C1:6846 head Number of the page; the cursor not behind the last entry. Needs 16-bit A and index. Clobbers A, X, Y.
 C1:6873 head Any widths. All registers are kept.
-C1:6874 head The next page slides in, behind the last the first. Any widths; returns with 16-bit A and index. Clobbers A, X,
-C1:6874 head $03, $08-$09; keeps Y.
-C1:68B8 head Six names in three rows of two. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09.
-C1:6910 head The next name; nothing behind the last entry. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09.
+C1:6874 head The next page slides in, behind the last the first. Any widths; returns with 16-bit A and index. Can give the
+C1:6874 head processor back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
+C1:68B8 head Six names in three rows of two. Any widths; returns with 16-bit A and index. Can give the processor back until a
+C1:68B8 head later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
+C1:6910 head The next name; nothing behind the last entry. Needs 16-bit A and index. Can give the processor back until a
+C1:6910 head later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
 C1:6934 head In: A = 15 times its number. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09.
 C1:6939 head In: A = address of 15 letters, in bank FA or, with $3090 set, in bank 40. The SA-1 draws them. Needs 16-bit A;
-C1:6939 head returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09.
-C1:6956 head One place on. Needs 16-bit A and index. Clobbers A, X, $03, $08-$09; keeps Y.
+C1:6939 head returns with 16-bit index. Can give the processor back until a later frame (Window_YieldAt): then all registers
+C1:6939 head are lost, and $03, $08-$09.
+C1:6956 head One place on. Needs 16-bit A and index. Can give the processor back until a later frame (Window_YieldAt): then
+C1:6956 head all registers are lost, and $03, $08-$09.
 C1:6960 head From the lines of 15 bytes to tiles. In: X = lines, Y = place. Needs 16-bit A and index. Clobbers A, X, Y.
 C1:6A53 head Draws up to 15 letters into 12 lines at 40:7000, with a shadow. In: $308C. Runs on the SA-1. Any widths; returns
 C1:6A53 head with 16-bit A and index. Clobbers A, X, Y.
@@ -825,30 +905,36 @@ C1:6B0E head In: A = letter. Runs on the SA-1. Needs 16-bit A and index. Clobber
 C1:6B6E head A line of a letter. In: X = place in the letters, Y = in the lines. Runs on the SA-1. Needs 16-bit A and index.
 C1:6B6E head Clobbers A, X, Y.
 C1:6BAF head In: $0B84 = 0: opens the box, 1: writes the name of the fighter in battleTargets, 2: closes it. Any widths;
-C1:6BAF head returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
+C1:6BAF head returns with 16-bit A and index. Can give the processor back until a later frame (Window_YieldAt): then all
+C1:6BAF head registers are lost, and $03, $08-$09, $30-$31.
 C1:6BC8 head Writes into the box. In: X = record of the one that is aimed at, $FFFF for all; A = 0, or not 0: also the thing
-C1:6BC8 head or spell in actingFighter's record. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09,
-C1:6BC8 head $30-$31.
+C1:6BC8 head or spell in actingFighter's record. Any widths; returns with 16-bit A and index. Can give the processor back
+C1:6BC8 head until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
 C1:6C89 head Copies letters to 40:6800 + X, up to a 0. In: $049D = address, Y = how many. Needs 16-bit index; returns with
 C1:6C89 head 16-bit A. Clobbers A, X, Y.
 C1:6CA1 head Nothing calls it. Needs 16-bit A. Clobbers A, $80-$81; keeps X, Y.
 C1:6CAA head In: A = twice the number of a text of the table FA:[0014]. Out: $049D = address. Needs 16-bit A and index.
 C1:6CAA head Clobbers A, X, Y.
-C1:6CC2 head Draws the frame of the box. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09.
+C1:6CC2 head Draws the frame of the box. Any widths; returns with 16-bit A and index. Can give the processor back until a
+C1:6CC2 head later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
 C1:6D74 head The marks on layer 3. Needs 16-bit A and index. Clobbers A, X, Y.
 C1:6DA4 head Five rows of 17 tiles.
 C1:6DF9 head The third menu: to defend or to run; the second entry is refused when the pack does not allow it. Any widths;
-C1:6DF9 head returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:6E9E head Waits for a button. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, $03, $08-$09; keeps Y.
+C1:6DF9 head returns with 16-bit A and index. Can give the processor back until a later frame (Window_YieldAt): then all
+C1:6DF9 head registers are lost, and $03, $08-$09, $30-$31.
+C1:6E9E head Waits for a button. Needs 16-bit index; returns with 16-bit A. Can give the processor back until a later frame
+C1:6E9E head (Window_YieldAt): then all registers are lost, and $03, $08-$09.
 C1:6EB6 head Routine for each button, as in BattleList_Buttons.
-C1:6ED0 head Takes the entry: its number to actionNumber. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03,
-C1:6ED0 head $08-$09, $30-$31.
-C1:6F01 head Another button. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:6F21 head The entry above; above the first comes the second again. Any widths; returns with 16-bit A and index. Clobbers
-C1:6F21 head A, X, Y, $03, $08-$09.
-C1:6F2F head The entry below; below the second comes the first again. Any widths; returns with 16-bit A and index. Clobbers
-C1:6F2F head A, X, Y, $03, $08-$09.
-C1:6F3D head In: A = entry. Needs 8-bit A; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09.
+C1:6ED0 head B: takes the entry: its number to actionNumber. Needs 16-bit A; returns with 16-bit index. Can give the
+C1:6ED0 head processor back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:6F01 head A, X or Y. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:6F01 head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:6F21 head The entry above; above the first comes the second again. Any widths; returns with 16-bit A and index. Can give
+C1:6F21 head the processor back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
+C1:6F2F head The entry below; below the second comes the first again. Any widths; returns with 16-bit A and index. Can give
+C1:6F2F head the processor back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
+C1:6F3D head In: A = entry. Needs 8-bit A; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:6F3D head (Window_YieldAt): then all registers are lost, and $03, $08-$09.
 C1:6F4E head Whether there is somebody for it. In: $0490 = kinds of targets: with TARGET_BEATEN a beaten member is needed,
 C1:6F4E head with TARGET_ANY another one who is there. Out: $0490 and A = 0 for yes. Any widths. Clobbers A; keeps X, Y.
 C1:6F92 head The bright bar behind the entry: the lines for the edges of the windows, then the colours. Any widths; returns
@@ -856,37 +942,44 @@ C1:6F92 head with 16-bit A and index. Clobbers A, X, Y.
 C1:6FE8 head Colour of the letters line by line: of the entry under the cursor, of a refused one, of the others. Needs 16-bit
 C1:6FE8 head A and index. Clobbers A, X, Y.
 C1:7034 head $0C of LayerFx_Kinds: the window with experience, coins and thing at the end of a battle; with 1 in $0B86
-C1:7034 head (bonus) the player can try to double one of the first two. Any widths; returns with 16-bit A and index. Clobbers
-C1:7034 head A, X, Y, D and in what it calls more of the direct page.
+C1:7034 head (bonus) the player can try to double one of the first two. Any widths; returns with 16-bit A and index. Can give
+C1:7034 head the processor back until a later frame (Window_YieldAt): then all registers are lost.
 C1:722E head Six orders of the three results: 0 as it was, 1 nothing, 2 twice as much; a word each, here the first place.
 C1:7230 head The second place.
 C1:7232 head The third place, then the other rows.
 C1:7258 head Asks whether the player wants to try; hides three results, mixes them, lets the player take one, and changes
-C1:7258 head battleExperience or battleCoins. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31, $DA-$DD,
-C1:7258 head $E0-$E5, $EA-$ED.
+C1:7258 head battleExperience or battleCoins. Needs 16-bit A and index. Can give the processor back until a later frame
+C1:7258 head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31, $DA-$DD, $E0-$E5, $EA-$ED.
 C1:7452 head The effect of the result. Needs 16-bit A and index. Clobbers A, X; keeps Y.
-C1:7467 head The window gets smaller. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, $03, $08-$09; keeps Y.
-C1:7482 head $3FB4 frames; $3F98 = way in each. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, $03, $08-$09; keeps
-C1:7482 head Y.
-C1:74B3 head The next frame, and the points of the window. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, $03,
-C1:74B3 head $08-$09; keeps Y.
+C1:7467 head The window gets smaller. Needs 16-bit index; returns with 16-bit A. Can give the processor back until a later
+C1:7467 head frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
+C1:7482 head $3FB4 frames; $3F98 = way in each. Needs 16-bit index; returns with 16-bit A. Can give the processor back until
+C1:7482 head a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
+C1:74B3 head The next frame, and the points of the window. Needs 16-bit index; returns with 16-bit A. Can give the processor
+C1:74B3 head back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
 C1:74C0 head The points of the window. Needs 16-bit A. Clobbers A; keeps X, Y.
-C1:74FD head Writes experience, coins and thing. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09.
-C1:7554 head Writes the question and its two answers. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:75AC head Writes what is to be done. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, $03, $08-$09; keeps Y.
-C1:75DF head Shows what is at the place that was taken. Out: $3FA8 = result. Needs 16-bit A and index. Clobbers A, X, Y, $03,
-C1:75DF head $08-$09, $30-$31.
-C1:761A head In: A = result, Y = place. Out: A = script of the object for it. Needs 16-bit A and index. Clobbers A, X, Y,
-C1:761A head $03, $08-$09, $30-$31.
-C1:7643 head Shows all three. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, $03, $08-$09; keeps Y.
-C1:7680 head Writes experience and coins. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
+C1:74FD head Writes experience, coins and thing. Needs 16-bit A and index. Can give the processor back until a later frame
+C1:74FD head (Window_YieldAt): then all registers are lost, and $03, $08-$09.
+C1:7554 head Writes the question and its two answers. Needs 16-bit A and index. Can give the processor back until a later
+C1:7554 head frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:75AC head Writes what is to be done. Needs 16-bit index; returns with 16-bit A. Can give the processor back until a later
+C1:75AC head frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
+C1:75DF head Shows what is at the place that was taken. Out: $3FA8 = result. Needs 16-bit A and index. Can give the processor
+C1:75DF head back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:761A head In: A = result, Y = place. Out: A = script of the object for it. Needs 16-bit A and index. Can give the
+C1:761A head processor back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:7643 head Shows all three. Needs 16-bit index; returns with 16-bit A. Can give the processor back until a later frame
+C1:7643 head (Window_YieldAt): then all registers are lost, and $03, $08-$09.
+C1:7680 head Writes experience and coins. Needs 16-bit A and index. Can give the processor back until a later frame
+C1:7680 head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
 C1:7696 head The cursor is a battle object. Needs 16-bit A and index. Clobbers A, X, Y, $DA-$DD, $E0-$E5, $EA-$ED.
 C1:76BF head Puts the cursor, the object in 7E:3F8A, at the chosen box. Needs 16-bit A and index. Clobbers A, X, Y.
 C1:76CF head Takes the cursor away. Needs 16-bit index. Clobbers A, X, $E0-$E1; keeps Y.
 C1:76D7 head Out: A = x, Y = y. Needs 16-bit A and index. Clobbers A, Y; keeps X.
-C1:7705 head Colours and an empty picture. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09.
-C1:776A head Sends the letters and layer 3. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, $03, $08-$09, $30-$31;
-C1:776A head keeps Y.
+C1:7705 head Colours and an empty picture. Needs 16-bit A and index. Can give the processor back until a later frame
+C1:7705 head (Window_YieldAt): then all registers are lost, and $03, $08-$09.
+C1:776A head Sends the letters and layer 3. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a
+C1:776A head later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
 C1:778E head Nothing calls it. Needs 16-bit A and index. Clobbers A, X; keeps Y.
 C1:77B6 head The name of a thing without its first letter. In: A = thing, Y = place. Any widths; returns with 16-bit A and
 C1:77B6 head index. Clobbers A, X, Y.
@@ -894,8 +987,8 @@ C1:77F6 head Three digits. In: A, Y = place. Needs 16-bit A and index. Clobbers 
 C1:784A head Nothing calls it. Needs 16-bit A and index. Clobbers A, X, Y.
 C1:786F head In: A = number of a text of the table FA:[0014], Y = place. Needs 16-bit A and index. Clobbers A, X, Y.
 C1:7891 head Draws the letters at 7E:05E0 and their tiles. Needs 16-bit A and index. Clobbers A, X, Y.
-C1:78FD head Three battle objects; their records at $3F84, $3F86, $3F88. Needs 16-bit index; returns with 16-bit A. Clobbers
-C1:78FD head A, X, $03, $08-$09; keeps Y.
+C1:78FD head Three battle objects; their records at $3F84, $3F86, $3F88. Needs 16-bit index; returns with 16-bit A. Can give
+C1:78FD head the processor back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
 C1:791F head Takes the three boxes away, the objects in 7E:3F84, 3F86, 3F88. Needs 16-bit index. Clobbers A, X, $E0-$E1;
 C1:791F head keeps Y.
 C1:7935 head In: A = x; $3FB2 = y. Needs 16-bit A and index. Clobbers A, X; keeps Y.
@@ -916,44 +1009,49 @@ C1:798A head A; keeps X, Y.
 C1:799A head In: A = sequence, x and video memory in windowArgs, $3FB2 = y. Out: X = object. Needs 16-bit A. Clobbers A, X,
 C1:799A head Y, $DA-$DD, $E0-$E5, $EA-$ED.
 C1:79C3 head The three boxes go round: three angles, $20 more in each frame, until a goal that chance decides. Needs 16-bit
-C1:79C3 head A; returns with 16-bit index. Clobbers A, X, Y, D and in what it calls more of the direct page.
+C1:79C3 head A; returns with 16-bit index. Can give the processor back until a later frame (Window_YieldAt): then all
+C1:79C3 head registers are lost.
 C1:7A24 head In: A = angle, $0400 a whole circle. Out: A = x on a circle around the middle of the picture. Needs 16-bit A;
 C1:7A24 head returns with 16-bit index. Clobbers A, X, Y.
 C1:7A3A head The picture behind the window of the rewards: two packed blocks at Rewards_GroundBlocks to the video memory, and
-C1:7A3A head its colours. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, $03, $08-$09; keeps Y.
+C1:7A3A head its colours. Needs 16-bit index; returns with 16-bit A. Can give the processor back until a later frame
+C1:7A3A head (Window_YieldAt): then all registers are lost, and $03, $08-$09.
 C1:7ACA head In: A = offset of a block from Rewards_GroundBlocks. Out: the block at 7E:7000. Any widths; returns with 16-bit
 C1:7ACA head A and index. Clobbers A, X, Y, D, $20-$25, $40 and in what it calls more of the direct page.
 C1:7AF5 head In: A = number of a test. Only the second test menu calls it; nothing reaches it. Any widths; returns with
-C1:7AF5 head 16-bit A and index. Clobbers A, X, Y and in what it calls more of the direct page.
+C1:7AF5 head 16-bit A and index. Can give the processor back until a later frame (Window_YieldAt): then all registers are
+C1:7AF5 head lost.
 C1:7AFC head Sixteen entries. Not reached.
-C1:7B1C head 120 frames. Not reached. Any widths; returns with 16-bit A and index. Clobbers A, X, $03, $08-$09; keeps Y.
+C1:7B1C head 120 frames. Not reached. Any widths; returns with 16-bit A and index. Can give the processor back until a later
+C1:7B1C head frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
 C1:7B2D head Not reached. Any widths; returns with 16-bit A and index. Clobbers A; keeps X, Y.
-C1:7B47 head Layer picture $19. Not reached. Any widths; returns with 16-bit A and index. Clobbers A, X, Y and in what it
-C1:7B47 head calls more of the direct page.
-C1:7BA1 head Not reached. Any widths; returns with 16-bit A and index. Clobbers A, X, Y and in what it calls more of the
-C1:7BA1 head direct page.
-C1:7BB8 head Not reached. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09.
-C1:7BDD head Not reached. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y and in what it calls more of the direct
-C1:7BDD head page.
+C1:7B47 head Layer picture $19. Not reached. Any widths; returns with 16-bit A and index. Can give the processor back until a
+C1:7B47 head later frame (Window_YieldAt): then all registers are lost.
+C1:7BA1 head Not reached. Any widths; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:7BA1 head (Window_YieldAt): then all registers are lost.
+C1:7BB8 head Not reached. Any widths; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:7BB8 head (Window_YieldAt): then all registers are lost, and $03, $08-$09.
+C1:7BDD head Not reached. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:7BDD head (Window_YieldAt): then all registers are lost.
 C1:7BF3 head Points of polygons: x and y, a word each, $FFFF ends a polygon, twice the list. Also copied by Polygon_Draw,
 C1:7BF3 head which nothing calls.
-C1:7C3B head Not reached. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y and in what it calls more of the direct
-C1:7C3B head page.
+C1:7C3B head Not reached. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:7C3B head (Window_YieldAt): then all registers are lost.
 C1:7C51 head Not reached.
-C1:7C89 head Not reached. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y and in what it calls more of the direct
-C1:7C89 head page.
+C1:7C89 head Not reached. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:7C89 head (Window_YieldAt): then all registers are lost.
 C1:7CA8 head Not reached.
-C1:7CE0 head Not reached. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y and in what it calls more of the direct
-C1:7CE0 head page.
+C1:7CE0 head Not reached. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:7CE0 head (Window_YieldAt): then all registers are lost.
 C1:7CFB head Not reached.
-C1:7D15 head Not reached. It shows the points of test 4. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y and in
-C1:7D15 head what it calls more of the direct page.
+C1:7D15 head Not reached. It shows the points of test 4. Needs 16-bit A; returns with 16-bit index. Can give the processor
+C1:7D15 head back until a later frame (Window_YieldAt): then all registers are lost.
 C1:7D2B head Points for this test; nothing reads them.
-C1:7D5D head Not reached. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y and in what it calls more of the direct
-C1:7D5D head page.
+C1:7D5D head Not reached. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:7D5D head (Window_YieldAt): then all registers are lost.
 C1:7D73 head Points of shape 1.
-C1:7D8D head Not reached. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y and in what it calls more of the direct
-C1:7D8D head page.
+C1:7D8D head Not reached. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:7D8D head (Window_YieldAt): then all registers are lost.
 C1:7DA3 head Points of shape 2.
 C1:7DBD head The next entry of LayerFx17_Steps: 0 to 2 for polygons, else the address of four corners. In: $3F44 = number,
 C1:7DBD head which counts on and begins again after 19. Needs 16-bit A and index. Clobbers A, X, Y.
@@ -1025,7 +1123,8 @@ C1:8847 head Moves a point that is outside to the left or right edge. Needs 16-b
 C1:8847 head X, Y.
 C1:8937 head The same for the upper and lower edge. Needs 16-bit A and index. Clobbers A, Y; keeps X.
 C1:89BD head In: A = number. Loads the picture and shows it to its end. Only the test menu calls it. Any widths; returns with
-C1:89BD head 16-bit A and index. Clobbers A, X, Y, $03, $07-$09, $30-$31, $80-$85, $9D-$9F.
+C1:89BD head 16-bit A and index. Can give the processor back until a later frame (Window_YieldAt): then all registers are
+C1:89BD head lost, and $03, $07-$09, $30-$31, $80-$85, $9D-$9F.
 C1:89D5 head In: layerPictureNumber. Out: A = 0 for the first place, 1 for the second, N set when it is in none; X = record,
 C1:89D5 head also in currentLayerPicture. Needs 16-bit A and index. Clobbers A, X; keeps Y.
 C1:89F8 head In: A = number. Fills one of the two records from LayerPictures and from the header of the picture. Out: Y =
@@ -1033,19 +1132,21 @@ C1:89F8 head record. Any widths; returns with 16-bit A and index. Clobbers A, X,
 C1:8A66 head In: Y = record, $0604, $0606 = place. Sets the scroll values of its layer. Needs 16-bit index; returns with
 C1:8A66 head 16-bit A. Clobbers A, $07; keeps X, Y.
 C1:8AE9 head In: A = number. Wipes its layer, sends its tiles and its colours, and goes on with LayerPicture_Restart. Any
-C1:8AE9 head widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $07-$09, $30-$31, $80-$85, $9D-$9F.
+C1:8AE9 head widths; returns with 16-bit A and index. Can give the processor back until a later frame (Window_YieldAt): then
+C1:8AE9 head all registers are lost, and $03, $07-$09, $30-$31, $80-$85, $9D-$9F.
 C1:8B63 head The sequence of the current layer picture from its start. Needs 16-bit A and index. Clobbers A, Y, $07, $9D-$9F;
 C1:8B63 head keeps X.
 C1:8B7C head The next pair of the sequence: frames and picture. Out: A = 0 and Z set at the end of the sequence. Needs 16-bit
 C1:8B7C head A and index. Clobbers A, Y, $07, $9D-$9F; keeps X.
 C1:8BE8 head Fills 40:7000 or 40:7800 with the empty tile. In: $308A = layerKind. Runs on the SA-1. Any widths; returns with
 C1:8BE8 head 16-bit A and index. Clobbers A, X; keeps Y.
-C1:8C2B head Eight blocks of tiles for layer 2, or four for layer 3. Any widths; returns with 16-bit A and index. Clobbers A,
-C1:8C2B head X, Y, $03, $08-$09, $30-$31.
-C1:8C96 head One block of 32 tiles for layer 2, when there are tiles left. Needs 16-bit A. Clobbers A, X, $03, $08-$09,
-C1:8C96 head $30-$31; keeps Y.
+C1:8C2B head Eight blocks of tiles for layer 2, or four for layer 3. Any widths; returns with 16-bit A and index. Can give
+C1:8C2B head the processor back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:8C96 head One block of 32 tiles for layer 2, when there are tiles left. Needs 16-bit A. Can give the processor back until
+C1:8C96 head a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
 C1:8CB9 head Needs 16-bit A. Clobbers A; keeps X, Y.
-C1:8CC7 head One block of 64 tiles for layer 3. Needs 16-bit A. Clobbers A, X, $03, $08-$09, $30-$31; keeps Y.
+C1:8CC7 head One block of 64 tiles for layer 3. Needs 16-bit A. Can give the processor back until a later frame
+C1:8CC7 head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
 C1:8CEC head In: $308A = number of the block, $308C = 0 when the list has ended. The last block leaves its last four tiles
 C1:8CEC head empty for the empty tile. Runs on the SA-1. Any widths; returns with 16-bit A and index. Clobbers A, X, Y.
 C1:8D1C head Runs on the SA-1. Needs 16-bit A. All registers are kept.
@@ -1091,29 +1192,33 @@ C1:9171 head One side of the polygon. Runs on the SA-1. Needs 16-bit A and index
 C1:91B5 head Angle from one point to another. In: $0488, $048A = first point, $0582, $0584 = second. Out: A = angle, 512 a
 C1:91B5 head whole circle, 0 upwards. Any widths; returns with 16-bit A and index. Clobbers A; keeps X, Y.
 C1:9239 head Lets the player choose. In: A = kinds of targets (TARGET_*). Out: A = 0 for back, 1 for chosen; battleTargets =
-C1:9239 head whom. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31, $DA-$DD, $E0-$E5,
-C1:9239 head $EA-$ED.
-C1:924D head As above. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31, $DA-$DD,
-C1:924D head $E0-$E5, $EA-$ED.
-C1:9261 head One fighter: a cursor over it, its name in the box. Any widths; returns with 16-bit A and index. Clobbers A, X,
-C1:9261 head Y, $03, $08-$09, $30-$31, $DA-$DD, $E0-$E5, $EA-$ED.
-C1:927F head Waits for a button. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31,
-C1:927F head $DA-$DD, $E0-$E5, $EA-$ED.
-C1:9294 head Left or up: the one before. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09, $30-$31,
-C1:9294 head $DA-$DD, $E0-$E5, $EA-$ED.
-C1:929F head Right or down: the one after. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09,
-C1:929F head $30-$31, $DA-$DD, $E0-$E5, $EA-$ED.
-C1:92A8 head In: X = $80 or -$80. For the side of the members the way is the other one. Needs 16-bit A and index. Clobbers A,
-C1:92A8 head X, Y, $03, $08-$09, $30-$31, $DA-$DD, $E0-$E5, $EA-$ED.
+C1:9239 head whom. Any widths; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:9239 head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31, $DA-$DD, $E0-$E5, $EA-$ED.
+C1:924D head As above. Any widths; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:924D head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31, $DA-$DD, $E0-$E5, $EA-$ED.
+C1:9261 head One fighter: a cursor over it, its name in the box. Any widths; returns with 16-bit A and index. Can give the
+C1:9261 head processor back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31,
+C1:9261 head $DA-$DD, $E0-$E5, $EA-$ED.
+C1:927F head Waits for a button. Any widths; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:927F head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31, $DA-$DD, $E0-$E5, $EA-$ED.
+C1:9294 head Left or up: the one before. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later
+C1:9294 head frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31, $DA-$DD, $E0-$E5, $EA-$ED.
+C1:929F head Right or down: the one after. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a
+C1:929F head later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31, $DA-$DD, $E0-$E5, $EA-$ED.
+C1:92A8 head In: X = $80 or -$80. For the side of the members the way is the other one. Needs 16-bit A and index. Can give
+C1:92A8 head the processor back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31,
+C1:92A8 head $DA-$DD, $E0-$E5, $EA-$ED.
 C1:92C4 head Routine for each button, as in BattleList_Buttons.
-C1:92DE head Out: A = 1 with the effect of the sound for back. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y,
-C1:92DE head $03, $08-$09, $30-$31, $E0-$E1.
-C1:92EE head Takes the target or goes back, by the kind of the list. Needs 16-bit A; returns with 16-bit index. Clobbers A,
-C1:92EE head X, Y, $03, $08-$09, $30-$31, $E0-$E1.
-C1:92F5 head The other way round. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09, $30-$31,
-C1:92F5 head $E0-$E1.
-C1:92FA head The fighter to battleTargets. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09,
-C1:92FA head $30-$31, $E0-$E1.
+C1:92DE head Out: A = 1 with the effect of the sound for back. Needs 16-bit A; returns with 16-bit index. Can give the
+C1:92DE head processor back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31,
+C1:92DE head $E0-$E1.
+C1:92EE head Y: takes the target in the list 0 (listKind), goes back in the others. Needs 16-bit A; returns with 16-bit
+C1:92EE head index. Can give the processor back until a later frame (Window_YieldAt): then all registers are lost, and $03,
+C1:92EE head $08-$09, $30-$31, $E0-$E1.
+C1:92F5 head X: the other way round, back in the list 0. Needs 16-bit A; returns with 16-bit index. Can give the processor
+C1:92F5 head back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31, $E0-$E1.
+C1:92FA head The fighter to battleTargets. Any widths; returns with 16-bit A and index. Can give the processor back until a
+C1:92FA head later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31, $E0-$E1.
 C1:9313 head In: X = step. Goes on until somebody is there who may be a target; at the end of a side it changes the side when
 C1:9313 head the kinds allow both. Out: Z set when there is one. Any widths; returns with 16-bit A and index. Clobbers A, X;
 C1:9313 head keeps Y.
@@ -1121,24 +1226,32 @@ C1:93B0 head The one before the first to look at: the fighter whose turn it is, 
 C1:93B0 head Needs 16-bit A and index. Clobbers A, X, Y.
 C1:93CC head From lastTargetPlace. Out: Y = record before it; the first monster when that one is gone. Needs 16-bit A and
 C1:93CC head index. Clobbers A, Y; keeps X.
-C1:93F2 head Makes the cursor and writes the name. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03,
-C1:93F2 head $08-$09, $30-$31, $DA-$DD, $E0-$E5, $EA-$ED.
-C1:93FD head Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:9407 head The cursor over the fighter; then a frame. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03,
-C1:9407 head $08-$09.
+C1:93F2 head Makes the cursor and writes the name. Any widths; returns with 16-bit A and index. Can give the processor back
+C1:93F2 head until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31, $DA-$DD, $E0-$E5,
+C1:93F2 head $EA-$ED.
+C1:93FD head Needs 16-bit A and index. Can give the processor back until a later frame (Window_YieldAt): then all registers
+C1:93FD head are lost, and $03, $08-$09, $30-$31.
+C1:9407 head The cursor over the fighter; then a frame. Any widths; returns with 16-bit A and index. Can give the processor
+C1:9407 head back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
 C1:9422 head Takes the cursor away, the object in cursorObject. Any widths; returns with 16-bit A and index. Clobbers A, X,
 C1:9422 head $E0-$E1; keeps Y.
-C1:942C head A whole side: a cursor over each of them. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03,
-C1:942C head $08-$09, $DA-$DD, $E0-$E5, $EA-$ED.
-C1:943E head Waits for a button. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, $03, $08-$09; keeps Y.
+C1:942C head A whole side: a cursor over each of them. Any widths; returns with 16-bit A and index. Can give the processor
+C1:942C head back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09, $DA-$DD, $E0-$E5,
+C1:942C head $EA-$ED.
+C1:943E head Waits for a button. Needs 16-bit index; returns with 16-bit A. Can give the processor back until a later frame
+C1:943E head (Window_YieldAt): then all registers are lost, and $03, $08-$09.
 C1:9456 head Routine for each button.
 C1:9470 head Back without a choice: a sound, all cursors away, the list wiped, battleTargets empty. Out: A = 1. Needs 16-bit
-C1:9470 head A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09, $30-$31, $E0-$E1.
-C1:9483 head Button A with all targets marked: goes back in the lists 1 and up (listKind), else takes them. Needs 16-bit A;
-C1:9483 head returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09, $30-$31, $E0-$E1.
-C1:948A head Button Y with all targets marked: goes back in the list 0, else takes them. Needs 16-bit A; returns with 16-bit
-C1:948A head index. Clobbers A, X, Y, $03, $08-$09, $30-$31, $E0-$E1.
-C1:948F head Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09, $30-$31, $E0-$E1.
+C1:9470 head A; returns with 16-bit index. Can give the processor back until a later frame (Window_YieldAt): then all
+C1:9470 head registers are lost, and $03, $08-$09, $30-$31, $E0-$E1.
+C1:9483 head Button Y with all targets marked: goes back in the lists 1 and up (listKind), else takes them. Needs 16-bit A;
+C1:9483 head returns with 16-bit index. Can give the processor back until a later frame (Window_YieldAt): then all registers
+C1:9483 head are lost, and $03, $08-$09, $30-$31, $E0-$E1.
+C1:948A head Button X with all targets marked: goes back in the list 0, else takes them. Needs 16-bit A; returns with 16-bit
+C1:948A head index. Can give the processor back until a later frame (Window_YieldAt): then all registers are lost, and $03,
+C1:948A head $08-$09, $30-$31, $E0-$E1.
+C1:948F head Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame (Window_YieldAt):
+C1:948F head then all registers are lost, and $03, $08-$09, $30-$31, $E0-$E1.
 C1:949F head Makes the cursors; battleTargets = all who are there. Any widths; returns with 16-bit A and index. Clobbers A,
 C1:949F head X, Y, $DA-$DD, $E0-$E5, $EA-$ED.
 C1:94D9 head In: X = record, Y = place in the list. Nothing for one that is not there or beaten. Needs 16-bit A and index.
@@ -1152,110 +1265,156 @@ C1:952F head Clobbers A, Y; keeps X.
 C1:9564 head 2 KB of 0, to wipe pictures and tiles.
 C1:9D64 head 256 bytes: 255 times the root of 1 - (1 - n/256) squared, the half width of a circle by the way from its edge.
 C1:9E64 head 256 bytes: the sine of a quarter of a circle, times 255.
-C1:9F64 head Second test menu: shapes by their number. Not reached. Any widths; returns with 16-bit A and index. Clobbers A,
-C1:9F64 head X, Y and in what it calls more of the direct page.
-C1:A006 head Not reached. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $32-$33, $55-$61,
-C1:A006 head $80-$81, $8C-$8E.
+C1:9F64 head Second test menu: shapes by their number. Not reached. Any widths; returns with 16-bit A and index. Can give the
+C1:9F64 head processor back until a later frame (Window_YieldAt): then all registers are lost.
+C1:A006 head Not reached. Any widths; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:A006 head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $32-$33, $55-$61, $80-$81, $8C-$8E.
 C1:A012 head Size and words for TestWindow_Open. Not reached.
-C1:A02F head Not reached. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31, $DA-$DD, $E0-$E5, $EA-$ED.
+C1:A02F head Not reached. Needs 16-bit A and index. Can give the processor back until a later frame (Window_YieldAt): then
+C1:A02F head all registers are lost, and $03, $08-$09, $30-$31, $DA-$DD, $E0-$E5, $EA-$ED.
 C1:A03C head Not reached.
 C1:A056 head Out: A = 0. Not reached. Needs 16-bit A. Clobbers A; keeps X, Y.
 C1:A05A head Out: A = 1. Not reached. Needs 16-bit A; returns with 16-bit index. Clobbers A; keeps X, Y.
 C1:A064 head Out: A = -1. Not reached. Needs 16-bit A; returns with 16-bit index. Clobbers A; keeps X, Y.
-C1:A06E head Not reached. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:A077 head Not reached. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:A07A head Not reached. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:A09D head Not reached. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:A0A7 head Not reached. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:A0B2 head Not reached. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:A0B9 head Test menu: another formation. Not reached. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03,
-C1:A0B9 head $08-$09.
+C1:A06E head Not reached. Needs 16-bit A and index. Can give the processor back until a later frame (Window_YieldAt): then
+C1:A06E head all registers are lost, and $03, $08-$09, $30-$31.
+C1:A077 head Not reached. Needs 16-bit A and index. Can give the processor back until a later frame (Window_YieldAt): then
+C1:A077 head all registers are lost, and $03, $08-$09, $30-$31.
+C1:A07A head Not reached. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:A07A head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:A09D head Not reached. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:A09D head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:A0A7 head Not reached. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:A0A7 head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:A0B2 head Not reached. Any widths; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:A0B2 head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:A0B9 head Test menu: another formation. Not reached. Any widths; returns with 16-bit A and index. Can give the processor
+C1:A0B9 head back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
 C1:A112 head Not reached.
-C1:A129 head Not reached. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31, $DA-$DD,
-C1:A129 head $E0-$E5, $EA-$ED.
+C1:A129 head Not reached. Any widths; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:A129 head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31, $DA-$DD, $E0-$E5, $EA-$ED.
 C1:A138 head Not reached.
 C1:A152 head Not reached. Needs 16-bit A; returns with 16-bit index. Clobbers A; keeps X, Y.
-C1:A162 head Not reached. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:A16B head Not reached. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:A16E head Not reached. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:A191 head Not reached. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:A19B head Not reached. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:A1A6 head Not reached. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:A1AD head Test menu: a sprite and its sequences. Not reached. Any widths; returns with 16-bit A and index. Clobbers A, X,
-C1:A1AD head $03, $08-$09; keeps Y.
+C1:A162 head Not reached. Needs 16-bit A and index. Can give the processor back until a later frame (Window_YieldAt): then
+C1:A162 head all registers are lost, and $03, $08-$09, $30-$31.
+C1:A16B head Not reached. Needs 16-bit A and index. Can give the processor back until a later frame (Window_YieldAt): then
+C1:A16B head all registers are lost, and $03, $08-$09, $30-$31.
+C1:A16E head Not reached. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:A16E head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:A191 head Not reached. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:A191 head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:A19B head Not reached. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:A19B head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:A1A6 head Not reached. Any widths; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:A1A6 head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:A1AD head Test menu: a sprite and its sequences. Not reached. Any widths; returns with 16-bit A and index. Can give the
+C1:A1AD head processor back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
 C1:A209 head Not reached.
 C1:A254 head Nothing calls it. Any widths; returns with 16-bit A and index. Clobbers A; keeps X, Y.
-C1:A28C head Not reached. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31, $DA-$DD, $E0-$E5, $EA-$ED.
+C1:A28C head Not reached. Needs 16-bit A and index. Can give the processor back until a later frame (Window_YieldAt): then
+C1:A28C head all registers are lost, and $03, $08-$09, $30-$31, $DA-$DD, $E0-$E5, $EA-$ED.
 C1:A299 head Not reached.
 C1:A2B3 head Not reached. Needs 16-bit A and index. Clobbers A, X; keeps Y.
 C1:A2BC head Not reached. Needs 16-bit A and index. Clobbers A, X; keeps Y.
 C1:A2BF head Not reached. Needs 16-bit A. Clobbers A; keeps X, Y.
-C1:A2DF head Not reached. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:A2E9 head Not reached. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:A2F4 head Not reached. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
+C1:A2DF head Not reached. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:A2DF head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:A2E9 head Not reached. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:A2E9 head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:A2F4 head Not reached. Any widths; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:A2F4 head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
 C1:A2FB head Not reached. Needs 16-bit A. Clobbers A; keeps X, Y.
 C1:A307 head Not reached. Needs 16-bit A. Clobbers A; keeps X, Y.
 C1:A316 head Out: A = $100, $10 or 1 by the digit in $052E. Not reached. Needs 16-bit A and index. Clobbers A, X; keeps Y.
-C1:A329 head Not reached. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
+C1:A329 head Not reached. Any widths; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:A329 head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
 C1:A331 head $052A in three digits, $052C in two, and a mark under the digit. Not reached. Any widths; returns with 16-bit A
-C1:A331 head and index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
+C1:A331 head and index. Can give the processor back until a later frame (Window_YieldAt): then all registers are lost, and
+C1:A331 head $03, $08-$09, $30-$31.
 C1:A39A head Not reached. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $DA-$DD, $E0-$E5, $EA-$ED.
 C1:A3DA head In: A = value, Y = place. Not reached. Any widths; returns with 16-bit A and index. Clobbers A, Y; keeps X.
 C1:A3EB head Not reached. Needs 16-bit index; returns with 16-bit A. Clobbers A, Y; keeps X.
-C1:A3F1 head Test menu: layer pictures by their number. Not reached. Any widths; returns with 16-bit A and index. Clobbers A,
-C1:A3F1 head X, Y and in what it calls more of the direct page.
-C1:A46E head Not reached. Any widths; returns with 16-bit A and index. Clobbers A, X, Y and in what it calls more of the
-C1:A46E head direct page.
+C1:A3F1 head Test menu: layer pictures by their number. Not reached. Any widths; returns with 16-bit A and index. Can give
+C1:A3F1 head the processor back until a later frame (Window_YieldAt): then all registers are lost.
+C1:A46E head Not reached. Any widths; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:A46E head (Window_YieldAt): then all registers are lost.
 C1:A492 head Not reached.
-C1:A4AC head Not reached. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31, $DA-$DD,
-C1:A4AC head $E0-$E5, $EA-$ED.
+C1:A4AC head Not reached. Any widths; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:A4AC head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31, $DA-$DD, $E0-$E5, $EA-$ED.
 C1:A4BB head Not reached.
 C1:A4D5 head Not reached. Any widths; returns with 16-bit A. Clobbers A; keeps X, Y.
-C1:A4FA head Not reached. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:A503 head Not reached. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:A506 head Not reached. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:A51C head Not reached. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:A526 head Not reached. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:A531 head Not reached. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:A538 head Test menu: the background by its number. Not reached. Any widths; returns with 16-bit A and index. Clobbers A,
-C1:A538 head X, Y and in what it calls more of the direct page.
+C1:A4FA head Not reached. Needs 16-bit A and index. Can give the processor back until a later frame (Window_YieldAt): then
+C1:A4FA head all registers are lost, and $03, $08-$09, $30-$31.
+C1:A503 head Not reached. Needs 16-bit A and index. Can give the processor back until a later frame (Window_YieldAt): then
+C1:A503 head all registers are lost, and $03, $08-$09, $30-$31.
+C1:A506 head Not reached. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:A506 head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:A51C head Not reached. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:A51C head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:A526 head Not reached. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:A526 head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:A531 head Not reached. Any widths; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:A531 head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:A538 head Test menu: the background by its number. Not reached. Any widths; returns with 16-bit A and index. Can give the
+C1:A538 head processor back until a later frame (Window_YieldAt): then all registers are lost.
 C1:A589 head Not reached.
-C1:A5A3 head Not reached. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31, $DA-$DD, $E0-$E5, $EA-$ED.
+C1:A5A3 head Not reached. Needs 16-bit A and index. Can give the processor back until a later frame (Window_YieldAt): then
+C1:A5A3 head all registers are lost, and $03, $08-$09, $30-$31, $DA-$DD, $E0-$E5, $EA-$ED.
 C1:A5B0 head Not reached.
-C1:A5CA head Not reached. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:A5D3 head Not reached. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:A5D6 head Not reached. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:A5F9 head Not reached. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:A603 head Not reached. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:A60E head Not reached. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:A615 head Test menu: songs by their number. Not reached. Any widths; returns with 16-bit A and index. Clobbers A, X, Y and
-C1:A615 head in what it calls more of the direct page.
+C1:A5CA head Not reached. Needs 16-bit A and index. Can give the processor back until a later frame (Window_YieldAt): then
+C1:A5CA head all registers are lost, and $03, $08-$09, $30-$31.
+C1:A5D3 head Not reached. Needs 16-bit A and index. Can give the processor back until a later frame (Window_YieldAt): then
+C1:A5D3 head all registers are lost, and $03, $08-$09, $30-$31.
+C1:A5D6 head Not reached. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:A5D6 head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:A5F9 head Not reached. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:A5F9 head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:A603 head Not reached. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:A603 head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:A60E head Not reached. Any widths; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:A60E head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:A615 head Test menu: songs by their number. Not reached. Any widths; returns with 16-bit A and index. Can give the
+C1:A615 head processor back until a later frame (Window_YieldAt): then all registers are lost.
 C1:A66D head Not reached.
-C1:A68A head Not reached. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31, $DA-$DD, $E0-$E5, $EA-$ED.
+C1:A68A head Not reached. Needs 16-bit A and index. Can give the processor back until a later frame (Window_YieldAt): then
+C1:A68A head all registers are lost, and $03, $08-$09, $30-$31, $DA-$DD, $E0-$E5, $EA-$ED.
 C1:A697 head Not reached.
 C1:A6B1 head Not reached. Needs 16-bit A. Clobbers A; keeps X, Y.
 C1:A6B5 head Not reached. Needs 16-bit A. Clobbers A; keeps X, Y.
-C1:A6B9 head Not reached. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:A6C2 head Not reached. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:A6C5 head Not reached. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:A6E8 head Not reached. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:A6F2 head Not reached. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:A6FD head Not reached. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:A704 head Test menu: effects of the sound by their number. Not reached. Any widths; returns with 16-bit A and index.
-C1:A704 head Clobbers A, X, Y and in what it calls more of the direct page.
+C1:A6B9 head Not reached. Needs 16-bit A and index. Can give the processor back until a later frame (Window_YieldAt): then
+C1:A6B9 head all registers are lost, and $03, $08-$09, $30-$31.
+C1:A6C2 head Not reached. Needs 16-bit A and index. Can give the processor back until a later frame (Window_YieldAt): then
+C1:A6C2 head all registers are lost, and $03, $08-$09, $30-$31.
+C1:A6C5 head Not reached. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:A6C5 head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:A6E8 head Not reached. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:A6E8 head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:A6F2 head Not reached. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:A6F2 head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:A6FD head Not reached. Any widths; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:A6FD head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:A704 head Test menu: effects of the sound by their number. Not reached. Any widths; returns with 16-bit A and index. Can
+C1:A704 head give the processor back until a later frame (Window_YieldAt): then all registers are lost.
 C1:A75C head Not reached.
-C1:A78F head Not reached. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31, $DA-$DD, $E0-$E5, $EA-$ED.
+C1:A78F head Not reached. Needs 16-bit A and index. Can give the processor back until a later frame (Window_YieldAt): then
+C1:A78F head all registers are lost, and $03, $08-$09, $30-$31, $DA-$DD, $E0-$E5, $EA-$ED.
 C1:A79C head Not reached.
 C1:A7B6 head Not reached. Needs 16-bit A. Clobbers A; keeps X, Y.
 C1:A7BA head Not reached. Needs 16-bit A. Clobbers A; keeps X, Y.
-C1:A7BE head Not reached. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:A7C7 head Not reached. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:A7CA head Not reached. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:A7ED head Not reached. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:A7F7 head Not reached. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:A802 head Not reached. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:A809 head Second test menu: a layer picture with a wave. Not reached. Any widths; returns with 16-bit A and index.
-C1:A809 head Clobbers A, X, Y and in what it calls more of the direct page.
+C1:A7BE head Not reached. Needs 16-bit A and index. Can give the processor back until a later frame (Window_YieldAt): then
+C1:A7BE head all registers are lost, and $03, $08-$09, $30-$31.
+C1:A7C7 head Not reached. Needs 16-bit A and index. Can give the processor back until a later frame (Window_YieldAt): then
+C1:A7C7 head all registers are lost, and $03, $08-$09, $30-$31.
+C1:A7CA head Not reached. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:A7CA head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:A7ED head Not reached. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:A7ED head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:A7F7 head Not reached. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
+C1:A7F7 head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:A802 head Not reached. Any widths; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:A802 head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $30-$31.
+C1:A809 head Second test menu: a layer picture with a wave. Not reached. Any widths; returns with 16-bit A and index. Can
+C1:A809 head give the processor back until a later frame (Window_YieldAt): then all registers are lost.
 C1:A8CC head Not reached. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31, $DA-$DD, $E0-$E5, $EA-$ED.
 C1:A8D9 head Not reached.
 C1:A8F3 head Not reached. Needs 16-bit A. Clobbers A; keeps X, Y.
@@ -1265,7 +1424,7 @@ C1:A904 head Not reached. Needs 16-bit A and index. Clobbers A, X, Y.
 C1:A910 head Not reached. Needs 16-bit A and index. Clobbers A, X, Y.
 C1:A916 head Not reached. Needs 16-bit A. Clobbers A; keeps X, Y.
 C1:A91A head Second test menu: a layer picture that is made larger and smaller. Not reached. Any widths; returns with 16-bit
-C1:A91A head A and index. Clobbers A, X, Y and in what it calls more of the direct page.
+C1:A91A head A and index. Can give the processor back until a later frame (Window_YieldAt): then all registers are lost.
 C1:A9C8 head Not reached. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31, $DA-$DD, $E0-$E5, $EA-$ED.
 C1:A9D5 head Not reached.
 C1:A9EF head Not reached. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y.
@@ -1290,11 +1449,13 @@ C1:ACED head Clobbers A, X, Y.
 C1:AD5B head In: X = address in this bank. Out: X = $7000. Not reached. Any widths; returns with 16-bit A and index. Clobbers
 C1:AD5B head A, X, Y, $80-$81.
 C1:AD78 head Lets one choose a line. In: X = place and count of lines. Not reached. Any widths; returns with 16-bit A and
-C1:AD78 head index. Clobbers A, X, Y, $03, $08-$09, $80-$81.
+C1:AD78 head index. Can give the processor back until a later frame (Window_YieldAt): then all registers are lost, and $03,
+C1:AD78 head $08-$09, $80-$81.
 C1:AD88 head Draws a frame and writes the words. In: X = two corners and the letters: $2F is a new line, 0 the end. Not
-C1:AD88 head reached. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $32-$33, $55-$61, $80-$81,
-C1:AD88 head $8C-$8E.
-C1:AD9F head Not reached. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $55-$61, $8C-$8E.
+C1:AD88 head reached. Any widths; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:AD88 head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $32-$33, $55-$61, $80-$81, $8C-$8E.
+C1:AD9F head Not reached. Any widths; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:AD9F head (Window_YieldAt): then all registers are lost, and $03, $08-$09, $55-$61, $8C-$8E.
 C1:ADB0 head Not reached. Needs 16-bit index; returns with 8-bit A. Clobbers A, Y, $55, $8C-$8E; keeps X.
 C1:ADDE head Not reached. Clobbers A, Y, $55, $8D; keeps X.
 C1:AE01 head Not reached. Clobbers A, Y, $55, $8D; keeps X.
@@ -1306,14 +1467,16 @@ C1:AE9B head Not reached. Any widths. Clobbers A, X, Y, $56-$59, $5C-$5D.
 C1:AEA6 head Not reached. Any widths. All registers are kept.
 C1:AEA7 head Not reached. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $56-$59, $5C-$5D.
 C1:AECB head Not reached. Needs 8-bit A and 16-bit index. Clobbers A, Y, $56-$59, $5C-$5D; keeps X.
-C1:AEF2 head Not reached. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09.
+C1:AEF2 head Not reached. Any widths; returns with 16-bit A and index. Can give the processor back until a later frame
+C1:AEF2 head (Window_YieldAt): then all registers are lost, and $03, $08-$09.
 C1:AFBF head Not reached. Needs 16-bit A and index. Clobbers A, Y; keeps X.
 C1:AFC4 head Not reached. Needs 16-bit A and index. Clobbers A, Y; keeps X.
 C1:AFC7 head Not reached. Needs 16-bit index; returns with 16-bit A. Clobbers A, Y; keeps X.
-C1:AFCF head The four greys of Layer3_Greys, and goes on with Layer3_Wipe. Any widths; returns with 16-bit A and index.
-C1:AFCF head Clobbers A, X, Y, $03, $08-$09.
+C1:AFCF head The four greys of Layer3_Greys, and goes on with Layer3_Wipe. Any widths; returns with 16-bit A and index. Can
+C1:AFCF head give the processor back until a later frame (Window_YieldAt): then all registers are lost, and $03, $08-$09.
 C1:AFF0 head Empties the picture of layer 3 at 7E:2200, half in this frame and half in the next, and has it sent. Any widths;
-C1:AFF0 head returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09.
+C1:AFF0 head returns with 16-bit A and index. Can give the processor back until a later frame (Window_YieldAt): then all
+C1:AFF0 head registers are lost, and $03, $08-$09.
 C1:B01A head With the picture off: layer 3 empty, and the letters of BattleLetterTiles to $5000 of the video memory. Any
 C1:B01A head widths; returns with 16-bit A and index. Clobbers A, X, Y.
 C1:B066 head Four colours: no colour and three greys.
@@ -1442,9 +1605,9 @@ C2:06CC head IRQ of the SA-1: goes on in the handler in sa1IrqHandler.
 C2:06E1 head Behind the handler: gives the registers back and ends the interrupt. Any widths. Clobbers A, X, Y, DB, D.
 C2:06EA head Frees all battle objects. Needs 16-bit A and index. Clobbers A, X, Y.
 C2:0702 head Makes a battle object in the first free place from the first group on. In: $E0 = flags, $E2 = number of its set
-C2:0702 head of scripts, $E4 = place of the script in the set, $EA-$EC = table of the sets. Out: X = object. When no place is
-C2:0702 head free nothing is made, and X is the place of the 0 behind the lists. Needs 16-bit A and index. Clobbers A, X, Y,
-C2:0702 head $DA-$DD.
+C2:0702 head of scripts, $E4 = 2 times the number of the script in the set, $EA-$EC = table of the sets. Out: X = object.
+C2:0702 head When no place is free nothing is made, and X is the place of the 0 behind the lists. Needs 16-bit A and index.
+C2:0702 head Clobbers A, X, Y, $DA-$DD.
 C2:0719 head The same from the second group on. Needs 16-bit A and index. Clobbers A, X, Y, $DA-$DD.
 C2:0730 head The same from the third group on. Needs 16-bit A and index. Clobbers A, X, Y, $DA-$DD.
 C2:0747 head Fills a new object: script, no fighter, no parent, no sprite, no speeds, no goals. In: X = object, the rest as
@@ -1480,18 +1643,19 @@ C2:0C4F head The next command of the script; each command comes back here, or to
 C2:0C4F head done for this frame. In: $60-$62 = place in the script, $66 = object. Needs 16-bit A and index. Clobbers A, X,
 C2:0C4F head Y, D and in what it calls more of the direct page.
 C2:0C5F head The script has done enough for this frame: keeps its place, has the SA-1 move the object (OBJECT_MOVES), sets
-C2:0C5F head the place of its layer picture and shows its number, and goes on with the next object.
-C2:0D07 head Behind the number.
+C2:0C5F head the place of its layer picture and puts down its shape, and goes on with the next object.
+C2:0D07 head Behind the shape.
 C2:0D0D head Back to the loop that called, by the address in $68.
 C2:0D14 head Something is not as it should be: makes the object with the set $0F, script $E4, which shows this, but only
 C2:0D14 head once, and goes on with the next object. In: $E4 = 2 times the number of the fault.
 C2:0D3D head The commands of the scripts of battle objects (docs/formats/battle-scripts.md).
-C2:0F0B head How a number is shown, by the lower byte of the field number.
+C2:0F0B head How the shape that goes with the object is put down, by the lower byte of the field shapeKind; each fills
+C2:0F0B head shapeChoice and shapePoints for BattleShape_SetPoints.
 C2:0F1F head Kinds 0 to 2: nothing.
-C2:0F22 head Kinds 3, 4, 7, 8: one value of the object at its place, within the picture.
-C2:0F74 head Kind 5: the four sides of a box around the object, each within the picture.
-C2:0FDC head Kind 6: the values are put down once, then the kind becomes 3.
-C2:1029 head Kind 9: value, place and a further word.
+C2:0F22 head Kinds 3, 4, 7, 8: value1 as the size, and the place of the object, kept within the picture.
+C2:0F74 head Kind 5: four corners, their distance from the object in the eight bytes from value1 on, each within the picture.
+C2:0FDC head Kind 6: the size, the place and three further values; then the kind becomes 3.
+C2:1029 head Kind 9: the size, the place and two further values.
 C2:1065 head Command 00: gives the object a sprite.
 C2:10E5 head Command 01: sets the place, absolute or as a distance from something. Needs 16-bit A and index. Clobbers A, X,
 C2:10E5 head Y, D, $E0-$E7 and in what it calls more of the direct page.
@@ -1596,7 +1760,7 @@ C2:1F24 head Command 14: the turn of a member. Needs 16-bit A and index. Clobber
 C2:1F24 head direct page.
 C2:1F30 head By the wait state of the object.
 C2:1F44 head Waits for the turn; counts the states of the member, and goes on as the first of them says. A member who is
-C2:1F44 head beaten gets script 4 of its set. Needs 16-bit A and index. Clobbers A, X, Y, D, $60-$61, $E0-$E5, $EC-$ED and in
+C2:1F44 head beaten gets script 2 of its set. Needs 16-bit A and index. Clobbers A, X, Y, D, $60-$61, $E0-$E5, $EC-$ED and in
 C2:1F44 head what it calls more of the direct page.
 C2:200E head By the lowest bit in Fighter::states.
 C2:201E head Chooses as always.
@@ -1622,22 +1786,22 @@ C2:21FF head Gives the turn back. Needs 16-bit A and index. Clobbers A, X, Y, D,
 C2:21FF head direct page.
 C2:2211 head The member defends itself until its next turn (PROTECT_DEFENDS). Needs 16-bit A and index. Clobbers A, X, Y, D,
 C2:2211 head $60-$61 and in what it calls more of the direct page.
-C2:2257 head Works out the attack, then script 6 of the set of the member. Needs 16-bit A and index. Clobbers A, X, Y, D,
+C2:2257 head Works out the attack, then script 3 of the set of the member. Needs 16-bit A and index. Clobbers A, X, Y, D,
 C2:2257 head $E4-$E5 and in what it calls more of the direct page.
-C2:2263 head Works out the spell, then script 8. Needs 16-bit A and index. Clobbers A, X, Y, D, $E4-$E5 and in what it calls
+C2:2263 head Works out the spell, then script 4. Needs 16-bit A and index. Clobbers A, X, Y, D, $E4-$E5 and in what it calls
 C2:2263 head more of the direct page.
-C2:226F head Works out the thing, then script $0A. Needs 16-bit A and index. Clobbers A, X, Y, D, $E4-$E5 and in what it
-C2:226F head calls more of the direct page.
+C2:226F head Works out the thing, then script 5. Needs 16-bit A and index. Clobbers A, X, Y, D, $E4-$E5 and in what it calls
+C2:226F head more of the direct page.
 C2:227B head Tries to run away, with the chance of the pack.
-C2:229E head In: $E0 = 1 the party gets away (every member gets script $0E, and the battle is over), 0 it does not, 2 it
+C2:229E head In: $E0 = 1 the party gets away (every member gets script 7, and the battle is over), 0 it does not, 2 it
 C2:229E head cannot: a text says so.
 C2:233F head Waits for the text. Needs 16-bit A and index. Clobbers A, X, Y, D and in what it calls more of the direct page.
 C2:2356 head $30 frames, or a button. Needs 16-bit A and index. Clobbers A, X, Y, D and in what it calls more of the direct
 C2:2356 head page.
 C2:237A head Waits for the window, then gives the turn back. Needs 16-bit A and index. Clobbers A, X, Y, D, $60-$61, $E0-$E1
 C2:237A head and in what it calls more of the direct page.
-C2:23B5 head Goes on with another script of the member. In: $E4 = its place in the set. Needs 16-bit A and index. Clobbers A,
-C2:23B5 head X, Y, D, $60-$63, $E2-$E3, $EA-$ED and in what it calls more of the direct page.
+C2:23B5 head Goes on with another script of the member. In: $E4 = 2 times its number in the set. Needs 16-bit A and index.
+C2:23B5 head Clobbers A, X, Y, D, $60-$63, $E2-$E3, $EA-$ED and in what it calls more of the direct page.
 C2:23E4 head Makes the number of the last hit fly up from the object, green when HP came back, and keeps the colours of the
 C2:23E4 head number ready. In: $66 = object with a fighter. Nothing when TURN_SHOW is not set. Needs 16-bit A and index.
 C2:23E4 head Clobbers A, X, Y, $D0-$D5, $D8-$DA, $E0-$E5, $EA-$ED and in what it calls more of the direct page.
@@ -1659,7 +1823,7 @@ C2:2597 head Acts as always.
 C2:25A2 head Waits until the number has been shown. Needs 16-bit A and index. Clobbers A, X, Y, D and in what it calls more
 C2:25A2 head of the direct page.
 C2:25B6 head Has the rules run the script of the monster, or what it does after a hit. When the script is over gives the turn
-C2:25B6 head back; a monster that is beaten gets script 4 of its set. Needs 16-bit A and index. Clobbers A, X, Y, D, $60-$61,
+C2:25B6 head back; a monster that is beaten gets script 2 of its set. Needs 16-bit A and index. Clobbers A, X, Y, D, $60-$61,
 C2:25B6 head $E4-$E5 and in what it calls more of the direct page.
 C2:261F head Does the action in battleAction. Needs 16-bit A and index. Clobbers A, X, Y, D and in what it calls more of the
 C2:261F head direct page.
@@ -1670,12 +1834,12 @@ C2:264B head Script 6 of the set of the monster.
 C2:2653 head Script 8.
 C2:265B head Shows the text actionNumber of the monsters.
 C2:26A9 head Makes the object of set actionNumber of the table at FA:6000: a scene in the battle.
-C2:26D8 head Takes the fighters in battleTargets out: their objects get script 4 of their sets.
+C2:26D8 head Takes the fighters in battleTargets out: their objects get script 2 of their sets.
 C2:2741 head Ends the battle.
 C2:275D head Script $0A.
 C2:2765 head Waits until the text is gone.
 C2:2788 head Waits until the scene sets BATTLE_EVENT_OVER.
-C2:279E head Goes on with another script of the monster. In: $E4 = its place in the set.
+C2:279E head Goes on with another script of the monster. In: $E4 = 2 times its number in the set.
 C2:27D7 head Command 16: gives the turn back. Needs 16-bit A and index. Clobbers A, X, Y, D, $60-$61 and in what it calls
 C2:27D7 head more of the direct page.
 C2:27E9 head Command 17: like command 00, with the values from variable 1 on.
@@ -1770,7 +1934,7 @@ C2:2EFD head Command 38: jumps when one of the bits is set. Needs 16-bit A and i
 C2:2EFD head what it calls more of the direct page.
 C2:2F2A head Command 39: jumps when none of the bits is set. Needs 16-bit A and index. Clobbers A, X, Y, D, $60-$61 and in
 C2:2F2A head what it calls more of the direct page.
-C2:2F57 head Command 3A: the objects of all fighters in battleTargets get script 2 of their sets, what a hit looks like;
+C2:2F57 head Command 3A: the objects of all fighters in battleTargets get script 1 of their sets, what a hit looks like;
 C2:2F57 head BATTLE_HIT_SHOWN. One that hits itself keeps the place behind this command and goes back there with
 C2:2F57 head ResumeAfterHit. Needs 16-bit A and index. Clobbers A, X, Y, D, $60-$61, $E0-$E5, $EA-$EF and in what it calls
 C2:2F57 head more of the direct page.
@@ -1796,7 +1960,7 @@ C2:31A8 head it calls more of the direct page.
 C2:31CE head Command 42: the object is the shadow of its parent.
 C2:31DA head By the wait state of the object.
 C2:31DE head Takes the sprite of a shadow and puts the parent into variable 0.
-C2:3240 head Each frame: the place of the parent on the ground, seen or not as figureShown of the parent says; ends when they
+C2:3240 head Each frame: the place of the parent on the ground, seen or not as shownFlags of the parent says; ends when they
 C2:3240 head are 0.
 C2:32CA head Command 43: starts a sequence of the sprite: its number in the lower half, how it runs in bits 4 and 5, turned
 C2:32CA head round with bit 7. Needs 16-bit A and index. Clobbers A, X, Y, D, $60-$61, $E0-$E5 and in what it calls more of
@@ -2048,7 +2212,7 @@ C2:4D23 head Leaves the text for as many frames as variable 2 says, or until a b
 C2:4D47 head Waits for the window, then goes to the step in variable 0.
 C2:4D5B head The members are beaten: the song of it, and a text.
 C2:4D7F head The battle is over, battleResult 1.
-C2:4DA8 head The members get script $0C of their sets, and lose all states.
+C2:4DA8 head The members get script 6 of their sets, and lose all states.
 C2:4E16 head Waits until all have done it (variable 0 of their objects), then has the rewards counted and shown. Needs 16-bit
 C2:4E16 head A and index. Clobbers A, X, Y, D, $E0-$E1, $EE-$EF and in what it calls more of the direct page.
 C2:4E96 head Gives a member its experience and looks whether it rises a level. No step leads here: the experience is given in
@@ -2166,7 +2330,7 @@ C2:5BD0 head By the wait state of the object.
 C2:5BD4 head Takes the bit back.
 C2:5BE5 head Waits. Needs 16-bit A and index. Clobbers A, X, Y, D, $60-$61 and in what it calls more of the direct page.
 C2:5BFD head Command A0: the scene is over (BATTLE_EVENT_OVER).
-C2:5C08 head Command A1: the fighter goes: script 4 of the set with the number of its sprite; it counts as taken out.
+C2:5C08 head Command A1: the fighter goes: script 2 of the set with the number of its sprite; it counts as taken out.
 C2:5C54 head Command A2: goes to one goal after the other, from a list with 8 bytes for each.
 C2:5C60 head By the wait state of the object.
 C2:5C66 head Takes the values of the command into the variables 2 to $0C.
@@ -2237,11 +2401,12 @@ C2:63CE head 0, 1: the place. Needs 16-bit A and index. Clobbers A, X, Y, D and 
 C2:63F1 head 2: the goal. Needs 16-bit A and index. Clobbers A, X, Y, D and in what it calls more of the direct page.
 C2:6412 head The script goes on. Needs 16-bit A and index. Clobbers A, X, Y, D, $60-$61 and in what it calls more of the
 C2:6412 head direct page.
-C2:641D head Command C3: the object shows a figure of this kind (BattleObject_NumberKinds) from now on.
-C2:6491 head Command C4: ends it.
-C2:64BB head Command C5: the object has nothing to show any more. Needs 16-bit A and index. Clobbers A, X, Y, D, $60-$61 and
-C2:64BB head in what it calls more of the direct page.
-C2:64C9 head Command C6: the values of the figure, bytes from value1 on, and shows it.
+C2:641D head Command C3: a shape of this kind (BattleObject_ShapeKinds) goes with the object from now on; TASK_SHAPE starts
+C2:641D head it.
+C2:6491 head Command C4: ends the shape, by TASK_SHAPE with kind 0.
+C2:64BB head Command C5: no shape goes with the object any more; the one that is there stays. Needs 16-bit A and index.
+C2:64BB head Clobbers A, X, Y, D, $60-$61 and in what it calls more of the direct page.
+C2:64C9 head Command C6: the values of the shape, bytes from value1 on, and shows it.
 C2:64FE head Command C7: makes the picture light, by this step in each frame. Needs 16-bit A and index. Clobbers A, X, Y, D
 C2:64FE head and in what it calls more of the direct page.
 C2:650A head By the wait state of the object.
@@ -2546,6 +2711,8 @@ C2:E654 head The scripts of the objects that belong to the engine itself: 56 add
 C2:E654 head by create_common (BattleCmd_CreateCommon). Codec battle_script.
 C2:F967 head Seven words for BattleCmd_ShowWord: addresses, then a count and the letters. Behind them $FF to the end of the
 C2:F967 head bank.
+F4:D000 head Colours of the backgrounds, 182 bytes for each of 47: the first colour of all, then six rows of 15.
+F4:D000 head BattleGround_LoadColours reads them by the last byte of the record of the background (Battle_BackdropPointer).
 F5:0000 head The scripts of members and monsters: the address of the table of sets, 512 addresses, sets, scripts. Codec
 F5:0000 head battle_script.
 FA:6000 head The events of the battle: the address of the table with their sets, the one of the table for backgrounds, then

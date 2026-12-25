@@ -28,6 +28,7 @@ ptrfield C1:593C ptr16 bank=C1
 # Free space behind the scripts: nothing in the tables or in any script leads there (docs/formats/battle-scripts.md)
 filler C2:F9A3-C3:0000
 filler F5:FEEB-F6:0000
+filler F4:F16A-F5:0000      # behind the 47 sets of GroundColours; the highest number in the records of the backgrounds is $2E
 filler FA:ED44-FB:0000
 filler FF:F105-FF:F800
 notptr C1:7E1F-C1:7E23      # the first two of LayerFx17_Steps are the numbers of polygons

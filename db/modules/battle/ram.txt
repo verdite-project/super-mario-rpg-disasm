@@ -16,7 +16,7 @@
 7E:0606 2 layerPictureY            in=C1:0000-C2:A000
 7E:0608 2 layerPictureFixed        in=C1:0000-C2:A000   note=one picture of the sequence, 0 for all
 7E:060E 2 shapeChoice              in=C1:0000-C2:A000
-7E:0610 16 shapePoints              in=C1:0000-C2:A000   note=eight points, x and y a byte each
+7E:0610 16 shapePoints              in=C1:0000-C2:A000   note=eight words: for a shape with corners x and y of each of the four, else its size, x, y and further values
 
 # Copies of the registers of the picture; Battle_NmiFrame sends them
 7E:0B00 1 bgModeCopy               in=C1:0000-C2:A000

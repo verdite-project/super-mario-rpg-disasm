@@ -82,7 +82,7 @@ The target is in `v0`: `take_target` puts it there. The words for the cells (`ce
 ### Moving
 
 `place` and `goal` count from the point (0, 0) of the screen (`screen`), from where the own fighter stands (`stand`), from the target or from the parent. `x`, `y`, `height` say which axes
-are meant. A speed is in 1/256 pixels a frame. `aim` works out the speeds that lead to the goal: `flat` on the ground, `space` on all three axes, `jump`, `dip` and `leap` with a height that
+are meant. A height above the ground is negative; the engine sets a positive one back to 0. A speed is in 1/256 pixels a frame. `aim` works out the speeds that lead to the goal: `flat` on the ground, `space` on all three axes, `jump`, `dip` and `leap` with a height that
 rises and falls. `wait_motion until=x+y` waits until both goals are reached, `until=ground` for the end of a fall, `until=frames` for time. Of these three the first that comes true ends the wait.
 
 ### Order of a hit
@@ -102,6 +102,7 @@ the codec writes them all.
 | `cli.py verify` | all six ranges come back byte for byte, with the same addresses |
 | `selftest.py errors`, `longer` | mistakes are refused with file and line; with lines added in four ranges every address leads to the same command |
 | `objplay.py` | the fetches of the interpreter at C2:0C4F in the emulator: each is the start of a command here, and the one before leads to it |
+| `playedit.py` | two longer scripts, which move everything behind them in the banks C2 and F5, and changed numbers, seen in the running game |
 
 ## Commands
 
@@ -169,7 +170,7 @@ the codec writes them all.
 | 37 | `clear_bits` | `variable` (var) `bits` | the same |
 | 38 | `if_bits` | `variable` (var) `bits` `to` (script) | jumps when one of them is set |
 | 39 | `if_no_bits` | `variable` (var) `bits` `to` (script) | jumps when none of them is |
-| 3A | `start_hit` |  | the objects of all fighters in battleTargets get script 2 of their sets |
+| 3A | `start_hit` |  | the objects of all fighters in battleTargets get script 1 of their sets |
 | 3B | `hit_part_done` |  | this object has done its part of the hit |
 | 3C | `wait_no_flags` | `flags` (battle) | until none of these bits of battleFlags is set |
 | 3D | `picture_time` | `value` | prepares an order of the windows that no script can give |
@@ -272,7 +273,7 @@ the codec writes them all.
 | 9E | `sprite_depth` | `whose` (whose) `depth` | between which layers the sprite stands |
 | 9F | `await_turn_end` |  | until no turn is under way |
 | A0 | `event_over` |  | the event is over |
-| A1 | `leave_battle` |  | the fighter goes, as script 4 of its set says |
+| A1 | `leave_battle` |  | the fighter goes, as script 2 of its set says |
 | A2 | `follow_goals` | `from` (place) `way` (aim) `until` (until) `count` `list` (goals) | one goal after the other |
 | A3 | `layer_fx` | `number` (fx) | one of the large effects on the layers |
 | A4 | `show_puff` |  | the cloud in which a beaten monster goes |

@@ -17,7 +17,7 @@ object $00 flags
 object $0A fighter
 object $0C parent
 object $0E sprite
-object $2A figure
+object $2A shapeKind
 object $2C layerPicture
 object $32 xPos
 object $36 yPos
@@ -25,7 +25,7 @@ object $3A height
 object $40 xGoal
 object $42 yGoal
 object $44 heightGoal
-object $47 figureShown
+object $47 shownFlags
 object $4F numberDone
 object $60 v 16
 sprite $03 number

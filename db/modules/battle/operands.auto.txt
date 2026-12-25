@@ -36,7 +36,7 @@ C1:188A .loword(Empty2Kb)  # ptr24 low word to C1:188A, used by [$4302]
 C1:1890 ^Empty2Kb  # ptr24 bank byte of the pointer at C1:188A
 C1:19C2 .loword(LayersOfPictureParts)  # ptr24 low word to C1:19C2, used by [$4342]
 C1:19C8 ^LayersOfPictureParts  # ptr24 bank byte of the pointer at C1:19C2
-C1:2220 .loword(data_F4D000)  # ptrimm, trace.txt:3
+C1:2220 .loword(GroundColours)  # ptrimm, trace.txt:3
 C1:2B60 .loword(LayerFx01_LineColours)  # ptr24 low word to C1:2B60, used by [$4342]
 C1:2B66 ^LayerFx01_LineColours  # ptr24 bank byte of the pointer at C1:2B60
 C1:3A05 .loword(Empty2Kb)  # mvn source of C1:3A0B

@@ -128,8 +128,19 @@ four bytes in the header of the cartridge are 0; in this one they are not. `Test
 
 The parade at the end of the game (FF:A000) uses the engine of the objects through the far entries C2:0018-002A, with scripts and 20 further steps of its own (command `E3`).
 
+## Backgrounds
+
+`BattleGround_Load` takes the record of the background from bank F9 (`Battle_BackdropPointer`, 8 bytes each): five blocks of tiles, a byte that is not read here, the packed picture
+of the layer and the number of its colours. The colours are in `GroundColours` (F4:D000), 182 bytes for each of 47 sets.
+
+The original has a mistake here: `BattleGround_LoadColours` adds the address of `GroundColours` twice when it reads the first of the 91 colours. It takes this one, the colour behind all layers, from
+F5:A000 + 182 n, in the middle of the scripts. Layer 1 covers it in the backgrounds that were looked at. When the scripts there change, it changes too.
+
 ## Checked
 
 - `objplay.py` (see [formats/battle-scripts.md](formats/battle-scripts.md#proof)) compares what the interpreter reads in the emulator with the script files.
-- Moved builds of the banks C1, C2, F5, FA and FF run the same battles as the original: `tools/build.py --shift "shuffle=1,areas=BANK_C1+BANK_C2+BANK_F5+BANK_FA+BANK_FF"` and
-  `tools/emu/jobcmp.py`.
+- 36 battles were played from the start to the end, with a player that presses buttons, in the original and in two builds in which the banks C1, C2, F5, FA and FF were moved
+  (`tools/build.py --shift "shuffle=1,areas=BANK_C1+BANK_C2+BANK_F5+BANK_FA+BANK_FF"`, and `rotate`). In 34 of them the scripts read the same commands in all three to the end, in 25 of these
+  in the same frames and with the same random numbers. The others part in a frame that takes one NMI more or less than in the original: a random number is drawn in each NMI, so what follows is another
+  battle.
+- `tools/emu/audit.py --moved` over 24 battles of 4000 frames: no read reaches another byte than in the original.

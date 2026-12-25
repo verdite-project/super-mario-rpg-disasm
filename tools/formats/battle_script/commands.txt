@@ -60,7 +60,7 @@
 37 clear_bits variable:var bits:h ; the same
 38 if_bits variable:var bits:h to:script ; jumps when one of them is set
 39 if_no_bits variable:var bits:h to:script ; jumps when none of them is
-3A start_hit ; the objects of all fighters in battleTargets get script 2 of their sets
+3A start_hit ; the objects of all fighters in battleTargets get script 1 of their sets
 3B hit_part_done ; this object has done its part of the hit
 3C wait_no_flags flags:battle ; until none of these bits of battleFlags is set
 3D picture_time value:u ; prepares an order of the windows that no script can give
@@ -163,7 +163,7 @@
 9E sprite_depth whose:whose depth:h ; between which layers the sprite stands
 9F await_turn_end ; until no turn is under way
 A0 event_over ; the event is over
-A1 leave_battle ; the fighter goes, as script 4 of its set says
+A1 leave_battle ; the fighter goes, as script 2 of its set says
 A2 follow_goals from:place way:aim until:until count:u list:goals ; one goal after the other
 A3 layer_fx number:fx ; one of the large effects on the layers
 A4 show_puff ; the cloud in which a beaten monster goes
