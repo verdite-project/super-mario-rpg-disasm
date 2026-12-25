@@ -306,7 +306,7 @@ def lists_in(path, table, sizes):
 BUTTONS = {0x8000: "b", 0x4000: "y", 0x2000: "select", 0x1000: "start", 0x0800: "up", 0x0400: "down", 0x0200: "left", 0x0100: "right", 0x0080: "a", 0x0040: "x", 0x0020: "l", 0x0010: "r"}
 # number -> name, parameters: u a number, s a signed one, h a byte in hexadecimal, t a text, k buttons (a word)
 LESSON = [("open_window", "u"), ("close_window", ""), ("await_and_press", "k"), ("await", "k"), ("press", "k"), ("pause", "u"), ("text", "t"), ("hide_figure", ""),
-          ("show_figure", "uuuuh"), ("move_figure", "uss"), ("set_flags", "h"), ("clear_flags", "h"), ("await_text", ""), ("await_text_or_button", ""), ("end", ""), ("line", "u")]
+          ("show_figure", "uuuuh"), ("move_figure", "uss"), ("set_flags", "h"), ("clear_flags", "h"), ("await_text", ""), ("await_text_and_button", ""), ("end", ""), ("line", "u")]
 LESSON_NUMBER = {n: i for i, (n, _p) in enumerate(LESSON)}
 HEAD_LESSON = """; The lessons of the menu (docs/formats/menu.md): scripts that press the buttons and explain. `lesson` says where each of the five begins.
 ; A label is a name with a colon. Commands: %s.""" % ", ".join(n for n, _p in LESSON)

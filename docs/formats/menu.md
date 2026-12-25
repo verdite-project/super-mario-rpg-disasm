@@ -65,7 +65,8 @@ or lines for the hand, in points. A table keeps its number of entries: the code 
 | `press KEYS` | the menu gets them at once |
 | `pause N` | frames |
 | `show_figure`, `move_figure`, `hide_figure`, `set_flags`, `clear_flags` | a figure in front of the menu |
-| `await_text`, `await_text_or_button` | until the text is written |
+| `await_text` | waits until the text is written |
+| `await_text_and_button` | the same, and then until A, B or Y is pressed |
 | `line N` | puts the hand of the menu on a line |
 | `end` | the player has the menu |
 
@@ -101,7 +102,9 @@ A motion in `objects/` is a list `show POSE FRAMES`; a pose is a list of sprites
 ## Unread
 
 No instruction has an address in these ranges and no table leads there; `filler` lines in `db/seeds.txt` give them up as room: `C3:E257-F3FF`, `F7C0-F7FF`, `FC40-FFFF`, `FD:FF58-FFFF`, `FE:F603-F6FF`,
-`F770-F7FF`, `FBB0-FCFF`, `FF21-FFFF`. `FD:FF58` begins with the rest of a list: its start serves as the last ten colours of the row `labels`, and the arrow for the button (`C0:68A5`) takes three colours for each of its eight pictures from `FD:FF28-FF57`; the others hold `$00` or `$FF`, `FE:FBB0` and `FF21` also 81 other bytes.
+`F770-F7FF`, `FBB0-FCFF`, `FF21-FFFF`. They hold `$00` or `$FF`; `FE:FBB0` and `FF21` also 81 other bytes.
+
+In front of `FD:FF58` stands something that is read, though no instruction has its address: the arrow for the button (`C0:68A5`) takes three colours for each of its eight pictures from `FD:FF28-FF57`, by an index. The first twelve of these 24 colours are the end of the row `labels` in `colours.txt`.
 
 ## Limits
 

@@ -53,11 +53,11 @@ last picture follows.
 
 Four parts. 1 and 3 lie on a plane in mode 7, 2 and 4 are seen from the side.
 
-**On the plane** the rails are a map of 64 x 64 fields. When the cart reaches the middle of a field, `Cart_EnterField` reads its number: straight, curve, fork (the pad chooses), jump, end. With too much speed the cart flies off in a curve,
-turns by itself and comes back. The matrix for 160 lines comes from the SA-1 (`Cart_MakeMatrixOnSa1`). The mushrooms are drawn in 16 sizes that `Cart_MakeThingTiles` makes from the largest one at the start.
+**On the plane** the rails are a map of 64 x 64 fields. When the cart reaches the middle of a field, `Cart_EnterField` reads its number: straight, curve, fork (left and right choose, else chance), obstacle, end. In a curve that is taken too fast, and at an
+obstacle that the cart does not jump over, it flies off the rails, turns by itself and comes back. The matrix for 160 lines comes from the SA-1 (`Cart_MakeMatrixOnSa1`). The mushrooms are drawn in 16 sizes that `Cart_MakeThingTiles` makes from the largest one at the start. They hang in the air: only a cart that jumps takes one (`Cart_TakeMushroom`).
 
 **From the side** the picture is a list of screens of 16 x 16 fields. The fields 0-15 and 80-95 hold the cart, others stop it from below (`Cart_IsRail`). Things come from a list by the place of the cart: a row has a number of coins or mushrooms,
-one each 32 dots, and two rows can run at once. In part 4 the rails go up and down, and the light fades.
+one each 32 dots, and two rows can run at once. In part 2 the cart has a light, a triangle in front of it. In part 4 the rails go up and down, and the light fades.
 
 | Button | |
 |---|---|
@@ -67,7 +67,7 @@ one each 32 dots, and two rows can run at once. In part 4 the rails go up and do
 | L, R | horn |
 | Start | stops the ride |
 
-Page 11 is part 1 with the buttons of the list `CartDemoButtons`, 330 frames. The time stands in minutes, seconds and hundredths at the end.
+Page 11 is part 3 with the buttons of the list `CartDemoButtons`, 330 frames. The time stands in minutes, seconds and hundredths at the end.
 
 ## The game machine
 
@@ -83,8 +83,7 @@ A shooting game in the menu, once it was found. 96 records `ArcadeObject` at `40
 `FF:A000` is a program without the kernel of the pages. It copies parts of the engine of the battle: the same kind of objects, their scripts (`FF:BBFF` on, [../db/modules.txt](../db/modules.txt)), and the interrupts by way of
 `$306E-$3077`. Its own part is the ground that moves through (`Parade_StepGround`, pieces of ten columns), effects on colours and the letters.
 
-The scripts call it with command `$E3` (`Parade_CommandFar`): 20 commands in the table `ParadeCommands`, among them new objects, a piece of ground, the colours of the sky, and texts. An effect is a record `ParadeEffect`, eight for colours at
-`40:3A00` and eight for texts at `40:3B00`, with seven kinds (`ParadeEffectKinds`): blend colours, move whole rows in a circle, rotate colours in a row, blend an object's, blend the sky's, copy colours, write a text. The show ends when bit 0 of `7E:0700` is set; with bit 1, too, it starts again. Command 17 looks at the pad for 180 frames: only when B, Y and Up are held in all of them its script goes on, else the object goes.
+The scripts call it with command `$E3` (`Parade_CommandFar`): 20 commands in the table `ParadeCommands`, among them new objects, a piece of ground, the colours of the sky, and texts. An effect is a record `ParadeEffect`, eight at `40:3A00` for colours and eight at `40:3B00` for texts (an effect on colours takes one of these, too, when the first eight are in use), with seven kinds (`ParadeEffectKinds`): blend colours, move whole rows in a circle, rotate colours in a row, blend an object's, blend the sky's, copy colours, write a text. The show ends when bit 0 of `7E:0700` is set; with bit 1, too, it starts again. Command 17 looks at the pad for 180 frames: only when B, Y and Up are held in all of them its script goes on, else the object goes.
 
 ## Leftovers
 

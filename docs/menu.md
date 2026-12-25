@@ -152,4 +152,4 @@ The first two are read in the code and were not seen in a run.
 - `Menu_ShowStarPieces` (`C3:5470`) places the pieces in a loop that counts down first: with none found it runs 65,536 times and reads the code behind `StarPiecePlaces` as places. Seen when page 8 is started
   with parameter 0; the scripts give 1 to 8 only.
 
-The word at `C0:7FAC` (`$1601` in the game) switches help for the makers: with 0, Select skips a part of the mine cart and a button the opening.
+The word at `C0:7FAC` (`$1601` in the game) switches keys for testing. With 0, Select skips a part of the mine cart, a button ends the opening, Select held at a new game leaves out the choice of the name, and a name of spaces alone is taken.
