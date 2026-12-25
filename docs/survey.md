@@ -65,6 +65,8 @@ The unpackers and the packed banks have a module, `packing` ([formats/packing.md
 The frame, start, interrupts, messages and commands are the module `system` ([engine.md](engine.md)): `C0:0088-0D68`, `C0:6953-733F`, `C0:7F90-83CE`, `C0:F5C0-F5D5`.
 The persons and things of the maps are `actor` ([actors.md](actors.md)): `C0:0D68-1AE0`, `C0:83CE-B88B`, and `DD:B000-DFFF`. Their pictures are `sprites` ([formats/sprites.md](formats/sprites.md)): E5 to F3, F4 up to `D000`, F6.
 
+The engine of the battle is `battle` ([battle.md](battle.md)): C1, most of C2 up to `9FFF`, and the scripts in `C2:E654`, F5, `FA:6000` and `FF:BBFF`.
+
 Not cut out yet, in `unsorted`: some of the banks that hold only data.
 
 ## Banks
