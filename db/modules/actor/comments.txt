@@ -119,7 +119,7 @@ C0:1777 head D = 0, DB = 0; out the same. Clobbers A, $3060-$3061, $306E-$3071, 
 C0:1779 head Common part of Actor_Jump and Actor_JumpSilently. In: X = the object, $3082 = speed, $3060 not 0: no sound.
 C0:1779 head 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, $3060-$3061, $306E-$3071, $307A-$3084. SA-1.
 C0:17E1 head An object in the air (+0C bit 6): adds its speed less 4 to the way, then takes 8 from the speed; under water
-C0:17E1 head it adds the whole speed and takes 1. The speed goes no lower than -$3070. In: X = the object, $3098 = way in
+C0:17E1 head it adds the whole speed and takes 1. The speed goes no lower than -$70. In: X = the object, $3098 = way in
 C0:17E1 head height. Out: $3098, +38 = speed, +50 = speed before. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A,
 C0:17E1 head Y, $3070-$3071. SA-1.
 C0:1835 head The jump of the object ends; one with the pictures of the hero that has an ordinary picture or the one for
@@ -268,10 +268,10 @@ C0:8DA2 head first half does not hold it, it goes to the second. In: Y = the obj
 C0:8DA2 head head, $3060 = kind, $3062, $3064 as Actor_ReadGroup leaves them, $3066 = blocks less 4, $306D = next free
 C0:8DA2 head block. Out: Y behind it, $306D. 8-bit A, 16-bit index, D = 0, DB = $D4; out the same. Clobbers A, Y, $3066,
 C0:8DA2 head $3070-$3087, $30F0-$30F3, $84-$87. SA-1.
-C0:8F1B head Gives an object to a common set that holds its sprite; a set that has none yet takes it. Sprites $C0-$30C2
-C0:8F1B head and $CA fit only the set of kind 10, and those of the cache places $52 to $58 share one. In: X = the object,
-C0:8F1B head Y = $01A0, $01A6 or $01AC, $3080 = its mark for +17, $3070 = sprite. Out: carry set when it fits, then +16,
-C0:8F1B head +17, +18, +19 set. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A (low byte). SA-1.
+C0:8F1B head Gives an object to a common set that holds its sprite; a set that has none yet takes it. Sprites $C0-$C2 and
+C0:8F1B head $CA fit only the set of kind 10, and those of the cache places $52 to $58 share one. In: X = the object, Y =
+C0:8F1B head $01A0, $01A6 or $01AC, $3080 = its mark for +17, $3070 = sprite. Out: carry set when it fits, then +16, +17,
+C0:8F1B head +18, +19 set. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A (low byte). SA-1.
 C0:8FA0 head Reads the record of 4 bytes for the sets of pictures of a map: how many members have pictures of their own,
 C0:8FA0 head how much room for objects made in play, three common sets, and whether the colours are kept twice for water.
 C0:8FA0 head Empties the cache of sprites and the rows of colours, and gives the members their sprites. In: X = the
@@ -320,8 +320,8 @@ C0:9304 head In: $3100, $3101 = how many objects. Out: carry clear, X = the reco
 C0:9304 head 35 are used. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $3080-$3082. SA-1.
 C0:933B head Fills the record of a new object: sprite, room for its pictures, colours, script, size 3 x 3 x $10, and its
 C0:933B head first picture. The kinds 0 to 7 take a place in the common set of coins and begin with the sequence of their
-C0:933B head number; the sprites $C0-$30C2 are in the common set of kind 10 when the map has it. In: X = the record, $1C
-C0:933B head to $1E, $50 to $54 as Actor_MakeFree. Out: carry set when there is no room for the pictures; else $1E, $1F.
+C0:933B head number; the sprites $C0-$C2 are in the common set of kind 10 when the map has it. In: X = the record, $1C to
+C0:933B head $1E, $50 to $54 as Actor_MakeFree. Out: carry set when there is no room for the pictures; else $1E, $1F.
 C0:933B head 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $3060-$3061, $3068-$3089, $3094-$309A,
 C0:933B head $309C-$309E, $30B4-$30C9, $30CE-$30F4, $30F7, $80-$84, $86, $88-$89. SA-1.
 C0:9547 head Looks for free blocks of 2 x 2 tiles side by side for an object made in play, and takes them. In: $3080 =

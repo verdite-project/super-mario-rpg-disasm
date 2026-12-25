@@ -24,8 +24,8 @@ class Sheet:
             self.cache[key] = F.tile_rows(self.rom[a:a + 32])
         return self.cache[key]
 
-    def mould(self, sprite, number):
-        """{(x, y): number of the colour} from the foot of the object"""
+    def mould(self, sprite, number, keep=None):
+        """{(x, y): number of the colour} from the foot of the object; only of the squares of 16 by 16 pixels for which keep(x, y) is true"""
         s = self.sprites[sprite]
         poses, out = self.poses[s.poses], {}
         if number >= len(poses.moulds):
@@ -35,11 +35,14 @@ class Sheet:
         if isinstance(m, T.Grid):
             w, h = m.size
             left, top = -4 * w, 4 - 8 * h + (0, 1, -1, 1)[m.shift]
+            squares = {(x, y) for x in (4 * w - 16, -4 * w) for y in (top + 8 * h - 16, top + 8 * h - 32) if not keep or keep(x, y)}
             for i, t in enumerate(m.tiles):
-                self._put(out, s.pictures, t, left + 8 * (w - 1 - i % w if m.flip & 1 else i % w), top + 8 * (i // w), m.flip)
+                tx, ty = left + 8 * (w - 1 - i % w if m.flip & 1 else i % w), top + 8 * (i // w)
+                if any(x <= tx < x + 16 and y <= ty < y + 16 for x, y in squares):
+                    self._put(out, s.pictures, t, tx, ty, m.flip)
         elif m is not None:
             for x, y, tiles, flip in T.squares(poses, number):
-                for i, t in enumerate(tiles):
+                for i, t in enumerate(tiles if not keep or keep(x, y) else ()):
                     self._put(out, s.pictures, t, x + 8 * (i & 1 ^ flip & 1), y + 8 * (i >> 1 ^ flip >> 1), flip)
         return out
 
