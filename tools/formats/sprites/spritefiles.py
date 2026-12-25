@@ -185,21 +185,25 @@ def palette(row):
 
 # ------------------------------------------------------------------------------------------------ ROM -> files
 
-def names():
-    """{(kind, number): name} of names.txt here: my own words for the sprites"""
+def names(rom=None):
+    """{(kind, number): name} of names.txt here: our own words for the sprites. With a ROM a sprite whose record is the same as that of a named one has its name, too."""
     out, path = {}, os.path.join(HERE, "names.txt")
     if os.path.isfile(path):
         for text in lines_of(path):
             m = re.match(r"(\w+)\s+\$?([0-9A-Fa-f]+)\s*=\s*(\S+)", text)
             if m:
                 out[m[1], int(m[2], 16)] = m[3]
+    if rom:
+        records = [bytes(rom[offset(0xE50000 + 4 * n):offset(0xE50000 + 4 * n) + 4]) for n in range(1024)]
+        same = {records[n]: name for (_kind, n), name in reversed(list(out.items()))}
+        out.update({("sprite", n): same[q] for n, q in enumerate(records) if q in same and ("sprite", n) not in out})
     return out
 
 
 def extract(rom, top):
     for d in ("pictures", "poses", "effects"):
         os.makedirs(os.path.join(top, d), exist_ok=True)
-    known, all_sprites, all_sets = names(), sprites(original(rom, "Sprites")), sets(rom)
+    known, all_sprites, all_sets = names(rom), sprites(original(rom, "Sprites")), sets(rom)
     rows = colour_rows(original(rom, "SpriteColours"))
     of_set, of_poses = {}, {}
     for n, s in enumerate(all_sprites):

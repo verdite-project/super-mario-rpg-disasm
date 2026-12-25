@@ -37,6 +37,7 @@ def parts(build):
     yield "sprites-manifest", [py, "tools/formats/sprites/cli.py", "manifest", "--check"]
     yield "sprites-edits", [py, "tools/formats/sprites/selftest.py", "errors"]
     yield "sprites-longer", [py, "tools/formats/sprites/selftest.py", "longer"]
+    yield "objects", [py, "tools/formats/objects/list.py", "check"]
     yield "text", [py, "tools/formats/text/cli.py", "verify", "--build-dir", build + "-text"]
     yield "text-edits", [py, "tools/formats/text/selftest.py", "errors"]
     yield "text-longer", [py, "tools/formats/text/selftest.py", "longer"]
