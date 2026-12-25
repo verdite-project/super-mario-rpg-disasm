@@ -93,7 +93,7 @@ code C1:2093-C1:2201 m8 x16 t1
 code C1:2201-C1:2425 m16 x16 t1
 jumptable C1:2425-C1:242D site=C1:2422 bank=C1 m16 x16
 code C1:242D-C1:24F9 m16 x16 t1
-jumptable C1:24F9-C1:2503 site=C1:24F6 bank=C1 m16 x16
+jumptable C1:24F9-C1:2501 site=C1:24F6 bank=C1 m16 x16
 code C1:250F-C1:2641 m16 x16 t1
 immptr C1:2553 C1:2559 slot=$0408 minus1 entry D=$0400 DB=$7E
 immptr C1:2567 C1:256D slot=$0408 minus1 entry D=$0400 DB=$7E

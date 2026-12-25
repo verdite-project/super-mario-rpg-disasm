@@ -54,18 +54,19 @@ s_7004:
 
 - A label ends with a colon. The names say where the place is in the ROM as it was; a new label can have any name. A label is known in its own range only.
 - A line is a command and its fields, `name=value` in this order. A command with one field has the value alone.
-- Numbers are decimal, `$` in front makes them hexadecimal, and a number can stand for any word. Words for bits are joined by `+`.
+- Numbers are decimal, `$` in front makes them hexadecimal, and a number can stand for any word. A negative number is written in two's complement: -1 in a byte is 255. Words for bits are joined by `+`.
 - `table`, `words`, `bytes`, `letters`, `name`, `steps`, `goals`, `colours`, `rows` are lists. What a list has to be is known from the command that leads to it, and the
   codec refuses another kind: `call_by` wants a table, `follow_goals` goals.
 - `names.txt` takes your own words for numbers: `effect 13 = jump`, `picture 5 = clouds`; kinds: effect, song, sprite, picture, ground, common, event. The words for
   monsters and members come from `assets/battle/`.
 - All addresses are worked out new, so a script can get longer or shorter and labels can move. `entry` and `set` are checked: the set has to be there and has to
-  have that many scripts. A bank holds only so much: `cli.py room`.
+  have that many scripts. A table of sets must not get shorter than in the ROM, for the engine and the records of the monsters count its places; a new set goes to the end of the
+  table, because one in the middle gives all sets behind it another number, which the codec cannot see. A bank holds only so much: `cli.py room`.
 
 ### Variables and places
 
-An object has 15 words of variables, `v0` to `v14`; `v15` is the cell with the depth of its calls. Commands that end in `_byte` take the lower byte. What stands on the
-other side of the variable:
+An object has 16 bytes of variables, `v0` to `v15`. The number counts bytes. A command that ends in `_byte` takes one byte; the others take two, so `set v2=5` fills `v2` and `v3`,
+and the words that do not touch each other are `v0`, `v2`, `v4` to `v14`. What stands on the other side of the variable:
 
 | Word | Meaning |
 |---|---|
@@ -77,7 +78,7 @@ other side of the variable:
 | `own_fighter:`, `parent_fighter:`, `target_fighter:` | a field of its record as a fighter |
 | `bank0:`, `shared:` | a cell of I-RAM or a register; a cell in bank 40 |
 
-The target is in `v0`: `take_target` puts it there. The words for the cells (`cells.txt`) are the names of the database.
+The target is in `v0`, a word: `take_target` puts it there. The words for the cells (`cells.txt`) are the names of the database.
 
 ### Moving
 
@@ -101,8 +102,18 @@ the codec writes them all.
 |---|---|
 | `cli.py verify` | all six ranges come back byte for byte, with the same addresses |
 | `selftest.py errors`, `longer` | mistakes are refused with file and line; with lines added in four ranges every address leads to the same command |
-| `objplay.py` | the fetches of the interpreter at C2:0C4F in the emulator: each is the start of a command here, and the one before leads to it |
+| `objplay.py` | the fetches of the interpreter at C2:0C4F in the emulator: each is the start of a command here, and the one before leads to it; 215 of the 219 kinds ran, 196 of them went on to the command behind (the two calls below) |
 | `playedit.py` | two longer scripts, which move everything behind them in the banks C2 and F5, and changed numbers, seen in the running game |
+
+These two calls gave the numbers; the second adds its jobs to those of the first:
+
+```sh
+python tools/formats/battle_script/objplay.py --out build/objjobs --jobs tools/emu/joblists/long.jsonl#credits,tools/emu/joblists/skills.jsonl,tools/emu/joblists/bosses_a.jsonl,tools/emu/joblists/bosses_b.jsonl,tools/emu/joblists/groups_a.jsonl,tools/emu/joblists/groups_b.jsonl,tools/emu/joblists/groups_c.jsonl,tools/emu/joblists/groups_d.jsonl,tools/emu/joblists/groups_e.jsonl,tools/emu/joblists/groups_f.jsonl
+python tools/formats/battle_script/objplay.py --out build/objjobs --jobs tools/formats/battle_script/jobs.jsonl
+```
+
+Four kinds in use never ran. `decrease` stands once, behind the end of a script, where nothing leads. `wait_buttons` is a secret of the parade: the player has to hold B, Y and up for three seconds.
+`song_fade_in` and `change_list` stand once each, in events that these battles did not reach. Their names come from the code.
 
 ## Commands
 
@@ -130,7 +141,7 @@ the codec writes them all.
 | 0F | `stop` |  | all speeds 0 |
 | 10 | `call` | `to` (script) | a piece of script that ends with return |
 | 11 | `return` ■ |  | back behind the call |
-| 12 | `wait_speed` | `axes` (axes) | until the speed of one of these axes is below one pixel, or is its goal |
+| 12 | `wait_speed` | `axes` (axes) | until the speed of one of these axes is from 0 to below one pixel, or is its goal |
 | 13 | `lead_battle` ■ |  | gives the turns: the first object of the battle |
 | 14 | `member_turn` ■ |  | the turn of a member |
 | 15 | `monster_turn` ■ |  | the turn of a monster |
@@ -173,14 +184,14 @@ the codec writes them all.
 | 3A | `start_hit` |  | the objects of all fighters in battleTargets get script 1 of their sets |
 | 3B | `hit_part_done` |  | this object has done its part of the hit |
 | 3C | `wait_no_flags` | `flags` (battle) | until none of these bits of battleFlags is set |
-| 3D | `picture_time` | `value` | prepares an order of the windows that no script can give |
-| 3E | `show_amount` |  | the number of the last hit flies up from the object |
+| 3D | `picture_time` | `value` | puts a number into layerPictureFixed; only an order of the windows that no script can give reads it |
+| 3E | `show_amount` |  | the number of the last hit flies up from the object; for a fighter that was missed a word |
 | 3F | `create_common` | `flags` (object) `set` (common) `entry` (entry) `group` (group) | as create, with a set of common.txt |
 | 40 | `wait_bits` | `variable` (var) `bits` | until one of them is set |
 | 41 | `wait_no_bits` | `variable` (var) `bits` | until none of them is |
 | 42 | `be_shadow` ■ |  | the object is the shadow of its parent |
 | 43 | `animate` | `sequence` (sequence) | starts a sequence of the sprite |
-| 44 | `goal_in_row` | `distance` | a goal on the diagonal of the fighter in v0 |
+| 44 | `goal_in_row` | `line` | a goal on the slanting line y + x/2 through the fighter in v0: the point of it where y - x/2 is this number |
 | 45 | `take_target` |  | the first of battleTargets into v0 |
 | 46 | `resume_after_hit` ■ |  | the hit is done; a fighter that has hit itself goes on with its own script |
 | 47 | `call_by` | `variable` (var) `table` (scripts) | calls the piece that the table has for the value of a variable |
@@ -211,7 +222,7 @@ the codec writes them all.
 | 60 | `if_no_member` | `member` (member) `to` (script) | jumps when it is not |
 | 61 | `next_frame2` |  | as next_frame |
 | 62 | `show_members` ■ |  | the three members, to choose one |
-| 63 | `show_name` | `what` | the name of a monster, a spell or a thing by the number in v0, for $30 frames |
+| 63 | `show_name` | `what` | the name of an attack (0), a spell (1) or a thing (2) by the number in v0, for $30 frames |
 | 64 | `call_by_first` | `table` (scripts) | as call_by, with v0 |
 | 65 | `jump_by_first` ■ | `table` (scripts) | as jump_by, with v0 |
 | 66 | `look_up_byte` | `table` (words) `variable` (var) | the byte for v0 from a table of words |
@@ -224,14 +235,14 @@ the codec writes them all.
 | 6D | `stand_after_hit` |  | the picture in which a member stands after it |
 | 6E | `show_fall` |  | a member without HP falls |
 | 6F | `follow_path` | `way` (path) `steps` `list` (steps) `frames` | from step to step, x and y |
-| 70 | `layer_over_sprites` |  | the third layer over the picture, half and half |
+| 70 | `add_sprites` |  | layer 1 gets the colours of the sprites added; layers 2 and 3 are not seen |
 | 71 | `layers_plain` |  | no colour sum |
 | 72 | `show_picture` | `end` (end) `number` (picture) | loads a layer picture at the place of the object |
 | 73 | `remove_picture` |  | ends it and wipes its layer |
 | 74 | `wait_window_flags` | `bits` | until one of these bits of windowFlags is set |
 | 75 | `wait_no_window_flags` | `bits` | until none of them is |
 | 76 | `forget_picture` |  | the layer picture stays where it is, without the object |
-| 77 | `show_layer` | `how` (layers) | starts the layer picture and shows its layer |
+| 77 | `show_layer` | `how` (layers) | starts the layer picture and shows its layer; the kind says what it is added to |
 | 78 | `hide_layer` | `how` (layers) | stops it and hides the layer |
 | 79 | `change_cycle` | `which` `first` `last` `frames` | changes one of the two colour cycles of the background |
 | 7A | `show_message` | `how` (message) `number` | a text in the window for messages |
@@ -241,12 +252,12 @@ the codec writes them all.
 | 7E | `fade_picture_out` | `frames` | the colours of the layer picture go to black |
 | 7F | `stand_still` |  | sequence 0 of the sprite |
 | 80 | `turn_colours` | `way` `places` `frames` | makes an object that turns the colours of the sprite |
-| 81 | `end_colours` |  | frees the object itself, not that one |
+| 81 | `end_colours` |  | ends the turning of the colours that turn_colours has begun |
 | 82 | `turn_colours_step` ■ |  | what the object of turn_colours does |
 | 83 | `copy_sprite` | `how` (flags) | a sprite that shows what that of the parent shows |
 | 84 | `sprite_row` | `whose` (whose) `row` | another row of colours for a sprite; bit 7 of whose: its former one |
 | 85 | `tint_colours` | `what` (tint) `frames` | fades colours of the picture |
-| 86 | `start_swing` | `layers` `x` `y` `speed` | layers swing to and fro |
+| 86 | `start_swing` | `layers` `x` `y` `speed` | layers swing to and fro: x and y say how far; the upper byte of layers is the angle at which y begins |
 | 87 | `end_swing` |  | they stop |
 | 88 | `show_sprite` |  | the sprite is seen |
 | 89 | `hide_sprite` |  | it is not |
@@ -289,48 +300,48 @@ the codec writes them all.
 | AE | `effect2` | `number` (effect) | in the other two voices |
 | AF | `effect2_at` | `number` (effect) `pan` | the same with its place |
 | B0 | `song` | `number` (song) | with the full volume |
-| B1 | `song_at` | `number` (song) `volume` | with this volume |
-| B2 | `sound_end` |  | request $0A |
-| B3 | `sound_pause` |  | request $0C |
-| B4 | `sound_tempo` | `value` | request $0D |
-| B5 | `sound_fade` | `time` `goal` | request $12 |
-| B6 | `sound_fade2` | `time` `goal` | request $13 |
-| B7 | `stop_effects` |  | request $20 |
+| B1 | `song_fade_in` | `number` (song) `time` `volumes` | a song that gets louder: 1/250 s for each step (lower half of the byte, 0: no fade), volume at the start (lower half) and at the end (upper half) |
+| B2 | `effects_stop` |  | the effects stop |
+| B3 | `song_stop` |  | the song stops |
+| B4 | `song_resume` | `time` `volumes` | the stopped song goes on, time and volumes as for song_fade_in |
+| B5 | `effects_fade` | `time` `goal` | the effects go to this volume, 1/250 s for each step, 0: at once |
+| B6 | `song_fade` | `time` `goal` | the song goes to this volume, as effects_fade |
+| B7 | `sound_stop` |  | song and effects stop |
 | B8 | `change_colour` | `frames` `place` `count` `list` (colours) | one colour of the sprite takes one value after the other |
 | B9 | `change_colour_step` ■ |  | what the object of change_colour does |
 | BA | `window_values` | `values` (words) | words for windowArgs from the second on |
 | BB | `choose_target` | `rule` | the rules choose; the first target into v0 |
-| BC | `bag_thing` | `thing` | into the bag, or out of it when negative; result in v1 |
+| BC | `bag_thing` | `thing` | into the bag, or out of it when negative; result in v2 |
 | BD | `bag_special` | `thing` | the same for the special things |
-| BE | `coins` | `amount` | gives or takes coins; v1 is not 0 when it does not go in full |
+| BE | `coins` | `amount` | gives or takes coins; v2 is not 0 when it does not go in full |
 | BF | `sprite_colours` | `whose` (whose) `distance` | other colours for a sprite: a distance in E5 |
 | C0 | `start_cycle` | `how` `row` `from` `rows` | a colour cycle |
 | C1 | `bag_equipment` | `thing` | as bag_thing, for what is worn |
-| C2 | `raise_by_target` | `what` (raise) | the place or the goal higher by the height of the fighter in v0 |
+| C2 | `raise_by_target` | `what` (raise) | the place or the goal higher by half the height of the fighter in v0 |
 | C3 | `start_shape` | `kind` (shape) | the object shows a shape from now on |
 | C4 | `end_shape` |  | it does not |
 | C5 | `forget_shape` |  | the shape stays, without the object |
 | C6 | `shape_values` | `values` (bytes) | the bytes of the shape, and shows it |
-| C7 | `fade_in` | `step` | makes the picture light |
-| C8 | `fade_out` | `step` | makes it dark |
-| C9 | `load_ground` | `number` (ground) | another background |
-| CA | `judge_defence` |  | the press of a member that is hit; after a good one the object ends |
-| CB | `sprite_speed` | `speed` | how fast the sequences run: 1, 2 or 4 times |
+| C7 | `fade_in` | `step` | makes the picture light, by so many of the 15 units of light in a frame |
+| C8 | `fade_out` | `step` | makes it dark, by so many halves of a unit |
+| C9 | `load_ground` | `number` (ground) | another background; 255: that of the field |
+| CA | `judge_defence` |  | the press of a member that is hit; when it was not hit the object ends and sets v15 of its parent to 1 |
+| CB | `sprite_speed` | `speed` | how fast the sequences run: 0 and 1 as they are, 2 twice, 3 four times, 4 eight times as fast |
 | CC | `judge_prepare` |  | the press while a spell begins |
 | CD | `judge_end` |  | the press at the end of a spell |
 | CE | `judge_press4` | `back` `start` `good` `good_end` `end` `other` (script) | four limits, from so many frames back on; without a good press it jumps |
 | CF | `judge_press2` | `back` `start` `end` `other` (script) | the same with two |
 | D0 | `judge_within` | `frames` `other` (script) | gives the player so many frames |
 | D1 | `start_clock` |  | the clock of the presses |
-| D2 | `judge_many` | `frames` | the frames since start_clock; result in v1 |
-| D3 | `count_turns` | `frames` `most` | how often the cross changes in this time; result in v1 |
-| D4 | `hold_button` | `limit1` `limit2` `limit3` `limit4` `frames` | how long a button is held; result in v2 |
-| D5 | `join_monster` | `how` (join) `monster` (monster) `unread` | the object is a monster of the battle |
+| D2 | `judge_many` | `frames` | the frames since start_clock; result in v2 |
+| D3 | `count_turns` | `frames` `most` | how often the cross changes in this time; result in v2 |
+| D4 | `hold_button` | `limit1` `limit2` `limit3` `limit4` `frames` | how long a button is held; v2 is the button, 0 when it was let go, $FFFF when none was down; v4 is how many limits were passed |
+| D5 | `join_monster` | `how` (join) `monster` (monster) `unread` | the object is a monster of the battle, in the first free one of six places |
 | D6 | `leave_monster` |  | it is not any more |
 | D7 | `level_up` ■ |  | the screen of new levels |
-| D8 | `take_target_at` | `last` (script) | battleTargets at place v1 into v0; behind the last it jumps |
+| D8 | `take_target_at` | `last` (script) | battleTargets at the place v2 (0, 1, 2 ...) into v0; behind the last it jumps |
 | D9 | `run_away` ■ |  | the party runs away |
-| DA | `create_here` | `flags` (object) `script` (script) `group` (group) | makes an object with a script of this one |
+| DA | `create_here` | `flags` (object) `script` (script) `group` (group) | makes an object with a script of this one; `child` has no effect here |
 | DB | `create_by_variables` | `table` (sets) `variable` (var) | makes an object: v0 = set, the variable = its script |
 | DC | `number_colours` |  | the second row of colours for the numbers |
 | DD | `start_line_colours` | `band` `length` `colour` `lines` `times` | another colour on each line; waits for it |
@@ -339,7 +350,7 @@ the codec writes them all.
 | E0 | `bag_thing_of_first` |  | as bag_thing, with v0 |
 | E1 | `call_event` | `set` (event) `entry` (entry) | a script of the events |
 | E2 | `return_event` ■ |  | back into this bank |
-| E4 | `change_list` |  | the sprite before the others or behind them |
+| E4 | `change_list` |  | from the sprites in front to those behind, or back |
 | E5 | `hold_cycles` | `on` | the colour cycles stand still or go on |
 | E6 | `revive_members` |  | beaten members stand up with 1 HP |
 | E3 00 | `mix_rows` | `steps` `frames` `row1` `row2` `to` `first` `last` | a row of colours goes from one of the packed rows to another |
@@ -372,7 +383,7 @@ the codec writes them all.
 | speeds | any of `x`, `y`, `height`, `speed`, `goal`, `change` |
 | aim | one of `flat`, `space`, `jump`, `dip`, `leap` |
 | object | any of `moves`, `turn`, `hit` |
-| battle | any of `over`, `side_beaten`, `demo`, `frozen`, `reactions`, `hit3`, `hit2`, `hit1`, `amount`, `choosing`, `turn`, `event_over`, `light` |
+| battle | any of `over`, `side_beaten`, `white`, `demo`, `frozen`, `reactions`, `hit3`, `hit2`, `hit1`, `amount`, `choosing`, `turn`, `event_over`, `light` |
 | group | one of `first`, `second`, `third`; and any of `child` |
 | sequence | `s0` to `s15`; and any of `loop`, `stopped`, `mirrored` |
 | turned | `s0` to `s15`; and any of `mirrored` |
@@ -383,9 +394,9 @@ the codec writes them all.
 | tint | one of `picture`, `sprite`, `layer`; and any of `back`, `half` |
 | raise | one of `place`, `place1`, `goal`; and any of `half` |
 | shape | one of `none`, `points1`, `points2`, `circle`, `circle4`, `corners`, `ellipse`, `arc`, `arc8`, `beam`, `low_circle`; and any of `second`, `kept` |
-| layers | one of `plain`, `half`, `sum`, `sum_over`; and any of `layer2`, `layer3`, `clipped`, `keep` |
+| layers | one of `plain`, `with_all`, `on_sprites`, `on_all`; and any of `layer2`, `layer3`, `clipped`, `keep` |
 | light | one of `above_comes`, `above_goes`, `below_comes`, `below_goes` |
-| flags | any of `used`, `front`, `seen`, `copy`, `square16`, `square8`, `still` |
+| flags | any of `used`, `behind`, `seen`, `copy`, `square16`, `square8`, `still` |
 | flags2 | any of `first`, `copying`, `ended`, `loops`, `stopped`, `colours`, `keep`, `kept` |
 | join | any of `starts`, `own_script` |
 | fx | `star_fall`, `ball_of_light`, `meteor`, `circle`, `nothing4`, `star_shrinks`, `floors`, `turned_ground`, `light_column`, `ray`, `rays`, `second_ground`, `rewards`, `ground_at`, `lines`, `monster_layers`, `last_battle`, `shapes`, `star_turns`, `star_jumps`, `fade_pictures`, `nothing21` |

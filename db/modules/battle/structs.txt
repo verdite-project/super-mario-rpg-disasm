@@ -40,15 +40,16 @@ struct BattleObject size=$80
   $4C 2 value3
   $4E 2 value4
   $4F 1 numberDone         # bit 0
-  $50 2 lentFlags          # these five: what the object had when a script was lent to it, $FFFF for none
+  $50 2 lentFlags          # these five: what the object had when a script was lent to it, $FFFF for none; for a fighter that hits itself the place behind start_hit
   $52 2 lentScript
   $54 2 lentScriptBank
   $56 2 lentStep
   $58 2 lentParent
-  $5C 2 messageLow         # of the text that a monster says while this object waits
-  $5E 2 messageHigh
-  $60 30 variables         # v0 to v14, two bytes each when a command takes a word
-  $7E 2 stackDepth         # 0, then -2 for each address of a call that is kept below the end of the record
+  $5C 2 heightSpeedKept    # the two speeds while the monster says a text and stands still
+  $5E 2 heightSpeedGoalKept
+  $60 16 variables         # v0 to v15, a byte each; a command for words takes two of them: v2 and v3 for v2
+  $70 14 callStack         # where the calls of the script go back to, the first at $7C, up to seven
+  $7E 2 stackDepth         # 0, then -2 for each call that is open
 end
 
 # What is seen of an object, in bank 40 from 4000 on. X is the address of one. BattleSpriteSlots is the list of the places.

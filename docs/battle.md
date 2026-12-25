@@ -3,16 +3,25 @@
 How a battle runs, from the formation to the end, and which part does what. The rules (damage, turns' order, monsters' scripts, rewards) are in
 [battle-rules.md](battle-rules.md), the scripts of everything that moves in [formats/battle-scripts.md](formats/battle-scripts.md).
 
+Words of this page:
+
+- A *member* is one of the player's party, a *fighter* a member or a monster. A *formation* is a group of monsters with their places; a *pack* is three formations, and the game takes one of them.
+- An *object* is anything in a battle that has a script: a fighter, a shot, a number, a shadow. A *set* is the list of scripts that an object can have.
+- A *layer* is one of the planes of the picture behind and in front of the sprites. A *picture* in the names is a packed one for a layer.
+- The *NMI* is the interrupt at the end of each picture. Then the *vblank* begins, the short time without drawing in which the memory of the picture chip can be written.
+- The *SA-1* is the second processor, in the cartridge. *I-RAM* (2 KB, 00:3000) and *BW-RAM* (32 KB, 40:0000) are memories that both processors reach.
+
 | Range | Module | What |
 |---|---|---|
-| C2:0000-9FFF | `battle`, `battle/battle.s` | start, loop, end, interrupts; the objects and the interpreter of their scripts; sprites; the level-up screen |
-| C1:0000-FFFF | `battle`, `battle/commands.s` | the windows: lists, choice of targets, messages, layer pictures, effects on layers, backgrounds |
+| C2:0000-9EA5 | `battle`, `battle/battle.s` | start, loop, end, interrupts; the objects and the interpreter of their scripts; sprites; the level-up screen |
+| C2:9EA5-9FCA | `sound` | the songs and effects of a battle |
+| C1:0000-FFFF | `battle`, `battle/commands.s` | the "windows", which here means all that is drawn on layers: lists, choice of targets, messages, layer pictures, effects, backgrounds |
 | C2:A000-E654 | `rules` | what an action does; scripts of the monsters |
 | C2:E654, F5, FA:6000, FF:BBFF | `battle`, codec `battle_script` | the scripts of the objects, of the events, of the parade |
 
 ## Course
 
-`Battle_Enter` (C2:0009) is what the field calls. In `$48` it gets the pack of formations, in `$4A` which of its three, in `$4B` the background.
+`Battle_Enter` (C2:0009) is what the field calls. It takes its orders from the direct page: `$48` the pack (two bytes), `$4A` which of its three formations, `$4B` the background.
 
 1. `Battle_Run` (C2:8C88) puts its handlers into `nmiHandler`, `irqHandler` and `sa1IrqHandler`, sets the registers and loads the effects of the sound.
    `Battle_ChooseFormation` finds the formation. Pack `$FFFF` is the lesson: formation 3 with members and a bag of its own.
@@ -69,15 +78,16 @@ When the SA-1 is not done at the NMI, sprites and layers stay as they are for th
 ## Objects
 
 An object is a `BattleObject` of `$80` bytes in BW-RAM from 40:2000 on. The three lists at `BattleObjectSlots1` (C2:01B1) name the places in the order in which they run: 8 for the leader and the
-fighters, 16 for shadows and the like, the rest for effects. A new object gets the first free place from its group on. An object with 0 in `flags` is free.
+fighters, 16 for shadows and the like, 24 for effects. A new object gets the first free place from its group on. An object with 0 in `flags` is free.
 
-`BattleObject_RunCommand` (C2:0C4F) reads a command at `objectScript` and jumps through `BattleCommands` (C2:0C5C). A command goes back to it for the next one, or to
+`BattleObject_RunCommand` (C2:0C4F) reads a command at `objectScript` and jumps through `BattleCommands` (C2:0D3D). A command goes back to it for the next one, or to
 `BattleObject_EndFrame` when the object is done for this frame. A command that takes several frames keeps its step in `BattleObject::step` and is read again in each frame.
-Calls keep their way back in the record itself, from its end downwards, over the last variables.
+The addresses to which calls go back are kept in the record too, from its end downwards (`BattleObject::callStack`); there is room for seven.
 
 Mistakes in a script do not stop the game: `Battle_Fault` makes an object that shows their number.
 
-What is seen of an object is a `BattleSprite` of `$40` bytes from 40:4000 on, 64 places. Two lists, `spritesInFront` and `spritesBehind`, name those that are drawn; both are sorted by y in each frame. In a frame only
+What is seen of an object is a `BattleSprite` of `$40` bytes from 40:4000 on, 48 places. Two lists, `spritesInFront` and `spritesBehind`, name those that are drawn: the second one
+is for shadows and the like, and what is in the first covers it. Both are sorted by y in each frame, so that the lower one in the picture covers the higher one. In a frame only
 so many bytes of new tiles are sent as `spriteBudget` allows, another number for even and odd frames. The windows lower it when they have much to send.
 
 ### Pictures of the sprites (bank E5)
@@ -91,7 +101,7 @@ The battle reads the same tables as the field and the menus. `BattleSprite_Creat
 
 ## Windows and effects (C1)
 
-What takes longer than a frame in C1 is a coroutine. `Windows_RunFrame` (C1:02C3) has a stack of its own for it (`stackOfTask`). `Window_YieldAt` (C1:0318) keeps the address to go on in `windowTaskResume` and gives the
+What takes longer than a frame in C1 is a coroutine: a routine that stops in the middle and goes on at the same place in the next frame. `Windows_RunFrame` (C1:02C3) has a stack of its own for it (`stackOfTask`). `Window_YieldAt` (C1:0318) keeps the address to go on in `windowTaskResume` and gives the
 processor back until the next frame; `Window_AwaitSend` (C1:035E) first has something sent in vblank.
 
 A script asks for one of them with `windowTask` and up to nine words in `windowArgs`; 0 in `windowTask` says that it is done. There is one order at a time.
@@ -135,26 +145,48 @@ The parade at the end of the game (FF:A000) uses the engine of the objects throu
 of the layer and the number of its colours. The colours are in `GroundColours` (F4:D000), 182 bytes for each of 47 sets.
 
 The original has a mistake here: `BattleGround_LoadColours` adds the address of `GroundColours` twice when it reads the first of the 91 colours. It takes this one, the colour behind all layers, from
-F5:A000 + 182 n, in the middle of the scripts. When the scripts there change, it changes too. In which backgrounds it can be seen was not checked.
+F5:A000 + 182 n, in the middle of the scripts. When the scripts there change, it changes too.
 
-## A choice that was taken back
+A player sees this colour only where no layer has a picture. To find these places, the colour was replaced by a bright one in the running game and the pixels were counted:
 
-`actionNumber` is $FFFF while nothing is chosen. In formation 158, with a special move taken back and the list of things opened, a script of a special move starts all the same (`F5:B581` in the
-original) and has the rules prepare the press (`judge_prepare`). `Timing_PrepareSpell` (C2:D053) then jumps through the word in front of its table, which is the operand of the jump itself: the processor
-runs the table as code. In the original the first words are `txy` and a `bne` to an `rts`, so nothing happens. Where the table has moved its words are others: one moved build went on, another one
-stopped there. How the script comes to start is not known.
+- With the picture at rest it shows in single pixels: one in the backgrounds 13, 15 and 29, two in 24, three in 16 and eight in 43. In 15 the right colour is the same, black.
+- When an effect makes the background swing, a wavy strip at the right edge, two or three pixels wide, is free. There the colour shows for as long as the effect lasts: seen with special move 20, thing `$7E` and
+  a weapon, on background 2, where it is a dull purple in place of a light blue.
+- In the backgrounds 6, 26, 27, 31 and 50 to 61 it fills 146 to 39,776 pixels, but no map and no `battle` command of the events uses these.
+- The other backgrounds showed none at rest.
+
+## A choice that a script takes away
+
+In five events of a battle (37 to 41) a monster has a member under its control. The event waits until a choice begins (`BATTLE_CHOICE` in `battleFlags`), writes an action of its own
+into `battleAction` and `actionNumber` and clears the bit. The turn of the member goes on with this action, as if the player had chosen it. The original forgets one thing: the object that shows the four
+buttons above the member (`choose_action`) is not freed, and it still takes presses.
+
+In formation 158 (event 41) this can make the processor run data as code. Seen in the emulator, with special move 16 as the action of the event:
+
+1. The event writes action 3 and number 16; the member begins the script of this special move.
+2. The player presses Y or X. The forgotten object opens a list for it (`BattleChoose_Open`), and a list begins with `actionNumber` = $FFFF, "nothing chosen yet".
+3. The special move comes to its object at `F5:B581`, which has the rules prepare the press of a button (`judge_prepare`). `Timing_PrepareSpell` (C2:D053) takes the number of the move from
+   `actionNumber`, and with $FFFF it reads the word in front of its table. This word is the operand of its own jump, the address of the table: the processor runs the table as code.
+
+In the original the first bytes of the table are, as code, `txy` and a `bne` to an `rts`, so nothing happens. In a ROM in which the table has moved its bytes are others, and the game can stop there: it does in
+the build `--shift shuffle=1`. `Timing_Spell` (C2:CAC6) has the same weakness.
+
+The table would have to stay at C2:D053 to keep the old behaviour (a line of its own with `fixed` in `db/modules.txt`). The build then has no room for longer code in C2:0000-D053, because the free bytes
+of the bank are behind it. So it is not held. A changed game does better to test `actionNumber` in `Timing_PrepareSpell`.
 
 ## Checked
 
-- `objplay.py` (see [formats/battle-scripts.md](formats/battle-scripts.md#proof)) compares what the interpreter reads in the emulator with the script files. In 118 battles, which
-  have each monster and each event among them, it read 4,020,506 commands and none that the files do not have, but for formation 158 (see above), where the game leaves the scripts by itself twice.
-  11,470 of the 31,575 commands and 183 of the 219 kinds in use ran; the others are read from the code only. The scripts of the parade did not run.
+- `objplay.py` (see [formats/battle-scripts.md](formats/battle-scripts.md#proof)) compares what the interpreter reads in the emulator with the script files. In 537 jobs it read 11,603,136 commands
+  and none that the files do not have. 19,060 of the 31,575 commands ran, and 215 of the 219 kinds in use; the others are read from the code only. The parade is among them: the job `credits` plays the end of
+  the game by the command `FD 67` of the events and runs 1,702 of its 2,157 commands.
+- An earlier run over 118 battles, which have each monster and each event among them (`objplay.py --formations cover`), found two reads outside the scripts, both in formation 158: there the game leaves the
+  scripts by itself.
 - 36 battles were played from the start to the end, with a player that presses buttons, in the original and in two builds in which the banks C1, C2, F5, FA and FF were moved
   (`tools/build.py --shift "shuffle=1,areas=BANK_C1+BANK_C2+BANK_F5+BANK_FA+BANK_FF"`, and `rotate`). In 31 of them the scripts read the same commands in all three to the end, in 24 of these
   in the same frames and with the same random numbers. In four more this holds for one of the two builds, in one for neither. Those that part do so at a frame that ends one command
   earlier or later than in the original, or behind the last command by the random number alone; a random number is drawn in each NMI, so what follows can be another battle.
 - `tools/emu/audit.py --moved` over 24 battles of 4000 frames, in the build with those five banks rotated: no read reaches another byte than in the original.
 - With all banks moved, by `--shift rotate` and by `--shift shuffle=1`, 19 battles of the job lists were played (`tools/emu/joblists/sample.txt`). All did what their job asks for, but for two:
-  formation 158 in the shuffled build (see above), and `run`, whose escape is drawn by a random number: over 24 seeds it failed 7 times in the original and 5 times in each of the two moved builds.
+  formation 158 in the shuffled build (see above), and `run`, whose escape is drawn by a random number: with the seeds 0 to 23 the party had not got away after the 900 frames of the job in 13 cases, in the original and in the shuffled build alike.
 - The edited and the two longer scripts of `playedit.py` run in the game also when all banks are moved (`--mod --shift shuffle=2`). Such a build has no `shift-map.tsv`; for this run it was made from the
   labels.

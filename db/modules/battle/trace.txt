@@ -1,5 +1,5 @@
 # Addresses in the code of the battle
-ptrimm C2:73CD bank=C2      # BattleSprite_LeaveBack as battleSa1Program, like C2:73D2
+ptrimm C2:73CD bank=C2      # BattleSprite_LeaveFront as battleSa1Program, like C2:73D2
 ptrimm C1:2220 bank=F4      # colours of a background, F4:D000 on
 ptrarg C1:8FFC X bank=C1
 ptrarg C1:AD78 X bank=C1
@@ -32,3 +32,4 @@ filler F4:F16A-F5:0000      # behind the 47 sets of GroundColours; the highest n
 filler FA:ED44-FB:0000
 filler FF:F105-FF:F800
 notptr C1:7E1F-C1:7E23      # the first two of LayerFx17_Steps are the numbers of polygons
+tablelen C1:24F6 4          # LayerLight_Kinds: behind its four entries come the colours of LayerLight_Colours

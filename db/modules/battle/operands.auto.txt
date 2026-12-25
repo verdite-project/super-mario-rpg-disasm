@@ -169,11 +169,11 @@ C2:6F27 .loword(BattleNumberTiles)  # ptr24 low word to C2:6F27, used by [$4302]
 C2:6F2D ^BattleNumberTiles  # ptr24 bank byte of the pointer at C2:6F27
 C2:6F52 .loword(BattleNumberTiles)  # ptr24 low word to C2:6F52, used by [$4302]
 C2:6F58 ^BattleNumberTiles  # ptr24 bank byte of the pointer at C2:6F52
-C2:73CD .loword(BattleSprite_LeaveBack)  # ptrimm, trace.txt:2
-C2:8CF0 .loword(data_C20369)  # xptr Y holds the address, used as the index of C2:0231
-C2:8CF9 .loword(data_C203E6)  # xptr Y holds the address, used as the index of C2:0231
+C2:73CD .loword(BattleSprite_LeaveFront)  # ptrimm, trace.txt:2
+C2:8CF0 .loword(Battle_PictureRegisters)  # xptr Y holds the address, used as the index of C2:0231
+C2:8CF9 .loword(Battle_CpuRegisters)  # xptr Y holds the address, used as the index of C2:0231
 C2:9724 .loword(MemberSizes)  # ptr24 low word to C2:9724, used by [$00C2]
 C2:9729 ^MemberSizes  # ptr24 bank byte of the pointer at C2:9724
 C2:99C0 Demo_State,$7F0000  # mvn bank of C2:99C0
-C2:9A45 .loword(data_C20369)  # xptr Y holds the address, used as the index of C2:0231
-C2:9A4E .loword(data_C203E6)  # xptr Y holds the address, used as the index of C2:0231
+C2:9A45 .loword(Battle_PictureRegisters)  # xptr Y holds the address, used as the index of C2:0231
+C2:9A4E .loword(Battle_CpuRegisters)  # xptr Y holds the address, used as the index of C2:0231
