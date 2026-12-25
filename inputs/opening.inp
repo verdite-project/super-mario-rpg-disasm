@@ -1,4 +1,4 @@
-# From power-on through the first castle: fights with timed blows, the first boss, the scenes behind it, the house, the save block, the menu.
+# From power-on through the first castle: fights (A pressed at chance moments during the blows), the first boss, the scenes behind it, the house, the save block, the menu.
 # Recorded in one session. States on the way: control (map 003), first_fight (004), second_room (105), before_bowser (00A), home (0BD, scene), out_of_bed (0BD),
 # saved (010, the first slot is written).
 wait 701

@@ -70,3 +70,9 @@ Some maps stay dark, because their event makes the picture light only at another
 
 Four slots of `$800` bytes from `40:0000`; the head of `saveslot.py` has every field. `prove` has the game save and compares all 2,046 bytes with the memory they come from, then
 loads a made file and compares what the game has read. A made save starts without flags of the story unless the description sets them.
+
+## Timed blows
+
+The scripts of the attacks look at the pad themselves. For the hero without a weapon in the first fight, A pressed 35 to 41 frames after the press that confirms the target gives
+the full effect, 27 to 34 and 42 to 49 frames the half one (counted by pressing at every frame in turn from one saved state). Other weapons and blocks were not measured. The
+profile `fight` and `opening.inp` press A at chance moments, so they meet the window now and then, not each time.
