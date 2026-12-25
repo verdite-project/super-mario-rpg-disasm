@@ -1,6 +1,7 @@
 # Register contexts derived by tools/dis/reloc.py -- do not edit; generated from the code map.
 # Hand-written context.txt in this directory always wins over these lines.
 # D=frame-$0D: direct page is the routine's stack frame (D = S at routine entry - $0D).
+# cpu=: the SA-1 runs this code, alone or as well as the main processor (python tools/snesdis.py cpu); WIN=: its block of BW-RAM at $6000.
 C0:57FD-C0:5802 D=$0000 WIN=$01
 C0:5802-C0:5809 D=$0000 DB=$00 WIN=$01
 C0:5809-C0:581C D=$0000 DB=$F7 WIN=$01
