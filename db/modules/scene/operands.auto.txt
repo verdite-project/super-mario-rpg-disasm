@@ -97,8 +97,8 @@ FF:AAB9 .loword(Packed_Parade001)  # ptr24 low word to FF:AAB9, used by [$00A0]
 FF:AABE ^Packed_Parade001  # ptr24 bank byte of the pointer at FF:AAB9
 FF:AAD0 .loword(Packed_Parade003)  # ptr24 low word to FF:AAD0, used by [$00A0]
 FF:AAD5 ^Packed_Parade003  # ptr24 bank byte of the pointer at FF:AAD0
-FF:AB35 .loword(data_FFF800)  # ptr24 low word to FF:AB35, used by [$4302]
-FF:AB3B ^data_FFF800  # ptr24 bank byte of the pointer at FF:AB35
+FF:AB35 .loword(ParadeLetterTiles)  # ptr24 low word to FF:AB35, used by [$4302]
+FF:AB3B ^ParadeLetterTiles  # ptr24 bank byte of the pointer at FF:AB35
 FF:AB77 .loword(data_F852C0)  # mvn source of FF:AB81
 FF:AB81 data_F852C0,$400000  # mvn bank of FF:AB81
 FF:ACE8 .loword(data_F85000)  # mvn source of FF:ACF0

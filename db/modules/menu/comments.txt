@@ -822,6 +822,8 @@ C3:59BF head In vblank: the fixed colour from fixedColour, once. Called with jsr
 C3:59BF head Clobbers A, X, $A0; keeps Y. On the main processor.
 C3:59CD head In vblank: the colours of the menu come back; then it takes itself out. Called with jsr. Needs 16-bit index;
 C3:59CD head returns with 8-bit A. Clobbers A, X, $A0; keeps Y. On the main processor.
+C3:5A28 head HDMA table for the colour window of the light: left and right edge, and
+C3:5A2F head the same for the second window.
 C3:5A36 head The buttons while the menu shows the star pieces: A or B goes back, X or Y leaves the menu. It drops its return
 C3:5A36 head address. Called with jsr. Needs 16-bit A and index. Clobbers A; keeps X, Y. It can also leave the page or the
 C3:5A36 head scene, and then does not come back. On the main processor.
@@ -1311,3 +1313,19 @@ C3:9214 head less 1 (bit 5: the first map), rows less 1, then the numbers of the
 C3:9214 head 8-bit A and 16-bit index. Clobbers A, X, Y, $60-$62, $70-$73, $7C, $7E. On the main processor.
 C3:9295 head Out: $70 = the next number of nine bits; the ninth bits of eight numbers stand in a byte in front of them.
 C3:9295 head Called with jsr. Needs 8-bit A. Clobbers A, $60-$61, $70-$73; keeps X, Y. On the main processor.
+C3:DE78 head Where the script of each of the five lessons begins; assets/menu/lessons.txt.
+C3:DE82 head The scripts of the lessons, read by Lesson_Run; docs/formats/menu.md lists the commands.
+C3:F400 head The ten large digits of the battle, 16 x 24 points with four colours each; assets/menu/tiles/battle_digits.png.
+C3:F800 head Small digits and signs of the battle, 16 colours; assets/menu/tiles/battle_numbers.png.
+C3:FC00 head Two rows of colours for them.
+FE:EF00 head A word for each of the 128 numbers of a text: its place, counted from PageTexts. $FFFF is no text.
+FE:F000 head The texts of the pages; 0 ends each. assets/menu/texts.txt.
+FE:F700 head x and y of each point of the world map on the great map of the flight, in units of two points.
+FE:F800 head For each area of the world map: number of its tile map, and how far the picture is moved to the right and down. Ten areas; two
+FE:F800 head bytes behind them are not read.
+FE:F820 head How many of the WorldPoints belong to each area.
+FE:F830 head The points of the world map, 16 bytes each: assets/menu/world.txt.
+FE:FBB0 head Behind the last point: zeros and 26 other bytes. No instruction has an address in here, and the areas together have 56 points.
+FE:FD00 head A word for each point: the place of its name, counted from PlaceNames. Some begin in the middle of another name.
+FE:FD80 head The names; 6 ends each. assets/menu/names.txt.
+FE:FF21 head Behind the last name: bytes that no word of PlaceName_Places leads to.

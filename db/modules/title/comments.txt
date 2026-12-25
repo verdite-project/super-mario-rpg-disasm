@@ -164,3 +164,4 @@ C9:F99F head The registers of the picture for the logos; the screen is off. Call
 C9:F99F head Clobbers A, X and in what it calls more of the direct page; keeps Y. On the main processor.
 C9:FA0C head The registers of the picture for the title; the screen is off. Called with jsr. Needs 8-bit A and 16-bit index.
 C9:FA0C head Clobbers A, X and in what it calls more of the direct page; keeps Y. On the main processor.
+FF:0000 head The colours of the logos, of the picture for the command `picture`, of the title and the sword scene; assets/menu/colours.txt.

@@ -121,13 +121,14 @@ FC:0000-FD:0000  packing  packing/bank_fc.s
 FD:0000-FD:C000  packing  packing/bank_fd.s
 FD:C000-FE:0000  unsorted  unsorted/bank_fd.s
 FE:0000-FE:EF00  packing  packing/bank_fe.s
-FE:EF00-FF:0000  unsorted  unsorted/bank_fe.s
-FF:0000-FF:0248  unsorted  unsorted/bank_ff.s
+FE:EF00-FF:0000  menu  menu/texts.s
+FF:0000-FF:0248  title  title/colours.s
 FF:0248-FF:A000  packing  packing/bank_ff_packed.s
 FF:A000-FF:A57A  scene  scene/parade.s
 FF:A57A-FF:A638  packing  packing/unpack_parade.s
 FF:A638-FF:BBFF  scene  scene/parade_loop.s
-FF:BBFF-100:0000  unsorted  unsorted/bank_ff_bbff.s
+FF:BBFF-FF:F105  unsorted  unsorted/bank_ff_bbff.s
+FF:F105-100:0000  scene  scene/parade_letters.s
 # Programs that run from RAM
 7F:F760-7F:F7F6  system  system/wait_7F.s  image=wait7f
 00:0460-00:0467  system  system/wait_0460.s  image=wait0460

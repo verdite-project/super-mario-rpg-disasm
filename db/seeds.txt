@@ -275,3 +275,14 @@ notcode C9:FA83-CA:0000
 # The same inside data: a piece of code without beginning and end. Its `jsr $E163` fits its place, its `jsr $E130` goes into the data in front, and it calls
 # 7F:F78C, which is no entry of the program that is copied there today.
 notcode FE:E140-FE:E200
+
+# Room between the tables of the pages and scenes: no instruction has an address in one of these ranges, and no table leads there (docs/formats/menu.md, "Unread")
+filler C3:E257-C3:F400      # zeros, then $FF
+filler C3:F7C0-C3:F800      # zeros behind the ten digits
+filler C3:FC40-C4:0000      # $FF
+filler FE:F603-FE:F700      # zeros behind the texts of the pages
+filler FE:F770-FE:F800      # $FF behind the places on the great map
+filler FE:FBB0-FE:FD00      # behind the last point of the world map
+filler FE:FF21-FF:0000      # behind the last name
+filler FF:F105-FF:F800      # an older copy of the letters behind it
+filler FF:FE00-100:0000     # pieces of the parade's scripts, then zeros

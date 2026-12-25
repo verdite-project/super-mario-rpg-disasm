@@ -99,14 +99,6 @@ FF:A576  code   sub_FFA576
 FF:A7FA  code   sub_FFA7FA
 
 # Address of a routine inside a record: the code refers to the start of the list
-C3:5E11  table  data_C35E11
-C3:5E15  table  data_C35E15
-C3:5E19  table  data_C35E19
-C3:5E1D  table  data_C35E1D
-C3:5E21  table  data_C35E21
-C3:5E25  table  data_C35E25
-C3:5E29  table  data_C35E29
-C3:5E2D  table  data_C35E2D
 # Labels that nothing refers to although all is well.
 C0:F4A8      # FieldSound_Command17: like its neighbours, but for a command that does not exist; no call
 C0:F4E8      # FieldSound_Command16: the same
@@ -127,3 +119,8 @@ FF:A01D      # UnreadAddresses: a table without a reader
 
 # Data that nothing reads
 C2:A274  typed  UnusedScripts
+C3:3E62      # UnreadBagWindow: a copy of BagWindow behind the windows for selling; the page uses BagWindow
+FE:FBB0      # UnreadWorldRest: room behind the points of the world map
+FE:FF21      # UnreadNamesRest: behind the last name
+FF:F105      # UnreadParadeRest: an older copy of the letters
+FF:FE00      # UnreadParadeRest2: pieces of the scripts, then zeros

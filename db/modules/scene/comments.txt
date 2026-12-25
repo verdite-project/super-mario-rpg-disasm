@@ -695,3 +695,7 @@ FF:BB7B head $E0-$E1. On the main processor.
 FF:BBA9 head Command 19, 2 bytes: waits until bit SOUND_TASKS_WAIT of soundState is clear, that is until the task of the
 FF:BBA9 head sound program is done; it keeps the sound program busy six times a frame. Called with jsr. Needs 16-bit A.
 FF:BBA9 head Clobbers A, $60-$61; keeps X, Y. On the main processor.
+FF:F105 head What an older build left: the letters of the parade as at FF:F800, 2,048 bytes in front of their place, and pieces of the scripts.
+FF:F105 head `python tools/game/leftovers.py` prints the share.
+FF:F800 head The letters of the parade, four colours; assets/menu/tiles/parade_letters.png.
+FF:FE00 head The same behind the letters, then zeros.

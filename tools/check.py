@@ -36,7 +36,7 @@ def parts(build):
     yield "text", [py, "tools/formats/text/cli.py", "verify", "--build-dir", build + "-text"]
     yield "text-edits", [py, "tools/formats/text/selftest.py", "errors"]
     yield "text-longer", [py, "tools/formats/text/selftest.py", "longer"]
-    for name in ("battle", "monster"):
+    for name in ("battle", "monster", "menu"):
         yield name, [py, "tools/formats/%s/cli.py" % name, "verify", "--build-dir", "%s-%s" % (build, name)]
         yield name + "-edits", [py, "tools/formats/%s/selftest.py" % name, "errors"]
     yield "build", [py, "tools/build.py", "--build-dir", build, "--strict-assets"]

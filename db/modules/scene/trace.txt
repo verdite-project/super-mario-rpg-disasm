@@ -7,3 +7,8 @@ unit C3:C6B4-C3:C6F1
 unit C3:D089-C3:D0BC
 ptrimm C3:C971 bank=C3
 ptrimm FF:A85E bank=FF
+# Tables whose columns are read each by its own address
+unit C3:980F-C3:983B
+unit C3:C034-C3:C061
+unit C3:C539-C3:C54B
+unit C3:D020-C3:D02C

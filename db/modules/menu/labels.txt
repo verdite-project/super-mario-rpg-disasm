@@ -69,6 +69,7 @@ C3:0A32 routine ThingCommand_ShowList
 C3:0A61 routine ThingCommand_Show
 C3:0A9C routine Thing_Start
 C3:0ABD data ThingScripts
+C3:0AC9 data ThingScriptData
 C3:0B52 routine Figures_Clear
 C3:0B6B routine Figure_ShowAny
 C3:0B71 routine Figure_Show
@@ -293,6 +294,7 @@ C3:3E2A data SellItemsLabels
 C3:3E3F data SellWearLabels
 C3:3E54 data SellItemsWindows
 C3:3E59 data SellWearWindows
+C3:3E62 data UnreadBagWindow
 C3:3E67 routine Shop_ReadSellPad
 C3:3F33 routine Shop_UnusedRefuse
 C3:3F40 routine Shop_ShowThing
@@ -405,6 +407,8 @@ C3:5981 routine Frame_SendGlitter
 C3:59BF routine Frame_SetLight
 C3:59CD routine Frame_LightOff
 C3:5A1A data StarPiecePlaces
+C3:5A28 data StarLightWindowX
+C3:5A2F data StarLightWindowX2
 C3:5A36 routine StarPieces_ReadPad
 C3:5A5B routine StarPieces_Hide
 C3:5A6E routine Frame_Glitter
@@ -646,3 +650,18 @@ C3:91A8 routine Overview_MakeMap
 C3:9214 routine Overview_AddCastle
 C3:9295 routine Overview_NextBlock
 C3:92BC data CastlePiece
+C3:DE78 data Lessons
+C3:DE82 data LessonScripts
+C3:F400 data BattleDigitTiles
+C3:F800 data BattleNumberTiles
+C3:FC00 data BattleNumberColours
+FE:EF00 data PageText_Places
+FE:F000 data PageTexts
+FE:F700 data GreatMap_Places
+FE:F800 data WorldAreas
+FE:F820 data WorldArea_PointCounts
+FE:F830 data WorldPoints
+FE:FBB0 data UnreadWorldRest
+FE:FD00 data PlaceName_Places
+FE:FD80 data PlaceNames
+FE:FF21 data UnreadNamesRest

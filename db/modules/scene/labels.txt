@@ -450,3 +450,6 @@ FF:BB22 routine AwaitSecret_Start
 FF:BB38 routine AwaitSecret_Look
 FF:BB7B routine ParadeCmd_WriteText
 FF:BBA9 routine ParadeCmd_AwaitSong
+FF:F105 data UnreadParadeRest
+FF:F800 data ParadeLetterTiles
+FF:FE00 data UnreadParadeRest2

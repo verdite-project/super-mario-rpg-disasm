@@ -8,7 +8,8 @@
         the original blocks in another order (--shift shuffle) in all banks that hold nothing else, and in five that do, then the same run
 
 Five blocks get 1,500 bytes of noise in place of their own, so that they pack much worse than before; the bank of one of them has no room for that, and
-others there have to be packed shorter. One block gets 64 bytes more than it had, two get a changed byte.
+others there have to be packed shorter. One block gets 64 bytes more than it had, two get a changed byte. A block that has files of another codec is
+changed in those, by the codec's hook write_block(tree, name, data), which writes the files of a block from other bytes and returns True.
 """
 import argparse
 import os
@@ -27,10 +28,11 @@ import packed_list as L         # noqa: E402
 import packedtree as T          # noqa: E402
 import packing as P             # noqa: E402
 import packing_lzss as Z        # noqa: E402
+import plugin                   # noqa: E402
 from snesdis import profile     # noqa: E402
 
 NOISE = ("Tiles137", "Tiles204", "TitleScreen014", "StarScreen001", "Parade001")     # Tiles137: bank CE has 114 bytes of room
-LONGER = ("MineCart001",)
+LONGER = ("BattleTilemap010",)
 BYTE = ("MenuScreen000", "IntroScreen000")
 BANKS = "CA CB CC CD CE CF D0 D1 D2 D3 D4 D5 D6 D7 D8 D9 DA DB DC F7 FB FC FD FE".split()
 INPUTS = ("inputs/power_on.inp", "inputs/demo.inp")
@@ -38,11 +40,12 @@ INPUTS = ("inputs/power_on.inp", "inputs/demo.inp")
 
 def change(tree, others):
     for name in NOISE + LONGER + BYTE:
-        if name in others:
-            raise SystemExit("packedtest: %s has files of another codec now; take another block here" % name)
         path = os.path.join(tree, "packed", name + ".bin")
-        with open(path, "rb") as f:
-            data = bytearray(f.read())
+        if name in others:
+            data = bytearray(others[name])
+        else:
+            with open(path, "rb") as f:
+                data = bytearray(f.read())
         at = len(data) // 2
         if name in NOISE:
             data[at:at + 1500] = random.Random(at).randbytes(1500)
@@ -50,8 +53,11 @@ def change(tree, others):
             data += random.Random(at).randbytes(64)
         else:
             data[at] ^= 0x55
-        with open(path, "wb") as f:
-            f.write(data)
+        if name not in others:
+            with open(path, "wb") as f:
+                f.write(data)
+        elif not any(plugin.hook(codec, "write_block", lambda *_a: False)(tree, name, bytes(data)) for codec in plugin.CODEC_NAMES):
+            raise SystemExit("packedtest: %s has files of another codec now, and no codec has a hook write_block for it; write one, or take another block here" % name)
 
 
 def parade_places(build):

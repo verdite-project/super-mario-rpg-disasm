@@ -55,7 +55,7 @@ C3:5FEA .loword(Frame_MoveBackground)  # ptrarg Y of the call at C3:5FED
 C3:602E .loword(FinaleWindow)  # ptr24 low word to C3:602E, used by [$4372]
 C3:6034 ^FinaleWindow  # ptr24 bank byte of the pointer at C3:602E
 C3:61B7 .loword(OrderLabels)  # ptrarg $60 of the call at C3:61C1
-C3:6511 .loword(data_FEF000)  # ptrimm, trace.txt:9
+C3:6511 .loword(PageTexts)  # ptrimm, trace.txt:9
 C3:6C1C .loword(data_FDFF00)  # mvn source of C3:6C25
 C3:6C25 data_FDFF00,$7E0000  # mvn bank of C3:6C25
 C3:6DC9 ^data_E49300  # ptr24 bank byte of the pointer at C3:6DCD

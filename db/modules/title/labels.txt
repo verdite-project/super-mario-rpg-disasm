@@ -80,3 +80,4 @@ C9:F969 routine Title_SetScroll
 C9:F99F routine Logos_SetRegisters
 C9:FA0C routine Title_SetRegisters
 C9:FA83 data UnreadOldTitleEnd
+FF:0000 data TitleColours
