@@ -73,3 +73,5 @@ C0:688B routine Text_SendAnswerArrow
 C0:68A5 routine Text_SendButtonArrow
 C0:6905 table TextCodes
 C0:693F table TextInsertCodes
+FD:FA00 data AnswerArrowTiles
+FD:FAE0 data ButtonArrowTiles
