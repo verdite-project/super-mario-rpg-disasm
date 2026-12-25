@@ -6,9 +6,10 @@
 
 The edits: song 10 gets 32 notes in front of its track 0, so that everything behind it in the ROM moves; the first note of
 song 29 is another one; instrument 82, which song 29 uses, is tuned two semitones higher; instrument 85, also of song 29, gets
-the half of its values; effect 1, the cursor of the menus, gets another note. `play` lets both games run the input script
-power_on: song 10 plays at the title, song 29 in the menu of the saved games. All of this has to be heard in the registers of
-the sound chip and found in its memory, and all other notes have to be as before. The asset tree itself is never changed.
+the half of its values; effect 1, with which a screen of the menus opens, gets another note. `play` lets both games run the
+input script power_on: song 10 plays at the title, song 29 in the menu of the saved games. All of this has to be heard in the
+registers of the sound chip and found in its memory, and all other notes have to be as before. The asset tree itself is never
+changed.
 """
 import argparse
 import contextlib
