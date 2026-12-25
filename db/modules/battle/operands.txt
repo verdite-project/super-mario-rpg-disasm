@@ -1,4 +1,0 @@
-# Numbers that look like addresses.
-C1:0C39 $01C0
-C1:0F20 $0100
-C2:99B5 $0064
