@@ -62,7 +62,10 @@ The sound has its own module, `sound` ([formats/sound.md](formats/sound.md)): `C
 
 The unpackers and the packed banks have a module, `packing` ([formats/packing.md](formats/packing.md)): `C0:0000-0088`, `C0:F782-FBEC`, `FF:A57A-A638`.
 
-Not cut out yet, in `unsorted`: `C0:F5C0-F5D5` the SA-1 asks for a sound, `C0:F5D5-F782` tests of map cells,
+The frame, start, interrupts, messages and commands are the module `system` ([engine.md](engine.md)): `C0:0088-0D68`, `C0:6953-733F`, `C0:7F90-83CE`, `C0:F5C0-F5D5`.
+The persons and things of the maps are `actor` ([actors.md](actors.md)): `C0:0D68-1AE0`, `C0:83CE-B88B`, and `DD:B000-DFFF`. Their pictures are `sprites` ([formats/sprites.md](formats/sprites.md)): E5 to F3, F4 up to `D000`, F6.
+
+Not cut out yet, in `unsorted`: `C0:F5D5-F782` tests of map cells,
 `DD:A000-AB68` waves of the layers, line by line (command `1A` and others), and the banks that hold only data.
 
 ## Banks
@@ -89,11 +92,13 @@ Which blocks the packed banks hold, by number, and who loads them: [formats/pack
 | E1 | scripts of the objects, 1,024 addresses first | `C0:8E19`, `C0:CE1F` |
 | E2, E3, E4 | texts of the field in eight parts; each bank has the addresses of its parts first (4, 2, 2) | `C0:5816` |
 | E4 | behind the texts: `9000` the packing words of the texts, `9280` widths of the letters (battle and pages read them, too), `9300-9C6F` colours of battle and pages, `A000` colours of the sprites of a map | `C0:60FF`, `C0:2BF5` |
-| E5 | `0000-2C01` tables of the sprites (which picture, how put together), then the shapes | `C2:7121` on, `C0:87EC` |
-| E6-F3 | pictures of the sprites, not packed | the SA-1 copies them: `C2:758D` on (battle), `C3:10AE` (pages), `C0:A663` (field); F3 also `C1:8D2D` on |
-| F4 | pictures; `D000` addresses of sets of colours | `C1:2226`, `C1:226D` |
+| E5 | `0000-2FFF` tables of the sprites, `3000` colours, `9000` poses ([formats/sprites.md](formats/sprites.md)) | `C2:7121` on, `C0:87EC` |
+| E6, E7 | poses of the sprites | the same |
+| E8-F2 | pictures of the sprites, not packed | the SA-1 copies them: `C2:758D` on (battle), `C3:10AE` (pages), `C0:A663` (field) |
+| F3 | effects of the battle: pictures, colours, maps | `C1:8D2D` on |
+| F4 | the rest of the effects; `D000` addresses of sets of colours | `C1:2226`, `C1:226D` |
 | F5 | scripts of the objects and effects of a battle | `C2:13BA`, `C2:0C4F` |
-| F6 | pictures of the sprites | `C2:758D` on, `C3:0F4B` |
+| F6 | poses of the sprites | `C2:758D` on, `C3:0F4B` |
 | F7 | packed blocks, head; tables `A000`, `D800`; `C000` pictures of the letters, `E000` the offset of each text of the field in its part | `C1:1B41`, `C2:DA22`, `C3:689D`, `C0:5805` |
 | F8 | packed blocks; `5400` for the parade | the unpackers, `FF:AD22` |
 | F9 | the battle, 19 addresses at the start (below) | see below |
@@ -167,7 +172,7 @@ The word at `7E:0009` therefore shows which part runs.
 ## The two processors
 
 They share the ROM, I-RAM (`00:3000-37FF`; the SA-1 sees it at `00:0000` too, so its direct page is there) and BW-RAM (`40:0000-7FFF`). Work RAM, picture, DMA and sound ports belong to
-the main processor alone. While both read the ROM, each slows the other, so the main processor waits in small loops that were copied to work RAM (`7F:F760`, `00:0460`, `00:04F0`,
+the main processor alone. While both read the ROM, each slows the other, so the main processor waits in small loops that were copied to work RAM (`7F:F760`, `00:04F0`,
 `7E:FA00`, `00:0800`; `db/modules.txt` has them as sources of their own). The four at `7F:F760` (from `C0:09F2`):
 
 | At | Waits |
@@ -364,7 +369,8 @@ The ranges follow the instructions that name them; the cells named one by one we
 |---|---|
 | `7E:0000-01FF` | direct page of the main processor: `0008-000F` interrupt jumps, `42`, `43` demo, `58`, `59` page and parameter, `5F` new or saved game |
 | `7E:0200-03FF` | field: `0202` title picture, `0210-0221` the text that runs, `0330-033C` sound, `0359-036F` copies of the registers for windows and HDMA |
-| `7E:0460`, `04F0`, `0800` | wait loops |
+| `7E:04F0`, `0800` | wait loops |
+| `00:0460` (I-RAM) | a block copy that the SA-1 changes and runs for the rows of tiles |
 | `7E:0500-06FF` | bank C1: `0530`, `0532` the two stacks of the coroutines |
 | `7E:0700-08FF` | battle: `0700`, `0701` its state, `072C` the action, `0730` who is aimed at |
 | `7E:0900-0AFF` | the pages of bank C3 |

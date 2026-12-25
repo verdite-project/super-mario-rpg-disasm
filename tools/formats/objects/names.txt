@@ -1,0 +1,45 @@
+# Words for the numbers in the records of the objects of the maps (D4:8000, docs/actors.md): <list> <number> = <word>  ; <what it does>
+# The words for the sprites are in tools/formats/sprites/names.txt. Those for the scripts of the objects are made of what the script does
+# (tools/formats/objects/list.py).
+
+# kind of a group: byte 0 bits 4-5
+kind 0 = thing  ; a person or thing with an event
+kind 1 = chest  ; the event gets what is inside: byte 0 of the object, 255 when it has been taken
+kind 2 = monster  ; a battle, and what comes after it
+
+# which touch starts the event or the battle: byte 7 bits 4-7
+start 1 = press  ; A beside it
+start 2 = press_facing  ; A, and the hero looks at it
+start 3 = press_or_land_or_hit  ; A, a jump on it, a jump against it from below
+start 4 = press_or_touch  ; A, or walking against it
+start 5 = press_or_touch_facing  ; the same, and the hero looks at it
+start 6 = any  ; A, walking against it, a jump on it or against it
+start 7 = hit  ; a jump against it from below
+start 8 = land  ; a jump on it
+start 9 = land_or_hit
+start 10 = touch  ; walking against it, or it walks against the hero
+start 11 = touch_facing  ; the same, and the hero looks at it
+start 12 = touch_or_land_or_hit
+
+# byte 1, with the speed in bits 0-2
+bit 3 = turns  ; it turns to the hero before the event
+bit 4 = passes  ; it goes on squares that others cannot enter
+bit 5 = always  ; without effect: the test that could stop the others is empty (Actor_TestNothing)
+bit 6 = feet  ; its feet move when it walks
+bit 7 = lands  ; it stands on other objects
+
+# byte 2: what it meets
+meets 0 = unread_1
+meets 1 = unread_2
+meets 2 = ground
+meets 3 = hero  ; always, also when it passes others
+meets 4 = party  ; the hero and the members with bit 6
+meets 5 = things  ; objects with bit 7
+meets 6 = for_party  ; those of the party with bit 4 meet it
+meets 7 = for_things  ; objects with bit 5 meet it
+
+# byte 3 bits 0-1: at the ground
+stop 0 = waits  ; a movement that does not get through waits, and goes on when the way is free
+stop 1 = gives_up  ; it goes as far as it can and the rest is lost; one that goes by squares ends its movement in front of the square
+stop 2 = waits_2  ; as 0, but its height may follow the ground
+stop 3 = slides  ; it goes as far as it can and the rest is lost

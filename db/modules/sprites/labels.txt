@@ -1,0 +1,7 @@
+# Tables at the start of bank E5
+E5:0000 table Sprites
+E5:1000 table BattleEffects
+E5:1800 table SpritePictures
+E5:2000 table SpritePoses
+E5:2C00 table EffectPictures
+E5:3000 data SpriteColours

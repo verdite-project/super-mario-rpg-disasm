@@ -11,6 +11,7 @@ bytes of the ROM. The build uses the files; without a change it gives the origin
 | `packed` | the packed blocks that no other codec has, unpacked | [packing.md](packing.md) |
 | `script` | events and the scripts of objects | [../script.md](../script.md), [script-commands.md](script-commands.md) |
 | `sound` | songs, effects, samples | [sound.md](sound.md) |
+| `sprites` | persons, things, monsters, effects of the battle: pictures, colours, poses; figures of the maps | [sprites.md](sprites.md) |
 | `text` | texts of the field, letters | [text.md](text.md) |
 
 What each bank of the ROM holds: [packing.md](packing.md#what-the-banks-hold).

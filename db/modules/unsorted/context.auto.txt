@@ -2,6 +2,5 @@
 # Hand-written context.txt in this directory always wins over these lines.
 # D=frame-$0D: direct page is the routine's stack frame (D = S at routine entry - $0D).
 # cpu=: the SA-1 runs this code, alone or as well as the main processor (python tools/snesdis.py cpu); WIN=: its block of BW-RAM at $6000.
-C0:F5C0-C0:F5D5 D=$0000 WIN=$01 cpu=sa1
 7E:FA00-7E:FA07 D=$0000
 00:0800-00:080A D=$0000 DB=$00 WIN=$01

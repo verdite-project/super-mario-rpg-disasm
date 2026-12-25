@@ -177,8 +177,12 @@ def plan(action):
 
 
 # ---- what the RAM says
+HANDLERS = {}                                           # address of an interrupt handler in the ROM that runs -> its address in the original (use_rom)
+
+
 def part(w):
-    return int.from_bytes(w[VECTOR:VECTOR + 3], "little")
+    a = int.from_bytes(w[VECTOR:VECTOR + 3], "little")
+    return HANDLERS.get(a, a)
 
 
 def members(w):
@@ -606,6 +610,8 @@ class MarioRpg(EmuGame):
         with open(rom_path, "rb") as f:
             self.rom = f.read()
         self.image = shift_map.image if shift_map else lambda a: a & 0x3FFFFF
+        HANDLERS.clear()
+        HANDLERS.update((0xC00000 | self.image(a), a) for a in (FIELD, MENU, BATTLE))
 
     def room(self, w):
         return int.from_bytes(w.iram[0x30:0x32], "little")
