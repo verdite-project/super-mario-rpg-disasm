@@ -1,0 +1,10 @@
+# An object of the title, in 40:2008-228F
+struct TitleObject size=8
+  $00 2 xPos
+  $02 1 yPos
+  $03 1 picture
+  $04 1 wait
+  $05 1 speedX
+  $06 1 speedY
+  $07 1 state
+end

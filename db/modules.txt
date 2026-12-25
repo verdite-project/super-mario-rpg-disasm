@@ -92,7 +92,7 @@ E2:0000-E3:0000  text  text/texts_e2.s fixed
 E3:0000-E4:0000  text  text/texts_e3.s fixed
 E4:0000-E4:9280  text  text/texts_e4.s fixed
 E4:9280-E4:9300  text  text/widths.s
-E4:9300-E4:A000  unsorted  unsorted/bank_e4.s
+E4:9300-E4:A000  menu  menu/letters.s
 E4:A000-E5:0000  map  map/colours.s
 E5:0000-E5:3000  sprites  sprites/tables.s  fixed
 E5:3000-E5:9000  sprites  sprites/colours.s
@@ -118,7 +118,7 @@ F6:0000-F7:0000  sprites  sprites/poses_f6.s
 F7:0000-F7:A000  packing  packing/bank_f7.s
 F7:A000-F7:C000  map  map/moving_colours.s
 F7:C000-F7:D800  text  text/letters.s
-F7:D800-F7:E000  unsorted  unsorted/bank_f7.s
+F7:D800-F7:E000  menu  menu/small_letters.s
 F7:E000-F8:0000  text  text/offsets.s
 F8:0000-F8:8000  packing  packing/bank_f8.s
 F8:8000-F9:0000  packing  packing/bank_f8_end.s  fixed
@@ -129,10 +129,11 @@ FB:0000-FC:0000  packing  packing/bank_fb.s
 FC:0000-FD:0000  packing  packing/bank_fc.s
 FD:0000-FD:C000  packing  packing/bank_fd.s
 FD:C000-FD:F000  map  map/ground.s
-FD:F000-FE:0000  unsorted  unsorted/bank_fd.s
+FD:F000-FD:FF00  unsorted  unsorted/bank_fd.s
+FD:FF00-FE:0000  menu  menu/label_colours.s
 FE:0000-FE:EF00  packing  packing/bank_fe.s
-FE:EF00-FF:0000  unsorted  unsorted/bank_fe.s
-FF:0000-FF:0248  unsorted  unsorted/bank_ff.s
+FE:EF00-FF:0000  menu  menu/texts.s
+FF:0000-FF:0248  title  title/colours.s
 FF:0248-FF:A000  packing  packing/bank_ff_packed.s
 FF:A000-FF:A57A  scene  scene/parade.s
 FF:A57A-FF:A638  packing  packing/unpack_parade.s

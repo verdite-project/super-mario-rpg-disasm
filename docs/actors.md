@@ -25,7 +25,7 @@ There is room for 35 records. Places have 4 bits behind the point: `+00` x, `+02
 | Head | | Goes to |
 |---|---|---|
 | byte 0 | bits 0-3 number of objects less 1, 4-5 kind | `+58` |
-| byte 1 | bits 0-2 speed; 3 turns to the hero; 4 goes on squares that stop others; 5 without effect; 6 feet move; 7 stands on objects | `+06`, `+07`, `+08`, `+09`, `+59`, `+0C` |
+| byte 1 | bits 0-2 speed; 3 turns to the hero; 4 cells of the ground with `only_party` are closed to it; 5 without effect; 6 feet move; 7 stands on objects | `+06`, `+07`, `+08`, `+09`, `+59`, `+0C` |
 | byte 2 | what it meets, a bit each | `+0A` |
 | bytes 3-5 | bits 0-1 what happens at a wall; 2-11 figure; 12-21 script | `+0B`, record at `DD:B800`, `+32` |
 | bytes 6-7 | bits 0-11 event, or for kind 2: 0-8 battle, 9-11 what comes after it; 12-15 what starts it | `+52`, `+53`, `+59` |
@@ -43,7 +43,7 @@ There is room for 35 records. Places have 4 bits behind the point: `+00` x, `+02
 | 1 | chest | **what is inside**: it goes to `+54` and from there to the event. `$FF` when its second bit (`40:3D80`) says that it was taken |
 | 2 | monster | bits 0-3 are added to the script, 4-7 to the battle |
 
-The words for these numbers are in `tools/formats/objects/names.txt`. `python tools/formats/objects/list.py show 010` prints a map with them, `stats` counts:
+The words for these numbers are in `tools/formats/objects/names.txt`; the map files use them ([formats/map.md](formats/map.md#objects)). `python tools/formats/objects/list.py show 010` prints a map with them, `stats` counts:
 3,135 objects in 1,831 groups on 481 maps (2,414 things, 536 monsters, 185 chests), 351 figures, 412 scripts. The word of a script says what its commands do, not more:
 `wanders_005`, `hunts_004`, `walks_091`.
 
@@ -66,7 +66,8 @@ With 2, 5 and 11 the hero has to look at it.
 **What it meets** (`+0A`, `C9:C45E`): bit 2 the ground of the map; 3 the hero; 4 the hero and those members that have bit 6; 5 objects that have bit 7; 6 the party meets it; 7 other objects
 meet it. No code was found that reads bits 0 and 1.
 
-**At a wall** (`+0B` bits 0-1): 0 and 2 take back a movement that does not get through and try it again in the next frame; 1 and 3 go as far as it is free, and the rest is lost.
+**At a wall** (`+0B` bits 0-1): 0 and 2 take back a movement that does not get through and try it again in the next frame; 3 goes as far as it is free, and the rest is lost. 1 does as 0
+while the object stands on the middle of a square (`+0B` bit 7), else as 3; a movement by squares ends in front of a closed square (`C0:CB13`).
 
 ## A frame of an object
 
@@ -86,8 +87,8 @@ meet it. No code was found that reads bits 0 and 1.
 **In the air** (`+0C` bit 6) the height grows by the speed less 4, and the speed falls by 8 down to `-$70`. Under water it grows by the speed, which falls by 1. Something above ends the rise: the speed becomes 0.
 The object lands where the ground (`+4E`) is reached.
 
-`python tools/game/objectmoves.py run --maps 50`, then `check`, computes all this again: for 61 heroes and 112 moving objects on 58 maps, 14,187 and 27,064 frames, place, height and speed are those of the RAM to
-the end. Its last line says what is taken from the log and not computed: the starts of movements and jumps by scripts, the way of motions, and what `C9:79C7` leaves of a way.
+`python tools/game/objectmoves.py run --maps 50`, then `check`, computes all this again on 58 maps: for 57 heroes and 107 moving objects, 12,800 and 23,661 frames, place, height and speed are those of the RAM to
+the end. The counts depend a little on the saved state that the runs start from. Its last line says what is taken from the log and not computed: the starts of movements and jumps by scripts, the way of motions, and what `C9:79C7` leaves of a way.
 
 ## Which picture
 
@@ -108,7 +109,8 @@ runs, `+13` the mould, bit 7 mirrored.
 
 **Room for pictures.** The sprites of the field use the video memory `$6000-7FFF`; the SA-1 puts pictures together at `40:4000`, and the main processor sends one half of it in each frame. So a new picture can be
 seen a frame later than its place. A block is 2 x 2 tiles, eight blocks in a row. Persons have blocks of their own, and only the mould that is shown is there. Up to three *common sets*
-(`struct CommonSet`) hold all moulds of a thing that many objects have, such as coins; they are chosen by the picture setting of the map.
+(`struct CommonSet`) hold all moulds of a thing that many objects have, such as coins; they are chosen by the picture setting of the map. `Actor_LeaveSetRoom` is to give a place in a common set back. A fault of the original: it finds the right bit only for
+the first row of the set (`C0:A0F2`), so a place further down stays in use until the map is loaded again.
 
 **Drawing.** x is (`+00` + `+5C` - camera) / 16 + 8; y is (`+02` + `+5E` - `+5A` - height - camera) / 16 + 8. A mould of 3 tiles goes from x - 12 to x + 11, one of 4 from x - 16 to x + 15; its lower edge
 is at y + 4. A mirrored point x is at -1 - x. In a common set the left edge is always x - 12 (mirrored: x - 20 for the sets with `+16` bits 5-6 = 1), so such a picture can stand some pixels beside its
@@ -117,7 +119,7 @@ place in the file. A square that begins more than 8 pixels outside the picture i
 **Colours.** The rows of the objects are 8 to 15 of the palettes; objects with the same row of `E5:3000` share one. On maps with water only four, the other four are the same colours under water. The sprites `$5B`, `$60` and `$80`
 take the row of sprite 0, `$AC` that of `$19`. The list of moving colours of a map (`DD:9CF1`) can also turn a row of the objects, for example that of the save blocks.
 
-`python tools/game/objectcheck.py run --maps 90`, then `pictures`, compares this with the running game at three moments of each map: 986 objects on 115 maps, with 99 sprites. All pictures are those
+`python tools/game/objectcheck.py run --maps 90`, then `pictures`, compares this with the running game at three moments of each map: 969 objects on 113 maps, with 96 sprites, in the last run. All pictures are those
 of the files, all colours too, but for 28 objects whose row the map makes move. The hero was seen on all maps, members 1 to 4 on the maps with room for them
 (`--party 0,1,2 --members` and `--party 0,3,4 --members`). The three pictures it calls "a mould that the file does not have" are those of map `09B`, see [formats/sprites.md](formats/sprites.md#poses).
 

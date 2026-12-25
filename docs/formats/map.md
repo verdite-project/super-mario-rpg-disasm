@@ -59,7 +59,11 @@ Keep the layers in CSV or in base64 with zlib or gzip, and the map finite.
 the build and `refresh` do not choose: they name the files and stop. To give a set a block of its own, choose a number in `graphics.txt` that no other set uses, and `refresh`.
 Only the blocks that a set of the game names have files here; the others (7 of `MapCells`, 10 of `MapMetatiles`, 10 of `MapTilemap`) are raw files of the codec `packed`.
 
-**Room.** Lists and blocks may get longer; the build finds a place or says that there is none. Tables with a list for each map stay in one bank: 64 KB with all their lists.
+**Room in the ROM.** Lists and blocks may get longer; the build finds a place or says that there is none. A table with a list for each map stays in its bank. Free there, next to the tables of the original: 9,325 bytes for ways,
+masks, changes and what moves (all in bank `DD`), 4,073 for objects, 571 for floors.
+
+**Room in memory.** What the game loads for one map has a fixed place, and the game does not test whether it fits. So the build refuses more than 28 objects, 24 masks with 16 different pictures, or 128 cells with a way or a floor
+on a map, and lists of more than 6 `tiles` or 8 colour lines. All maps together have at most 3,424 objects and 256 chests, for the game keeps a bit for each.
 
 ## Coordinates
 
@@ -109,11 +113,42 @@ A map with a `floor` needs a `start`.
 
 ### Objects
 
-`objects sprites=82` chooses which pictures of figures are loaded. `group` has what several objects share, `object` lines below it have their own values. In a group `kind` 0 are persons
-and things (`event` is started when they are touched or spoken to), 1 are chests, 2 are monsters (`battle`). `figure`, `script` (the script of the object, [script-commands.md](script-commands.md)),
-`speed`, `slides`, `touch`, `flags`, `bits` are the same for the group; an object may add 0 to 7 to `figure`, 0 to 3 to `script`, 0 to 7 to `event` (`figure+`, `script+`, `event+`; for chests
-`script+` up to 255, for monsters `script+` and `battle+` up to 15). `there`: it is there when the map is loaded.
-The meaning of the bits in `flags`, `bits` and `touch` is the matter of the code for the actors.
+    objects sprites=32
+    group kind=thing figure=mushroom_man_red_64 script=idle_00f start=press turns feet meets=for_party event=$26D
+      object x=8 y=14 level=8 facing=2 there
+      object x=9 y=20 level=8 facing=2 there figure+=1 event+=2   # mushroom_man_blue_65
+
+`objects` starts the list; `sprites` is the setting in `picture-settings.txt` that shares out the video memory for the figures ([sprites.md](sprites.md)). `group` has what several objects share, and 1 to 16 lines
+`object` below it have their own values. How the game uses all this: [../actors.md](../actors.md).
+
+| `group` | |
+|---|---|
+| `kind` | `thing`: a person or thing; `chest`; `monster` |
+| `figure` | what it looks like: a line of `figures.txt` in the files of the sprites |
+| `script` | what it does by itself ([script-commands.md](script-commands.md)) |
+| `speed` | 0 to 7 |
+| `start` | how the player starts its event or battle: `press`, `press_facing`, `press_or_land_or_hit`, `press_or_touch`, `press_or_touch_facing`, `any`, `hit`, `land`, `land_or_hit`, `touch`, `touch_facing`, `touch_or_land_or_hit`. *press* is the button A, *touch* walking against it, *land* a jump on it, *hit* a jump against it from below; with *facing* the hero has to look at it. Without `start` nothing does |
+| `turns` | it turns to the hero before the event |
+| `barred` | cells of the ground with `only_party` are closed to it |
+| `feet` | its feet move when it walks |
+| `lands` | it stands on other objects |
+| `always` | without effect |
+| `meets` | what stops it, with commas between the words: `ground`, `hero`, `party`, `things`; `for_party` and `for_things`: those are stopped by it. No code was found that reads `unread_1` and `unread_2` |
+| `stop` | what becomes of a movement that does not get through. `waits` (the usual one, not written): it is tried again in each frame. `waits_2`: the same, but its height may follow the ground. `slides`: it goes as far as it is free, and the rest is lost. `gives_up`: like `waits` while the object stands on the middle of a cell, else like `slides`; a movement by cells ends in front of a closed one |
+| `event` | the event that starts. For a monster one of `$010` to `$017`: they run the battle and what comes after it |
+| `battle` | only for monsters: the pack of enemies, a line of `packs.txt` ([battle-data.md](battle-data.md)) |
+
+| `object` | |
+|---|---|
+| `x`, `y`, `level`, `facing` | its place and direction |
+| `there` | it is there at the start of a game. Scripts can change that, and the game keeps it |
+| `figure+`, `script+`, `event+` | for a thing: added to the numbers of the group, up to 7, 3 and 7. The words of the sums stand behind the line as a comment |
+| `holds` | for a chest: the number of what is inside. The event of the chest gets it |
+| `script+`, `battle+` | for a monster: added to the numbers of the group, up to 15 |
+
+**Words and numbers.** A number is understood wherever a word stands. The words for `kind`, `start`, `meets`, `stop` and the switches are those of `tools/formats/objects/names.txt`. A figure is named after its sprite and a script
+after what its commands do, both with their number behind: `python tools/formats/objects/list.py figures` and `scripts` print them, figures with a decimal and scripts with a hexadecimal number. These words come from the
+ROM of the game. They stay when you change a figure or a script, and a wrong pair of word and number is refused.
 
 ### Masks
 
@@ -154,7 +189,7 @@ object.
 | `moves`, `direction` | the ground carries along: speed 1 to 3 to a direction. In place of `not_with` |
 | `priority`, `upper_priority` | how figures here are drawn against the layers, 0 to 3; `upper_priority` for those on the upper floor |
 | `counter` | the player can speak to someone behind it |
-| `only_party` | objects of the map with bit 7 in byte 9 do not enter |
+| `only_party` | closed to objects of the map that are `barred` |
 | `struck`, `struck_kind` | a block that the hero can hit from below, and what becomes of it |
 | `battle` | which of the four backgrounds of `battles=` in `graphics.txt` a battle has that starts here. 0 in all records of the game |
 
@@ -166,7 +201,7 @@ Which of the two files a set uses stands in `graphics.txt` (`ground=`).
 
 ## Edits that are refused
 
-Numbers out of range, unknown parts, mirrored tiles, tiles of a wrong tileset, a layer of another size, a shared block with two versions, changes in the wrong order, too many kept changes, lists of
+Numbers out of range and numbers of things that do not exist, unknown parts and words, more than a map has room for, mirrored tiles, tiles of a wrong tileset, a layer of another size, a shared block with two versions, changes in the wrong order, too many kept changes, lists of
 map `$1FF` (its tables have no end). Each message has the file and the line, or column and row.
 
 ## Limits

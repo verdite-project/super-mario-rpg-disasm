@@ -7,7 +7,7 @@
 7E:072A 2 battleAction           note=ACTION_...
 7E:072C 2 actionNumber           note=of the attack, spell, thing, text ... that the action uses
 7E:072E 2 actionValue
-7E:0730 32 battleTargets         note=addresses of the fighters that the action hits, 0 behind the last
+7E:0730 30 battleTargets         note=addresses of the fighters that the action hits, 0 behind the last
 7E:0750 2 actingFighter
 7E:0760 16 targetCandidates
 7E:0770 30 formerTargets         note=all fighters that a spell with several hits has hit so far, 0 behind the last
@@ -130,8 +130,8 @@
 7E:00E0 2 takenValues            in=C2:E41F-C2:E4C7
 
 # I-RAM, which both processors have at $3000; for the SA-1 it is the direct page too. Other modules use the same cells for other things.
-00:3032 1 partySize              in=C2:DC49-C2:DD92
-00:3033 5 partyMembers           in=C2:DC49-C2:DFFF    note=numbers of the members in their order
+00:3032 1 partySize              note=members of the party, 1 to 5
+00:3033 5 partyMembers           note=numbers of the members in their order
 00:304C 2 padRingPosition        in=C2:0000-C2:FFFF    note=place of the next frame in padRing, two bytes for each
 00:304E 2 pressAlwaysGood        in=C2:D237-C2:D2C6    note=bit 0, in a demonstration
 00:30D0 2 pressStart             in=C2:A000-C2:D2C6    note=twice the frames from padRingPosition on

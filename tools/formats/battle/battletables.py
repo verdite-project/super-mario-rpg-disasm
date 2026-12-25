@@ -92,8 +92,8 @@ MONSTER = Record(16, [
     Field("magicAttack", 5, "for spells and magic attacks"),
     Field("magicDefence", 6, "against them"),
     Field("fp", 7, "FP"),
-    Field("evade", 8, "per cent of the physical hits that miss it"),
-    Field("magicEvade", 9, "the same for magic"),
+    Field("evade", 8, "per cent of the physical hits that miss it", last=100),
+    Field("magicEvade", 9, "the same for magic", last=100),
     Flags("traits", 0x0A, "stays: 0 HP do not defeat it; otherPicture: another way in the script of its object at F5:21E2",
           {0: "stays", 1: "otherPicture"}, bits=2),
     Flags("protection", 0x0B, "from the start: everything, defeatAtOnce", {0: "everything", 1: "defeatAtOnce"}, bits=2),
@@ -125,12 +125,12 @@ REWARD = Record(6, [
 ATTACK = Record(4, [
     Field("strength", 0, "0-7: damage times 1, 1.5, 2, 4, 8, 16, 32, 64; added to the magic attack", bits=3),
     Flags("flags", 0, "defeats: at once; magic; quiet: no number is shown; noDamage", {0: "defeats", 1: "magic", 2: "quiet", 3: "noDamage"}, shift=3, bits=4),
-    Field("chance", 1, "per cent that hit"),
+    Field("chance", 1, "per cent that hit", last=100),
     Flags("states", 2, "states for the target: " + ", ".join(STATES.values()), STATES),
     Flags("boosts", 3, "boosts for the target: " + ", ".join(BOOSTS.values()), {k - 3: v for k, v in BOOSTS.items()}, shift=3, bits=4),
 ])
 TARGETS = {1: "choose", 2: "foes", 3: "everybody", 4: "side", 5: "beaten", 6: "sideFixed", 7: "others"}
-TARGET_TEXT = ("whom: choose: the cursor can go to the next one; foes, not friends; everybody; side: all of it; beaten ones; sideFixed: the cursor stays on its side; "
+TARGET_TEXT = ("whom: choose: the cursor can go to the next one; foes, not friends; everybody; side: all of it; beaten: those that are beaten too; sideFixed: the cursor stays on its side; "
                "others: not oneself; for a monster: one at random")
 THING = Record(18, [
     Choice("kind", 0, "weapon, armour, accessory, other", {0: "weapon", 1: "armour", 2: "accessory", 3: "other"}, bits=2, usual=3),
@@ -164,7 +164,7 @@ SPELL = Record(12, [
     Flags("targets", 3, TARGET_TEXT, TARGETS),
     Flags("element", 4, "of the spell", ELEMENTS, shift=4, bits=4),
     Field("power", 5, "added to the magic attack"),
-    Field("chance", 6, "per cent that hit"),
+    Field("chance", 6, "per cent that hit", last=100),
     Flags("states", 7, "states, see does", STATES),
     Flags("boosts", 8, "boosts: " + ", ".join(BOOSTS.values()), {k - 3: v for k, v in BOOSTS.items()}, shift=3, bits=4),
     Choice("special", 0x0A, "routine of its own: showHp, nothing, dismiss, revive, addVariable",

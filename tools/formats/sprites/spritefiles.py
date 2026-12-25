@@ -386,11 +386,12 @@ def _build_effects(top, out):
     count, blocks = files(top, "effects", 1, "txt"), []
     if count > MOST_EFFECTS:
         raise FileError("%d effects, %d are the most" % (count, MOST_EFFECTS))
-    path, data = os.path.join(top, "battle-effects.txt"), bytearray()
+    path, data, rows = os.path.join(top, "battle-effects.txt"), bytearray(), {}
     for k, v in enumerate(records(top, "battle-effects.txt", r"effect\s+%s:\s*pictures\s+%s\s+colours\s+%s\s+centre\s+%s\s+%s" % ((NUMBER,) * 5),
                                   "effect <number>: pictures <file> colours <row> centre <x> <y>", BATTLE_EFFECTS, BATTLE_EFFECTS)):
         if v[0] >= count or max(v[1:4]) > 255:
             raise FileError("%s:%d: effect $%02X: %s" % (path, v[4], k, "there are no pictures %d" % v[0] if v[0] >= count else "a number above 255"))
+        rows.setdefault(v[0], []).append((v[1], k, v[4]))
         data += bytes((v[1], v[0], v[2], v[3]))
     out["BattleEffects"] = bytes(data)
     for n in range(count):
@@ -401,6 +402,10 @@ def _build_effects(top, out):
             blocks.append(X.write(e))
         except X.EffectError as x:
             raise FileError("%s:%s %s" % (path, "%d:" % x.line if x.line else "", x)) from None
+        have = len(e.colours) >> e.depth
+        for row, k, line in rows.get(n, []):
+            if row >= have:
+                raise FileError("%s:%d: effect $%02X: row %d of the colours is not there, the last one of the pictures %d is %d" % (os.path.join(top, "battle-effects.txt"), line, k, row, n, have - 1))
     where = place(blocks, EFFECT_BANKS, "effects")
     out.update(_fill(blocks, where, EFFECT_BANKS, False))
     out["EffectPictures"] = _table(where, "EffectPictures")
@@ -428,7 +433,8 @@ def _build_poses(top, out, old, uses, sets_):
 
 
 def _build_pictures(top, out, sets_):
-    blocks = [tiles_from(os.path.join(top, "pictures", "%03d.png" % n), count) if count else b"" for n, (count, _first, _line) in enumerate(sets_)]
+    paths = [os.path.join(top, "pictures", "%03d.png" % n) for n in range(len(sets_))]
+    blocks = [tiles_from(path, count) if count or os.path.exists(path) else b"" for path, (count, _first, _line) in zip(paths, sets_)]
     where, table = place(blocks, PICTURE_BANKS, "pictures"), bytearray()
     out.update(_fill(blocks, where, PICTURE_BANKS, True))
     for (bank, at), (_count, first, _line) in zip(where, sets_):

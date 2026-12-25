@@ -79,6 +79,18 @@ The scripts of the attacks look at the pad themselves. For the hero without a we
 the full effect, 27 to 34 and 42 to 49 frames the half one (counted by pressing at every frame in turn from one saved state). Other weapons and blocks were not measured. The
 profile `fight` and `opening.inp` press A at chance moments, so they meet the window now and then, not each time.
 
+## What the original reads by chance
+
+Two faults of the original read bytes that have nothing to do with the purpose. In a moved ROM other bytes lie there, so the picture differs although no address is wrong.
+Before a job starts, the plug-in (`even_out` in `tools/game/emu.py`) sets both right, in the original ROM and in the moved one alike:
+
+| place | fault | what the plug-in does |
+| --- | --- | --- |
+| `C1:2214` | the address of `GroundColours` is added twice for the first colour of a battlefield; the game reads a word out of the battle scripts | takes one of the two away, in the memory of the emulator only |
+| `C9:4F3E` | the end of the lists of changes of map `1FE`, the last one, is never set; the game goes through thousands of changes that are none | sets the end to the start |
+
+So a comparison says nothing about these two places themselves. The files of the ROM are not changed.
+
 ## Job lists
 
 `tools/emu/joblists/make.py` writes the lists from the tables of the ROM and the rules in its head; the lists are tracked, so a change of the generator shows as a change of jobs.

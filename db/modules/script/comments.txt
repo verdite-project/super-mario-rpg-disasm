@@ -196,7 +196,7 @@ C0:47C4 head Command `count_byte` (FD 5E): as `count`, the thing in 70A7.
 C0:47D0 head Command `wait_page` (5B): waits while the menu is wanted that the player opens with X (00:3178). In some
 C0:47D0 head cases it gives the processor back.
 C0:47D9 head Command `if_saved` (5C): jumps when 40:0FFE is not 0.
-C0:47EB head Command `touch_ground` (5D): 00:3177 = the object the hero stands on: it is not touched again.
+C0:47EB head Command `touch_ground` (5D): 00:3177 = the object the hero stands on: its event for landing starts once more.
 C0:47FA head Command `window_letters` (5E): starts the third window of the title (00:3197 = 1).
 C0:4808 head Command `window_outline` (5F): makes an outline of the picture of the title in work RAM (00:3198 = 1).
 C0:4816 head Codes 59, 5A: no command. The event ends.
@@ -840,8 +840,8 @@ C0:CF21 head Command `row_add_result` (0F): the row of colours goes on by `resul
 C0:CF37 head Command `speed` (10): the speed of the movement (walk), of the pictures (steps), or of both; bits 3 to 5 have
 C0:CF37 head no use.
 C0:CF63 head Command `bits_0d` (11): the low four bits of +0D; nothing in the field reads them.
-C0:CF72 head Command `ground_mode` (12): +0B bits 0-1: 0 stops at the ground, 1 gives up a movement that is stopped, 3 goes
-C0:CF72 head through.
+C0:CF72 head Command `ground_mode` (12): +0B bits 0-1: 0 stops at the ground, 1 only in the middle of a
+C0:CF72 head square, else it goes on, 3 goes through.
 C0:CF81 head Command `in_front` (13): +08 bits 6-7, from 0 to 3: which of two objects is in front.
 C0:CF99 head Command `goes_with` (14): +0E bits 0-3: 0 alone; to 10 the object so many places before it; 11 the first
 C0:CF99 head layer; 12 to 14 the members; 15 the object in 70AB.
@@ -855,8 +855,8 @@ C0:CFEC head Command `bit_0e_4_on` (FD 04): +0E bit 4; nothing in the field read
 C0:CFF7 head Command `bit_0e_4_off` (FD 05): +0E bit 4 clear.
 C0:CFFF head Command `bit_0e_5_on` (FD 06): +0E bit 5; nothing in the field reads it.
 C0:D007 head Command `bit_0e_5_off` (FD 07): +0E bit 5 clear.
-C0:D00F head Command `bit_09_7_on` (FD 08): +09 bit 7: squares of some kinds do not stop it (C9:B83C).
-C0:D01A head Command `bit_09_7_off` (FD 09): +09 bit 7 clear: these squares stop it.
+C0:D00F head Command `bit_09_7_on` (FD 08): +09 bit 7: squares for the party only (`only_party`) stop it, too (C9:B838).
+C0:D01A head Command `bit_09_7_off` (FD 09): +09 bit 7 clear: these squares do not stop it.
 C0:D022 head Command `turns_on` (FD 0A): it looks at the hero when the hero speaks to it (+08 bit 4).
 C0:D02D head Command `turns_off` (FD 0B): it does not look at the hero when the hero speaks to it (+08
 C0:D02D head bits 3 and 4 clear).

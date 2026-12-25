@@ -1,0 +1,7 @@
+00:04F0 head Runs in RAM (copied from C1:009D), so that the SA-1 has the ROM for itself: waits until the SA-1 has done its
+00:04F0 head command (sa1Command = 0). Any widths, any DB. Out: 8-bit A, A = 0. On the main processor.
+00:0800 head Runs in RAM (copied from C2:8F51, C2:9C9F or FF:A88F), so that the SA-1 has the ROM for itself: waits until
+00:0800 head 00:3060 holds the number in A. In: A (low byte), DB = a bank that sees I-RAM. Keeps all registers and
+00:0800 head widths. On the main processor.
+7E:FA00 head Runs in RAM (copied from C3:0681), so that the SA-1 has the ROM for itself: waits until the SA-1 is half
+7E:FA00 head through its program (sa1Halfway is not 0). 8-bit A, any DB; out the same. Clobbers A. On the main processor.

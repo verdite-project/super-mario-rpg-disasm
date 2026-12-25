@@ -1,0 +1,71 @@
+# The logos and the title. Main processor; the work of a frame goes to 40:2000 on, where the SA-1 makes the sprites from it (Title_DrawSprites).
+7E:0041 1 titleService           in=C0:733F-C0:7F90,C9:E02E-CA:0000
+7E:0042 1 attractModeOfTitle     in=C0:733F-C0:7F90,C9:E02E-CA:0000 note=the same cell as attractMode
+7E:0043 1 attractEndsOfTitle     in=C0:733F-C0:7F90,C9:E02E-CA:0000
+7E:0060 3 titlePtr1              in=C0:733F-C0:7F90,C9:E02E-CA:0000
+7E:0062 2 titlePtr2              in=C0:733F-C0:7F90,C9:E02E-CA:0000
+7E:0064 2 titlePtr3              in=C0:733F-C0:7F90,C9:E02E-CA:0000
+7E:0066 2 titlePtr4              in=C0:733F-C0:7F90,C9:E02E-CA:0000
+7E:006C 2 titleTemp1             in=C0:733F-C0:7F90,C9:E02E-CA:0000
+7E:006E 2 titleTemp2             in=C0:733F-C0:7F90,C9:E02E-CA:0000
+7E:0070 2 titleArg1              in=C0:733F-C0:7F90,C9:E02E-CA:0000
+7E:0072 2 titleArg2              in=C0:733F-C0:7F90,C9:E02E-CA:0000
+7E:0080 1 titleCount1            in=C0:733F-C0:7F90,C9:E02E-CA:0000
+7E:0081 1 titleCount2            in=C0:733F-C0:7F90,C9:E02E-CA:0000
+7E:0082 2 titleCount3            in=C0:733F-C0:7F90,C9:E02E-CA:0000
+7E:0085 1 titleTemp3             in=C0:733F-C0:7F90,C9:E02E-CA:0000
+7E:0088 2 titleTemp4             in=C0:733F-C0:7F90,C9:E02E-CA:0000
+7E:008A 2 titleTemp5             in=C0:733F-C0:7F90,C9:E02E-CA:0000
+7E:0203 1 pictureStep            in=C0:733F-C0:7F90,C9:E02E-CA:0000 note=place in the list of the scene in front of the title
+7E:0205 1 logoStep               in=C0:733F-C0:7F90,C9:E02E-CA:0000
+7E:D000 $360 titleHdmaTables     in=C0:733F-C0:7F90,C9:E02E-CA:0000
+00:301C 2 colourMixFrames        in=C0:733F-C0:7F90,C9:E02E-CA:0000 note=for command $14 of the SA-1
+00:301E 2 colourMixStep          in=C0:733F-C0:7F90,C9:E02E-CA:0000
+00:3060 2 titleSa1Ptr1           in=C0:733F-C0:7F90
+00:3062 1 titleSa1Ptr2           in=C0:733F-C0:7F90
+00:3063 1 titleSa1Row            in=C0:733F-C0:7F90
+00:3064 1 titleSa1Column         in=C0:733F-C0:7F90
+00:3065 1 titleSa1Flags          in=C0:733F-C0:7F90
+00:3070 2 titleSa1Arg1           in=C0:733F-C0:7F90
+00:3072 2 titleSa1Arg2           in=C0:733F-C0:7F90
+00:3076 2 titleSa1Arg3           in=C0:733F-C0:7F90
+00:3080 2 titleSa1Count1         in=C0:733F-C0:7F90
+00:308A 2 titleSa1Count2         in=C0:733F-C0:7F90
+00:308C 2 titleSa1Count3         in=C0:733F-C0:7F90
+40:2000 1 titleSwordCount        in=C0:733F-C0:7F90,C9:E02E-CA:0000 note=1: the sword is there. The next seven are the same for the others
+40:2001 1 titleBigStar           in=C0:733F-C0:7F90,C9:E02E-CA:0000
+40:2002 1 titleSevenStars        in=C0:733F-C0:7F90,C9:E02E-CA:0000 note=bit 6 the circle, bit 7 the colours
+40:2003 1 titleSparkCount        in=C0:733F-C0:7F90,C9:E02E-CA:0000
+40:2004 1 fallingCount1          in=C0:733F-C0:7F90,C9:E02E-CA:0000
+40:2005 1 fallingCount2          in=C0:733F-C0:7F90,C9:E02E-CA:0000
+40:2006 1 fallingCount3          in=C0:733F-C0:7F90,C9:E02E-CA:0000
+40:2007 1 wispCount              in=C0:733F-C0:7F90,C9:E02E-CA:0000
+40:2008 8 titleSword             in=C0:733F-C0:7F90,C9:E02E-CA:0000 of=TitleObject
+40:2010 8 titleStar              in=C0:733F-C0:7F90,C9:E02E-CA:0000 of=TitleObject
+40:2018 56 sevenStars            in=C0:733F-C0:7F90,C9:E02E-CA:0000 of=TitleObject
+40:2050 224 titleSparks          in=C0:733F-C0:7F90,C9:E02E-CA:0000 of=TitleObject
+40:2130 64 fallingStars1         in=C0:733F-C0:7F90,C9:E02E-CA:0000 of=TitleObject
+40:2170 96 fallingStars2         in=C0:733F-C0:7F90,C9:E02E-CA:0000 of=TitleObject
+40:21D0 160 fallingStars3        in=C0:733F-C0:7F90,C9:E02E-CA:0000 of=TitleObject
+40:2270 32 titleWisps            in=C0:733F-C0:7F90,C9:E02E-CA:0000 of=TitleObject
+40:2290 1 starCircleX            in=C0:733F-C0:7F90,C9:E02E-CA:0000
+40:2291 1 starCircleY            in=C0:733F-C0:7F90,C9:E02E-CA:0000
+40:2292 1 starCircleSize         in=C0:733F-C0:7F90,C9:E02E-CA:0000
+40:2294 1 starCircleAngle        in=C0:733F-C0:7F90,C9:E02E-CA:0000
+40:2298 2 titleCameraY           in=C0:733F-C0:7F90,C9:E02E-CA:0000
+40:229A 1 cameraShakes           in=C0:733F-C0:7F90,C9:E02E-CA:0000
+40:229C 1 fallingStarsWay        in=C0:733F-C0:7F90,C9:E02E-CA:0000
+40:229E 1 titlePause             in=C0:733F-C0:7F90,C9:E02E-CA:0000
+40:22A0 1 lettersAtOnce          in=C0:733F-C0:7F90,C9:E02E-CA:0000
+40:22A1 1 titleSwordSeen         in=C0:733F-C0:7F90,C9:E02E-CA:0000
+40:22A2 1 titleBrightness        in=C0:733F-C0:7F90,C9:E02E-CA:0000
+40:22A8 1 titleLetterStep        in=C0:733F-C0:7F90,C9:E02E-CA:0000
+40:22A9 1 titleLettersPlace      in=C0:733F-C0:7F90,C9:E02E-CA:0000
+40:22AA 1 titleLetterFrame       in=C0:733F-C0:7F90,C9:E02E-CA:0000
+40:22AC 1 titleKeptTile          in=C0:733F-C0:7F90,C9:E02E-CA:0000
+40:22B0 1 glowOn                 in=C0:733F-C0:7F90,C9:E02E-CA:0000
+40:22B1 1 glowWay                in=C0:733F-C0:7F90,C9:E02E-CA:0000
+40:22B2 1 glowStrength           in=C0:733F-C0:7F90,C9:E02E-CA:0000
+40:22C0 32 emptyTiles            in=C0:733F-C0:7F90,C9:E02E-CA:0000
+40:22E0 32 emptyColours          in=C0:733F-C0:7F90,C9:E02E-CA:0000
+40:0FFE 1 swordWasSeen           in=C0:733F-C0:7F90,C9:E02E-CA:0000,C3:0000-C4:0000 note=kept with the saved games: the title shows the sword

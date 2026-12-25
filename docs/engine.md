@@ -25,7 +25,7 @@ The main processor waits in four loops in work RAM (`7F:F760` on), because it sl
 1. `C0:3682`: waits until the SA-1 is free and the picture has been drawn; writes the brightness; sends sprites (`Oam_Send`), one half of the pictures of the objects (`Actor_SendPictures`), changed layers and colours; reads the pads (`Pad_Read`).
 2. X opens the menu when no event has the control.
 3. `Field_RunFrame`, below.
-4. A change of the map (`mapChange`, or a way out that was touched) leaves the loop; else `FieldSound_RunTask`.
+4. A change of the map (`leavingMap`, or a way out that was touched) leaves the loop; else `FieldSound_RunTask`.
 
 ## One frame
 

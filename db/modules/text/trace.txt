@@ -1,3 +1,4 @@
+ptrimm C0:5E5D bank=FD      # the colours of the letters without a frame
 ptrimm C0:68B7 bank=FD      # + 32 x the number of the picture of the arrow
 # C3:6DC9 makes 224 letters, and 128 are here: the others come out of the colours behind them
 unit E4:9300-E4:EDD8

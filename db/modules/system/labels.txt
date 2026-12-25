@@ -67,7 +67,7 @@ C0:06B3 routine Message_ReadCell6
 C0:06E0 routine Message_ReadCell12
 C0:0705 routine Message_ReadRecord6
 C0:0724 routine Message_ReadCellObjects
-C0:0738 routine Message_CallC96FB7
+C0:0738 routine Message_FindPlace
 C0:073F routine Message_LoadFreeColours
 C0:0745 routine Message_PlaySound
 C0:074B routine Message_ReadWord
@@ -282,3 +282,8 @@ C0:83AE table Sa1Messages
 C0:F5C0 routine Sa1_PlaySound
 C0:F5C4 local waitFree
 C0:F5D0 local waitTaken
+7F:F760 routine Wait_Sa1Free
+7F:F766 routine Wait_Sa1HalfwayServing
+7F:F7A5 routine Wait_NextVblank
+7F:F7B2 routine Wait_Sa1FreeServing
+00:0460 routine Sa1_CopyTile

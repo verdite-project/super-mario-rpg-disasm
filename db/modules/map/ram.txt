@@ -1,5 +1,6 @@
 # RAM of module map. Values of places have 4 bits behind the point; the size of a cell of the ground is 32 x 16 pixels.
 # Cells in I-RAM that the battle uses for other things have scope=field.
+# A word that is read one byte in front of such a cell (mapLeft-1) is the cell x 256: one metatile is 256.
 00:3030 2 currentMap            note=number of the map
 00:3100 1 objectCount           scope=field note=objects in the first list, from 40:62A0
 00:3101 1 freeObjectCount       scope=field note=objects in the second list
@@ -58,7 +59,7 @@
 00:3170 2 touchedFloor          scope=field note=event of the floor that the hero stands on
 00:3172 2 touchedWay            scope=field note=address of the record in bank $DD
 00:3174 1 wayTouched            scope=field
-00:3177 1 heroRides             scope=field note=number of the object that the hero stands on, 0: none
+00:3177 1 touchedAgain          scope=field note=for one frame: the object under the hero whose event for landing starts once more; $FF only the ground is tested again; 0 nothing
 00:3179 1 layer3WithHero        scope=field note=not 0: layer 3 goes with the hero
 00:317A 1 mapHasWaves           scope=field
 00:317B 1 wavePhase             scope=field
@@ -199,20 +200,23 @@
 7E:8000 1792 redrawList         of=Redraw
 7E:9000 2048 sendList           of=SendEntry
 7E:A000 4096 sendData
+# Copies that stay after the picture buffer has covered the ones at 40:4800
+7E:3800 1024 tileChangeIndexCopy
+7E:3C00 1024 cellChangeIndexCopy
 7F:0000 8192 tilemap1           note=words, numbers of metatiles
 7F:2000 8192 tilemap2
 7F:4000 4096 tilemap3           note=bytes
-7F:5000 4096 metatiles1         note=four words each: left and right above, left and right below
-7F:6000 4096 metatiles2
-7F:7000 1024 metatiles3
-7F:7400 56 newColumn1
-7F:7440 56 newColumn2
-7F:7480 56 newColumn3
-7F:74C0 64 newRow1
-7F:7500 64 newRow2
-7F:7540 64 newRow3
+7F:5000 4096 metatiles1         scope=field note=four words each: left and right above, left and right below
+7F:6000 4096 metatiles2       scope=field
+7F:7000 1024 metatiles3       scope=field
+7F:7400 56 newColumn1         scope=field
+7F:7440 56 newColumn2         scope=field
+7F:7480 56 newColumn3         scope=field
+7F:74C0 64 newRow1            scope=field
+7F:7500 64 newRow2            scope=field
+7F:7540 64 newRow3            scope=field
 7F:8000 12288 groundRecords     of=GroundRecord
 7F:B000 8482 groundCells        note=words, numbers of ground records
-7F:D200 4241 placeMarks         note=for each cell bits 0-5 the lowest height of a way out or floor, bit 6 there is one, bit 7 more than one
+7F:D200 4241 placeMarks         scope=field note=for each cell bits 0-5 the lowest height of a way out or floor, bit 6 there is one, bit 7 more than one
 7F:E300 4241 placeKinds         note=bits 0-2 levels, bit 3 a floor, bit 4 bit 12 of the record, bit 6 one of a row of cells, bit 7 counts at its upper end for every cell of a body
 7F:F400 768 places              of=Place

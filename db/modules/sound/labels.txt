@@ -273,3 +273,6 @@ C4:0CF2 local findEnd
 C4:0CFA local found
 C4:0CFE routine SndCmd_QueueInstrument
 C4:2747 data Song_Count
+C4:0003 routine Sound_Gap1
+C4:0007 routine Sound_Gap2
+C4:000B routine Sound_Gap3

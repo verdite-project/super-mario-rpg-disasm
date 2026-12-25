@@ -1,4 +1,5 @@
 # RAM of module actor. $30xx is the direct page of the SA-1; cells that the battle uses for other things have scope=field.
+00:303F 1 membersOnMap        scope=field note=members of the party that have an object on the map, 3 at most
 00:3102 1 spriteCacheCount    scope=field
 00:3105 1 masksDrawn          scope=field note=0: the pieces of the map in front of figures are not drawn
 00:3107 1 picturesHalf        scope=field note=half of the picture buffer that was sent last: 1 the first, 0 the second
@@ -29,6 +30,7 @@
 00:3465 1 tileCopyBank        note=bank of the source in the program at 00:3460 that copies a tile
 00:3470 32 emptyTile          scope=field
 00:3490 624 spriteCache       of=CachedSprite scope=field note=sprites in use on the map
+7E:0248 1 figuresSent          note=pictures of the figures that go to the video memory: 0 all of them, 1 less, and changed tiles in every second frame, 2 none; EventCmd_FiguresLess to EventCmd_FiguresOff
 7E:024A 2 sentPicturesBytes
 7E:024C 2 sentPicturesFrom
 7E:024E 2 sentPicturesTo

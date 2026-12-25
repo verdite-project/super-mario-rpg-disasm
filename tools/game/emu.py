@@ -63,6 +63,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import romdata
 
 from snesdis.emu.game import EmuGame, Requirement
+from snesdis.emu.mesen import MEM_PRGROM
 from snesdis.emu.ram import get, put
 
 W, IRAM, BWRAM = 0x7E0000, 0x3000, 0x400000
@@ -89,6 +90,10 @@ HERO, PLACE0, PLACE_SIZE, FLAGS = 0x402000, 0x402F58, 0x18, 0x403040
 # ---- ROM
 PACKS, GROUPS = 0xF9000A, 0xF9C000                      # the word with the address of the packs (4 bytes each); 26 bytes for the monsters of a formation
 SCRIPT_BANKS = 0xDE0000                                 # and the next two
+
+# ---- what the original reads by chance (even_out)
+FIRST_COLOUR = 0xC12227                                 # the operand of `lda f:GroundColours,x`: X holds that address already (C1:2214)
+CHANGES_END = 0x7E3BFE, 0x7E3FFE                        # where the changes of tiles and of cells of map 1FE end: never set (C9:4F3E)
 
 PARTS = ("poke", "party", "level", "spells", "wear", "bag", "coins", "frogs", "flower", "flags", "script",
          "warp", "at", "z", "face", "half", "map event", "battle", "formation", "ground", "shop", "menu", "world", "event", "events", "each")
@@ -757,7 +762,19 @@ class MarioRpg(EmuGame):
         else:
             self.row[5] = 0
 
+    def even_out(self, m, w):
+        """The original reads two things by chance, out of what lies at another place in a moved ROM. Set right in every ROM, a comparison sees the rest of the picture."""
+        at = self.image(FIRST_COLOUR)
+        if self.rom[at - 1] != 0xBF or self.rom[at + 3] != 0x8D:
+            raise RuntimeError("no `lda f:GroundColours,x` at %06X" % at)
+        for i in (0, 1):
+            m.write(at + i, 0, MEM_PRGROM)
+        for a in CHANGES_END:
+            put(m, a, le(get(w, a - 2, 2)))
+
     def job_frame(self, m, st, job, w, rel):
+        if rel == 0:
+            self.even_out(m, w)
         if job.get("action") and self.m is m:
             self.advance(m, w)
 
