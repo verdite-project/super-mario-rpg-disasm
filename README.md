@@ -35,5 +35,5 @@ callers, or every use of a RAM address.
 | | | Printed by |
 |---|---|---|
 | ROM | byte-identical | `python tools/build.py --build-dir build/x` |
-| Code found | 266,856 bytes for both processors, 3,983 of them never used; every jump has its targets, and nothing else looks like code | `python tools/dis/trace.py`, `python tools/dis/dispatch.py --untraced` |
+| Code found | 266,856 bytes for both processors, 3,234 of them never used; every jump has its targets, and nothing else looks like code | `python tools/dis/trace.py`, `python tools/dis/dispatch.py --untraced` |
 | Names | not begun | `python tools/lint.py` |

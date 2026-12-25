@@ -1,17 +1,33 @@
 # <range, end exclusive>  <module>  <source file>  [run=BB] [fixed]     (docs/database.md of the toolkit)
 # A first cut: split and name the files as the subsystems become known.
-C0:0000-C0:7F90  system  system/bank_c0_lo.s
+C0:0000-C0:0A88  system  system/start.s
+C0:0A88-C0:0D68  system  system/state.s
+C0:0D68-C0:1AE0  actor  actor/movement.s
+C0:1AE0-C0:3C47  map  map/map.s
+C0:3C47-C0:57FD  script  script/events.s
+C0:57FD-C0:6953  text  text/windows.s
+C0:6953-C0:733F  system  system/common.s
+C0:733F-C0:7F90  title  title/start.s
 C0:7F90-C0:8000  system  system/header.s  fixed
-C0:8000-C0:F2B1  unsorted  unsorted/bank_c0_hi.s
+C0:8000-C0:83CE  system  system/sa1.s
+C0:83CE-C0:B88B  actor  actor/objects.s
+C0:B88B-C0:CA45  script  script/common.s
+C0:CA45-C0:F2B1  actor  actor/scripts.s
 C0:F2B1-C0:F5C0  sound  sound/field.s
-C0:F5C0-C1:0000  unsorted  unsorted/bank_c0_end.s
-C1:0000-C2:0000  unsorted  unsorted/bank_c1.s
-C2:0000-C2:9EA5  unsorted  unsorted/bank_c2.s
+C0:F5C0-C1:0000  unsorted  unsorted/bank_c0.s
+C1:0000-C2:0000  battle  battle/commands.s
+C2:0000-C2:9EA5  battle  battle/battle.s
 C2:9EA5-C2:9FCA  sound  sound/battle.s
-C2:9FCA-C3:0000  unsorted  unsorted/bank_c2_end.s
-C3:0000-C3:7ABE  unsorted  unsorted/bank_c3.s
+C2:9FCA-C2:A000  battle  battle/battle.s
+C2:A000-C3:0000  battle  battle/rules.s
+C3:0000-C3:1568  menu  menu/kernel.s
+C3:1568-C3:7ABE  menu  menu/pages.s
 C3:7ABE-C3:7B4C  sound  sound/menu.s
-C3:7B4C-C4:0000  unsorted  unsorted/bank_c3_end.s
+C3:7B4C-C3:7C03  menu  menu/pages.s
+C3:7C03-C3:92DB  menu  menu/world_map.s
+C3:92DB-C3:B61D  scene  scene/mine_cart.s
+C3:B61D-C3:DE78  scene  scene/scenes.s
+C3:DE78-C4:0000  menu  menu/tables.s
 C4:0000-C4:0D0D  sound  sound/player.s
 C4:0D0D-C4:2333  sound  sound/program.s
 C4:2333-C4:2826  sound  sound/tables.s
@@ -23,7 +39,8 @@ C6:0939-C7:0000  sound  sound/samples_c6.s
 C7:0000-C8:0000  sound  sound/samples_c7.s
 C8:0000-C9:0000  sound  sound/samples_c8.s
 C9:0000-C9:4000  sound  sound/samples_c9.s
-C9:4000-CA:0000  unsorted  unsorted/bank_c9.s
+C9:4000-C9:E02E  map  map/layers.s
+C9:E02E-CA:0000  title  title/title.s
 CA:0000-CB:0000  unsorted  unsorted/bank_ca.s
 CB:0000-CC:0000  unsorted  unsorted/bank_cb.s
 CC:0000-CD:0000  unsorted  unsorted/bank_cc.s
@@ -36,7 +53,7 @@ D2:0000-D3:0000  unsorted  unsorted/bank_d2.s
 D3:0000-D4:0000  unsorted  unsorted/bank_d3.s
 D4:0000-D4:6000  unsorted  unsorted/bank_d4.s
 D4:6000-D4:8000  sound  sound/samples_d4.s
-D4:8000-D5:0000  unsorted  unsorted/bank_d4_end.s
+D4:8000-D5:0000  unsorted  unsorted/bank_d4_8000.s
 D5:0000-D6:0000  unsorted  unsorted/bank_d5.s
 D6:0000-D7:0000  unsorted  unsorted/bank_d6.s
 D7:0000-D8:0000  unsorted  unsorted/bank_d7.s
@@ -46,7 +63,7 @@ DA:0000-DB:0000  unsorted  unsorted/bank_da.s
 DB:0000-DC:0000  unsorted  unsorted/bank_db.s
 DC:0000-DC:8000  unsorted  unsorted/bank_dc.s
 DC:8000-DC:EA00  sound  sound/samples_dc.s
-DC:EA00-DD:0000  unsorted  unsorted/bank_dc_end.s
+DC:EA00-DD:0000  unsorted  unsorted/bank_dc_ea00.s
 DD:0000-DE:0000  unsorted  unsorted/bank_dd.s
 DE:0000-DF:0000  unsorted  unsorted/bank_de.s
 DF:0000-E0:0000  unsorted  unsorted/bank_df.s
@@ -81,7 +98,9 @@ FB:0000-FC:0000  unsorted  unsorted/bank_fb.s
 FC:0000-FD:0000  unsorted  unsorted/bank_fc.s
 FD:0000-FE:0000  unsorted  unsorted/bank_fd.s
 FE:0000-FF:0000  unsorted  unsorted/bank_fe.s
-FF:0000-100:0000  unsorted  unsorted/bank_ff.s
+FF:0000-FF:A000  unsorted  unsorted/bank_ff.s
+FF:A000-FF:BBFF  scene  scene/parade.s
+FF:BBFF-100:0000  unsorted  unsorted/bank_ff_bbff.s
 # Programs that run from RAM
 7F:F760-7F:F7F6  system  system/wait_7F.s  image=wait7f
 00:0460-00:0467  system  system/wait_0460.s  image=wait0460
