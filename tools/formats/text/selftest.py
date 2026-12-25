@@ -50,12 +50,24 @@ def errors(rom):
             ("words.txt", '0 "', '0 ""\n1 "', "a number from 0"), ("words.txt", '0 "', '200 "', "a number from 0"), ("words.txt", '0 "', '=# "', "missing"),
             ("words.txt", '0 "', '0 "' + "x" * 400, "need more"), ("words.txt", '0 "', '0 "ß', "no letter"),
             ("letters.txt", "width 4", "width 16", "at most 15"), ("letters.txt", "=== $20", "=== $1F", "each of"), ("letters.txt", "................\n", "...\n", "12 lines"),
+            ("letters.txt", "=== $41 A", "=== $41 B", "$41 is the letter A"),
             ("letters.txt", "................\n", "................\n................\n", "12 lines"), ("letters.txt", "................", "...........x....", "12 lines"),
             ("E00.txt", first, title + "\nA “B”  C{space}\n{letter $41}{pause 3}{wait}{result}{word 16}{end}", None), ("E00.txt", first, title + "\nA{text %s}B{end}" % own, "twice"),
             ("words.txt", '16 "', '16 "a', None), ("letters.txt", "width 4", "width 5", None), ("E00.txt", first, title + " none", None),
         ]
         refused = taken = 0
         faults = []
+        stranger = os.path.join(top, "E01.txt")
+        with open(stranger, "w", encoding="utf-8") as f:
+            f.write(whole)
+        try:
+            F.build(rom, top)
+            faults.append("a file that nobody reads was taken")
+        except F.FileError as e:
+            refused += 1
+            if "E01.txt: no file of this name is read" not in str(e):
+                faults.append("a file that nobody reads: %s" % e)
+        os.remove(stranger)
         for k, (name, old, new, want) in enumerate(cases):
             path = os.path.join(top, name)
             with open(path, encoding="utf-8") as f:

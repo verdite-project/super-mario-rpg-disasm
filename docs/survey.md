@@ -65,8 +65,7 @@ The unpackers and the packed banks have a module, `packing` ([formats/packing.md
 The frame, start, interrupts, messages and commands are the module `system` ([engine.md](engine.md)): `C0:0088-0D68`, `C0:6953-733F`, `C0:7F90-83CE`, `C0:F5C0-F5D5`.
 The persons and things of the maps are `actor` ([actors.md](actors.md)): `C0:0D68-1AE0`, `C0:83CE-B88B`, and `DD:B000-DFFF`. Their pictures are `sprites` ([formats/sprites.md](formats/sprites.md)): E5 to F3, F4 up to `D000`, F6.
 
-Not cut out yet, in `unsorted`: `C0:F5D5-F782` tests of map cells,
-`DD:A000-AB68` waves of the layers, line by line (command `1A` and others), and the banks that hold only data.
+Not cut out yet, in `unsorted`: some of the banks that hold only data.
 
 ## Banks
 
@@ -91,7 +90,7 @@ Which blocks the packed banks hold, by number, and who loads them: [formats/pack
 | E0 | `E000` the floors of the maps, at which an event or a way is touched | `C9:6DFA` |
 | E1 | scripts of the objects, 1,024 addresses first | `C0:8E19`, `C0:CE1F` |
 | E2, E3, E4 | texts of the field in eight parts; each bank has the addresses of its parts first (4, 2, 2) | `C0:5816` |
-| E4 | behind the texts: `9000` the packing words of the texts, `9280` widths of the letters (battle and pages read them, too), `9300-9C6F` colours of battle and pages, `A000` colours of the sprites of a map | `C0:60FF`, `C0:2BF5` |
+| E4 | behind the texts: `9000` where each packing word of the texts begins, `9280` widths of the letters (battle and pages read them, too), `9300` and `9380` widths of other letters of battle and pages, `9400` the first of them, `A000` colours of the sprites of a map | `C0:60FF`, `C0:2BF5` |
 | E5 | `0000-2FFF` tables of the sprites, `3000` colours, `9000` poses ([formats/sprites.md](formats/sprites.md)) | `C2:7121` on, `C0:87EC` |
 | E6, E7 | poses of the sprites | the same |
 | E8-F2 | pictures of the sprites, not packed | the SA-1 copies them: `C2:758D` on (battle), `C3:10AE` (pages), `C0:A663` (field) |
@@ -202,7 +201,7 @@ Parameters are in `$3018-3022` and in the state of the field itself.
 | `01` | `8184` | runs the program behind the `jml` at `00:3004`; so battle, pages and parade use the SA-1 | `C1:0262`, `C3:0651` |
 | `02`, `03` | `819F`, `81A4` | its interrupt on, off | `C0:088E`, `C0:0939` |
 | `04` | `81A9` | unpacks a block, by number, to `40:4000` | `C0:2CBF`, `2DF9`, `2F67` |
-| `05`, `06` | `81B2`, `81B7` | unpacks a block by number, by address, to where the caller says | `C0:0002`, `0016` |
+| `05`, `06` | `81B2`, `81B7` | unpacks a block by number, by address, to where the caller says | `C0:003A`, `0045`, which nothing asks for |
 | `07`, `08` | `81BC`, `81CD` | state of a new game; `08` keeps more when a game is loaded | `C0:02E0`; `C0:02F3`, `0346` |
 | `09` | `81F3` | the objects and the ways out of the map | `C0:02FE`, `0346` |
 | `0A` | `8203` | the objects again, after a page or a battle | `C0:0393` |
@@ -246,10 +245,10 @@ A map is loaded in `C0:02FE` (new game), `C0:0346` (saved game) or `C0:03D1` (ne
 2. `C0:04DF` opens the menu when X is pressed: no script runs that takes the control, the picture is lit, `$3112` and `$3113` allow it;
 3. `C0:05CD` is one frame: command `10`, the moving colours and layers (`C0:2495`, `2625`), the event scripts (`C0:3C47`), command `11`, text windows (`C0:5CC2`), scrolling
    (`C0:3408`, `C9:63E6`, `52B9`, `5815`), getting light and dark (`C0:3947`);
-4. `C0:F421` asks the sound for its state.
+4. `C0:F421` does the next piece of a song that is being loaded.
 
 A script opens a page through `$3178`, which is tested in `C0:0474` and in the frame.
-`$3115` (a script changes the map) and `$3174` (a way out was touched, its record at `$3172` in bank DD) end the loop: `C0:324A` finds the next map, then `C0:03D1`.
+`$3115` (a script changes the map) and `$3174` (a way out was touched, its record at `$3172` in bank DD) end the loop: `C0:32AA` or `C0:324A` finds the next map, then `C0:03D1`.
 `$0202 = 1` leads to `C0:0591`, a title picture in the middle of the game.
 
 ## How the program changes its part
@@ -322,8 +321,8 @@ There are four kinds, each with an interpreter and a table of its own:
 | objects and effects of a battle | main | F5, C2, FF | `C2:0C4F` |
 | monsters | main | F9 | `C2:A39F` |
 
-A command of an event below `30` names an object. The byte behind it is `F0-FF`, one of 16 things done at once, or the length of a script for this object, which follows in
-the event itself; bit 7 lets the event wait for its end. `FD` is a prefix; the byte behind it is the number in the second table plus `30`.
+A command of an event below `30` names an object. The byte behind it is `F2-FF`, one of 14 things done at once, or the length of a script for this object, which follows in
+the event itself; bit 7 lets the event wait for its end. `F0` and `F1` stand in front of such a length: the script comes behind the one that runs, or in its place. `FD` is a prefix; the byte behind it is the number in the second table plus `30`.
 Commands that lead to other parts: `36` a member joins or leaves, `4A` battle, `4B` world map, `4C` shop, `4E` and `4F` a page, `68` another map, `70` light and dark, `FB` back to the last
 save, `FC` reset; `FD 4A` save, `FD 4B` and `FD 64` experience, `FD 4C` page 7, `FD 4D` page 8, `FD 4E` page 9, `FD 4F` page 11, `FD 65` level-up, `FD 67` parade.
 
@@ -354,7 +353,7 @@ The jump tables that others build on; `db/modules/*/code.txt` lists all 161.
 | `C2:B5B6` | 121 | `C2:B5B3` | which part of a record of F9 or FA the rules want (`C2:B5AB`, called at `C2:A487`, `AE6C`, `BFF4`) |
 | `C2:CACE`, `D05B`, `D1E0` | 32 each | `C2:CACB`, `D058`, `D1DD` | the action at `$072C`, one after the other from `C2:A0D7` |
 | `C3:00BD` | 17 | `C3:00BA` | the page, `$58` |
-| `C4:0893`, `08F3` | 48, 18 | `C4:004D`, `0065` | request to the sound |
+| `C4:0893`, `08F3` | 48, 17 | `C4:004D`, `0065` | request to the sound |
 
 There are also cells that hold an address: `$306E` program for the SA-1 in battle and parade, `$3070`, `$3072`, `$3076` handlers, `$3004` program of command `01`. `db/seeds.txt` has each value
 that is stored there.
@@ -375,7 +374,7 @@ The ranges follow the instructions that name them; the cells named one by one we
 | `7E:0700-08FF` | battle: `0700`, `0701` its state, `072C` the action, `0730` who is aimed at |
 | `7E:0900-0AFF` | the pages of bank C3 |
 | `7E:0B00-0BFF` | battle: `0B80` state of the menus, `0B82` the next formation |
-| `7E:1D00-1D0F` | request to the sound and its answer |
+| `7E:1D00-1EFF` | the sound: request and answer (`1D00-1D03`), state, loaded instruments, the tasks that wait (`1E00`) |
 | `7E:1FFF` | the stack goes down from here |
 | `7E:2000-29FF` | colours, in all parts |
 | `7E:3000-FFFF` | field: layers from `3000`, `6000` cells of the map; battle: layers, `FA0E` the formation, `FA80-FFFF` the fighters, `$80` bytes each |
@@ -408,7 +407,7 @@ The ranges follow the instructions that name them; the cells named one by one we
 | `2000-2D1F` | field: objects of the map, `$60` bytes each, the hero first |
 | `2D20-2ECB` | field: a bit for each object of all maps, is it there |
 | `2F58-2FFF` | field: seven places for event scripts |
-| `3000-30FF` | words and flags of the scripts, which call them `7000-70FF` |
+| `3000-31FF` | words and flags of the scripts, which call them `7000-71FF`; from `3100` records of motions |
 | `2000-343F` | battle: its objects, `$80` bytes each (addresses `C2:01B1`); the field's cells lie in `7F:6000` meanwhile (`C0:094F`) |
 | `3440-365F` | field: list of the sprites (`C0:6DA1`, sent by `C0:6C60`) |
 | `35E0-37FF`, `3800` | pages: list of the sprites, and what is to go into it (`C3:0597`) |

@@ -108,6 +108,17 @@ def errors(rom):
             if said:
                 bad += 1
                 print("FAILED %s: %r is refused: %s" % (name, lines[:60], said))
+        stranger = "events/00A.txt"
+        write(top, stranger, "event $00A\n    end\n")
+        try:
+            F.build(top)
+            bad += 1
+            print("FAILED: a file that nobody reads is not refused")
+        except F.FileError as e:
+            if "no file of this name is read" not in str(e):
+                bad += 1
+                print("FAILED: a file that nobody reads: %s" % e)
+        os.remove(os.path.join(top, stranger))
         os.remove(os.path.join(top, EVENT))
         try:
             F.build(top)
@@ -117,7 +128,7 @@ def errors(rom):
             if "no event $000 and" not in str(e):
                 bad += 1
                 print("FAILED: a missing file: %s" % e)
-    print("script: %d wrong edits refused, %d right ones taken, %d faults" % (len(WRONG) + 1, len(RIGHT), bad))
+    print("script: %d wrong edits refused, %d right ones taken, %d faults" % (len(WRONG) + 2, len(RIGHT), bad))
     return int(bool(bad))
 
 

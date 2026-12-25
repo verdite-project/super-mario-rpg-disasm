@@ -117,24 +117,33 @@ def code(text, where):
 
 def check(events, where, song=True):
     """Refuses what would not play: loops that do not fit, values the program does not test."""
-    depth, notes = 0, 0
+    loops, notes, total = [], 0, 0              # loops: rounds, and the notes in front of each open one
     for e in events:
         c = e[0]
         if c < FIRST:
             notes += 1
+            total += 1
         elif c == 0xD4:
-            depth += 1
-            if depth > LEVELS:
+            loops.append((e[1], total))
+            if len(loops) > LEVELS:
                 raise SoundError("%s: more than %d loops inside each other" % (where, LEVELS))
         elif c in (0xD5, 0xFE, 0xD6):
-            if not depth:
+            if not loops:
                 raise SoundError("%s: `%s` without a `loop`" % (where, COMMANDS[c][0]))
-            depth -= c != 0xD6
+            rounds, before = loops[-1]
+            if c == 0xD6 and rounds == 1:
+                raise SoundError("%s: `loop_leave` in a loop of 1 round: where the loop ends is only known after a round" % where)
+            if c == 0xFE and before == total:
+                raise SoundError("%s: no note, rest or tie in a loop with `loop_until`: the sound CPU would not come out of it" % where)
+            if c != 0xD6:
+                loops.pop()
+        elif c == 0xFC and e[1] > 15:
+            raise SoundError("%s: echo=%d: the delay goes from 0 to 15" % (where, e[1]))
         elif c == 0xD7:
             notes = 0
         elif c == 0xDE and e[1] > 127:
             raise SoundError("%s: instrument=%d: want 0 to 127" % (where, e[1]))
-    if song and depth:
+    if song and loops:
         raise SoundError("%s: a `loop` without its end" % where)
     if any(e[0] == 0xD7 for e in events) and not notes and events[-1][0] == END:
         raise SoundError("%s: no note, rest or tie behind `loop_point`: the sound CPU would not come out of this loop" % where)
