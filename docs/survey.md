@@ -281,7 +281,7 @@ part with `jsl`, and puts handlers (`088E`) and memory (`0997`, `09B4`) back.
 | 5 | `504D` | choice of a thing from the list |
 | 6 | | empty |
 | 7 | `1568` | the menu, shown by itself as a lesson |
-| 8 | `542E` | a star on the background of the menu; `$59` which |
+| 8 | `542E` | the star pieces, on the background of the menu; `$59` which |
 | 9 | `92DB` | the ride in the mine cart |
 | 10 | `7B4C` | no picture: loads the slot used last |
 | 11 | `92DB` | the program of 9 with a fixed start; it clears `$43` (`C3:93C3`), so it belongs to the demo; seen only black, back after 130 frames |
@@ -415,7 +415,7 @@ The ranges follow the instructions that name them; the cells named one by one we
 
 ## Code that nothing reaches
 
-3,234 bytes in 90 ranges are routines, or ends of routines, without a caller (`t2` in `db/modules/*/code.txt`): most of them in the battle (C2 1,018 bytes, C1 935), the parade
+4,264 bytes in 98 stretches are routines, or ends of routines, without a caller (`t2` in `db/modules/*/code.txt`): most of them in the battle (C1 1,942 bytes, C2 1,012), the parade
 (666, with the longest range `FF:A353-A4BB`) and the pages (446).
 
 Three stretches behind the last routine are what an older build of the game left in the buffer of its linker. They are copies of code and tables that stand elsewhere in the bank, shifted by
@@ -423,7 +423,7 @@ some hundred bytes: `C0:7797-7F90`, `C0:FBEC-FFFF`, `C9:FA83-FF72` (`tools/game/
 
 ## What is not known
 
-- Page 8: what the star means and which event opens it; page 11: what it shows when the demo calls it.
+- Page 11: what it shows when the demo calls it. One event has the command for it (`python tools/formats/script/cli.py uses page_11`).
 - The commands of the scripts beyond those named above, and which test menus a cable or a button could once open.
 - The commands `1B` and `1C`, the message `8` and the entry `C2:0006` do nothing or are never used; what they once did cannot be seen.
 - The marks in the tables of BW-RAM and work RAM leave gaps: cells that only one part of the program uses are not listed.
