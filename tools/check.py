@@ -44,6 +44,10 @@ def parts(build):
     for name in ("battle", "monster"):
         yield name, [py, "tools/formats/%s/cli.py" % name, "verify", "--build-dir", "%s-%s" % (build, name)]
         yield name + "-edits", [py, "tools/formats/%s/selftest.py" % name, "errors"]
+    yield "battle_script", [py, "tools/formats/battle_script/cli.py", "verify", "--build-dir", build + "-battle_script"]
+    yield "battle_script-edits", [py, "tools/formats/battle_script/selftest.py", "errors"]
+    yield "battle_script-longer", [py, "tools/formats/battle_script/selftest.py", "longer"]
+    yield "battle_script-docs", [py, "tools/formats/battle_script/cli.py", "docs", "--check"]
     yield "build", [py, "tools/build.py", "--build-dir", build, "--strict-assets"]
     yield "packing", [py, "tools/formats/packing.py", "verify", "--jobs", "2"]
     yield "packing_lzss", [py, "tools/formats/packing_lzss.py", "verify"]

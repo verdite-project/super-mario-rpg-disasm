@@ -1,0 +1,10 @@
+# The scripts of the objects of a battle, rebuilt by tools/formats/battle_script/cli.py from assets/battle_script/: docs/formats/battle-scripts.md.
+# Written by `python tools/formats/battle_script/cli.py manifest`.
+!build {python} tools/formats/battle_script/cli.py build --build-dir {build}
+
+C2:E654  +$1313  {build}/assets/battle_script/common.bin  label=BattleScript_Common
+C2:F967  +$3C  {build}/assets/battle_script/words.bin  label=BattleScript_Words
+F5:0000  +$FEEB  {build}/assets/battle_script/fighters.bin  label=BattleScript_Fighters
+FA:6000  +$8D44  {build}/assets/battle_script/events.bin  label=BattleScript_Events
+FF:BBFF  +$2CE5  {build}/assets/battle_script/parade.bin  label=BattleScript_Parade
+FF:E8E4  +$821  {build}/assets/battle_script/parade_words.bin  label=BattleScript_ParadeWords

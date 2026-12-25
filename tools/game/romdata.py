@@ -37,6 +37,10 @@ def rom(path=None):
         return f.read()
 
 
+def flat(a):
+    return a & 0x3FFFFF
+
+
 def word(r, o):
     return r[o] | r[o + 1] << 8
 
@@ -81,9 +85,10 @@ def floors(r, n):
 Thing = collections.namedtuple("Thing", "event kind x y z way there")
 
 
-def objects(r, n):
-    """The objects of map n"""
-    a, end, out = OBJECTS & 0xFF0000 | word(r, OBJECTS + 2 * n), OBJECTS & 0xFF0000 | word(r, OBJECTS + 2 * n + 2), []
+def objects(r, n, at=flat):
+    """The objects of map n. at: where a moved ROM has a place of the original (the table and what it leads to move together)"""
+    t = at(0xC00000 | OBJECTS) + 2 * n
+    a, end, out = t & 0xFF0000 | word(r, t), t & 0xFF0000 | word(r, t + 2), []
     a += a != end
     while a < end:
         kind, event, count = r[a] >> 4 & 3, word(r, a + 6) & 0xFFF, (r[a] & 15) + 1
@@ -216,10 +221,6 @@ def objects_there(r):
 
 
 # ---- members and things
-def flat(a):
-    return a & 0x3FFFFF
-
-
 def table(r, a, at=flat):
     """The place in the file of a table whose address is the word at a, in the same bank. In a moved ROM the word has the new address already."""
     return flat(a & 0xFF0000 | word(r, at(a)))

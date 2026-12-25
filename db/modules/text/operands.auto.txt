@@ -2,3 +2,4 @@
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
 C0:5E62 .loword(Map_ColourRow0)  # ptrimm, trace.txt:8
 C0:668A .loword(data_FDF000)  # ptrimm, trace.txt:9
+C0:68B7 .loword(data_FDFAE0)  # ptrimm, trace.txt:1

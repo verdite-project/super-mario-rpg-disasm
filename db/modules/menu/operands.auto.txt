@@ -14,6 +14,8 @@ C3:19C4 .loword(data_C31A4E)  # ptrarg $60 of the call at C3:19C9
 C3:28D6 .loword(data_C32967)  # ptrarg $60 of the call at C3:28DB
 C3:28E6 .loword(data_C31A4E)  # ptrarg $60 of the call at C3:28EB
 C3:2E46 .loword(data_C33279)  # ptrarg $60 of the call at C3:2E50
+C3:3299 .loword(Battle_MemberNamePointer)  # ptrimm, trace.txt:2
+C3:32B1 .loword(Battle_MemberNamePointer)  # ptrimm, trace.txt:3
 C3:32DD .loword(data_C3334D)  # ptrarg $60 of the call at C3:32E2
 C3:35CB .loword(data_C33363)  # ptrarg $60 of the call at C3:35D5
 C3:3648 .loword(data_C3335A)  # ptrarg $60 of the call at C3:3652
@@ -54,7 +56,7 @@ C3:5FEA .loword(sub_C36D12)  # ptrarg Y of the call at C3:5FED
 C3:602E .loword(data_C3603F)  # ptr24 low word to C3:602E, used by [$4372]
 C3:6034 ^data_C3603F  # ptr24 bank byte of the pointer at C3:602E
 C3:61B7 .loword(data_C3622C)  # ptrarg $60 of the call at C3:61C1
-C3:6511 .loword(data_FEF000)  # ptrimm, trace.txt:9
+C3:6511 .loword(data_FEF000)  # ptrimm, trace.txt:18
 C3:6C1C .loword(data_FDFF00)  # mvn source of C3:6C25
 C3:6C25 data_FDFF00,$7E0000  # mvn bank of C3:6C25
 C3:6DC9 ^data_E49300  # ptr24 bank byte of the pointer at C3:6DCD
@@ -65,6 +67,8 @@ C3:6E92 .loword(data_C36F02)  # ptrarg X of the call at C3:6E9C
 C3:6E9F .loword(data_C36F06)  # ptrarg X of the call at C3:6EB2
 C3:71F8 .loword(data_C37207)  # mvn source of C3:7201
 C3:7201 data_C37207,$7E0000  # mvn bank of C3:7201
+C3:79EA .loword(Battle_ThingNamePointer)  # ptrimm, trace.txt:4
+C3:7A33 .loword(Battle_SpellNamePointer)  # ptrimm, trace.txt:5
 C3:7D79 .loword(data_FDFF00)  # mvn source of C3:7D82
 C3:7D82 data_FDFF00,$7E0000  # mvn bank of C3:7D82
 C3:7FA5 .loword(data_C38033)  # mvn source of C3:7FAE

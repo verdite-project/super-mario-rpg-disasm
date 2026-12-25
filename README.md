@@ -36,6 +36,6 @@ callers, or every use of a RAM address.
 |---|---|---|
 | ROM | byte-identical | `python tools/build.py --build-dir build/x` |
 | Code found | 266,856 bytes for both processors, 4,241 of them never used; every jump has its targets, and nothing else looks like code | `python tools/dis/trace.py`, `python tools/dis/dispatch.py --untraced` |
-| Names | all but the engine of the battle, the menus and the scenes is named; the rest has automatic names | `python tools/lint.py` |
-| Files to edit | 512 maps for the editor Tiled, 5,120 scripts and 4,096 texts of the field, the sprites, 256 scripts of monsters, the tables of the battle, sound, and 957 packed blocks as unpacked files ([docs/formats](docs/formats/README.md)) | `python tools/check.py` |
-| Played in the emulator | 1,900 jobs run 86 % of the code ([docs/emulator-runs.md](docs/emulator-runs.md)); moved ROMs play maps, shops and menus, but no battles yet | `make sample` |
+| Names | all but the menus and the scenes is named; the rest has automatic names | `python tools/lint.py` |
+| Files to edit | 512 maps for the editor Tiled, 5,120 scripts and 4,096 texts of the field, the sprites, 256 scripts of monsters, the tables of the battle, the scripts of its moves and events, sound, and 957 packed blocks as unpacked files ([docs/formats](docs/formats/README.md)) | `python tools/check.py` |
+| Played in the emulator | 1,900 jobs run 86 % of the code ([docs/emulator-runs.md](docs/emulator-runs.md)); moved ROMs play maps, battles, shops and most pages, with other timing than the original | `make sample` |

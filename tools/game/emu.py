@@ -282,7 +282,7 @@ def profile_visit(rng, ctx, opt):
         else:
             if on != get(w, MAP, 2):
                 on = get(w, MAP, 2)
-                places = [romdata.square(t.x, t.y)[:2] for t in romdata.objects(GAME.rom, on) if t.there] if on < 0x1FF else []
+                places = [romdata.square(t.x, t.y)[:2] for t in romdata.objects(GAME.rom, on, GAME.image) if t.there] if on < 0x1FF else []
                 rng.shuffle(places)
             if places and rng.random() < 0.7:
                 x, y = places.pop()
