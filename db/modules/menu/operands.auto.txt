@@ -11,7 +11,9 @@ C3:4858 .loword(data_C34875)  # mvn source of C3:4861
 C3:4861 data_C34875,$7F0000  # mvn bank of C3:4861
 C3:486C .loword(sub_C36D12)  # ptrarg Y of the call at C3:486F
 C3:5929 .loword(data_E50148)  # xptr X holds the address, used as the index of C3:592C
-C3:5F25 .loword(sub_C35F30)  # ptrimm, seeds.txt:158
+C3:5CA7 .loword(data_C35D80)  # ptr24 low word to C3:5CA7, used by [$0062]
+C3:5CAC ^data_C35D80  # ptr24 bank byte of the pointer at C3:5CA7
+C3:5F25 .loword(sub_C35F30)  # ptrimm, seeds.txt:162
 C3:5FEA .loword(sub_C36D12)  # ptrarg Y of the call at C3:5FED
 C3:602E .loword(data_C3603F)  # ptr24 low word to C3:602E, used by [$4372]
 C3:6034 ^data_C3603F  # ptr24 bank byte of the pointer at C3:602E

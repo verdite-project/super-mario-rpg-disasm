@@ -177,7 +177,7 @@ name TESTER"""
 
 
 def emulator(home, sram=None):
-    sys.path[:0] = [os.path.join(ROOT, "toolkit")]
+    sys.path[:0] = [os.environ.get("SNESDIS_TOOLKIT") or os.path.join(ROOT, "toolkit")]
     os.environ.setdefault("GAME_PROFILE", os.path.join(ROOT, "game.toml"))
     from snesdis.emu import mesen
     from snesdis.emu.game import GAME
@@ -194,8 +194,8 @@ def saved():
     m, game = emulator("saved")
     m.load_state(os.path.join(ROOT, "build", "states", "base", "party.mss"))
     m.run(lambda m, f: m.set_input([]), 5)
-    w = m.wram()
-    get = type(game).new_run.__globals__["get"]
+    w = m.ram()
+    from snesdis.emu.ram import get
     want = bytearray(w[0x1F800:0x20000])
     for o, a, n in SOURCES:
         want[o:o + n] = get(w, a, n).to_bytes(n, "little")
@@ -204,10 +204,10 @@ def saved():
     game.start(m, game.compile_action({"menu": 4}))
 
     def frame(m, f):
-        game.advance(m, m.wram())
+        game.advance(m, m.ram())
         m.set_input(["A"] if 130 <= f < 134 else [])
     m.run(frame, 220)
-    d = bytes(m.wram().bwram)
+    d = bytes(m.ram().bwram)
     m.close()
     # C0:0B43 leaves out +3CE and +3D6; the last two bytes of 7F are not written
     bad = [i for i in range(LAST) if d[i] != want[i]]
@@ -229,8 +229,8 @@ def loaded():
     from snesdis.emu import inputs
     source = inputs.InputSource.from_file(os.path.join(ROOT, "inputs", "load.inp"))
     m.run(lambda m, f: m.set_input(inputs.mask_to_names(source.next(None)[0] or 0)), source.total_frames())
-    w = m.wram()
-    get = type(game).new_run.__globals__["get"]
+    w = m.ram()
+    from snesdis.emu.ram import get
     m.close()
     checks = {"control": game.ready(w), "members, things, coins, name": w[0x1F800:0x1F800 + 0xBD] == slot[:0xBD]}
     for name, o, a, n in (("map and party", 0x3C0, 0x3030, 8), ("place", 0x3D0, 0x402000, 6), ("camera", 0x3D8, 0x402120, 2), ("objects", 0x4F0, 0x402D20, 0x1AC), ("changes of the ground", 0x6BC, 0x403DA0, 0x20)):
