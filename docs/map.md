@@ -53,6 +53,21 @@ body must not cover together. Slopes take their height from `DC:F800` at the mid
 An object record has `$60` bytes from `40:2000`: 0 is the hero, 1 and 2 the companions, 3 the camera, 4 to 6 the layers, then the things of the map. The place (x, y) is the upper corner of the
 body; its middle is at `xOffset`, `yOffset`.
 
+The routines for the ground share their work cells in I-RAM and take them from each other:
+
+| | |
+|---|---|
+| `$3048`-`$304D` | question to the main processor and its answer: it fetches cells and ground records from work RAM, which the SA-1 cannot see |
+| `$3050`-`$305B` | `groundRecord`, the record that is tested |
+| `$3060`-`$3067` | what is left of the way of this frame, x and y; `$3068`-`$306D` the way already made, x, y, height |
+| `$3094`-`$309B` | the way that the object wants, and its flags |
+| `$30B4`-`$30BF` | found by `Map_FindGroundHere`: ceiling, ground, ground for the shadow, priority, slope, conveyor |
+| `$30C2`-`$30CD` | the corners of the body in x and y |
+| `$30CE`-`$30E3` | feet and head, in units and in levels, width and depth of the body, flags of the object; from `Map_FetchObject` |
+| `$30E4`-`$30F6` | the cell, its mark and quarter, the place that is tested |
+
+Every one of these routines changes `$3048`-`$3055`; the headers do not repeat that. "Also reads" in a header names the cells that a caller has set.
+
 ## Ways out and floors
 
 `Map_StepOnFloor` runs once a frame on the SA-1. It finds a marked cell below the hero, compares the height, and sets `wayTouched` and `leavingMap`, or starts the event of the floor.
