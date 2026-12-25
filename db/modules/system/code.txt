@@ -8,10 +8,7 @@
 #   (minus1: of the byte before it)
 code 00:0460-00:0467 m16 x16 t1
 code 7F:F760-7F:F7F6 m8 x16 t1
-code C0:0000-C0:0002 m16 x16 t1
-code C0:0002-C0:006D m8 x16 t1
-code C0:006D-C0:0087 m8 x16 t1
-code C0:0087-C0:0138 m8 x16 t1
+code C0:0088-C0:0138 m8 x16 t1
 immptr C0:010A C0:0283 cpu=main
 immptr C0:010F C0:02A2 cpu=main
 code C0:013A-C0:0283 m8 x16 t1

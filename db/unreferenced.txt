@@ -55,14 +55,15 @@ C2:6F09  code   sub_C26F09
 C2:9857  code   sub_C29857
 C2:9879  code   sub_C29879
 C2:9F73  code   sub_C29F73
-C2:A00C  code   sub_C2A00C
-C2:A00F  code   sub_C2A00F
-C2:A036  code   sub_C2A036
-C2:B31F  code   sub_C2B31F
-C2:B375  code   sub_C2B375
-C2:D0CD  code   sub_C2D0CD
-C2:D1A7  code   sub_C2D1A7
-C2:DDC6  code   sub_C2DDC6
+C2:A00C  code   Rules_RunReactions2
+C2:A00F  code   Rules_RunReactions3
+C2:A036  code   Rules_BuildMessage
+C2:B31F  code   Math_ShiftRight16
+C2:B375  code   Math_Multiply24x8
+C2:D0CD  code   Timing_UnitHalf
+C2:D1A7  code   Timing_UnitSixteenthCopy
+C2:DDC6  code   LevelUp_BeginTest
+C2:E55D  code   Rules_UnusedAddObject
 C3:1952  code   sub_C31952
 C3:1E0D  code   sub_C31E0D
 C3:2371  code   sub_C32371
@@ -138,3 +139,6 @@ C0:F4E8      # FieldSound_Command16: the same
 C2:9F73      # BattleSound_WaitForSong: no jsr, jsl or table has its address
 C4:036A      # Sound_UnusedReturn: an rts behind a jmp; no branch or table leads to it
 C4:05CB      # SoundEffects_UnusedReadCount: behind an rts; its twin at C4:05DC is the one that is entered
+
+# Data that nothing reads
+C2:A274  typed  UnusedScripts

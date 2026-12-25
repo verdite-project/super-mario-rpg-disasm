@@ -29,13 +29,27 @@ def parts(build):
     yield "shiftcheck", [py, "tools/dis/shiftcheck.py", "selftest"]
     yield "sound", [py, "tools/formats/sound/cli.py", "verify", "--build-dir", build + "-sound"]
     yield "sound-edits", [py, "tools/formats/sound/selftest.py", "errors"]
+    yield "script", [py, "tools/formats/script/cli.py", "verify", "--build-dir", build + "-script"]
+    yield "script-edits", [py, "tools/formats/script/selftest.py", "errors"]
+    yield "script-longer", [py, "tools/formats/script/selftest.py", "longer"]
+    yield "script-docs", [py, "tools/formats/script/cli.py", "docs", "--check"]
+    yield "text", [py, "tools/formats/text/cli.py", "verify", "--build-dir", build + "-text"]
+    yield "text-edits", [py, "tools/formats/text/selftest.py", "errors"]
+    yield "text-longer", [py, "tools/formats/text/selftest.py", "longer"]
+    for name in ("battle", "monster"):
+        yield name, [py, "tools/formats/%s/cli.py" % name, "verify", "--build-dir", "%s-%s" % (build, name)]
+        yield name + "-edits", [py, "tools/formats/%s/selftest.py" % name, "errors"]
     yield "build", [py, "tools/build.py", "--build-dir", build, "--strict-assets"]
+    yield "packing", [py, "tools/formats/packing.py", "verify", "--jobs", "2"]
+    yield "packing_lzss", [py, "tools/formats/packing_lzss.py", "verify"]
+    yield "packed", [py, "tools/formats/packed/cli.py", "verify", "--build-dir", build + "-packed"]
+    yield "packed-mod", [py, "tools/formats/packed/packedtest.py", "mod", "--build-dir", build + "-packed-mod"]
     for name in test_classes():
         yield "unit-" + name.split(".tests.")[-1], [py, "-m", "unittest", name]
 
 
 # These read or copy assets/, which the build writes in a fresh clone or after a codec changed: they wait for its end.
-AFTER_BUILD = {"sound-edits"}
+AFTER_BUILD = {"sound-edits", "packed-mod"}
 
 
 def test_classes():

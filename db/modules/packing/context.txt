@@ -1,0 +1,4 @@
+# D is 0 on both processors: Packing_Call sets it on the main one, and the direct page of the SA-1 lies at the start of its I-RAM.
+# X is the place in the bank of the target, Y the place in the block; in Packing_UnpackNumber X is a place in the table.
+C0:F782-C0:F7AC D=$0000 X=ptr
+C0:F7AC-C0:FBCC D=$0000 X=ptr Y=ptr

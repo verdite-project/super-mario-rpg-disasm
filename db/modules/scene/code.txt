@@ -191,8 +191,7 @@ code FF:A51E-FF:A53A m8 x16 t1
 code FF:A53A-FF:A558 m16 x16 t2
 code FF:A558-FF:A576 m16 x16 t1
 code FF:A576-FF:A57A m16 x16 t2
-code FF:A57A-FF:A637 m16 x16 t1
-code FF:A637-FF:A7FA m16 x16 t1
+code FF:A638-FF:A7FA m16 x16 t1
 immptr FF:A638 FF:A4E2 cpu=main
 immptr FF:A647 FF:A500 cpu=main
 immptr FF:A656 FF:A51E cpu=sa1

@@ -39,17 +39,18 @@ Two processors run code of this ROM at the same time: the main processor of the 
 | system | `C0:8000-83CE` | start, interrupt, main loop and commands of the SA-1 | SA-1 |
 | actor | `C0:0D68-1AE0` | movement of the objects of a map, one frame (command `11`) | SA-1 |
 | actor | `C0:83CE-B88B` | objects of a map: made (`8B81`), taken away, pictures, the image of each for the sprite list | SA-1, a few entries main |
-| actor | `C0:CA45-F2B1` | scripts of the objects and their tables | SA-1 |
 | map | `C0:1AE0-3C47` | loading and drawing a map, scrolling, moving colours, lights, vblank transfers | main; `2950`, `2CF0`, `37E6`, `3B47` SA-1 |
 | map | `C9:4000-E02E` | layers and special effects of a map, line tables, ways out (`4B47`), collision and movement (`7062`, `813C`) | both |
 | script | `C0:3C47-57FD` | event scripts: places, interpreter, commands; from `5770` far entries for bank C9 | main |
 | script | `C0:B88B-CA45` | starting a script (`B8E6`), the words and flags of the scripts (`BC4A-C2EF`), things and coins (`C2EF-C637`), the command tables | both |
-| text | `C0:57FD-6953` | windows and letters of the field | main |
+| script | `C0:CA45-F2B1` | interpreter and commands of the scripts of objects ([script.md](script.md)) | SA-1 |
+| text | `C0:57FD-6953` | windows and letters of the field ([formats/text.md](formats/text.md)) | main |
 | title | `C0:733F-7F90` | logos, title and demo (`7347`); sprites of the title (`7460`, command `0F`) | main, SA-1 |
 | title | `C9:E02E-FA83` | check for a multitap (`E04B`), logos and title | main |
 | battle | `C1:0000-10000` | commands, menus, targets and windows of a battle, written as coroutines; test menus | main, some SA-1 |
 | battle | `C2:0000-A000` | battle: start, loop, interrupt, objects and effects, sprites (SA-1), level-up screen | main, sprites SA-1 |
-| battle | `C2:A000-10000` | rules: scripts of the monsters, targets, damage, states, experience; texts of the battle on the SA-1 (`D2C6`) | main, texts SA-1 |
+| rules | `C2:A000-E654` | scripts of the monsters, targets, damage, states, experience; messages of the level-up on the SA-1 (`D2C6`): [battle-rules.md](battle-rules.md) | main, messages SA-1 |
+| battle | `C2:E654-10000` | scripts of battle objects | data |
 | menu | `C3:0000-1568` | kernel of the pages: list of routines for each frame, records, sprites | both |
 | menu | `C3:1568-7C03`, `C3:DE78-10000` | files, menu, shop, saving, item list; tables | main |
 | menu | `C3:7C03-92DB` | world map and the flight between islands | main |
@@ -59,20 +60,23 @@ Two processors run code of this ROM at the same time: the main processor of the 
 
 The sound has its own module, `sound` ([formats/sound.md](formats/sound.md)): `C0:F2B1-F5C0` serves the field, `C2:9EA5-9FCA` the battle, `C3:7ABE-7B4C` the pages, and bank C4 is the player.
 
-Not cut out yet, in `unsorted`: `C0:F5C0-F5D5` the SA-1 asks for a sound, `C0:F5D5-F782` tests of map cells, `C0:F782-FBEE` the unpackers,
+The unpackers and the packed banks have a module, `packing` ([formats/packing.md](formats/packing.md)): `C0:0000-0088`, `C0:F782-FBEC`, `FF:A57A-A638`.
+
+Not cut out yet, in `unsorted`: `C0:F5C0-F5D5` the SA-1 asks for a sound, `C0:F5D5-F782` tests of map cells,
 `DD:A000-AB68` waves of the layers, line by line (command `1A` and others), and the banks that hold only data.
 
 ## Banks
 
 "Read at" is the code that names the bank or was seen reading it. Many blocks are reached through addresses in other tables, so the column names the last step.
+Which blocks the packed banks hold, by number, and who loads them: [formats/packing.md](formats/packing.md).
 "Head" means that the bank starts with a table of words, the offsets of its blocks.
 
 | Bank | Holds | Read at |
 |---|---|---|
-| C0-C3 | code (see above) with its tables; behind the code packed blocks (C1), tables of the battle objects (C2), of the pages (C3) | `C0:F7B6` ... (C1), `C2:0C4F` (C2) |
+| C0-C3 | code (see above) with its tables; behind the code packed blocks that nothing loads (C1), tables of the battle objects (C2), of the pages (C3) | `C2:0C4F` (C2) |
 | C4 | `0000-0D0D` code of the sound, then its tables and the program and data for the sound processor | `C4:03C9-060D` |
 | C5-C8 | songs, effects and samples; more samples in `DC:BEBC` on | `C4:04E6`, `C4:0547`, `C4:060A` |
-| C9 | `0000-4000` packed blocks, `4000-FA83` code | the unpackers |
+| C9 | `0000-3F29` samples, `4000-FA83` code | `C4:0547` |
 | CA-CE | packed blocks, head | the unpackers, on the SA-1 |
 | CF, D0, D2, D3 | packed blocks, head | the unpackers, mostly on the main processor |
 | D1 | packed blocks, head | the unpackers; only its first word was seen read |
@@ -84,23 +88,23 @@ Not cut out yet, in `unsorted`: `C0:F5C0-F5D5` the SA-1 asks for a sound, `C0:F5
 | E0 | `E000` the floors of the maps, at which an event or a way is touched | `C9:6DFA` |
 | E1 | scripts of the objects, 1,024 addresses first | `C0:8E19`, `C0:CE1F` |
 | E2, E3, E4 | texts of the field in eight parts; each bank has the addresses of its parts first (4, 2, 2) | `C0:5816` |
-| E4 | behind the texts: `9000` tables of the letters, `9280-9C6F` colours of letters and windows, `A000` colours of the sprites of a map | `C0:60FF`, `C0:2BF5` |
+| E4 | behind the texts: `9000` the packing words of the texts, `9280` widths of the letters (battle and pages read them, too), `9300-9C6F` colours of battle and pages, `A000` colours of the sprites of a map | `C0:60FF`, `C0:2BF5` |
 | E5 | `0000-2C01` tables of the sprites (which picture, how put together), then the shapes | `C2:7121` on, `C0:87EC` |
 | E6-F3 | pictures of the sprites, not packed | the SA-1 copies them: `C2:758D` on (battle), `C3:10AE` (pages), `C0:A663` (field); F3 also `C1:8D2D` on |
 | F4 | pictures; `D000` addresses of sets of colours | `C1:2226`, `C1:226D` |
 | F5 | scripts of the objects and effects of a battle | `C2:13BA`, `C2:0C4F` |
 | F6 | pictures of the sprites | `C2:758D` on, `C3:0F4B` |
-| F7 | packed blocks, head; tables `A000`, `C000`, `D800`; `E000` the offset of each text of the field in its part | `C1:1B41`, `C2:DA22`, `C3:689D`, `C0:5805` |
+| F7 | packed blocks, head; tables `A000`, `D800`; `C000` pictures of the letters, `E000` the offset of each text of the field in its part | `C1:1B41`, `C2:DA22`, `C3:689D`, `C0:5805` |
 | F8 | packed blocks; `5400` for the parade | the unpackers, `FF:AD22` |
 | F9 | the battle, 19 addresses at the start (below) | see below |
 | FA | things, spells, members, 22 addresses at the start (below) | see below |
 | FB, FC, FD | packed blocks, head; FB through `C0:2D08`; `FD:C000`, `FD:FF22-FF2D` addresses of texts and colours | the unpackers, `C9:CE80`, `C0:68DA` |
 | FE | packed blocks, head; `EF00-FD80` tables of the pages and of the world map | `C3:6D55`, `C3:788A`, `C3:7F93` |
-| FF | `0000` packed pictures of the title, `0248-024C` their addresses; `A000-BBFF` code; `BBFF` tables and scripts of battle objects | `C0:7350`, `C2:0C4F` |
+| FF | `0000` colours of the title, `0248` packed blocks, head; `A000-BBFF` code; `BBFF` tables and scripts of battle objects | `C0:7350`, `C2:0C4F` |
 
 Free bytes: banks C9 to FF end in zeros, D4, DE, DF and E0 in `FF`. C4 to C8, DC, E2, E3 and F7 are full to the last byte.
 
-The words at the start of F9 and FA are the addresses of their tables. Each user adds an index to the word, so these are the places from which the tables can be worked out:
+[formats/battle-data.md](formats/battle-data.md) describes the tables of F9 and FA. The words at their start are the addresses of the tables. Each user adds an index to the word, so these are the places from which the tables can be worked out:
 
 | Word | What | Read at |
 |---|---|---|
@@ -334,7 +338,7 @@ The jump tables that others build on; `db/modules/*/code.txt` lists all 161.
 | `C0:EEB1` | 256 | `C0:CE50` | command of an object's script |
 | `C0:F0B1` | 256 | `C0:E2FD` | the same behind `FD` |
 | `C0:EE35`, `EE73` | 31, 31 | `C0:CA7F`, `CD35` | what an object does, what it waits for |
-| `C0:FBCC` | 17 | `C0:F7C8` | kind of a packed block |
+| `C0:FBCC` | 16 | `C0:F7C8` | kind of a packed block |
 | `C1:03A5` | 19 | `C1:03A2` | state of the menus of the battle, `0B80` |
 | `C1:10C6` | 32 | `C1:10C3` | what is drawn in vblank |
 | `C1:0DFF` | 13 tables of 13 | `C1:0DFF` | a button, for thirteen states |
@@ -410,11 +414,10 @@ The ranges follow the instructions that name them; the cells named one by one we
 (666, with the longest range `FF:A353-A4BB`) and the pages (446).
 
 Three stretches behind the last routine are what an older build of the game left in the buffer of its linker. They are copies of code and tables that stand elsewhere in the bank, shifted by
-some hundred bytes: `C0:7797-7F90`, `C0:FBEE-FFFF`, `C9:FA83-FF72` (`tools/game/leftovers.py`). `FE:E140-E200` is a piece of code between packed blocks, also a leftover.
+some hundred bytes: `C0:7797-7F90`, `C0:FBEC-FFFF`, `C9:FA83-FF72` (`tools/game/leftovers.py`). `FE:E140-E200` is a piece of code between packed blocks, also a leftover.
 
 ## What is not known
 
-- What kinds of blocks the banks of packed data hold, block by block: the index is a work of its own.
 - Page 8: what the star means and which event opens it; page 11: what it shows when the demo calls it.
 - The commands of the scripts beyond those named above, and which test menus a cable or a button could once open.
 - The commands `1B` and `1C`, the message `8` and the entry `C2:0006` do nothing or are never used; what they once did cannot be seen.

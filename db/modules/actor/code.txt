@@ -37,25 +37,3 @@ code C0:B296-C0:B3F0 m16 x16 t1
 code C0:B3F0-C0:B565 m16 x16 t1
 code C0:B565-C0:B87B m16 x16 t1
 code C0:B87B-C0:B88B m8 x16 t2
-code C0:CA45-C0:CB9B m8 x16 t1
-code C0:CB9B-C0:CBF3 m8 x16 t1
-code C0:CBF3-C0:CCFD m8 x16 t1
-code C0:CCFD-C0:CD67 m16 x16 t1
-code C0:CD67-C0:CDBA m16 x16 t1
-code C0:CDBA-C0:CE00 m16 x16 t1
-code C0:CE00-C0:D824 m8 x16 t1
-code C0:D824-C0:E0F2 m16 x16 t1
-code C0:E0F2-C0:EBB5 m16 x16 t1
-code C0:EBB5-C0:EBDB m8 x16 t1
-code C0:EBDB-C0:EBE1 m8 x16 t1
-code C0:EBE1-C0:EBFA m8 x16 t1
-code C0:EBFA-C0:ECE9 m8 x16 t1
-code C0:ECE9-C0:ECF2 m8 x16 t1
-code C0:ECF2-C0:ECFB m8 x16 t1
-code C0:ECFB-C0:ED13 m8 x16 t1
-code C0:ED13-C0:ED1C m8 x16 t1
-code C0:ED1C-C0:EE35 m8 x16 t1
-jumptable C0:EE35-C0:EE73 site=C0:CA7F bank=C0 m8 x16
-jumptable C0:EE73-C0:EEB1 site=C0:CD35 bank=C0 m8 x16
-jumptable C0:EEB1-C0:F0B1 site=C0:CE50 bank=C0 m8 x16
-jumptable C0:F0B1-C0:F2B1 site=C0:E2FD bank=C0 m8 x16

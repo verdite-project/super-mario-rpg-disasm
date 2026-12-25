@@ -1,0 +1,582 @@
+# The three languages of the field. scriptlang.py reads this file and docs/formats/script-commands.md is made from it.
+#
+#   <code>  <name>  <parameters>  ; what it does       code: 5C, FD5C on the second page (behind the byte $FD), A0-A2 several codes with one handler,
+#                                                      89/1@5-6 the form of the command in which bits 5 to 6 of its parameters are 1
+#
+# A parameter is <name>:<type>; they lie one behind the other. Types: n byte, n2 word (decimal); x, x2 the same in hexadecimal; s byte with a sign, s2 word with a sign;
+# label a place in the same bank; obj an object; obj8 an object whose bit 7 asks for squares; var the word 7000 + 2n; byte the byte 70A0 + n; flag the two low bits of the
+# code and a byte; code the code less the first of the row; item, song, effect, map, text, event (event2), action (action2) numbers.
+# [n] in front: the command has n bytes of parameters and <type>@a-b takes their bits a to b; bits that belong to no parameter are shown as `rest` when one is set.
+# `?` behind the type: written as name=value, and only when it is not 0; `bit` is only named. `*` behind the name: the script never goes on behind the command.
+
+== event
+30  freeze  ; the hero, the second member, the layers and all objects of the map stop their own scripts (40:2006 bit 6)
+31  unfreeze  ; they go on
+32  if_hidden  who:obj to:label  ; jumps when the object is not shown (+07 bit 7)
+33  if_idle  who:obj to:label  ; jumps when no script from an event or from `run` is on the object (+30 bit 7)
+34  pad_script  mask:x  ; the buttons that count from now on (00:3113), $FF when the event ends
+35  pad_player  mask:x  ; the buttons the player has (00:3112)
+36  member  [1] who:obj@0-5 joins:bit@7  ; the member comes, or leaves
+37  count_members  ; result = number of members
+38  member_at  place:obj  ; result = number of the member at `first`, `second` ...
+39  if_standing_on  what:obj to:label  ; jumps when the hero stands on the object
+3A  if_near  a:obj b:obj distance:x2 to:label  ; jumps when the two are not further apart than this on the ground, 16 to a pixel
+3B  if_near_height  a:obj b:obj distance:x2 to:label  ; the same with the heights
+3C  if_facing  a:obj b:obj angle:n to:label  ; jumps when a looks at b, not further aside than this, 256 to a turn
+3D  if_hero_jumping  to:label  ; jumps when the hero is in the air
+3E  create_at  kind:n where:obj to:label  ; makes a new object (record kind of DD:B000) where another one is; jumps when there is no room
+3F  create  kind:n to:label  ; makes a new object at the first place; jumps when there is no room
+40  start  [2] event:event@0-11 leave:bit@13 place:n@14-15? rest12:bit@12  ; an event runs beside this one, in one of three places (0 to 2); `leave`: it ends with the map
+41  if_third  to:label  ; jumps when this event runs in the third place, which a touched object or floor uses while another event has the control
+42  if_from  a:label b:label  ; jumps by bit 2 or bit 3 of the flags of the place of this event; nothing in the field sets them
+44  timer  [2] event:event@0-11 busy:bit@12 always:bit@13 clock:n@14-15  ; the event starts when the word of the clock (701C to 7022) has come to 0; busy: also while another one has the control; always: the clock runs then, too
+45  timer_here  [2] event:event@0-11 busy:bit@12 always:bit@13 clock:n@14-15  ; the same, but only on this map
+46  timer_off  clock:n  ; the clock stops
+47  timer_on  clock:n  ; the clock goes on
+48  battle_for_object  ; a battle with the pack in 700E, on the ground of the object in 70A8
+49  battle_for_hero  ; a battle with the pack in 700E, on the ground of the hero
+4A  battle  pack:x2 ground:n  ; a battle with this pack on this battlefield
+4B  world_map  point:x2  ; leaves for this point of the world map
+4C  shop  shop:n  ; the page of a shop (page 3 of bank C3)
+4E  page_with  page:n value:n  ; a page of bank C3 with a value for it (00:0371)
+4F  page  page:n  ; a page of bank C3
+50  give  thing:item  ; puts a thing into its bag; when that is full, page 5 comes, where the player may throw one away
+51  take  thing:item  ; takes one of them out of the bag
+52  coins_add  n:n  ; up to 999
+53  frogs_add  n:n  ; the second kind of coins, up to 999
+54  wear  who:obj thing:item  ; the thing goes to its place at the member and the old one into the bag
+55  count_room  ; result = free places in the bag of the things to use
+56  hurt  who:obj  ; the member loses `result` life, but keeps 1
+57  flowers_sub  ; the points for spells less `result`, not below 0
+58  flowers_get  ; result = the points for spells
+5B  wait_page  ; waits while a page or a battle is still wanted (00:3178)
+5C  if_saved  to:label  ; jumps when 40:0FFE is not 0
+5D  touch_ground  ; 00:3177 = the object the hero stands on: it is not touched again
+5E  window_letters  ; starts the third window of the title (00:3197 = 1)
+5F  window_outline  ; makes an outline of the picture in work RAM (00:3198 = 1)
+60/1@23  say  [3] text:text@0-12 close:n@13-14? wait:bit@15 who:obj@16-21 tall:bit@22  ; a text in a window with a frame, above or below, where the object is not; tall: three lines, else one; close: 0 the window stays, 1 it goes away at the end, 2 or 3 after 90 frames; wait: the event waits until the text ends
+60/0@23  say_at  [3] text:text@0-12 close:n@13-14? wait:bit@15 row:n@16-17 frame:bit@21 tall:bit@22 rest12:x@18-20?  ; the same with the window above (row 0), in the middle (1) or below (2), and with or without a frame
+61/1@15  say_result  [2] close:n@5-6? wait:bit@7 who:obj@8-13 tall:bit@14 rest0:n@0-4?  ; as `say`, with the number of the text in `result`
+61/0@15  say_result_at  [2] close:n@5-6? wait:bit@7 row:n@8-9 frame:bit@13 tall:bit@14 rest0:n@0-4? rest10:n@10-12?  ; as `say_at`, with the number of the text in `result`
+62  say_on  [2] text:text@0-12 close:n@13-14? wait:bit@15  ; a text in the window of the last one, as it is
+63  say_on_result  [1] close:n@5-6? wait:bit@7 rest0:n@0-4?  ; the same with the number in `result`
+64  close_window  ; the text and its window go away
+65  wait_text  ; waits until the text has ended
+66  if_second  to:label  ; jumps when the player did not choose the first answer
+67  if_choice  second:label third:label  ; jumps for the second and for the third answer
+68  go_map  [5] map:map@0-8 x:n@16-22 y:n@24-30 z:n@32-36 way:n@37-39 title:bit@11 half:bit@31 event:bit@15  ; to a square of a map; way: direction; title: the name of the place is shown; event: the event of the map runs
+6A  change  [2] map:map@0-8 change:n@9-13 wait:bit@14 on:bit@15  ; a change of the picture of a map is done or taken back; it stays (bits from 40:3DA0)
+6B  change_ground  [2] map:map@0-8 change:n@9-14 on:bit@15  ; a change of the ground of a map (bits from 40:3DB0)
+70  light  ; the picture gets light, 8 frames to a step
+71  light_wait  ; the same, and the event waits
+72  light_slow  speed:n  ; the same with this speed
+73  light_slow_wait  speed:n  ; the same, and the event waits
+74  dark  ; the picture gets dark
+75  dark_wait  ; the same, and the event waits
+76  dark_slow  speed:n  ; with this speed
+77  dark_slow_wait  speed:n  ; and the event waits
+78  light_from  speed:n colour:n  ; the picture comes out of one colour
+79  dark_to  speed:n colour:n  ; the picture goes into one colour: 0 black, 1 blue, 2 red, 3 purple, 4 green, 5 light blue, 6 yellow, 7 white
+7A  circle_open  ; light, through a circle that grows
+7B  circle_close  ; dark, by a circle that shrinks
+7C  shape_open  ; light, through the other shape
+7D  shape_close  ; dark, by the other shape
+7E  battle_dark  ; the sound and the picture in front of a battle, and waits
+7F  wait_picture  ; waits until the picture is dark or light and all its effects have ended
+80  tint  [4] red:n@0-4 green:n@5-9 blue:n@10-14 layers:x@16-18 half:bit@22 back:bit@21 objects:bit@20 sub:bit@23 fade:bit@19 speed:n@24-31 wait:bit@15  ; adds a colour to the layers; fade: in steps of 2^speed frames
+81  blend  main:x sub:x math:x  ; the layers of the main and the second picture and how they are added ($212C, $212D, $2131)
+82  blend_off  ; as the map has it
+83  flash  colour:n  ; the whole picture in one colour for 3 frames, colours as in dark_to
+84  mosaic  [2] layers:x@0-3 size:n@4-7 speed:n@8-13 fade:bit@14 wait:bit@15  ; big dots; fade: in steps of 2^speed frames
+87  circle_with  who:obj size:n speed:n  ; as `circle`, and it goes with the object
+88  tiles  [5] from:n@0-7 to:x@8-17 frames:n@18-22 b23:bit@23 count:n@24-30 row:bit@31 last:n@32-37 half:bit@38 b39:bit@39  ; tiles that move: another record behind those of the map (7E:0100)
+89/0@5-6  colours_turn  [3] frames:n@0-4 once:bit@7 row:n@8-11 last:n@20-23 first:n@16-19 rest12:x@12-15?  ; colours of a row go round: another record behind those of the map (7E:0158)
+89/1@5-6  colours_run  [4] frames:n@0-4 once:bit@7 row:n@8-11 sets:n@12-14 b15:bit@15 first:n@16-19 count:n@20-23 set:n@24-31  ; some colours of a row come from one set after the other
+89/2@5-6  colours_sets  [3] frames:n@0-4 once:bit@7 row:n@8-11 sets:n@12-14 b15:bit@15 set:n@16-23  ; a whole row comes from one set after the other
+89/3@5-6  colours_fade  [3] frames:n@0-4 once:bit@7 row:n@8-11 sets:n@12-14 b15:bit@15 set:n@16-23  ; a whole row fades from one set to the next
+8A  palette  [2] row:n@0-3 rows:n@4-7 set:n@8-15  ; rows + 1 rows of colours from the sets at F7:A000
+8B  colour_get  n:n  ; result = this colour of the picture
+8C  colour_set  n:n  ; this colour = result
+8D  colours_add  first:n count:n  ; count + 1 colours get lighter by the colour in `result`
+8E  colours_sub  first:n count:n  ; count + 1 colours get darker by the colour in `result`
+8F  circle  who:obj size:n speed:n  ; a circle around the object becomes so big
+90  song_normal  song:song  ; plays a song with normal loudness
+91  song  song:song  ; plays a song, as loud as it was
+92  song_fade_in  song:song  ; plays a song that gets louder
+93  sound_fade_out  ; song and effects get quiet
+94  sound_stop  ; song and effects stop
+95  song_fade  time:n to:n  ; the song goes to this loudness
+96  nothing96  a:n b:n  ; no effect
+97  tempo  time:n by:s  ; the song goes to another speed
+98  pitch  time:n by:s  ; the song goes to another pitch
+9B  effects_stop  ; the effects stop
+9C  effect  sound:effect  ; an effect of the sound
+9D  effect_at  sound:effect side:n  ; the same from a side: 0 left, 128 middle, 255 right
+9E  effects_fade  time:n to:n  ; the effects go to this loudness
+9F  nothing9f  a:n b:n  ; no effect
+A0-A2  flag_set  flag:flag  ; the flag becomes 1
+A3  flag_set_result  ; the flag with the number in `result` becomes 1
+A4-A6  flag_clear  flag:flag  ; the flag becomes 0
+A7  flag_clear_result  ; the flag with the number in `result` becomes 0
+A8  byte_set  to:byte n:n  ; byte = n
+A9  byte_add  to:byte n:s  ; byte + n; sets the status
+AA  byte_inc  to:byte  ; byte + 1; sets the status
+AB  byte_dec  to:byte  ; byte - 1; sets the status
+AC  result_set  n:x2  ; result = n
+AD  result_add  n:x2  ; result + n; sets the status
+AE  result_inc  ; result + 1; sets the status
+AF  result_dec  ; result - 1; sets the status
+B0  set  to:var n:x2  ; word = n
+B1  add  to:var n:x2  ; word + n; sets the status
+B2  inc  to:var  ; word + 1; sets the status
+B3  dec  to:var  ; word - 1; sets the status
+B4  result_from_byte  from:byte  ; result = byte
+B5  result_to_byte  to:byte  ; byte = low byte of result
+B6  result_random  below:n2  ; result = a random number from 0 to below - 1
+B7  random  to:var below:n2  ; word = a random number from 0 to below - 1
+B8  result_add_var  by:var  ; result + word; sets the status
+B9  result_sub_var  by:var  ; result - word; sets the status
+BA  result_from  from:var  ; result = word
+BB  result_to  to:var  ; word = result
+BC  copy  from:var to:var  ; the second word = the first
+BD  swap  a:var b:var  ; the two words change places
+BE  place_keep  ; the second place (7016, 7018, 701A) = the first (7010, 7012, 7014)
+BF  place_back  ; the first place = the second
+C0  result_compare  n:x2  ; sets the status from result - n
+C1  result_compare_var  with:var  ; sets the status from result - word
+C2  compare  a:var n:x2  ; sets the status from word - n
+C3  get_map  ; result = number of the map
+C4  get_x  who:obj8  ; result = x of the object, 16 to a pixel, or its square
+C5  get_y  who:obj8  ; result = y of the object
+C6  get_z  who:obj8  ; result = height of the object
+C7  get_place  who:obj8  ; the first place = x, y, height of the object
+C8  get_place2  who:obj8  ; the second place = x, y, height of the object
+C9  get_way  who:obj  ; result = direction of the object: 0 to the right, then clockwise to 7
+CA  pad_held  ; result = the buttons that are held: B, Y, A, X, up, down, left, right from bit 7 to 0
+CB  pad_pressed  ; result = the buttons just pressed, bits as in `pad_held`
+D0  goto_event*  event:event2  ; goes on with another event
+D1  call_event  event:event2  ; runs another event and comes back; one level only
+D2  goto*  to:label  ; goes on there
+D3  call  to:label  ; runs the commands there up to `return`; one level only
+D4  repeat  times:n  ; what follows up to `again` runs so many times more
+D5  repeat_long  times:n2  ; the same with a word
+D6  repeat_var  times:var  ; the same with the number in a word less 1
+D7  again  ; back to behind `repeat`
+D8-DA  if_flag  flag:flag to:label  ; jumps when the flag is 1
+DB  if_flag_result  to:label  ; jumps when the flag with the number in `result` is 1
+DC-DE  if_not_flag  flag:flag to:label  ; jumps when the flag is 0
+DF  if_not_flag_result  to:label  ; jumps when the flag with the number in `result` is 0
+E0  if_byte  a:byte n:n to:label  ; jumps when byte = n; the status shows the byte
+E1  if_not_byte  a:byte n:n to:label  ; jumps when byte is not n; the status shows the byte
+E2  if_result  n:x2 to:label  ; jumps when result = n; sets the status from result - n
+E3  if_not_result  n:x2 to:label  ; jumps when result is not n; sets the status from result - n
+E4  if_var  a:var n:x2 to:label  ; jumps when word = n; sets the status from word - n
+E5  if_not_var  a:var n:x2 to:label  ; jumps when word is not n; sets the status from word - n
+E6  if_no_bits  mask:x2 to:label  ; jumps when result has none of these bits
+E7  if_bits  mask:x2 to:label  ; jumps when result has one of these bits
+E8  if_random2  to:label  ; jumps in one of two cases
+E9  if_random3  a:label b:label  ; jumps to each of the two in one of three cases
+EA  if_equal  to:label  ; jumps when the status says zero (Z)
+EB  if_not_equal  to:label  ; jumps when it does not
+EC  if_not_below  to:label  ; jumps when the status has the carry (C): not below in a comparison, over $FFFF in a sum
+ED  if_below  to:label  ; jumps when it has not
+EE  if_plus  to:label  ; jumps when the status is not negative (N)
+EF  if_minus  to:label  ; jumps when it is negative
+F0  wait  frames:n  ; waits; 0 is until the next frame
+F1  wait_long  frames:n2  ; waits
+F2  there  [2] map:map@0-8 who:obj@9-14 on:bit@15  ; the object of this map is there from now on, or not (bits from 40:2D20)
+F3  active  [2] map:map@0-8 who:obj@9-14 on:bit@15  ; the same for the second row of bits (40:3D80), which only groups of kind 1 have
+F4  there_on  ; the object in 70A8 is there on this map from now on
+F5  there_off  ; it is not
+F6  active_on  ; the object in 70A8, second row of bits: on
+F7  active_off  ; off
+F8  if_there  [4] map:map@0-8 who:obj@9-14 on:bit@15 to:label@16-31  ; jumps when the object is there (with `on`), or when it is not
+FB  restart*  ; the event ends and page 10 of bank C3 loads the slot that was used last (C0:02CD): the way back after a lost battle
+FC  reset*  ; the game starts anew
+FE  return*  ; back behind the call, or the end of the event
+FF  end*  ; the end of the event, also in a call
+FD30  layers_free  ; 00:3117 = 0: the layers follow the camera
+FD31  layers_own  ; 00:3117 = 1: they do not
+FD32  wait_acts  ; waits until all objects this event has moved are done
+FD33  if_going  who:obj to:label  ; jumps when the own script of the object goes on (+06 bit 5 clear)
+FD34  if_in_medium  who:obj to:label  ; jumps when +0C of the object has bit 4 or 5 (see medium_slow, medium_20)
+FD3D  if_jumping  who:obj to:label  ; jumps when the object is in the air (+0C bit 6)
+FD3E  create_with_event  kind:n event:event2 to:label  ; as `create`, and this event belongs to the object
+FD3F  create_follow  kind:n to:label  ; as `create`, and the object goes with the one in 70A8
+FD40-FD42  touch_mode  mode:code  ; what a touched object may start while an event runs (00:3176)
+FD43  stop_4  ; the event of the first place beside the others ends
+FD44  stop_5  ; of the second
+FD45  stop_6  ; of the third
+FD46  start_first  event:event2  ; an event runs in the first place; the one that is there ends
+FD47  stop_first  ; the events of the first and the third place end
+FD48  ways_open  ; the ways out of the map work again (00:3114 = 0); one that was just touched is forgotten
+FD49  ways_shut  ; they do not
+FD4A  page_save  ; page 4 of bank C3: saving
+FD4B  program_c2  ; runs C2:A01E at once; result = its answer in 7E:004F
+FD4C  page_7  value:n  ; page 7 of bank C3 with a value
+FD4D  page_8  value:n  ; page 8 with a value
+FD4E  page_9  ; page 9
+FD4F  page_11  ; page 11
+FD50  give_byte  ; as `give`, the thing in 70A7
+FD51  take_byte  ; as `take`, the thing in 70A7
+FD52  coins_add_result  ; coins + result, up to 999
+FD53  coins_sub_result  ; coins - result, not below 0
+FD54  frogs_add_result  ; the second kind of coins + result
+FD55  frogs_sub_result  ; - result
+FD56  flowers_add_result  ; the points for spells + result, up to the most
+FD57  flowers_most_add_result  ; the most points for spells + result, up to 99
+FD58  count  thing:item  ; result = how many of them the bag has
+FD59  coins_get  ; result = coins
+FD5A  frogs_get  ; result = the second kind of coins
+FD5B  heal  ; all members have all their life
+FD5C  flowers_fill  ; the points for spells = the most
+FD5D  worn  who:obj place:n  ; result = what the member wears: 0 weapon, 1 armor, 2 accessory
+FD5E  count_byte  ; as `count`, the thing in 70A7
+FD60  wait_button  ; waits until the text has waited for a button and got it
+FD61  wait_new_page  ; waits until the text begins a new page
+FD62  if_text  to:label  ; jumps while a text runs
+FD64  program_c2_with  ; as program_c2, with `result` as a value for it (7E:004C)
+FD65  program_c2_dark  ; the program C2:0012 when the picture is dark
+FD66  picture  x:n y:n  ; the picture at FF:024A, then 6 frames
+FD67  program_ff  ; the program FF:A000 when the picture is dark
+FD88  tiles_stop  n:x  ; record n of the moving tiles stops; bit 7: of the moving colours; $3F and $7F: the last one
+FD89  tiles_go  n:x  ; it goes on
+FD8A  tiles_drop  n:x  ; it is taken away; only the last record ($3F, $7F): for another one MVN changes Y, and the event goes on at a wrong address
+FD8B  tiles_once  n:x  ; it goes to its end and stops
+FD8C  colours_from  [3] level:n@0-5 frames:n@6-15 rows:x@16-23  ; the colours of the objects come from this level (32 is normal, in hexadecimal)
+FD8D  wait_tiles  ; waits until all records of the moving tiles have a new picture to show
+FD8E  colours_to  [3] level:n@0-5 frames:n@6-15 rows:x@16-23  ; all colours but these rows of the objects go to this level
+FD8F  circle_state  n:n  ; 1: the circle ends (00:31EE bit 1); 2: 00:3179 = 1; else: a circle in the middle of the picture
+FD90  song_replace  old:song new:song  ; from now on the second song plays instead of the first
+FD91  song_replace_off  ; no longer
+FD92  map_song_off  ; maps do not start their songs
+FD93  map_song_on  ; they do
+FD94  voices_mute  mask:x  ; these voices of the song are silent
+FD95  wait_song_at  n:n  ; waits until the song has come to this mark
+FD96  if_song_at  n:n to:label  ; jumps when the song has come to this mark or a later one
+FD97  if_song_not_at  n:n to:label  ; jumps when the song is at another mark
+FD98  leave_loops  n:x  ; the song leaves its loops
+FD99  song_resume  ; the song goes on with normal loudness
+FD9A  wait_song  ; waits until the song has ended
+FD9C  effect2  sound:effect  ; an effect on the second pair of voices
+FD9D  effect2_at  sound:effect side:n  ; the same from a side
+FD9E  song_push  song:song  ; plays a song and remembers the old one
+FD9F  song_pop  ; back to the remembered song
+FDA0  song8_load  ; loads song 8 without playing it
+FDA1  song8_back  ; loads the old song again
+FDA2  song_stop  ; the song stops
+FDA3  song_fade_out  ; the song gets quiet
+FDA4  song_slow  ; the song gets slow
+FDA5  song_normal_speed  ; normal speed again
+FDA6  song_restart  ; the song begins again
+FDA8-FDAA  flag_flip  flag:flag  ; the flag changes
+FDAC  get_saved  at:x2  ; result = the byte 7F:F800 + n of what a save holds
+FDB0  result_and  n:x2  ; result AND n; sets the status
+FDB1  result_or  n:x2  ; result OR n; sets the status
+FDB2  result_xor  n:x2  ; result XOR n; sets the status
+FDB3  result_and_var  by:var  ; result AND word; sets the status
+FDB4  result_or_var  by:var  ; result OR word; sets the status
+FDB5  result_xor_var  by:var  ; result XOR word; sets the status
+FDB6  shift  what:var by:s  ; the word goes to the left by so many bits, with a number below 0 to the right
+FDB7  random_var  below:var  ; the word = a random number from 0 to itself less 1
+FDB8  get_f8cd  ; result = the word at 7F:F8CD
+FDC4  to_places  ; the first place: squares become the middle of the square, 16 to a pixel
+FDC5  to_squares  ; the first place: back to squares
+FDC6  to_places2  ; the second place: squares to places
+FDC7  to_squares2  ; the second place: places to squares
+FDC8  ground_at  x:n y:n  ; result = the word of the map for this square (7F:B000)
+FDC9  ground_here  ; the same for the square in the first place
+FDCA  ground_here2  ; for the square in the second place
+FDD0  goto_event_result*  ; goes on with the event with the number in `result`
+FDF0  if_active  [4] map:map@0-8 who:obj@9-14 on:bit@15 to:label@16-31  ; as if_there for the second row of bits
+FDF8  show_program  ; the hand-over of the show that runs without a player (00:0202), when the picture is dark
+FDF9  extra_colours_on  ; the record of moving colours at 7E:01D8 starts
+FDFA  extra_colours_once  ; it goes to its end and stops
+FDFB  tiles_when_free  ; 7E:0248 = 1: pictures of tiles go to the PPU only when nothing else does
+FDFC  tiles_always  ; 7E:0248 = 0
+FDFD  tiles_never  ; 7E:0248 = 2
+FDFE  flip_3105  ; 00:3105 changes between 0 and 1; C0:B451 reads it when it draws objects
+
+== act
+F2  own_script  script:action2  ; the object gets another script of its own (bank E1)
+F3  own_script_wait  script:action2  ; the same, and the event waits until this ends
+F4  run  script:action2  ; a script of bank E1 runs on the object; then its own goes on
+F5  run_wait  script:action2  ; the same, and the event waits
+F6  wait_own  ; waits until the own script of the object has ended
+F7  show_at_hero  ; the object is shown at the place, height and direction of the hero
+F8  show  ; the object is shown
+F9  hide  ; it is not shown, and its own script stops
+FA  stop  ; its own script stops
+FB  go  ; its own script goes on, when it has not ended
+FC  touch_on  ; the hero can touch it (+30 bit 4 clear)
+FD  touch_off  ; the hero cannot
+FE  wait_act  ; waits until the object has done what an event told it
+FF  drop_step  ; the movement in which it is ends at once
+
+== action
+00  show  ; the object is shown
+01  hide  ; it is not shown
+02  steps_on  ; its feet move when it does
+03  steps_off  ; its feet do not move
+04  steps_always  ; its feet move also when it stands
+05  steps_moving  ; only when it moves
+06  face_keep  ; the picture keeps its direction, whichever way it goes
+07  face_free  ; the picture has the direction of the movement again
+08  pose  a:x b:x  ; a picture or a row of pictures: a bits 0-2 part, bit 3 single picture; b number, bit 7 mirrored (+10, +11)
+09  pose_off  ; back to the picture for standing
+0A  touches_set  mask:x  ; what the object meets (+0A): bit 2 the ground of the map; the others kinds of objects
+0B  touches_add  mask:x  ; sets some of these bits
+0C  touches_drop  mask:x  ; clears some
+0D  row  row:n  ; the row of colours, 0 to 7
+0E  row_add  n:n  ; the row of colours goes on by n
+0F  row_add_result  ; by result
+10  speed  [1] n:n@0-2 walk:bit@6 steps:bit@7  ; the speed of the movement (walk), of the pictures (steps), or of both; bits 3 to 5 have no use
+11  bits_0d  n:x  ; the low four bits of +0D; nothing in the field reads them
+12  ground_mode  n:n  ; +0B bits 0-1: 0 stops at the ground, 1 gives up a movement that is stopped, 3 goes through
+13  in_front  n:n  ; +08 bits 6-7, from 0 to 3: which of two objects is in front
+14  goes_with  n:n  ; +0E bits 0-3: 0 alone; to 10 the object so many places before it; 11 the first layer; 12 to 14 the members; 15 the object in 70AB
+15  bits_0c  n:x  ; the low three bits of +0C; nothing in the field reads them
+20  motion  axes:x  ; gives records for a motion to x (bit 0), y (bit 1) and height (bit 2), and takes the others away
+21  motion_off  ; takes all of them away
+22  wait_motion  ; waits until the object has none any more
+23  wait_motion_axes  axes:x  ; the same for some
+24  motion_speed  x:s2 y:s2  ; speed for x and y, and nothing else in these records
+25  motion_speed_z  speed:s2 pull:s2  ; speed and change of the speed for the height
+26  motion_x  [15] speed:s2@0-15 pull:s2@16-31 lead:n@32-39 angle:n@40-47 swing:x2@48-63 damp:x2@64-79 grow:s2@80-95 turn:s2@96-111 mode:n@112-114? bit6:bit@118 place:bit@119  ; the whole record for x: speed and its change, in 256ths of a pixel; a swing: the sine of an angle that goes on by `turn` in each frame, times `swing`, which becomes swing * damp / 256 + grow; the swing is a speed, with `place` the distance from the middle. Nothing reads `lead`, `mode` and `bit6`
+27  motion_y  [15] speed:s2@0-15 pull:s2@16-31 lead:n@32-39 angle:n@40-47 swing:x2@48-63 damp:x2@64-79 grow:s2@80-95 turn:s2@96-111 mode:n@112-114? bit6:bit@118 place:bit@119  ; for y
+28  motion_z  [15] speed:s2@0-15 pull:s2@16-31 lead:n@32-39 angle:n@40-47 swing:x2@48-63 damp:x2@64-79 grow:s2@80-95 turn:s2@96-111 mode:n@112-114? bit6:bit@118 place:bit@119  ; for the height
+29  motion_to  who:obj  ; the motion aims at an object
+2A  motion_aim  angle:n turn:n speed:x2  ; x and y go to the aim: angle at the start, how fast it turns, speed
+2B  motion_aim_z  angle:n turn:n speed:x2  ; the same for the height
+2C  motion_pull_x  by:s2  ; x is pulled to the aim
+2D  motion_pull_y  by:s2  ; y
+2E  motion_pull_z  by:s2  ; the height
+2F  motion_chase  who:obj angle:n turn:n speed:x2 faster:s  ; as motion_to and motion_aim, and the speed changes by `faster`
+30  motion_mark_x  by:s2  ; +12 of the record for x = x of the object and this; nothing in the field reads it
+31  motion_mark_y  by:s2  ; for y; nothing in the field reads it
+32  motion_mark_z  by:s2  ; for the height; nothing in the field reads it
+33  motion_mark_at  x:n y:n  ; +12 of the records = this square; nothing in the field reads it
+34  motion_mark_height  z:n  ; +12 of the record for the height; nothing in the field reads it
+35  motion_word  axis:n word:n  ; word n of the record for this axis = result
+36  motion_stop  ; the motions rest
+37  motion_go  ; they go on
+3A  if_near  who:obj distance:x2 to:label  ; jumps when the other object is not further away than this on the ground, 16 to a pixel
+3B  if_near_height  who:obj distance:x2 to:label  ; the same with the heights
+3C  if_facing  who:obj angle:n to:label  ; jumps when this object looks at the other one, not further aside than this, 256 to a turn
+3D  if_hero_jumping  to:label  ; jumps when the hero is in the air
+3E  create_at  kind:n where:obj to:label  ; makes a new object (record kind of DD:B000) where another one is; jumps when there is no room
+3F  create  kind:n to:label  ; makes a new object at the first place; jumps when there is no room
+40  step_right  ; one square to the right
+41  step_down_right  ; one square down and to the right
+42  step_down  ; one square down
+43  step_down_left  ; one square down and to the left
+44  step_left  ; one square to the left
+45  step_up_left  ; one square up and to the left
+46  step_up  ; one square up
+47  step_up_right  ; one square up and to the right
+48  step  ; one square ahead
+4A  step_higher  ; one square higher
+4B  step_lower  ; one square lower
+50  walk_right  n:n  ; n squares to the right
+51  walk_down_right  n:n  ; n squares down and to the right
+52  walk_down  n:n  ; n squares down
+53  walk_down_left  n:n  ; n squares down and to the left
+54  walk_left  n:n  ; n squares to the left
+55  walk_up_left  n:n  ; n squares up and to the left
+56  walk_up  n:n  ; n squares up
+57  walk_up_right  n:n  ; n squares up and to the right
+58  walk  n:n  ; n squares ahead
+59  walk_result  ; `result` squares ahead
+5A  rise  n:n  ; n squares higher
+5B  sink  n:n  ; n squares lower
+5C  rise_result  ; `result` squares higher
+5D  sink_result  ; lower
+60  move_right  n:n  ; n pixels to the right
+61  move_down_right  n:n  ; n pixels down and to the right
+62  move_down  n:n  ; n pixels down
+63  move_down_left  n:n  ; n pixels down and to the left
+64  move_left  n:n  ; n pixels to the left
+65  move_up_left  n:n  ; n pixels up and to the left
+66  move_up  n:n  ; n pixels up
+67  move_up_right  n:n  ; n pixels up and to the right
+68  move  n:n  ; n pixels ahead
+69  move_result  ; `result` pixels ahead
+6A  lift  n:n  ; n pixels higher
+6B  lower  n:n  ; n pixels lower
+6C  lift_result  ; `result` pixels higher
+6D  lower_result  ; lower
+70  turn_right  ; looks to the right
+71  turn_down_right  ; looks down and to the right
+72  turn_down  ; looks down
+73  turn_down_left  ; looks down and to the left
+74  turn_left  ; looks to the left
+75  turn_up_left  ; looks up and to the left
+76  turn_up  ; looks up
+77  turn_up_right  ; looks up and to the right
+78  turn_to_hero  ; looks at the hero
+79  turn_side  ; one step more towards the hero
+7A  turn_random  ; looks somewhere
+7B  turn_by  n:n  ; n eighths of a turn clockwise
+7C  turn_result  ; looks in the direction in `result`
+7D  turn_to  who:obj  ; looks at another object
+7E  jump  speed:s2  ; jumps up with this speed, silently
+7F  jump_sound  speed:s2  ; the same, with the sound when it is the hero
+80  walk_to  x:n y:n  ; walks to a square
+81  walk_by  x:s y:s  ; walks so many squares
+82  put_at  x:n y:n  ; is on this square at once
+83  put_by  x:s y:s  ; so many squares further
+84  shift_by  x:s y:s  ; so many pixels further
+87  put_on  who:obj  ; is where another object is
+88  walk_to_place  ; walks to the second place
+89  put_at_place  ; is at the second place
+8A  put_at_square  ; the same when the second place holds squares
+90  fly_to  x:n y:n z:n  ; goes to a square and height
+91  fly_by  x:s y:s z:n  ; goes so many squares, to a height
+92  put_at_height  x:n y:n z:n  ; is on this square and height
+93  put_by_height  x:s y:s z:s  ; so many squares further and higher
+94  shift_by_height  x:s y:s z:s  ; so many pixels further and higher
+95-96  put_on_height_same  who:obj  ; other codes of put_on_height, with the same handler
+97  put_on_height  who:obj  ; is where another object is, also in height
+98  fly_to_place  ; goes to the second place (squares and height)
+99  put_at_place_height  ; is at the second place, also in height
+9A  put_at_square_height  ; the same when it holds squares
+9B  effects_stop  ; the effects of the sound stop
+9C  effect  sound:effect  ; an effect of the sound
+9D  effect_at  sound:effect side:n  ; the same from a side: 0 left, 128 middle, 255 right
+9E  effects_fade  time:n to:n  ; the effects go to this loudness
+9F  nothing9f  a:n b:n  ; no effect
+A0-A2  flag_set  flag:flag  ; the flag becomes 1
+A3  flag_set_result  ; the flag with the number in `result` becomes 1
+A4-A6  flag_clear  flag:flag  ; the flag becomes 0
+A7  flag_clear_result  ; the flag with the number in `result` becomes 0
+A8  byte_set  to:byte n:n  ; byte = n
+A9  byte_add  to:byte n:s  ; byte + n; sets the status
+AA  byte_inc  to:byte  ; byte + 1; sets the status
+AB  byte_dec  to:byte  ; byte - 1; sets the status
+AC  result_set  n:x2  ; result = n
+AD  result_add  n:x2  ; result + n; sets the status
+AE  result_inc  ; result + 1; sets the status
+AF  result_dec  ; result - 1; sets the status
+B0  set  to:var n:x2  ; word = n
+B1  add  to:var n:x2  ; word + n; sets the status
+B2  inc  to:var  ; word + 1; sets the status
+B3  dec  to:var  ; word - 1; sets the status
+B4  result_from_byte  from:byte  ; result = byte
+B5  result_to_byte  to:byte  ; byte = low byte of result
+B6  result_random  below:n2  ; result = a random number from 0 to below - 1
+B7  random  to:var below:n2  ; word = a random number from 0 to below - 1
+B8  result_add_var  by:var  ; result + word; sets the status
+B9  result_sub_var  by:var  ; result - word; sets the status
+BA  result_from  from:var  ; result = word
+BB  result_to  to:var  ; word = result
+BC  copy  from:var to:var  ; the second word = the first
+BD  swap  a:var b:var  ; the two words change places
+BE  place_keep  ; the second place (7016, 7018, 701A) = the first (7010, 7012, 7014)
+BF  place_back  ; the first place = the second
+C0  result_compare  n:x2  ; sets the status from result - n
+C1  result_compare_var  with:var  ; sets the status from result - word
+C2  compare  a:var n:x2  ; sets the status from word - n
+C3  get_map  ; result = number of the map
+C4  get_x  who:obj8  ; result = x of the object, 16 to a pixel, or its square
+C5  get_y  who:obj8  ; result = y of the object
+C6  get_z  who:obj8  ; result = height of the object
+C7  get_place  who:obj8  ; the first place = x, y, height of the object
+C8  get_place2  who:obj8  ; the second place = x, y, height of the object
+C9  get_way  who:obj  ; result = direction of the object: 0 to the right, then clockwise to 7
+CA  get_self  ; result = the number of this object
+D0  goto_script*  script:action2  ; goes on with another script of bank E1
+D2  goto*  to:label  ; goes on there
+D3  call  to:label  ; runs the commands there up to `return`; one level only, and only in the own script of an object
+D4  repeat  times:n  ; what follows up to `again` runs so many times more
+D6  repeat_var  times:var  ; the same with the number in a word less 1
+D7  again  ; back to behind `repeat`
+D8-DA  if_flag  flag:flag to:label  ; jumps when the flag is 1
+DB  if_flag_result  to:label  ; jumps when the flag with the number in `result` is 1
+DC-DE  if_not_flag  flag:flag to:label  ; jumps when the flag is 0
+DF  if_not_flag_result  to:label  ; jumps when the flag with the number in `result` is 0
+E0  if_byte  a:byte n:n to:label  ; jumps when byte = n; the status shows the byte
+E1  if_not_byte  a:byte n:n to:label  ; jumps when byte is not n; the status shows the byte
+E2  if_result  n:x2 to:label  ; jumps when result = n; sets the status from result - n
+E3  if_not_result  n:x2 to:label  ; jumps when result is not n; sets the status from result - n
+E4  if_var  a:var n:x2 to:label  ; jumps when word = n; sets the status from word - n
+E5  if_not_var  a:var n:x2 to:label  ; jumps when word is not n; sets the status from word - n
+E6  if_no_bits  mask:x2 to:label  ; jumps when result has none of these bits
+E7  if_bits  mask:x2 to:label  ; jumps when result has one of these bits
+E8  if_random2  to:label  ; jumps in one of two cases
+E9  if_random3  a:label b:label  ; jumps to each of the two in one of three cases
+EA  if_equal  to:label  ; jumps when the status says zero (Z)
+EB  if_not_equal  to:label  ; jumps when it does not
+EC  if_not_below  to:label  ; jumps when the status has the carry (C): not below in a comparison, over $FFFF in a sum
+ED  if_below  to:label  ; jumps when it has not
+EE  if_plus  to:label  ; jumps when the status is not negative (N)
+EF  if_minus  to:label  ; jumps when it is negative
+F0  wait  frames:n  ; waits; 0 is until the next frame
+F1  wait_long  frames:n2  ; waits
+F2  there  [2] map:map@0-8 who:obj@9-14 on:bit@15  ; the object of this map is there from now on, or not (bits from 40:2D20)
+F3  active  [2] map:map@0-8 who:obj@9-14 on:bit@15  ; the same for the second row of bits (40:3D80), which only groups of kind 1 have
+F4  there_on  ; the object in 70A8 is there on this map from now on
+F5  there_off  ; it is not
+F6  active_on  ; the object in 70A8, second row of bits: on
+F7  active_off  ; off
+F8  if_there  [4] map:map@0-8 who:obj@9-14 on:bit@15 to:label@16-31  ; jumps when the object is there (with `on`), or when it is not
+FE  return*  ; back behind the call; the end of a script from an event; the end of the own script
+FF  end*  ; the end of the own script
+FD00  shadow_on  ; the object has a shadow (+0D bit 7)
+FD01  shadow_off  ; it has none
+FD02  stands_on  ; it stands on other objects and goes with them (+0C bit 7)
+FD03  stands_off  ; it does not, and a jump ends
+FD04  bit_0e_4_on  ; +0E bit 4; nothing in the field reads it
+FD05  bit_0e_4_off  ; clear
+FD06  bit_0e_5_on  ; +0E bit 5; nothing in the field reads it
+FD07  bit_0e_5_off  ; clear
+FD08  bit_09_7_on  ; +09 bit 7: squares of some kinds do not stop it (C9:B83C)
+FD09  bit_09_7_off  ; they do
+FD0A  turns_on  ; it looks at the hero when the hero speaks to it (+08 bit 4)
+FD0B  turns_off  ; it does not
+FD0C  touch_on  ; the hero can touch it (+30 bit 4 clear)
+FD0D  touch_off  ; the hero cannot
+FD0E  cover_free  ; the map covers it as the place says (+09 bit 6)
+FD0F  cover  n:n  ; +09 bits 4 to 6: how the map covers it, for good
+FD10  pictures_go  ; its pictures move (+12 bit 5 clear)
+FD11  pictures_stop  ; its picture rests
+FD12  order_random  ; +58 bits 6-7 = 0, 1 or 2 by chance
+FD13  medium_none  ; +0C bits 3 to 5 clear
+FD14  medium_20  ; +0C bit 5 (C0:1871)
+FD15  medium_slow  ; +0C bit 4: it falls slowly
+FD16  ground_on  ; its height follows the ground (+0B bit 3 clear)
+FD17  ground_off  ; it does not
+FD18  colours_own  ; the ground does not change its row of colours (+3C bit 6)
+FD19  objects_through  ; other objects do not stop it (+0D bit 6)
+FD20  motion_to_square  x:n y:n z:n  ; the motion aims at a square and height
+FD21  motion_to_place  ; the motion aims at the second place
+FD22  motion_angle_place  ; the angle of the swing for x and y: towards the second place
+FD23  motion_angle  a:obj b:obj  ; the direction from one object to another
+FD24  get_angle  a:obj b:obj  ; result = the direction from one object to another, 256 to a turn
+FD25  motion_angle_result  ; the angle of the swing = result
+FD30-FD32  motion_mark  mark:code x:s2 y:s2 z:s2  ; +12, +14 or +16 of the three records = place of the object and these; nothing in the field reads it; nothing in the field reads them
+FD33  motion_marks_z  a:n b:n c:n  ; +12, +14 and +16 of the record for the height, so many squares higher; nothing in the field reads it; nothing in the field reads them
+FD34  motion_mark_place  ; +12 of the records = the second place; nothing in the field reads it; nothing in the field reads them
+FD35  motion_mark_square  ; the same when it holds squares; nothing in the field reads them
+FD3D  if_jumping  who:obj to:label  ; jumps when the object is in the air (+0C bit 6)
+FD3E  create_with_event  kind:n event:event2 to:label  ; as `create`, and this event belongs to the object
+FD3F  create_follow  kind:n to:label  ; as `create`, and the object goes with the one in 70A8
+FD9C  effect2  sound:effect  ; an effect on the second pair of voices
+FD9D  effect2_at  sound:effect side:n  ; the same from a side
+FD9E  effect_here  sound:effect  ; an effect from the side where the object is on the picture
+FDB0  result_and  n:x2  ; result AND n; sets the status
+FDB1  result_or  n:x2  ; result OR n; sets the status
+FDB2  result_xor  n:x2  ; result XOR n; sets the status
+FDB3  result_and_var  by:var  ; result AND word; sets the status
+FDB4  result_or_var  by:var  ; result OR word; sets the status
+FDB5  result_xor_var  by:var  ; result XOR word; sets the status
+FDB6  shift  what:var by:s  ; the word goes to the left by so many bits, with a number below 0 to the right
+FDC4  to_places  ; the first place: squares become the middle of the square, 16 to a pixel
+FDC5  to_squares  ; the first place: back to squares
+FDC6  to_places2  ; the second place: squares to places
+FDC7  to_squares2  ; the second place: places to squares
+FDC8  ground_at  x:n y:n  ; result = the word of the map for this square (7F:B000)
+FDC9  ground_here  ; the same for the square in the first place
+FDCA  ground_here2  ; for the square in the second place
+FDD0  goto_script_result*  ; goes on with the script with the number in `result`
+FDF2  there_self_off  ; this object is not there on this map from now on
+FDF3  active_self_off  ; the same for the second row of bits
