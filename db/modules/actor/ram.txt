@@ -1,0 +1,95 @@
+# RAM of module actor. $30xx is the direct page of the SA-1; cells that the battle uses for other things have scope=field.
+00:3102 1 spriteCacheCount    scope=field
+00:3105 1 masksDrawn          scope=field note=0: the pieces of the map in front of figures are not drawn
+00:3107 1 picturesHalf        scope=field note=half of the picture buffer that was sent last: 1 the first, 0 the second
+00:3108 1 extraRowUsed        scope=field note=1: a picture has parts in the extra row at 40:3F00
+00:3110 1 heroRuns            scope=field
+00:3111 1 lightChanges        scope=field note=1: the picture gets dark or light
+00:31A0 6 commonSet1          scope=field of=CommonSet
+00:31A6 6 commonSet2          scope=field of=CommonSet
+00:31AC 6 commonSet3          scope=field of=CommonSet
+00:31B2 6 freeRoomsUsed       scope=field note=a bit for each block of the room for objects made in play
+00:31B8 8 colourRowUsers      scope=field note=for each row how many objects made in play have it, FF: a further row of the one in front
+00:31D0 1 colourRowCount      scope=field
+00:31D1 1 colourRowsOfParty   scope=field note=the first rows, which objects do not share
+00:31D2 1 colourRowLimit      scope=field note=5 where the map has water, else 9; nothing reads it
+00:31D4 1 membersWithPictures scope=field
+00:31D5 1 commonSetsAt        scope=field note=$41 or $61: the first block behind the pictures of the objects
+00:31D6 1 freeRoomFirst       scope=field
+00:31D7 1 freeRoomCount       scope=field note=blocks for objects made in play
+00:31D8 1 freeColourRows      scope=field note=the first row that objects made in play may give back
+00:31D9 1 coinBlockCount      scope=field
+00:31F0 16 colourRows         scope=field note=addresses of the rows of colours in bank E5
+00:3200 112 coinBlocks        in=C0:83CE-C0:B88B note=the four tiles of each block of the set of coins
+00:3270 96 fourBlocks         in=C0:83CE-C0:B88B note=those of the set of kind 10
+00:32D0 32 coinMoulds         in=C0:83CE-C0:B88B note=where each mould begins in coinParts
+00:32F0 192 coinParts         in=C0:83CE-C0:B88B note=number of the block of each part
+00:33B0 48 fourMoulds         in=C0:83CE-C0:B88B
+00:33E0 128 fourParts         in=C0:83CE-C0:B88B
+00:3465 1 tileCopyBank        note=bank of the source in the program at 00:3460 that copies a tile
+00:3470 32 emptyTile          scope=field
+00:3490 624 spriteCache       of=CachedSprite scope=field note=sprites in use on the map
+7E:024A 2 sentPicturesBytes
+7E:024C 2 sentPicturesFrom
+7E:024E 2 sentPicturesTo
+7E:3000 1024 firstObjects     note=for each map the number of its first object
+7E:3400 1024 firstFilled      note=the same among the objects of kind 1
+40:2D20 428 objectsThere      note=a bit for each object of all maps, 3,135 of them
+40:3D80 32 objectsFilled      note=a bit for each object of kind 1: it has something inside
+40:3F00 256 extraRow          note=parts of a picture that is larger than its room
+40:4000 16384 pictureBuffer   scope=pictures note=the pictures of all objects, as VRAM $6000-$7FFF has them
+
+# Work cells
+00:306E 1 rowLeft             in=C0:0F82-C0:1440,C0:842B-C0:8447,C0:8659-C0:868B,C0:8878-C0:89AD note=objects still to do
+00:306A 2 cameraLeft          in=C0:0D68-C0:0F82,C0:83CE-C0:8554,C0:8818-C0:88A4,C0:AAF3-C0:B5B6 note=place of the camera on the picture
+00:306C 2 cameraUp            in=C0:0D68-C0:0F82,C0:83CE-C0:8554,C0:8818-C0:88A4,C0:AAF3-C0:B5B6
+00:3082 2 speedOfJump         in=C0:14AF-C0:154E,C0:1771-C0:17E1
+00:3060 1 noJumpSound         in=C0:1771-C0:17E1
+00:3070 2 heroStep            in=C0:154E-C0:16C6
+00:3072 2 heroHalfStep        in=C0:154E-C0:16C6
+00:3060 1 groupKind           in=C0:8B81-C0:8F1B
+00:3061 1 groupLeft           in=C0:8B81-C0:8C48
+00:3062 2 groupFigure         in=C0:8B81-C0:8F1B
+00:3064 2 groupScript         in=C0:8B81-C0:8F1B
+00:3066 1 roomLess4           in=C0:8CDC-C0:8F1B
+00:306C 1 objectsRead         in=C0:8B81-C0:8C48
+00:306D 1 nextRoom            in=C0:8DA2-C0:9193
+00:3070 2 spriteNumber        in=C0:8CDC-C0:8F1B,C0:9142-C0:9193,C0:933B-C0:9547,C0:9B4E-C0:9D21 note=sprite to be found
+00:3072 2 foundPoses          in=C0:9BEE-C0:9CA6
+00:3074 2 foundSequences      in=C0:9BEE-C0:9CA6
+00:3076 2 foundMoulds         in=C0:9BEE-C0:9CA6
+00:3078 2 foundPictures       in=C0:9BEE-C0:9CA6 note=less $20, bits 0-3 bank less $E8
+00:307A 2 foundColours        in=C0:9BEE-C0:9E3F
+00:307C 2 foundRecord         in=C0:9BEE-C0:9CA6
+00:307E 1 foundPosesBank      in=C0:9BEE-C0:9CA6
+00:307F 1 furtherRows         in=C0:8CDC-C0:8DA2,C0:90B0-C0:9193,C0:933B-C0:9547,C0:9B4E-C0:9E3F note=of colours: bits 3-4 how many, 0-2 distance to the first
+00:301C 1 madeKind            in=C0:1A4D-C0:1AC0,C0:92E7-C0:9613
+00:301D 1 madeNumber          in=C0:1A4D-C0:1AC0,C0:92E7-C0:9725 note=in: not 0: it has an event; out: its number, FF none
+00:301E 1 madeColourRow       in=C0:92E7-C0:9725 note=in: the event, two bytes; out: 80 and the row
+00:301F 1 madeFurtherRows     in=C0:933B-C0:9725
+00:3050 2 madeX               in=C0:1A4D-C0:1AC0,C0:92E7-C0:9547
+00:3052 2 madeY               in=C0:1A4D-C0:1AC0,C0:92E7-C0:9547
+00:3054 2 madeZ               in=C0:1A4D-C0:1AC0,C0:92E7-C0:9547
+00:3070 1 sequenceNumber      in=C0:9EBF-C0:9FA6
+00:3072 1 poseMirrored        in=C0:9E61-C0:A0D7
+00:3074 1 poseSprite          in=C0:9E3F-C0:A0D7
+00:3081 1 poseMould           in=C0:9EA5-C0:9EBF,C0:9F9A-C0:A0D7
+00:3070 2 pictureAt           in=C0:A11D-C0:AAF3 note=place in the picture buffer
+00:3072 2 pictureSource       in=C0:A11D-C0:AAF3 note=address of tile 0, less $20
+00:3074 2 posesAt             in=C0:A1FE-C0:A415
+00:3076 1 intoCommonSet       in=C0:A1FE-C0:AAAB
+00:3077 1 setWidthKind        in=C0:A1FE-C0:A638
+00:3078 1 largePicture        in=C0:A1FE-C0:A415
+00:307A 2 tileHighBits        in=C0:A841-C0:AAF3
+00:307B 1 partNumber          in=C0:A385-C0:A638
+00:307C 1 mouldFlags          in=C0:A334-C0:AAAB
+00:3070 2 drawX               in=C0:AAF3-C0:B5B6 note=place on the picture
+00:3072 2 drawY               in=C0:AAF3-C0:B5B6
+00:3074 1 drawTile            in=C0:AAF3-C0:B436
+00:3075 1 drawFlags           in=C0:AAF3-C0:B436 note=attributes of the sprite
+00:3076 2 drawPoses           in=C0:AAF3-C0:B299
+00:307A 1 drawMirrored        in=C0:AAF3-C0:B299
+00:307C 1 drawMould           in=C0:AF2F-C0:B122
+00:3080 2 partX               in=C0:AC96-C0:B299,C0:B568-C0:B5B6
+00:3082 2 partY               in=C0:AC96-C0:B299,C0:B568-C0:B5B6
+00:3084 1 partFlips           in=C0:AC96-C0:B299

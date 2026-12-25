@@ -1,0 +1,31 @@
+# db/assets/sprites.txt -- pictures, colours and poses of the sprites, built by tools/formats/sprites/cli.py from assets/sprites/ (docs/formats/sprites.md).
+# Written by `python tools/formats/sprites/cli.py manifest`. A picture has its bank and its address in one word (E5:1800), which no ptrfield line can say:
+# the codec lays the pictures out, and the files of E8 to F2 are `fixed`. All other addresses follow the link (hooks.py).
+!build {python} tools/formats/sprites/cli.py build --build-dir {build}
+
+DD:B000  +$190  {build}/assets/sprites/ObjectKinds.bin  label=ObjectKinds
+DD:B800  +$E00  {build}/assets/sprites/Figures.bin  label=Figures
+DD:DE00  +$1E0  {build}/assets/sprites/PictureSettings.bin  label=PictureSettings
+E5:0000  +$1000  {build}/assets/sprites/Sprites.bin  label=Sprites
+E5:1000  +$200  {build}/assets/sprites/BattleEffects.bin  label=BattleEffects
+E5:1800  +$800  {build}/assets/sprites/SpritePictures.bin  label=SpritePictures
+E5:2000  +$C00  {build}/assets/sprites/SpritePoses.bin  label=SpritePoses
+E5:2C00  +$400  {build}/assets/sprites/EffectPictures.bin  label=EffectPictures
+E5:3000  +$5A1E  {build}/assets/sprites/SpriteColours.bin  label=SpriteColours
+E5:9000  +$6CED  {build}/assets/sprites/PosesE5.bin  label=SpritePosesE5
+E6:0000  +$FD10  {build}/assets/sprites/PosesE6.bin  label=SpritePosesE6
+E7:0000  +$FD97  {build}/assets/sprites/PosesE7.bin  label=SpritePosesE7
+E8:0000  +$10000  {build}/assets/sprites/PicturesE8.bin  label=SpritePicturesE8
+E9:0000  +$10000  {build}/assets/sprites/PicturesE9.bin  label=SpritePicturesE9
+EA:0000  +$10000  {build}/assets/sprites/PicturesEA.bin  label=SpritePicturesEA
+EB:0000  +$10000  {build}/assets/sprites/PicturesEB.bin  label=SpritePicturesEB
+EC:0000  +$10000  {build}/assets/sprites/PicturesEC.bin  label=SpritePicturesEC
+ED:0000  +$10000  {build}/assets/sprites/PicturesED.bin  label=SpritePicturesED
+EE:0000  +$10000  {build}/assets/sprites/PicturesEE.bin  label=SpritePicturesEE
+EF:0000  +$10000  {build}/assets/sprites/PicturesEF.bin  label=SpritePicturesEF
+F0:0000  +$10000  {build}/assets/sprites/PicturesF0.bin  label=SpritePicturesF0
+F1:0000  +$10000  {build}/assets/sprites/PicturesF1.bin  label=SpritePicturesF1
+F2:0000  +$10000  {build}/assets/sprites/PicturesF2.bin  label=SpritePicturesF2
+F3:0000  +$FF89  {build}/assets/sprites/EffectsF3.bin  label=EffectsF3
+F4:0000  +$C944  {build}/assets/sprites/EffectsF4.bin  label=EffectsF4
+F6:0000  +$F170  {build}/assets/sprites/PosesF6.bin  label=SpritePosesF6

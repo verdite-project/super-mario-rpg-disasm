@@ -24,17 +24,17 @@
 00:307C 2 actionResultAt      in=C0:CA45-C0:F2B1 note=address of the word 700C
 00:3072 1 actionMove          in=C0:CA45-C0:D100 note=movement that a command starts, values behind it
 00:306C 2 actionEnd           in=C0:CA45-C0:F2B1 note=where a given script ends
-00:3094 2 wayX                in=C0:CA45-C0:CE00 note=way of the object in this frame, 16 to a pixel
-00:3096 2 wayY                in=C0:CA45-C0:CE00
-00:3098 2 wayZ                in=C0:CA45-C0:CE00
-00:309B 1 wayDirection        in=C0:CA45-C0:CE00
+00:3094 2 wayX                in=C0:0F82-C0:1AE0,C0:CA45-C0:CE00 note=way of the object in this frame, 16 to a pixel
+00:3096 2 wayY                in=C0:0F82-C0:1AE0,C0:CA45-C0:CE00
+00:3098 2 wayZ                in=C0:0F82-C0:1AE0,C0:CA45-C0:CE00
+00:309B 1 wayDirection        in=C0:0F82-C0:1AE0,C0:CA45-C0:CE00
 00:3060 1 motionAxis          in=C0:EB2F-C0:EE35 note=0 x, 1 y, 2 height
 00:3062 2 motionWay           in=C0:EB2F-C0:EE35 note=16 to a pixel
 00:3064 2 motionObject        in=C0:EB2F-C0:EE35
 00:3066 2 motionAt            in=C0:EB2F-C0:EE35
 
 # BW-RAM; both processors see 40:2000-3FFF at $6000
-40:2000 3840 mapObjects       of=MapObject note=hero, two members, camera, three layers, then the things of the map: 40 in all
+40:2000 3360 mapObjects       of=MapObject note=hero, two members, camera, three layers, then the things of the map: 35 in all
 40:2F58 168 eventPlaces       of=EventPlace
 40:3000 12 scriptWords        note=the words of the scripts begin here, two bytes each; the names below are parts of them
 40:300C 2 actionResult        note=word `result` of the scripts of objects

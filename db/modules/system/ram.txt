@@ -1,0 +1,64 @@
+# RAM of module system. The battle uses some of these cells for other things: scope=field.
+7E:0000 4 padRepeatWaits      scope=field note=frames to the next repeat: right, left, down, up
+7E:0008 4 nmiJump             note=jml to the handler of the vblank interrupt of the part that runs
+7E:000C 4 irqJump             note=jml to its handler of the interrupt
+7E:0042 1 sceneOfTitle        scope=field note=1: the field runs as the scene of the title; a button ends it
+7E:0043 1 sceneSkipped        scope=field
+7E:0058 1 pageNumber          scope=field note=page of bank C3 to run
+7E:0059 1 pageResult          scope=field
+7E:005F 1 gameLoaded          scope=field note=not 0: a saved game was loaded
+7E:0202 1 titleScene          note=1: the scene of the title in the middle of the game begins; $FF it has run
+00:3000 1 sa1Command          note=for the SA-1; 0: none
+00:3001 1 sa1Waits            note=1: the SA-1 waits for a command
+00:3002 1 sa1Halfway          note=1: the first part of a command is done
+00:3003 1 mainIsReady         scope=field note=1: the main processor needs the bus no more in this frame, the waves may be made
+00:3004 4 sa1Program          note=jml to a program for command 1
+00:3008 4 sa1NmiJump
+00:300C 4 sa1IrqJump
+00:3010 2 pad1Held            note=lower byte A, X, L, R from bit 7 on; upper byte B, Y, Select, Start, up, down, left, right
+00:3012 2 pad2Held
+00:3014 2 pad1New
+00:3016 2 pad2New
+00:3018 2 pad1Repeated        note=as pad1New, and the cross again and again while it is held
+00:301A 2 pad2Repeated
+00:302E 2 randomSeed          scope=field
+00:3040 4 figureCounts        scope=field note=figures of each priority
+00:3044 2 nextSprite          scope=field note=address in figureSpriteList
+00:3048 2 messageAddress      scope=field
+00:304A 1 messageBank         scope=field
+00:304B 1 messageDone         scope=field note=not 0: the main processor has done what the message asks
+00:304C 1 cellService         scope=field note=1: the main processor waits in a loop and fetches cells without an interrupt
+00:304D 1 cellWanted          scope=field note=1: the cell at messageAddress is to be fetched
+00:3050 12 messageAnswer      scope=field
+00:3090 1 figureCount         scope=field note=figures in the lists of this frame
+00:3092 1 spriteCount         scope=field
+00:310B 1 fieldStart          scope=field note=how the map was reached: 0 new game, 1 saved game, 2 back from a page or battle, 3 from another map
+00:3197 1 titleWindow         scope=field note=1 the SA-1 makes the lines, 2 they are to be copied, 3 they are to be shown
+40:3440 544 oamList           scope=field note=for the PPU
+40:3660 928 figureSpriteList  scope=field note=5 bytes for each sprite: large and bit 8 of x, x, y, tile and attributes
+40:3A00 128 figureDepths      scope=field note=y on the map; a word for each figure, 4 bits behind the point
+40:3A80 128 figureFeet        scope=field note=height of its foot
+40:3B00 128 figureHeads       scope=field note=height of its head
+40:3B80 128 figureLefts       scope=field
+40:3C00 128 figureRights      scope=field
+40:3C80 128 figureSprites     scope=field note=number of its first sprite; count in bits 0-5, priority in bits 6-7
+40:3D00 128 figureOrder       scope=field note=offsets of the figures from the front to the back
+7F:5000 4096 keptWork         scope=field note=7E:3000-3FFF while another part runs
+7F:6000 5184 keptObjects      scope=field note=40:2000-343F while a battle runs
+7F:7440 624 keptIram          scope=field note=I-RAM $3490-$36FF
+7F:76B0 64 keptBits           scope=field note=40:3D80-3DBF
+7F:D200 2560 keptColours      scope=field note=7E:2000-29FF
+# Work cells of the list of the sprites
+00:3060 2 figureDepth         in=C0:6C87-C0:6D71
+00:3062 2 figureFoot          in=C0:6C87-C0:6D71
+00:3064 2 figureHead          in=C0:6C87-C0:6D71
+00:3066 1 figurePriority      in=C0:6C87-C0:6D71
+00:308A 2 figureLeft          in=C0:6C87-C0:6D71
+00:308C 2 figureRight         in=C0:6C87-C0:6D71
+00:3060 2 spriteX             in=C0:6D71-C0:6DA1
+00:3062 1 spriteY             in=C0:6D71-C0:6DA1
+00:3063 1 spriteSize          in=C0:6D71-C0:6DA1
+00:3064 2 spriteTile          in=C0:6D71-C0:6DA1
+00:3074 2 partLength          in=C0:6F94-C0:70BD note=figures of the priority, or in the part, less those done
+00:3076 1 prioritySearched    in=C0:6F94-C0:6FCF
+00:307A 2 partEnd             in=C0:6F94-C0:6FCF
