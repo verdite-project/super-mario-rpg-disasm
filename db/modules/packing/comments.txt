@@ -1,0 +1,56 @@
+C0:0000 head The one way in for the other banks: calls the service whose number is in $40. Called with jsl, main processor. In: $0040 = number,
+C0:0000 head $20-$25 or $44 what the service takes; any width, any D and DB. Out: what the service leaves. Clobbers A, X and Y; keeps D, DB, the
+C0:0000 head widths and all flags.
+C0:0000 head   0  read the controllers (C0:6A56)
+C0:0000 head   1  random number: $44 = limit, $46 = the number (C0:6B8B)
+C0:0000 head   2  Packing_Unpack: $20-$22 = address of a block, $23-$25 = where to
+C0:0000 head   3  Packing_UnpackNumber: $20-$21 = number, $22 = first bank, $23-$25 = where to
+C0:0000 head   4  the SA-1 does 2, and this waits for it
+C0:0000 head   5  the SA-1 does 3, and this waits for it
+C0:0000 head   6  copy cells of the I-RAM into what a save holds, 7F:FBC0 on (C0:0B43)
+C0:0000 head   7  read both controllers bit by bit (C9:E04B)
+C0:0000 head Other numbers do nothing. For 4 and 5 the numbers lie in I-RAM, $3020-$3025, which the caller fills in itself. No caller uses 4 or 5.
+C0:003A eol command 5 of the SA-1
+C0:003F eol wait until the SA-1 is done
+C0:0045 eol command 6 of the SA-1
+C0:F782 head Unpacks the block with a number (docs/formats/packing.md). Called with jsr, on both processors: the main one comes through Packing_Call,
+C0:F782 head the SA-1 from its commands 4, 5 and $12. In: $20-$21 = number, $22 = the bank it counts from, $23-$25 = where to; D = 0, M8, X16. The
+C0:F782 head numbers run on from the last block of a bank to the first of the next one. Out: $20-$22 = address of the block, $23-$24 = behind the
+C0:F782 head last byte written, Y = length of the packed block. Clobbers A, X, Y, $26-$2B; keeps DB, D and the widths.
+C0:F78F eol the first word is the length of the table
+C0:F797 eol the carry is set: cpx found X not below
+C0:F7AC head Unpacks a block (docs/formats/packing.md). Called with jsr, on both processors: the main one from Packing_Call, C0:73DD and C0:73EB, the
+C0:F7AC head SA-1 from its command 6. In: $20-$22 = address of the block, $23-$25 = where to; D = 0, M8, X16. The block has to end in its bank, and
+C0:F7AC head the target as well. Out: $23-$24 = behind the last byte written, Y = length of the packed block, X16, M8. Clobbers A, X, Y, $26-$2B; keeps
+C0:F7AC head DB, D and $20-$22. The same cells lie in work RAM for the main processor and in I-RAM ($3020 on) for the SA-1.
+C0:F7AD head Packing_Unpack behind its phb: the caller has pushed DB already.
+C0:F7B1 eol the first byte of a block is always 1; nothing reads it
+C0:F7B6 head The loop over the commands: every command comes back here. X = where the next byte goes, Y = place in the block; DB = bank of the target, M8,
+C0:F7B6 head X16.
+C0:F7BD eol a command below $F0 leaves X as it is
+C0:F7CB pre $00-$EF: n + 1 bytes as they are. The odd one first, then words.
+C0:F7F1 head Command $F0 b: the high nibble of b, b & 15 + 3 times. Not a routine: Packing_NextCommand jumps here with M8, X16 and comes back by a jump.
+C0:F7F1 head In: Y = place behind the command byte, $23 = where to. The other commands have the same way in and out.
+C0:F821 head Command $F1 n v: v, n + 4 times.
+C0:F852 head Command $F2 n b: the low nibble of b as a byte, then the high one, n + 2 times.
+C0:F881 head Command $F3 n w: the word w, n + 2 times.
+C0:F8A3 head Command $F4 n a b c: these three bytes, n + 2 times.
+C0:F904 head Command $F5 n v, then n + 4 bytes: v before each of them.
+C0:F956 head Command $F6 n v w, then n + 3 bytes: v w before each of them.
+C0:F9A9 head Command $F7 n u v w, then n + 2 bytes: u v w before each of them.
+C0:FA04 head Command $F8 n v: v, v + 1, v + 2 ..., n + 4 bytes.
+C0:FA36 head Command $F9 n v: v, v - 1, v - 2 ..., n + 4 bytes.
+C0:FA68 head Command $FA n v s: v, v + s, v + 2s ..., n + 5 bytes.
+C0:FAAF head Command $FB n w s: the words w, w + s, w + 2s ..., n + 3 of them; s is a byte with a sign.
+C0:FAEF head Command $FC d e: copies what was unpacked before. e & 15 and d are the distance less 1, the high nibble of e the length less 4.
+C0:FB4F head Command $FD d n: copies n + 20 bytes from d + 1 bytes before. Words are moved, so a copy into itself does not repeat bytes.
+C0:FB91 head Command $FE b: copies (b & 15) + 3 bytes from (high nibble) * 8 + 8 bytes before.
+C0:FBCA head Command $FF: the end of the block. Restores DB and returns to the caller of Packing_Unpack.
+C0:FBCC head What the commands $F0 to $FF jump to.
+CA:0000 pre Tiles, numbers from 0: words of 11 tables, CA to D4. A number behind the last block of a bank goes on in the next one.
+D5:0000 pre Tile maps of the battle backgrounds. Like all tables of packed blocks at the start of a bank, the first word is its length as well.
+D6:0000 pre Tile maps of the layers of the maps, numbers from 0: D6 to DA.
+DB:0000 pre Cells of the maps, numbers from 0: DB and DC. Each word of a block is the number of a 12-byte record at 7F:8000.
+F7:0000 pre Blocks of program 14 (the title), named by constants.
+FB:0000 pre Metatiles of the maps, numbers from 0: FB to FD.
+FE:0000 pre Blocks of the menu programs, named by constants.

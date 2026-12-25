@@ -1,0 +1,97 @@
+# The tables of packed blocks (docs/formats/packing.md). `python tools/formats/packed/cli.py fields` prints the lines of the tables.
+# Packing_UnpackNumber reads the first word of a bank as the length of the table in it: a table stays at the start of its bank, and its first
+# block directly behind it. The table at FE:0000 is read from the start of the bank with a constant index as well.
+
+ptrfield CA:0000 ptr16 bank=CA stride=2 count=78
+unit CA:0000-CA:00AB
+align CA:0000-CA:009C $10000
+ptrfield CB:0000 ptr16 bank=CB stride=2 count=16
+unit CB:0000-CB:0BF1
+align CB:0000-CB:0020 $10000
+ptrfield CC:0000 ptr16 bank=CC stride=2 count=17
+unit CC:0000-CC:19EB
+align CC:0000-CC:0022 $10000
+ptrfield CD:0000 ptr16 bank=CD stride=2 count=18
+unit CD:0000-CD:0D27
+align CD:0000-CD:0024 $10000
+ptrfield CE:0000 ptr16 bank=CE stride=2 count=18
+unit CE:0000-CE:0F37
+align CE:0000-CE:0024 $10000
+ptrfield CF:0000 ptr16 bank=CF stride=2 count=20
+unit CF:0000-CF:0AE0
+align CF:0000-CF:0028 $10000
+ptrfield D0:0000 ptr16 bank=D0 stride=2 count=17
+unit D0:0000-D0:0DCC
+align D0:0000-D0:0022 $10000
+ptrfield D1:0000 ptr16 bank=D1 stride=2 count=20
+unit D1:0000-D1:054A
+align D1:0000-D1:0028 $10000
+ptrfield D2:0000 ptr16 bank=D2 stride=2 count=32
+unit D2:0000-D2:09D5
+align D2:0000-D2:0040 $10000
+ptrfield D3:0000 ptr16 bank=D3 stride=2 count=25
+unit D3:0000-D3:0572
+align D3:0000-D3:0032 $10000
+ptrfield D4:0000 ptr16 bank=D4 stride=2 count=11
+unit D4:0000-D4:0D8B
+align D4:0000-D4:0016 $10000
+ptrfield D5:0000 ptr16 bank=D5 stride=2 count=61
+unit D5:0000-D5:047F
+align D5:0000-D5:007A $10000
+ptrfield D6:0000 ptr16 bank=D6 stride=2 count=109
+unit D6:0000-D6:00F6
+align D6:0000-D6:00DA $10000
+ptrfield D7:0000 ptr16 bank=D7 stride=2 count=54
+unit D7:0000-D7:0860
+align D7:0000-D7:006C $10000
+ptrfield D8:0000 ptr16 bank=D8 stride=2 count=56
+unit D8:0000-D8:0630
+align D8:0000-D8:0070 $10000
+ptrfield D9:0000 ptr16 bank=D9 stride=2 count=56
+unit D9:0000-D9:0826
+align D9:0000-D9:0070 $10000
+ptrfield DA:0000 ptr16 bank=DA stride=2 count=34
+unit DA:0000-DA:0322
+align DA:0000-DA:0044 $10000
+ptrfield DB:0000 ptr16 bank=DB stride=2 count=80
+unit DB:0000-DB:026A
+align DB:0000-DB:00A0 $10000
+ptrfield DC:0000 ptr16 bank=DC stride=2 count=40
+unit DC:0000-DC:0460
+align DC:0000-DC:0050 $10000
+unit E1:C000-E1:F04D
+ptrfield F7:0000 ptr16 bank=F7 stride=2 count=18
+unit F7:0000-F7:0985
+align F7:0000-F7:0024 $10000
+ptrfield FB:0000 ptr16 bank=FB stride=2 count=58
+unit FB:0000-FB:00EC
+align FB:0000-FB:0074 $10000
+ptrfield FC:0000 ptr16 bank=FC stride=2 count=33
+unit FC:0000-FC:052B
+align FC:0000-FC:0042 $10000
+ptrfield FD:0000 ptr16 bank=FD stride=2 count=34
+unit FD:0000-FD:0B45
+align FD:0000-FD:0044 $10000
+ptrfield FE:0000 ptr16 bank=FE stride=2 count=38
+unit FE:0000-FE:0E68
+align FE:0000-FE:004C $10000
+unit FF:0248-FF:9C39
+
+# What is added to a word of the tables that count from themselves. The loaders of DA:8000 and F8:8000 set bit 15 instead: their files are
+# `fixed` in db/modules.txt.
+ptrimm C3:CD21 bank=E1
+ptrimm C0:7355 bank=FF
+ptrimm C0:73F2 bank=FF
+ptrimm C0:741D bank=FF
+ptrimm C0:7441 bank=FF
+
+# Zeros between the last block and what follows in the same bank
+filler D4:5B0B-D4:6000
+filler DA:4DA0-DA:8000
+filler DC:6506-DC:8000
+filler F7:99E9-F7:A000
+filler FD:B5D4-FD:C000
+filler FF:9C39-FF:A000
+# What an older, longer version of the bank left behind the last block. The loader C3:6D4E takes blocks of the table alone; every other operand with
+# this bank is FE:EF00 or above, and the words at FE:EF00 count from FE:F000.
+filler FE:E03B-FE:EF00

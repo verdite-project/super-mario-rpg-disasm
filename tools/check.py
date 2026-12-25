@@ -29,12 +29,14 @@ def parts(build):
     yield "shiftcheck", [py, "tools/dis/shiftcheck.py", "selftest"]
     yield "build", [py, "tools/build.py", "--build-dir", build, "--strict-assets"]
     yield "packing", [py, "tools/formats/packing.py", "verify", "--jobs", "2"]
+    yield "packed", [py, "tools/formats/packed/cli.py", "verify", "--build-dir", build + "-packed"]
+    yield "packed-mod", [py, "tools/formats/packed/packedtest.py", "mod", "--build-dir", build + "-packed-mod"]
     for name in test_classes():
         yield "unit-" + name.split(".tests.")[-1], [py, "-m", "unittest", name]
 
 
 # These read or copy assets/, which the build writes in a fresh clone or after a codec changed: they wait for its end.
-AFTER_BUILD = set()
+AFTER_BUILD = {"packed-mod"}
 
 
 def test_classes():

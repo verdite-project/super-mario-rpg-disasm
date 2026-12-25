@@ -92,8 +92,7 @@ jumptable C0:F0B1-C0:F2B1 site=C0:E2FD bank=C0 m8 x16
 code C0:F2B1-C0:F4A8 m8 x16 t1
 code C0:F4B0-C0:F4E8 m8 x16 t1
 code C0:F4F0-C0:F6A0 m8 x16 t1
-code C0:F6A0-C0:FBCC m16 x16 t1
-jumptable C0:FBCC-C0:FBEE site=C0:F7C8 bank=C0 m8 x16
+code C0:F6A0-C0:F782 m16 x16 t1
 code C1:0000-C1:0015 m16 x16 t1
 code C1:0015-C1:0018 m8 x16 t1
 code C1:001B-C1:009D m16 x16 t1
