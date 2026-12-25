@@ -113,7 +113,7 @@ class Graph:
             keep = self.db.hooks, self.db.immslots
             cell = int(rest[1:], 16)
             self.db.hooks = [h for h in keep[0] if h[0] & 0xFFFF == cell]
-            found = [e for e in run.hook_scan(self.t, self.img, self.db)]
+            found = [e for e in run.hook_scan(self.t, self.img, self.db.hooks)]
             self.db.hooks = []
             self.db.immslots = [s for s in keep[1] if s[2] == cell]
             found += [e for e in run.immslot_scan(self.t, self.img, self.db)]

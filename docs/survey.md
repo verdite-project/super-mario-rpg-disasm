@@ -57,7 +57,9 @@ Two processors run code of this ROM at the same time: the main processor of the 
 | scene | `C3:B61D-DE78` | opening, star pictures, falling figures | both |
 | scene | `FF:A000-BBFF` | parade at the end | both |
 
-Not cut out yet, in `unsorted`: `C0:F2B1-F5D5` requests of the field to the sound, `C0:F5D5-F782` tests of map cells, `C0:F782-FBEE` the unpackers, bank C4 the sound,
+The sound has its own module, `sound` ([formats/sound.md](formats/sound.md)): `C0:F2B1-F5C0` serves the field, `C2:9EA5-9FCA` the battle, `C3:7ABE-7B4C` the pages, and bank C4 is the player.
+
+Not cut out yet, in `unsorted`: `C0:F5C0-F5D5` the SA-1 asks for a sound, `C0:F5D5-F782` tests of map cells, `C0:F782-FBEE` the unpackers,
 `DD:A000-AB68` waves of the layers, line by line (command `1A` and others), and the banks that hold only data.
 
 ## Banks

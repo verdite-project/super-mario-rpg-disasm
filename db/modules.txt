@@ -18,12 +18,12 @@ C0:F5C0-C1:0000  unsorted  unsorted/bank_c0.s
 C1:0000-C2:0000  battle  battle/commands.s
 C2:0000-C2:9EA5  battle  battle/battle.s
 C2:9EA5-C2:9FCA  sound  sound/battle.s
-C2:9FCA-C2:A000  battle  battle/battle.s
+C2:9FCA-C2:A000  battle  battle/battle_end.s
 C2:A000-C3:0000  battle  battle/rules.s
 C3:0000-C3:1568  menu  menu/kernel.s
 C3:1568-C3:7ABE  menu  menu/pages.s
 C3:7ABE-C3:7B4C  sound  sound/menu.s
-C3:7B4C-C3:7C03  menu  menu/pages.s
+C3:7B4C-C3:7C03  menu  menu/pages_end.s
 C3:7C03-C3:92DB  menu  menu/world_map.s
 C3:92DB-C3:B61D  scene  scene/mine_cart.s
 C3:B61D-C3:DE78  scene  scene/scenes.s
