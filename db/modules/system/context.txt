@@ -1,0 +1,6 @@
+# Which cells the names of the field hold for
+C0:0088-C0:0D68 scope=field
+C0:6953-C0:70BD scope=field
+C0:8002-C0:80C7 scope=field
+C0:8167-C0:8376 scope=field
+C0:F5C0-C0:F5D5 scope=field

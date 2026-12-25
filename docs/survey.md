@@ -167,7 +167,7 @@ The word at `7E:0009` therefore shows which part runs.
 ## The two processors
 
 They share the ROM, I-RAM (`00:3000-37FF`; the SA-1 sees it at `00:0000` too, so its direct page is there) and BW-RAM (`40:0000-7FFF`). Work RAM, picture, DMA and sound ports belong to
-the main processor alone. While both read the ROM, each slows the other, so the main processor waits in small loops that were copied to work RAM (`7F:F760`, `00:0460`, `00:04F0`,
+the main processor alone. While both read the ROM, each slows the other, so the main processor waits in small loops that were copied to work RAM (`7F:F760`, `00:04F0`,
 `7E:FA00`, `00:0800`; `db/modules.txt` has them as sources of their own). The four at `7F:F760` (from `C0:09F2`):
 
 | At | Waits |
@@ -364,7 +364,8 @@ The ranges follow the instructions that name them; the cells named one by one we
 |---|---|
 | `7E:0000-01FF` | direct page of the main processor: `0008-000F` interrupt jumps, `42`, `43` demo, `58`, `59` page and parameter, `5F` new or saved game |
 | `7E:0200-03FF` | field: `0202` title picture, `0210-0221` the text that runs, `0330-033C` sound, `0359-036F` copies of the registers for windows and HDMA |
-| `7E:0460`, `04F0`, `0800` | wait loops |
+| `7E:04F0`, `0800` | wait loops |
+| `00:0460` (I-RAM) | a block copy that the SA-1 changes and runs for the rows of tiles |
 | `7E:0500-06FF` | bank C1: `0530`, `0532` the two stacks of the coroutines |
 | `7E:0700-08FF` | battle: `0700`, `0701` its state, `072C` the action, `0730` who is aimed at |
 | `7E:0900-0AFF` | the pages of bank C3 |
