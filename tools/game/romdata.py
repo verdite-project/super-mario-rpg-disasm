@@ -107,6 +107,41 @@ def arrivals(r):
     return dict(out)
 
 
+def events(r):
+    """[(place in the file, end)] of the 4096 events (C0:B94C). Many numbers share a script; an end is where the event with the next number begins, so it can lie before."""
+    out = []
+    for b in SCRIPT_BANKS:
+        n = word(r, b) // 2
+        at = [b + word(r, b + 2 * i) for i in range(n)] + [b + 0x10000]
+        out += list(zip(at, at[1:]))
+    return out
+
+
+def sent(r):
+    """{map: [(x, y, height, half, direction)]}: squares that command 68 of an event goes to, the frequent ones first. The commands are not read one by one: every byte 68
+    counts that has a map and a square behind it, so some of the places are none."""
+    out = collections.defaultdict(collections.Counter)
+    for a, end in events(r):
+        o = r.find(0x68, a, max(a, end))
+        while 0 <= o and o + 6 <= end:
+            v = word(r, o + 1)
+            if not v & 0x7600:
+                out[v & 0x1FF][r[o + 3] & 0x7F, r[o + 4] & 0x7F, r[o + 5] & 0x1F, r[o + 4] >> 7, r[o + 5] >> 5] += 1
+            o = r.find(0x68, o + 1, max(a, end))
+    return {m: [p for p, _ in c.most_common()] for m, c in out.items()}
+
+
+def homes(r):
+    """{event: [map]}: the maps that start it, as their own event, from a floor, from an object"""
+    out = collections.defaultdict(list)
+    for n in range(MAPS - 1):
+        _, own, fl = floors(r, n)
+        for e in [own] * (own is not None) + [f.event for f in fl] + [t.event for t in objects(r, n) if t.kind == 0]:
+            if n not in out[e]:
+                out[e].append(n)
+    return dict(out)
+
+
 # ---- the camera of a map
 def square(x, y, z=0, half=0):
     """Square and height, as ways out and command 68 have them -> x, y, height of the hero, 16 to a pixel (C0:32E5, C0:F62E; +5E of the hero is $30)"""
