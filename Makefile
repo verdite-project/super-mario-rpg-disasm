@@ -31,7 +31,7 @@ moved:
 
 # the jobs of [emulator] sample in game.toml, on the original and on both moved ROMs
 sample:
-	$(PYTHON) tools/emu/movedcheck.py $(BUILD)-moved --sample
+	$(PYTHON) tools/emu/movedcheck.py $(BUILD)-moved --sample --layout pad=pad=16,data=16 --layout even=shuffle=1,keep=2
 
 clean:
 	$(PYTHON) tools/build.py --build-dir $(BUILD) --clean -q

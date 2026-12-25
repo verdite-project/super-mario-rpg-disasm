@@ -104,6 +104,8 @@ C0:95E3 commonSet1-$3000
 C0:975A colourRowUsers-$3000
 C0:980E freeRoomsUsed-$3000
 C0:9B54 OBJECT_HERO
+C0:9BFB Sprites
+C0:9C00 Sprites+2
 C0:9C50 spriteCache-$3000
 C0:9CC1 spriteCache-$3000
 C0:9D3E colourRows-$3000

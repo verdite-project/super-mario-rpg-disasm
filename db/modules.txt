@@ -18,7 +18,7 @@ C0:F2B1-C0:F5C0  sound  sound/field.s
 C0:F5C0-C0:F5D5  system  system/sound_call.s
 C0:F5D5-C0:F782  map  map/cells.s
 C0:F782-C1:0000  packing  packing/unpack.s
-C1:0000-C1:001B  battle  battle/window_entries.s  fixed      # C1:0DFF jumps through ($0000,x), which has to stay a number
+C1:0000-C1:001B  battle  battle/window_entries.s
 C1:001B-C2:0000  battle  battle/commands.s
 C2:0000-C2:9EA5  battle  battle/battle.s
 C2:9EA5-C2:9FCA  sound  sound/battle.s
@@ -94,7 +94,7 @@ E4:0000-E4:9280  text  text/texts_e4.s fixed
 E4:9280-E4:9300  text  text/widths.s
 E4:9300-E4:A000  menu  menu/letters.s
 E4:A000-E5:0000  map  map/colours.s
-E5:0000-E5:3000  sprites  sprites/tables.s  fixed
+E5:0000-E5:3000  sprites  sprites/tables.s
 E5:3000-E5:9000  sprites  sprites/colours.s
 E5:9000-E6:0000  sprites  sprites/poses_e5.s
 E6:0000-E7:0000  sprites  sprites/poses_e6.s
