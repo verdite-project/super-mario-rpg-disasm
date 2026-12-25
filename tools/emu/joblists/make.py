@@ -5,7 +5,8 @@
 lengths.json beside it has the frame at which each battle and each row of events was over in a run (outcome.py --lengths), with a check sum of the job: those jobs end soon after
 it. A job whose definition changed gets its full time until the next `outcome.py --lengths`.
 
-story            the title and the input scripts, from power-on; opening: the long one of them
+story            four of the input scripts, from power-on
+long             three jobs of four minutes: `opening.inp`, the show of the title that nobody stops, the parade of the end
 maps_a to _d     each map, entered at a square where the game puts the hero, with the event of the map; then the input profile `visit`
 scenes           the maps whose own event is a scene or a game that does not end with control in 1500 frames, longer
 maps_still       the same maps without that event
@@ -39,7 +40,7 @@ SCENES = {0x002, 0x00D, 0x00E, 0x00F, 0x018, 0x019, 0x01C, 0x01D, 0x036, 0x03D, 
 LONGER = {0x122, 0x149, 0x14B, 0x175, 0x177, 0x1D5, 0x200, 0x208, 0x251, 0x25C, 0x2C4, 0x455, 0x456, 0x47A, 0x531, 0x533, 0x56B, 0x574, 0x600, 0x623, 0x652, 0x664, 0x6CA,
           0x6D2, 0x730, 0x80B, 0x8E7, 0x8F4, 0x935, 0x9C1, 0x9C6, 0xA1A, 0xA3B, 0xA46, 0xA66, 0xC00, 0xC74, 0xC8A, 0xD16, 0xD18, 0xD1B, 0xD98, 0xE0E, 0xED5, 0xEDC, 0xEDE, 0xEE1}
 # single commands that the events come to only behind a choice or a flag
-ONLY_HERE = {"outline": "5F", "letters": "5E", "circle": "7B", "circle_with": "87004004", "hurt": "5600", "wait_text": "FD60", "restart": "FB", "slow": "FDA4FDA0FDFEFDFE",
+ONLY_HERE = {"outline": "5F", "letters": "5E", "circle": "7B", "circle_with": "87004004", "hurt": "5600", "wait_text": "FD60", "restart": "FB", "show_program": "FDF8", "reset": "FC", "lesson": "FD4C00", "songs": "FD9E05FD9F", "colours": "FD8C9002FF", "slow": "FDA4FDA0FDFEFDFE",
              "words": "FDB300FDB700FDCAFD5AFD55FD56FD51A90005"}
 CHOICES = ("special attack item defend", "defend special attack item", "attack item special defend", "item defend special attack")
 OWN_SPELLS = {0: range(0, 6), 1: range(6, 12), 2: range(12, 16), 3: range(16, 21), 4: range(21, 27)}
@@ -57,7 +58,7 @@ MORE_KEYS = {"map": ("70620", "Up A Right Down Left Up A B B"), "stars": ("70621
              "game": ("70623", "Up A Left A Right A Left A Right A B B")}
 EVENTS, EACH = 6, 150               # events in a job, frames for each
 # events that take more time than their share: battles, scenes with pages or several maps. Each has a job of its own
-LAST = {0x088, *range(0x08A, 0x09D), 0x11E, 0x193, 0x1B4, 0x1B5, 0x50E, 0x510, 0x511, 0x517, 0x534, 0x535, *range(0x6BE, 0x6C4), 0x70E, 0x70F, 0x959, 0x9AD,
+LAST = {0x088, *range(0x08A, 0x09D), 0x11E, 0x11F, 0x121, 0x193, 0x1B4, 0x1B5, 0x50E, 0x510, 0x511, *range(0x513, 0x520), *range(0x534, 0x53C), *range(0x6BE, 0x6C4), 0x70E, 0x70F, 0x959, 0x9AD, *range(0x9AF, 0x9B4),
         0xE50, *range(0xED5, 0xEDD), *range(0xF1B, 0xF1E)}
 
 
@@ -66,7 +67,7 @@ NO_COMMAND = {0x130, 0x131, 0x159, 0x15A, 0x15B, 0x15C, 0x16A, 0x16E}
 LATE = {0x08F, 0x099, 0x0FE, 0x121, 0x135, 0x149, 0x179}
 # scenes that go on to another map, a page or a battle before the picture is lit
 DARK = {0x067, 0x10D, 0x10F, 0x1E6, 0x1F0}
-SEEDS = {0x090: 2}                  # with seed 0 a press meets the first frames of the battle 155 in such a way that the game jumps into a table (C2:CACE) and hangs
+SEEDS = {0x090: 2, 0x09B: 2}        # with seed 0 a press meets the first frames of the battle 155 in such a way that the game jumps into a table (C2:CACE) and hangs
 
 
 def job(i, action, frames, require, state="party", **more):
@@ -100,11 +101,16 @@ def story_jobs(r):
     """From power-on. The two with a battery file need it: python tools/game/saveslot.py make inputs/saves/shop.txt build/shop.srm"""
     def run(i, frames, require, **more):
         return dict({"id": i, "frames": frames, "set": "legit"}, **more, require=require)
-    yield run("power_on_title", 9000, [{"page": 14}])                   # nothing pressed: the title and what it shows by itself
     yield run("power_on_start", 4934, [{"control": "003"}], inputs="inputs/start.inp")
     yield run("power_on_keys", 6000, [{"map": "003"}], inputs="inputs/power_on.inp")
     yield run("power_on_load", 1372, [{"control": True}], sram="build/shop.srm", inputs="inputs/load.inp")
     yield run("power_on_shop", 2049, [{"page": 3}], sram="build/shop.srm", inputs="inputs/shop.inp")
+
+
+def show_jobs(r):
+    yield {"id": "opening", "frames": 23216, "set": "legit", "inputs": "inputs/opening.inp", "require": [{"won": True}, {"page": 1}, {"page": 4}]}
+    yield {"id": "title_show", "frames": 16000, "set": "legit", "require": [{"page": 14}, {"page": 11}, {"map": "0F9"}]}      # nothing pressed: the show, and the title behind it
+    yield job("credits", {"script": "FD67"}, 20000, [])
 
 
 def map_jobs(r):
@@ -196,6 +202,9 @@ def end_jobs(r):
         short = {"%06X" % (0x7FF80A + 20 * k): need.to_bytes(2, "little").hex().upper() for k in range(5)}
         yield job("level_%02d" % n, {"party": order(team), "level": {"all": n}, "formation": EASY}, 2400, [{"level": [0, n + 1]}], profile="fight",
                   profile_opt={"choices": "attack", "mash": "A A A Right Left"}, late_pokes=[[20, a, h] for a, h in short.items()], seed=n + 1)
+        if n == 5:                      # the first of the three bonuses, which the other jobs do not come to
+            yield job("level_attack", {"party": order(team), "level": {"all": n}, "formation": EASY}, 2400, [{"level": [0, n + 1]}], profile="fight",
+                      profile_opt={"choices": "attack", "mash": "A Left A Left A"}, late_pokes=[[20, a, h] for a, h in short.items()], seed=31)
     yield job("run", {"formation": EASY}, 900, [{"command": 1}, {"control": True}], profile="fight", profile_opt={"choices": "run"})
     yield job("lost", {"poke": {"%06X" % (0x7FF801 + 20 * n): "0100" for n in range(5)}, "formation": "0D2"}, 1500, [{"lost": True}], profile="fight", profile_opt={"choices": "defend"})
     yield job("revive", {"party": order((0, 1, 2)), "poke": {"7FF815": "0100", "7FF829": "0100"}, "bag": ["66", "66", "66", "66"], "formation": "0D2"}, 2500, [{"revived": True}],
@@ -213,7 +222,7 @@ def page_jobs(r):
     for name, keys in MENU_KEYS.items():
         yield page("menu_" + name, {"poke": HURT, "bag": BAG, "menu": 1}, 760, keys, 1)
     for name, (flag, keys) in MORE_KEYS.items():
-        yield page("menu_" + name, {"poke": {"4030E3": "01"}, "bag": BAG, "flags": [flag], "menu": 1}, 760, keys, 1)
+        yield page("menu_" + name, {"poke": {"4030E3": "01", "4030D5": "05"}, "bag": BAG, "flags": [flag], "menu": 1}, 760, keys, 1)
     yield job("beetle", {"poke": {"4030E3": "01"}, "flags": ["70623"], "menu": 1}, 2400, [{"page": 1}], profile="keys", input_after=100, profile_opt={"keys": "Up A", "gap": 12})
     yield page("menu_first", {"flags": ["70623"], "menu": 1}, 760, "A A A A Up A B B", 1)        # the hint that comes the first time (C3:15AD)
     for n in range(POINTS):
@@ -223,7 +232,7 @@ def page_jobs(r):
     yield page("full", {"bag": ["%02X" % n for n in range(0x60, 0x7D)], "script": "4F05"}, 700, "A Down A A Up A B A A", 5, 120, 36, 0)
     yield page("full_worn", {"bag": ["%02X" % n for n in range(5, 0x23)], "script": "4F05"}, 700, "Down A A A Down A A B", 5, 120, 36, 0)
     yield page("lesson", {"script": "4F07"}, 1200, "", 7)
-    yield page("stars", {"script": "4F08", "flags": ["70700"]}, 500, "A B", 8, 300)
+    yield page("stars", {"poke": {"4030D5": "07"}, "script": "4F08", "flags": ["70700"]}, 500, "A B", 8, 300)
     yield page("cart", {"script": "4F09"}, 5000, "", 9, 160, 12, 0)
     yield page("cart_way", {"script": "4F0B"}, 500, "", 11)
     yield page("title", {"script": "4F0E"}, 3500, "", 14)
@@ -234,7 +243,6 @@ def page_jobs(r):
         yield page("flight_%d" % n, {"script": "4E10%02X" % n}, 700, "", 16)
     for n in (6, 10, 12):
         yield page("page_%02X" % n, {"script": "4E%02X00" % n}, 400, "A B", n)
-    yield job("show", {"script": "FD67"}, 5000, [], profile="keys", input_after=200, profile_opt={"keys": "", "gap": 12})
     yield job("reload", {"script": "FD65"}, 500, [{"control": True}])
 
 
@@ -248,7 +256,7 @@ def event_jobs(r):
         if a in first or d[a] in (0xFE, 0xFF):
             continue
         first[a] = n
-        groups.setdefault(last, []).append(n)
+        groups.setdefault(0x10 if last == 0x198 else last, []).append(n)        # on 198 a monster comes at once, again and again
     for at, them in sorted(groups.items()):
         alone = [n for n in them if n in LAST]
         rows = [[n] for n in alone]
@@ -268,7 +276,7 @@ def long_jobs(r):
         yield job("long_%03X" % n, dict(r.place(at), **{"map event": False, "events": ["%03X" % n], "each": 1200}), 1400, [{"started": 1}], profile="scene",
                   profile_opt={"choices": "attack"}, input_after=100)
     for name, script in ONLY_HERE.items():
-        yield job("command_" + name, {"script": script}, 500, [], profile="scene", input_after=100)
+        yield job("command_" + name, {"script": script}, 1500 if name == "show_program" else 500, [], profile="scene", input_after=100)
 
 
 def check(j):
@@ -306,7 +314,7 @@ def parts(name, jobs, n):
 
 LISTS = {
     "story": lambda r: write("story", story_jobs(r)),
-    "opening": lambda r: write("opening", [{"id": "opening", "frames": 23216, "set": "legit", "inputs": "inputs/opening.inp", "require": [{"won": True}, {"page": 1}, {"page": 4}]}]),
+    "long": lambda r: write("long", show_jobs(r)),
     "maps": lambda r: parts("maps", map_jobs(r), 4),
     "scenes": lambda r: write("scenes", scene_jobs(r)),
     "maps_still": lambda r: write("maps_still", still_jobs(r)),

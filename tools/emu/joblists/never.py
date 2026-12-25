@@ -1,13 +1,16 @@
 """never.py -- the routines that no job ran, sorted by the place where the way into them parts from code that ran.
 
     python tools/emu/joblists/never.py OUT... [--out FILE] [--least 1]
+    python tools/emu/joblists/never.py OUT... --tables         for each table of code addresses whose jump ran: the entries that were never taken
 
 OUT as for coderun.py. A routine of which nothing ran is a root when code that did run refers to it, directly or through a table: the branch at that place never went there, and it
 says why. The routines that only such routines refer to stand under their root, with their bytes counted there. "no way in": nothing that ran, and no root, refers to it.
 """
 import argparse
 import collections
+import glob
 import os
+import re
 import sys
 
 import numpy as np
@@ -17,13 +20,37 @@ import coderun                                                          # noqa: 
 from snesdis import show                                                # noqa: E402
 
 
+ROOT = coderun.ROOT
+
+
+def tables(ran):
+    """The `jumptable` lines of the database. Two entries with one target cannot be told apart, and a jump that serves several tables counts for each of them"""
+    with open(os.path.join(ROOT, "baserom.sfc"), "rb") as f:
+        rom = f.read()
+    flat = lambda b, a: (int(b, 16) & 0x3F) << 16 | a
+    for path in sorted(glob.glob(os.path.join(ROOT, "db", "modules", "*", "code.txt"))):
+        with open(path, encoding="utf-8") as f:
+            for m in re.finditer(r"^jumptable (\w\w):(\w{4})-\w\w:(\w{4}) site=((\w\w):(\w{4}))", f.read(), re.M):
+                start, n = int(m[2], 16), ((int(m[3], 16) or 0x10000) - int(m[2], 16)) // 2
+                if ran[flat(m[5], int(m[6], 16))]:
+                    o = flat(m[1], start)
+                    cold = [i for i in range(n) if not ran[flat(m[1], rom[o + 2 * i] | rom[o + 2 * i + 1] << 8)]]
+                    if cold:
+                        yield "%s:%s  %-8s jump %s, %d of %d entries never: %s" % (m[1], m[2], os.path.basename(os.path.dirname(path)), m[4], len(cold), n,
+                                                                                  " ".join("%02X" % i for i in cold))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("folders", nargs="+", metavar="OUT")
     ap.add_argument("--out", metavar="FILE")
     ap.add_argument("--least", type=int, default=1, help="leave out roots with fewer bytes")
+    ap.add_argument("--tables", action="store_true")
     a = ap.parse_args()
     ran = np.logical_or.reduce([x for d in a.folders for x in coderun.logs(d).values()])
+    if a.tables:
+        print("\n".join(tables(ran)))
+        return 0
     sa1 = coderun.second(len(ran))
     _, prog, _ = show.load()
     part = collections.defaultdict(list)                # routine -> its instructions

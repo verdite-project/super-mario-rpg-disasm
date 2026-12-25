@@ -52,5 +52,10 @@
 {"id": "command_hurt", "state": "party.mss", "action": {"script": "5600"}, "frames": 500, "set": "forced", "profile": "scene", "input_after": 100, "require": [{"runs": true}]}
 {"id": "command_wait_text", "state": "party.mss", "action": {"script": "FD60"}, "frames": 500, "set": "forced", "profile": "scene", "input_after": 100, "require": [{"runs": true}]}
 {"id": "command_restart", "state": "party.mss", "action": {"script": "FB"}, "frames": 500, "set": "forced", "profile": "scene", "input_after": 100, "require": [{"runs": true}]}
+{"id": "command_show_program", "state": "party.mss", "action": {"script": "FDF8"}, "frames": 1500, "set": "forced", "profile": "scene", "input_after": 100, "require": [{"runs": true}]}
+{"id": "command_reset", "state": "party.mss", "action": {"script": "FC"}, "frames": 500, "set": "forced", "profile": "scene", "input_after": 100, "require": [{"runs": true}]}
+{"id": "command_lesson", "state": "party.mss", "action": {"script": "FD4C00"}, "frames": 500, "set": "forced", "profile": "scene", "input_after": 100, "require": [{"runs": true}]}
+{"id": "command_songs", "state": "party.mss", "action": {"script": "FD9E05FD9F"}, "frames": 500, "set": "forced", "profile": "scene", "input_after": 100, "require": [{"runs": true}]}
+{"id": "command_colours", "state": "party.mss", "action": {"script": "FD8C9002FF"}, "frames": 500, "set": "forced", "profile": "scene", "input_after": 100, "require": [{"runs": true}]}
 {"id": "command_slow", "state": "party.mss", "action": {"script": "FDA4FDA0FDFEFDFE"}, "frames": 500, "set": "forced", "profile": "scene", "input_after": 100, "require": [{"runs": true}]}
 {"id": "command_words", "state": "party.mss", "action": {"script": "FDB300FDB700FDCAFD5AFD55FD56FD51A90005"}, "frames": 500, "set": "forced", "profile": "scene", "input_after": 100, "require": [{"runs": true}]}

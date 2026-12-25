@@ -85,28 +85,40 @@ profile `fight` and `opening.inp` press A at chance moments, so they meet the wi
 
 | list | jobs | what they do |
 | --- | --- | --- |
-| `story` | 5 | the title untouched, and four of the input scripts, from power-on. Two need `build/shop.srm`, see the line above it in `make.py` |
-| `opening` | 1 | `opening.inp` |
+| `story` | 4 | input scripts from power-on. Two need `build/shop.srm`, made from `inputs/saves/shop.txt` as above |
+| `long` | 3 | four minutes each: `opening.inp`; the show of the title that nobody stops, 14,000 frames with 18 maps; the parade of the end |
 | `maps_a` to `_d` | 468 | a map with its own event, then to its objects, with A and B before each |
 | `scenes` | 43 | the maps whose own event is a scene or a game, 2400 frames |
 | `maps_still` | 43 | the same maps without that event: control and the way to the objects |
 | `groups_a` to `_f` | 398 | a formation; the members attack, cast, use things and defend in turn |
 | `bosses_a`, `_b` | 60 | the monsters with long scripts, in long fights |
-| `skills` | 71 | every spell of the members, every thing for a battle, every weapon; a level gained, run away, lost, a member down and up again, a full bag |
-| `pages` | 125 | shops, menu, world map, saving, all other pages of bank C3, the two games there, the parade |
-| `events_long` | 56 | the events with rare commands, 1200 frames, and nine commands alone |
-| `events_a` to `_f` | 604 | six events in a row on a map they belong to, each cut off after 150 frames |
+| `skills` | 72 | every spell of the members, every thing for a battle, every weapon; a level gained, run away, lost, a member down and up again, a full bag |
+| `pages` | 124 | shops, menu, world map, saving, all other pages of bank C3 and the two games there (mine cart, shells) |
+| `events_long` | 61 | the events with rare commands, 1200 frames, and fourteen commands alone |
+| `events_a` to `_f` | 624 | six events in a row on a map they belong to, each cut off after 150 frames; the long ones alone |
 
 ```
 python tools/emu/mkstate.py --states build/states/base                                                # once, half a minute
 python tools/emu/jobcmp.py run tools/emu/joblists/skills.jsonl OUT --states build/states --workers 4  # one list on the original
 python tools/emu/joblists/outcome.py OUT                                                              # which jobs did what they say
 python tools/emu/joblists/outcome.py OUT --scripts                                                    # how much of the events' and monsters' scripts the game read
-python tools/emu/joblists/coderun.py OUT --routines                                                   # how much code ran, and the routines that never did
+python tools/emu/joblists/coderun.py OUT                                                              # how much code ran, by bank and by processor
+python tools/emu/joblists/never.py OUT                                                                # the routines that never ran, and where the way to them parts from what ran
+python tools/emu/joblists/never.py OUT --tables                                                       # the entries of jump tables that were never taken
 python tools/emu/movedcheck.py build/x --sample                                                       # the sample, on moved ROMs
 ```
 
 OUT may be a folder with the folders of several runs in it. The emulator plays about 95 frames a second in each process, so four of them do 20,000 to 27,000 frames in a minute.
+A result of the original is stored: the next run of the same job takes no time as long as neither the plug-in nor the toolkit changed.
+
+| what to run | jobs | frames | time with 4 processes | code bytes run |
+| --- | --- | --- | --- | --- |
+| `sample.txt` (`make sample` plays it on the original and on moved ROMs) | 60 | 55,000 | 2 to 3 minutes for each ROM | 68 % |
+| `cover.txt`: the jobs that together run every byte the lists run, without `story` | 306 | 354,000 | 15 minutes | 85.7 % |
+| all lists | 1900 | 1,712,000 | 70 minutes | 85.9 % |
+
+All 1900 jobs do what they say. They run 84 % of the code of the main processor, 89 % of that of the SA-1 and 93 % of what both run. Of the 4401 pieces of code with a label of their
+own 768 never ran, 22,542 bytes; the rest are branches inside routines that did run.
 
 ### Maps
 
@@ -125,7 +137,7 @@ their event is a scene, a page, a battle or a game, or it leads to another map. 
   155 when A is pressed in the first frames of a choice in which the monster takes the hero away: job `event_090` with seed 0 hangs there, with seed 2 it goes on. In battle 158
   `C2:D058` came to nothing worse than three bytes of the table.
 - A lost battle comes back to the event like a won one: what follows is up to the event.
-- A lucky blow brings the game with the three eggs behind the battle. The wrong egg takes the experience away.
+- A lucky blow brings the game with the three eggs behind the battle. The wrong egg can take the experience away.
 
 ### Menus and pages
 
@@ -133,8 +145,8 @@ their event is a scene, a page, a battle or a game, or it leads to another map. 
   (C3:1572, C3:D379). With bit 3 the first opening shows a hint, as long as `40:30E3-30E6` are 0.
 - A shop has the entry for the things to wear only when it sells some; the shops for frog coins have no entries at all.
 - Points 00 to 37 of the world map are there. From 38 on the game starts anew.
-- Pages of C3 beside menu, shop, map and saving: 5 a full bag, 7 the lesson about equipment, 8 the star pieces, 9 the ride in the mine cart, 0B its way in, 0D the seven stars, 0E the
-  title, 0F the fall of the party, 10 three flights over the map. 6, 0A and 0C show nothing by themselves. Command `FD 67` is the parade, `FD 65` loads the field again.
+- Pages of C3 beside menu, shop, map and saving: 5 a full bag, 7 the lesson about equipment, 8 the star pieces (their number is in `40:30D5`; 0 is not provided for), 9 the ride in the mine cart, 0B its way in, 0D the seven stars, 0E the
+  title, 0F the fall of the party, 10 three flights over the map. 0A loads the slot that was used last (command `FB`). 6 and 0C show nothing by themselves. Command `FD 67` is the parade of the end, `FD F8` the last scene of the title, `FD 65` loads the field again.
 
 ### Events
 
@@ -143,3 +155,15 @@ their event is a scene, a page, a battle or a game, or it leads to another map. 
   few frames: `outcome.py OUT --events` lists how each one ended, `--scripts` how many of its bytes the game read.
 - All commands one by one, also those that no script has: `python tools/formats/script/playcheck.py --forced` ([script.md](script.md)).
 - `docs/formats/script-commands.md` and `cli.py uses NAME` tell which event has a command.
+
+## What no job reaches
+
+`never.py OUT` lists it routine by routine. The large parts:
+
+- **No way in**, 4,600 bytes: nothing in the ROM is known to call it. None of the code that the database marks as `t2` (4,264 bytes) ran in any job.
+- **The test menu of the battle**, 2,700 bytes (`C1:069E-0880`, `C1:9F64-B0FF`): `C1:069E` asks for `00` in the four bytes at `C0:7FAC`, in front of the header, and for the button Start; this
+  cartridge has other values there. `C2:8EE1`, `C3:43B0`, `C3:484E`, `C3:9A8D`, `C3:AEB5` and `C3:BA20` ask for the same bytes.
+- **Commands of scripts that no script uses**, 2,700 bytes with those that stand behind a choice: 95 of the 566 commands never ran, 81 of them are in no script.
+- **Commands of the figures and effects in a battle**: 37 of the 231 at `C2:0D3D`, 6 of the 22 at `C1:2641`. Every formation, spell, weapon and thing was played, so probably no figure has them.
+- **Rules of the battle**: conditions, targets and record fields that the scripts of the monsters do not use (`never.py --tables`, module `rules`).
+- **Sound**: 28 of the 48 commands to the sound program.
