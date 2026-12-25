@@ -18,7 +18,7 @@ C0:F2B1-C0:F5C0  sound  sound/field.s
 C0:F5C0-C0:F5D5  system  system/sound_call.s
 C0:F5D5-C0:F782  map  map/cells.s
 C0:F782-C1:0000  packing  packing/unpack.s
-C1:0000-C1:001B  battle  battle/window_entries.s  fixed      # C1:0DFF jumps through ($0000,x), which has to stay a number
+C1:0000-C1:001B  battle  battle/window_entries.s
 C1:001B-C2:0000  battle  battle/commands.s
 C2:0000-C2:9EA5  battle  battle/battle.s
 C2:9EA5-C2:9FCA  sound  sound/battle.s
