@@ -1,3 +1,12 @@
+# The addresses of the tables of names in the head of bank FA, for C3:7993
+ptrimm C3:3299 bank=FA
+ptrimm C3:32B1 bank=FA
+ptrimm C3:79EA bank=FA
+ptrimm C3:7A33 bank=FA
+# Two colours in front of the row of colours: C3:6C25 and C3:7D82 read both together
+unit FD:FF00-FD:FF20
+# Three bytes for each area of the world map. The last byte of the eleventh, to which the point $37 belongs, is the first of the counts behind them.
+unit FE:F800-FE:F830
 # Lists of lines that the pages draw: a count, then records of four bytes. The address goes through $60 as a number of bank C3.
 ptrarg C3:6A15 $60 bank=C3
 ptrarg C3:6F0A $60 bank=C3
