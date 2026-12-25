@@ -25,10 +25,11 @@ both lie in the first slot behind what its checksum covers.
            weapon, armor, accessory, a byte, four bytes with a bit for each spell known
     +064   30 things to wear, +082 30 to use, +0A0 15 of the story; FF is an empty place (C0:C555)
     +0AF   coins (word), +0B1 points for spells now, +0B2 at most, +0B3 the other coins (word), +0B5 the name, eight letters
+    +0BD   16 bytes: the last variables of the monsters' scripts; +0CD the best time in the mine cart (word, FFFF before the first ride); +0CF how the pattern behind the menu moves
     +3C0   what C0:0B43 puts there and C0:0C4E, C0:0D31 fetch: map (word), number of members, five members, 3176, 7E:0330, 0334, 0335, 0336, 0333, a byte, direction,
            x, y, height of the hero (words, 16 to a pixel), a word, camera (romdata.camera, 12 words)
     +3F0   40:3000-30FF, the words and flags of the events (the scripts call them 7000-70FF): so +4C5 and +4CF, which the menu shows, are 70D5 and 70DF
-    +4F0   40:2D20-2ECB, a bit for each object of all maps: it is there. +69C 40:3D80-3D9F, one for each that can be touched; +6BC 40:3DA0-3DAF and +6CC 40:3DB0-3DBF,
+    +4F0   40:2D20-2ECB, a bit for each object of all maps: it is there. +69C 40:3D80-3D9F, one for each object of kind 1: it has something inside; +6BC 40:3DA0-3DAF and +6CC 40:3DB0-3DBF,
            changes of the ground
     +7FC   the sum of the bytes before it, all bits turned round (word)
 

@@ -74,7 +74,7 @@ Page 11 is part 3 with the buttons of the list `CartDemoButtons`, 330 frames. Th
 A shooting game in the menu, once it was found. 96 records `ArcadeObject` at `40:2000`, all moved and drawn by the SA-1; each has a kind with a routine and a table of steps: player, shot, shell, piece of a shell, hurt player, points, count, heart.
 
 - Shells come every 25 frames at first; every 480 frames this time gets shorter by one, down to 6, and the shells get faster.
-- A shell that is hit breaks into four pieces that break others; each hit of a row gives twice as much as the one before (`ArcadePointsValues`).
+- A shell that is hit breaks into four pieces (three while 16 pieces fly) that break others; each hit of a row gives twice as much as the one before (`ArcadePointsValues`).
 - A, B and Y shoot. A hit player has 150 frames to press them `damage + 4` times. Every touch adds damage, a heart takes three points of it away. Hearts come at 10,000 points and then each 70,000.
 - Bit 0 of `7034` chooses one of two sets of pictures. The most points stay in the saved game.
 
@@ -100,3 +100,5 @@ No instruction has an address in one of these ranges, and no table leads there.
 ## Faults of the original
 
 `RotateColours_Turn` (`FF:B25C`, the instruction at `FF:B2C4`) takes a wrong pointer when it turns the colours backwards. No script of the parade asks for that way, so it is not seen; it is read in the code only.
+
+`ArcadePoints_Add` (`C3:DC19`) means to put a new heart of the game machine at the place 0,0, but stores A, which is 8, where it cleared X. The heart starts 8 lines lower, and `ArcadeHeart_Start` chooses the column anyway. Read in the code only.
