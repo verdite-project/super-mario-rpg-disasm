@@ -8,8 +8,8 @@
 #   (minus1: of the byte before it)
 code C3:0000-C3:0003 m8 x16 t1
 code C3:0040-C3:00BD m8 x16 t1
-immptr C3:0053 C3:00DF
-immptr C3:005C C3:0302
+immptr C3:0053 C3:00DF cpu=main
+immptr C3:005C C3:0302 cpu=main
 jumptable C3:00BD-C3:00DF site=C3:00BA bank=C3 m8 x16
 code C3:00DF-C3:0113 m16 x16 t1
 code C3:0113-C3:0185 m8 x16 t1
@@ -30,11 +30,11 @@ code C3:04CB-C3:0539 m8 x16 t1
 code C3:0539-C3:0564 m8 x16 t2
 code C3:0564-C3:0565 m8 x16 t2
 code C3:0565-C3:0680 m16 x16 t1
-immptr C3:058E C3:0597
+immptr C3:058E C3:0597 cpu=sa1
 code C3:0680-C3:0681 m8 x16 t1
 code C3:0688-C3:068D m8 x16 t1
 code C3:068D-C3:06FA m16 x16 t1
-immptr C3:06E3 C3:06FA
+immptr C3:06E3 C3:06FA cpu=sa1
 code C3:06FA-C3:0714 m8 x16 t1
 code C3:0714-C3:0734 m16 x16 t1
 code C3:0734-C3:0762 m8 x16 t1
@@ -55,22 +55,22 @@ code C3:0C97-C3:0CAB m16 x16 t1
 code C3:0CAB-C3:0CD0 m16 x16 t1
 code C3:0CD0-C3:0ED5 m8 x16 t1
 immptr C3:0CF8 C3:0CFF
-immptr C3:0D9A C3:0DA1
-immptr C3:0E25 C3:0E78
-immptr C3:0E4D C3:0E78
+immptr C3:0D9A C3:0DA1 cpu=sa1
+immptr C3:0E25 C3:0E78 cpu=sa1
+immptr C3:0E4D C3:0E78 cpu=sa1
 immptr C3:0E71 C3:0FF0
 code C3:0ED5-C3:0F8A m8 x16 t1
 code C3:0F8A-C3:1077 m16 x16 t1
 code C3:1077-C3:109D m8 x16 t1
 code C3:109D-C3:10C0 m16 x16 t1
 code C3:10C8-C3:1153 m8 x16 t1
-immptr C3:10D2 C3:10E3
+immptr C3:10D2 C3:10E3 cpu=sa1
 code C3:1153-C3:12DC m8 x16 t1
 code C3:12E2-C3:1400 m8 x16 t1
-immptr C3:13B8 C3:13BF
+immptr C3:13B8 C3:13BF cpu=sa1
 code C3:1400-C3:1568 m8 x16 t1
-immptr C3:1437 C3:143E
-immptr C3:1477 C3:1484
+immptr C3:1437 C3:143E cpu=sa1
+immptr C3:1477 C3:1484 cpu=sa1
 code C3:1568-C3:16E5 m8 x16 t1
 code C3:16F7-C3:170D m8 x16 t1
 code C3:1716-C3:176F m8 x16 t1
@@ -224,15 +224,15 @@ immptr C3:557D C3:5ADD
 immptr C3:5692 C3:5A6E
 jumptable C3:56EB-C3:56F1 site=C3:56E8 bank=C3 m8 x16
 code C3:56F1-C3:58FF m8 x16 t1
-immptr C3:581B C3:5833
+immptr C3:581B C3:5833 cpu=sa1
 immptr C3:582C C3:59BF
 code C3:58FF-C3:5927 m16 x16 t1
 code C3:5927-C3:5A1A m8 x16 t1
 code C3:5A36-C3:5A52 m16 x16 t1
 immptr C3:5A49 C3:59CD
 code C3:5A52-C3:5D80 m16 x16 t1
-immptr C3:5B5B C3:5B8E
-immptr C3:5C7D C3:5C84
+immptr C3:5B5B C3:5B8E cpu=sa1
+immptr C3:5C7D C3:5C84 cpu=sa1
 code C3:5D8E-C3:5E0B m8 x16 t1
 jumptable C3:5E0D-C3:5E0F site=C3:5E0A bank=C3 m8 x16
 jumptable C3:5E11-C3:5E13 site=C3:5E0A bank=C3 m8 x16
@@ -252,7 +252,7 @@ immptr C3:6005 C3:6064
 immptr C3:600B C3:6012
 code C3:6012-C3:603F m8 x16 t1
 code C3:604C-C3:622C m8 x16 t1
-immptr C3:60BC C3:610E
+immptr C3:60BC C3:610E cpu=sa1
 immptr C3:60C2 C3:60C9
 code C3:6235-C3:626F m8 x16 t1
 code C3:626F-C3:627B m16 x16 t1
@@ -271,7 +271,7 @@ code C3:664D-C3:668A m8 x16 t2
 code C3:668A-C3:6780 m8 x16 t1
 code C3:6780-C3:6814 m8 x16 t1
 code C3:6814-C3:68DD m8 x16 t1
-immptr C3:68C7 C3:68DD
+immptr C3:68C7 C3:68DD cpu=sa1
 code C3:68DD-C3:69D0 m8 x16 t1
 code C3:69D0-C3:6A14 m8 x16 t1
 code C3:6A14-C3:6D3E m8 x16 t1
@@ -319,7 +319,7 @@ immptr C3:8098 C3:8416
 code C3:8190-C3:81EE m8 x16 t1
 code C3:81EE-C3:8306 m8 x16 t1
 code C3:830E-C3:843D m8 x16 t1
-immptr C3:8347 C3:8354
+immptr C3:8347 C3:8354 cpu=sa1
 code C3:8446-C3:84C4 m8 x16 t1
 code C3:84C4-C3:8562 m16 x16 t1
 code C3:8562-C3:8564 m16 x16 t1
@@ -328,9 +328,9 @@ immptr C3:85C3 C3:861E
 immptr C3:8969 C3:8BD6
 immptr C3:89B4 C3:7145
 immptr C3:8A2E C3:7145
-immptr C3:8A8E C3:8B08
+immptr C3:8A8E C3:8B08 cpu=sa1
 immptr C3:8AC3 C3:8B4E
-immptr C3:8B7B C3:8B82
+immptr C3:8B7B C3:8B82 cpu=sa1
 code C3:8C67-C3:8CB7 m16 x16 t1
 jumptable C3:8CB7-C3:8CBD site=C3:89F1 bank=C3 m8 x16 call
 jumptable C3:8CBD-C3:8CC3 site=C3:8CB3 bank=C3 m8 x16 call
