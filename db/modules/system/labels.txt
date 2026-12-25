@@ -46,7 +46,7 @@ C0:055E local gone
 C0:0564 local placeOfScript
 C0:056A local placeOfWorld
 C0:0579 local menu
-C0:0591 local titleScene
+C0:0591 local swordScene
 C0:05CD routine Field_RunFrame
 C0:05E3 local notPressed
 C0:05E6 local touch
@@ -82,7 +82,7 @@ C0:07B4 routine Part_MakeFirstMembers
 C0:07BE routine Part_CallOnNewMap
 C0:07C8 routine Part_RunParade
 C0:07D8 routine Part_AddExperience
-C0:07E2 routine Part_AddExperienceFromZero
+C0:07E2 routine Part_BeginExperience
 C0:07F5 routine Part_RunLevelUp
 C0:0817 routine Part_LookAtSlots
 C0:0824 routine Part_ChooseSlot

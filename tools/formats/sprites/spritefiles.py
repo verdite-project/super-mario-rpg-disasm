@@ -30,10 +30,11 @@ import spritepng                # noqa: E402
 SPRITES, SETS, POSES, EFFECTS = 1024, 338, 444, 64
 MOST_SETS, MOST_POSES, MOST_EFFECTS = 512, 1024, 256         # what the numbers of a sprite can name, and the tables have room for
 BATTLE_EFFECTS = 128
-# name: (address, bytes in the ROM); a range that can grow has the room behind it up to the third number
+# name: (address, bytes in the ROM); a range that can grow has the room behind it up to the third number.
+# The last byte of a bank of poses is no room: it must stay 0. The battle reads it as a pose for a sprite that has none yet (BattleSprite_SetPicture)
 RANGES = {"Sprites": (0xE50000, 0x1000, 0x1000), "BattleEffects": (0xE51000, 0x200, 0x200), "SpritePictures": (0xE51800, 0x800, 0x800), "SpritePoses": (0xE52000, 0xC00, 0xC00),
-          "EffectPictures": (0xE52C00, 0x400, 0x400), "SpriteColours": (0xE53000, 0x5A1E, 0x6000), "PosesE5": (0xE59000, 0x6CED, 0x7000), "PosesE6": (0xE60000, 0xFD10, 0x10000),
-          "PosesE7": (0xE70000, 0xFD97, 0x10000), "PosesF6": (0xF60000, 0xF170, 0x10000), "EffectsF3": (0xF30000, 0xFF89, 0x10000), "EffectsF4": (0xF40000, 0xC944, 0xD000)}
+          "EffectPictures": (0xE52C00, 0x400, 0x400), "SpriteColours": (0xE53000, 0x5A1E, 0x6000), "PosesE5": (0xE59000, 0x6CED, 0x6FFF), "PosesE6": (0xE60000, 0xFD10, 0xFFFF),
+          "PosesE7": (0xE70000, 0xFD97, 0xFFFF), "PosesF6": (0xF60000, 0xF170, 0xFFFF), "EffectsF3": (0xF30000, 0xFF89, 0x10000), "EffectsF4": (0xF40000, 0xC944, 0xD000)}
 RANGES.update(("Pictures%02X" % b, (b << 16, 0x10000, 0x10000)) for b in range(0xE8, 0xF3))
 RANGES.update({"ObjectKinds": (0xDDB000, 0x190, 0x190), "Figures": (0xDDB800, 0xE00, 0xE00), "PictureSettings": (0xDDDE00, 0x1E0, 0x200)})
 PICTURE_BANKS = tuple("Pictures%02X" % b for b in range(0xE8, 0xF3))

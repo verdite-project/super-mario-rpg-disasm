@@ -7,7 +7,7 @@
 7E:0058 1 pageNumber          scope=field note=page of bank C3 to run
 7E:0059 1 pageResult          scope=field
 7E:005F 1 gameLoaded          scope=field note=not 0: a saved game was loaded
-7E:0202 1 titleScene          note=1: the scene of the title in the middle of the game begins; $FF it has run
+7E:0202 1 swordScene          note=1: the scene in which the sword falls into the castle begins; $FF: it has run
 00:3000 1 sa1Command          note=for the SA-1; 0: none
 00:3001 1 sa1Waits            note=1: the SA-1 waits for a command
 00:3002 1 sa1Halfway          note=1: the first part of a command is done
@@ -49,16 +49,16 @@
 7F:76B0 64 keptBits           in=C0:0936-C0:09DF note=40:3D80-3DBF
 7F:D200 2560 keptColours      in=C0:0936-C0:09DF note=7E:2000-29FF
 # Work cells of the list of the sprites
-00:3060 2 figureDepth         in=C0:6C87-C0:6D71
-00:3062 2 figureFoot          in=C0:6C87-C0:6D71
-00:3064 2 figureHead          in=C0:6C87-C0:6D71
-00:3066 1 figurePriority      in=C0:6C87-C0:6D71
-00:308A 2 figureLeft          in=C0:6C87-C0:6D71
-00:308C 2 figureRight         in=C0:6C87-C0:6D71
-00:3060 2 spriteX             in=C0:6D71-C0:6DA1
-00:3062 1 spriteY             in=C0:6D71-C0:6DA1
-00:3063 1 spriteSize          in=C0:6D71-C0:6DA1
-00:3064 2 spriteTile          in=C0:6D71-C0:6DA1
+00:3060 2 figureDepth         in=C0:6C87-C0:6D71,C0:7460-C0:75E5
+00:3062 2 figureFoot          in=C0:6C87-C0:6D71,C0:7460-C0:75E5
+00:3064 2 figureHead          in=C0:6C87-C0:6D71,C0:7460-C0:75E5
+00:3066 1 figurePriority      in=C0:6C87-C0:6D71,C0:7460-C0:75E5
+00:308A 2 figureLeft          in=C0:6C87-C0:6D71,C0:7460-C0:75E5
+00:308C 2 figureRight         in=C0:6C87-C0:6D71,C0:7460-C0:75E5
+00:3060 2 spriteX             in=C0:6D71-C0:6DA1,C0:75E5-C0:7793
+00:3062 1 spriteY             in=C0:6D71-C0:6DA1,C0:75E5-C0:7793
+00:3063 1 spriteSize          in=C0:6D71-C0:6DA1,C0:75E5-C0:7793
+00:3064 2 spriteTile          in=C0:6D71-C0:6DA1,C0:75E5-C0:7793
 00:3074 2 partLength          in=C0:6F94-C0:70BD note=figures of the priority, or in the part, less those done
 00:3076 1 prioritySearched    in=C0:6F94-C0:6FCF
 00:307A 2 partEnd             in=C0:6F94-C0:6FCF
