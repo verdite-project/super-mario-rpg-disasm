@@ -41,6 +41,8 @@ Parts of an action; they are done in this order, each when the player has contro
     {"command": 3}                   members got the choice of a command so many times
     {"hurt": 1}                      the monsters lost that much life, together
     {"struck": 1}                    the members did
+    {"lost": true}                   all members were beaten
+    {"revived": true}                a member was beaten and has life again, in one battle
     {"won": true}                    all monsters were beaten and the player has control again
     {"member": 2}                    the member is there
     {"level": [2, 20]}               the record of the member has this level
@@ -470,6 +472,27 @@ class Struck(Hurt):
     places = FIGHTERS
 
 
+class Revived(Requirement):
+    """A member without life has some again, in the same battle"""
+    def prepare(self, value, rom, image):
+        return {"value": value, "down": set()}
+
+    def frame(self, it, w):
+        if not fighting(w) or not w[STATE + 1] & 0x80:
+            it["down"] = set()
+            return False
+        up = {a for a in FIGHTERS if life(w, a)}
+        again = it["down"] & up
+        it["down"] |= set(FIGHTERS) - up
+        return bool(again)
+
+
+class Lost(Requirement):
+    """All members were beaten"""
+    def frame(self, it, w):
+        return fighting(w) and bool(w[STATE + 1] & 0x80) and not any(life(w, a) for a in FIGHTERS)
+
+
 class Won(Requirement):
     def prepare(self, value, rom, image):
         return {"value": value, "beaten": False}
@@ -569,7 +592,7 @@ class MarioRpg(EmuGame):
     confirm = ("",)
     recipes = (("party", "control", ("do:" + json.dumps(FULL, sort_keys=True), "frames:30")),)
     requirements = {"map": InMap(), "control": Control(), "moved": Moved(), "formation": Formation(), "fight": Fight(), "command": Command(), "hurt": Hurt(), "struck": Struck(),
-                    "won": Won(), "member": Member(), "level": Level(), "has": Has(), "flag": FlagSet(), "page": Page(), "event": Event(), "started": Started(), "spent": Spent(), "used": Used(), "runs": Runs()}
+                    "won": Won(), "lost": Lost(), "revived": Revived(), "member": Member(), "level": Level(), "has": Has(), "flag": FlagSet(), "page": Page(), "event": Event(), "started": Started(), "spent": Spent(), "used": Used(), "runs": Runs()}
     rom, last_event = b"", None
 
     def __init__(self):

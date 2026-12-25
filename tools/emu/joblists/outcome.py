@@ -4,7 +4,7 @@
     python tools/emu/joblists/outcome.py OUT... --events [FILE]  every event of the event jobs: how many frames it took, or that it was cut off, on which map
     python tools/emu/joblists/outcome.py OUT... --maps [FILE]    every map job: when the player had control, which maps came
     python tools/emu/joblists/outcome.py OUT... --scripts [FILE] how much of every event's script and of every monster's script the game read, from the code/data log
-    python tools/emu/joblists/outcome.py OUT... --lengths        writes lengths.json here: the frames each battle and event job needs, for make.py
+    python tools/emu/joblists/outcome.py OUT... --lengths        writes lengths.json here: the frames each battle and event job needs, for make.py. The lists must be the ones that were played
 
 OUT is a folder of `jobcmp.py run`, or a folder with such folders in it.
 """
@@ -18,6 +18,8 @@ import sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import make                                                             # noqa: E402
 LENGTHS = os.path.join(HERE, "lengths.json")
 
 
@@ -106,7 +108,12 @@ def main():
         if os.path.exists(LENGTHS):
             with open(LENGTHS, encoding="utf-8") as f:
                 old = json.load(f)
-        old.update({i: r["busy"] for i, r in res.items() if i.startswith(("group_", "event_")) and "busy" in r})
+        jobs = {}
+        for f in glob.glob(os.path.join(HERE, "[ge][rv]*_?.jsonl")):        # groups_ and events_, as they were played
+            with open(f, encoding="utf-8") as s:
+                jobs.update({j["id"]: j for j in map(json.loads, s)})
+        old = {i: v for i, v in old.items() if i in jobs}
+        old.update({i: [make.check(jobs[i]), r["busy"]] for i, r in res.items() if i in jobs and "busy" in r and not r.get("unmet")})
         with open(LENGTHS, "w", encoding="utf-8", newline="\n") as f:
             json.dump(dict(sorted(old.items())), f, indent=0)
             f.write("\n")
