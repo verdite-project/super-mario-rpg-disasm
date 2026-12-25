@@ -92,6 +92,21 @@ Before a job starts, the plug-in (`even_out` in `tools/game/emu.py`) sets both r
 So a comparison says nothing about these two places themselves. The files of the ROM are not changed. A run of `run.py` or `compare.py` with an
 input script has neither, and `audit.py` names C1:2226 among the "reads that reach another byte": it looks at the operand before the change.
 
+## Another picture in a moved ROM: time or fault?
+
+The SA-1 needs a clock more or less for a jump to `8000-FFFF` and for a taken branch to an odd address there. So in a ROM where code has moved a frame can come sooner or later, and as a
+random number is taken in every frame, another number comes out afterwards: another blow, another way of an object. The picture cannot tell this from a wrong address. Three things can:
+
+- a layout that moves only the banks without code keeps the time, and every channel has to be the same, the sound too:
+  `movedcheck.py build/x --sample --layout data=shuffle=1,without=BANK_C0+BANK_C0_2+BANK_C1+BANK_C2+BANK_C3+BANK_C4+BANK_C9+BANK_DD+BANK_FF`;
+- `pad` moves code by multiples of 16 and keeps the time as well;
+- `samecommands.py` compares the commands that the scripts of the battle, of the events and of the objects read, one script at a time, and the state at the end. With `--steady` no
+  random number differs, so what is left is time alone.
+
+```
+python tools/emu/samecommands.py tools/emu/joblists/sample.txt --ids map_193,boss_1F0 --rom build/x/rot/smrpg.sfc --states build/x/states --steady
+```
+
 ## Job lists
 
 `tools/emu/joblists/make.py` writes the lists from the tables of the ROM and the rules in its head; the lists are tracked, so a change of the generator shows as a change of jobs.
