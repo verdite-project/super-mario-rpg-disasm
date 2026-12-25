@@ -784,8 +784,7 @@ C3:512C head Y, DB, $70, $72-$73, $9D, $A0-$A7, $BA. On the main processor.
 C3:5259 head Asks whether the thing may go. Out: otherAnswer = 0 yes, 1 no. Called with jsr; ChooseItem_ReadAnswer comes back
 C3:5259 head in its place. Needs 8-bit A and 16-bit index. On the main processor.
 C3:5275 head The buttons for the answer; it drops its return address and returns for ChooseItem_AskSure. Called with jsr.
-C3:5275 head Needs 16-bit A and index. Clobbers A, $70; keeps X, Y. It can also leave the page or the scene, and then does
-C3:5275 head not come back. On the main processor.
+C3:5275 head Needs 16-bit A and index. Clobbers A, $70; keeps X, Y. On the main processor.
 C3:52A4 head The hand beside the two answers. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X,
 C3:52A4 head $70-$75, $7E-$7F, $B0-$B1; keeps Y. On the main processor.
 C3:52C6 head The page with the 15 things of the story, for reading only. Reached by a jump; ends at Page_Return. Needs 16-bit

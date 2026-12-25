@@ -184,11 +184,11 @@ C3:C4D7 routine Craft_Start
 C3:C4E2 routine Craft_Fly
 C3:C4F7 routine Princess_Move
 C3:C539 data PrincessMotions
-C3:C54B routine HeroShadow_Move
-C3:C551 data HeroShadowSteps
-C3:C557 routine HeroShadow_Start
-C3:C55D routine HeroShadow_Wait
-C3:C567 routine HeroShadow_Stay
+C3:C54B routine OpeningDoor_Move
+C3:C551 data OpeningDoorSteps
+C3:C557 routine OpeningDoor_Start
+C3:C55D routine OpeningDoor_Wait
+C3:C567 routine OpeningDoor_Stay
 C3:C568 routine OpeningHero_Move
 C3:C56E data OpeningHeroSteps
 C3:C57C routine OpeningHero_Start

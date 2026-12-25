@@ -330,11 +330,13 @@ C3:C4E2 head Step 1. Called with jsr. Needs 16-bit index; returns with 8-bit A. 
 C3:C4E2 head X. On the SA-1.
 C3:C4F7 head Program for the SA-1, the princess: the motions of the list PrincessMotions, one after the other. Called
 C3:C4F7 head with jsr. Needs 8-bit A and 16-bit index. Clobbers A, Y, $70; keeps X. On the SA-1.
-C3:C54B head Program for the SA-1: the second figure of step 8, waits 33 frames and gets visible. Called with jsr. Needs
-C3:C54B head 8-bit A and 16-bit index. Clobbers A, Y, $60-$62, $70-$72, $74-$75, $E8; keeps X. On the SA-1.
-C3:C557 head Step 0: the time. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y. On the SA-1.
-C3:C55D head Step 1. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y. On the SA-1.
-C3:C567 head Step 2: nothing. Called with jsr. Any widths. All registers are kept. On the SA-1.
+C3:C54B head Program for the SA-1: the door of the house, in step 8: it stays shut for 33 frames, then its motion runs once
+C3:C54B head and it stands open behind the hero. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, Y, $60-$62,
+C3:C54B head $70-$72, $74-$75, $E8; keeps X. On the SA-1.
+C3:C557 head Step 0: the door is shut. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y. On the SA-1.
+C3:C55D head Step 1: after 33 frames the door opens. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C3:C55D head On the SA-1.
+C3:C567 head Step 2: the door stays open. Called with jsr. Any widths. All registers are kept. On the SA-1.
 C3:C568 head Program for the SA-1, the hero: comes out of the door, looks, jumps to the front and runs away. Called with
 C3:C568 head jsr. Needs 8-bit A and 16-bit index. Clobbers A, Y, $60-$62, $70-$72, $74-$75, $E8; keeps X. On the SA-1.
 C3:C57C head Step 0: not seen for 50 frames. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, Y; keeps X. On the

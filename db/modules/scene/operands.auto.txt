@@ -24,7 +24,7 @@ C3:C421 .loword(ButterflyLeftSteps)  # ptrimm, seeds.txt:97
 C3:C459 .loword(ButterflyFarRightSteps)  # ptrimm, seeds.txt:99
 C3:C493 .loword(ButterflyFarLeftSteps)  # ptrimm, seeds.txt:101
 C3:C4CD .loword(CraftSteps)  # ptrimm, seeds.txt:103
-C3:C54B .loword(HeroShadowSteps)  # ptrimm, seeds.txt:105
+C3:C54B .loword(OpeningDoorSteps)  # ptrimm, seeds.txt:105
 C3:C568 .loword(OpeningHeroSteps)  # ptrimm, seeds.txt:107
 C3:C751 .loword(Packed_StarScreenTable+6)  # xptr X holds the address, used as the index of C3:CD1C
 C3:C78A .loword(Packed_StarScreenTable+8)  # xptr X holds the address, used as the index of C3:CD1C

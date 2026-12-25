@@ -1,6 +1,7 @@
 # Scenes: logos, title, opening, star pictures, mine cart, game machine, parade
 
-Pictures with a program of their own. The kernel they share with the pages, its records and its interrupt are in [menu.md](menu.md), the files in [formats/menu.md](formats/menu.md).
+Pictures with a program of their own. Three words of the console come often: **mode 7** is one map that can be turned, shrunk and enlarged; **HDMA** changes a register of the picture between two
+lines, for shades and curved edges; **vblank** is the pause between two pictures, when the video memory can be written. The kernel they share with the pages, its records and its interrupt are in [menu.md](menu.md), the files in [formats/menu.md](formats/menu.md).
 
 | Scene | Started by | Code | Blocks |
 |---|---|---|---|
