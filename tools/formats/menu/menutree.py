@@ -10,6 +10,7 @@ for _p in (os.path.dirname(os.path.dirname(HERE)), os.path.dirname(HERE), HERE):
 from snesdis import profile             # noqa: E402  (first: it finds the toolkit)
 import packing as P                     # noqa: E402
 import packed_list as L                 # noqa: E402
+import menuletters as F                # noqa: E402
 import menuscreens as S                 # noqa: E402
 import menutext as T                    # noqa: E402
 import menuworld as W                   # noqa: E402
@@ -23,6 +24,8 @@ RANGES = {
     "lesson_places": (0xC3DE78, 10, "Lessons"), "lesson_scripts": (0xC3DE82, 0x3D5, "LessonScripts"),
     "battle_digits": (0xC3F400, 0x3C0, "BattleDigitTiles"), "battle_numbers": (0xC3F800, 0x400, "BattleNumberTiles"), "battle_colours": (0xC3FC00, 0x40, "BattleNumberColours"),
     "title_colours": (0xFF0000, 0x248, "TitleColours"), "parade_letters": (0xFFF800, 0x600, "ParadeLetterTiles"),
+    "menu_widths": (0xE49300, 0x80, "MenuLetterWidths"), "small_widths": (0xE49380, 0x80, "SmallLetterWidths"), "menu_letters": (0xE49400, 0xC00, "MenuLetterTiles"),
+    "small_letters": (0xF7D800, 0x800, "SmallLetterTiles"),
 }
 # tables of bank C3 in windows.txt: label -> address, bytes, kind, what
 LISTS = {
@@ -52,7 +55,7 @@ LISTS = {
 }
 TABLE = {n: (k, w) for n, (_a, _s, k, w) in LISTS.items()}
 ALL = {**RANGES, **{n: (0xC30000 + a, s, n) for n, (a, s, _k, _w) in LISTS.items()}}
-TEXT_FILES = ("texts.txt", "names.txt", "world.txt", "lessons.txt", "windows.txt", "colours.txt", "course.txt")
+TEXT_FILES = ("texts.txt", "names.txt", "world.txt", "lessons.txt", "windows.txt", "colours.txt", "course.txt", "letters.txt")
 
 
 def assets_dir():
@@ -96,7 +99,7 @@ def extract(rom, top):
     for text, numbers, _inside in T.pool_parts([u16(data["place_name_places"], i) for i in range(0, 128, 2)], data["place_names"], 6):
         names.update({n: T.letters(text[:-1]) for n in numbers})
     for name, lines in (("texts.txt", T.texts_out(data)), ("names.txt", T.names_out(data)), ("world.txt", W.world_out(data, names)), ("lessons.txt", T.lessons_out(data)),
-                        ("windows.txt", T.lists_out(data, TABLE)), ("colours.txt", S.colours_out(cuts)), ("course.txt", W.course_out(blocks[S.COURSE]))):
+                        ("windows.txt", T.lists_out(data, TABLE)), ("colours.txt", S.colours_out(cuts)), ("course.txt", W.course_out(blocks[S.COURSE])), ("letters.txt", F.letters_out(data))):
         _write(os.path.join(top, name), lines)
     write_parts(top, cuts, colours)
 
@@ -172,6 +175,7 @@ def build(rom, top):
             raise MenuError("%s: a new point needs a name of its own in names.txt" % os.path.join(top, "world.txt"))
     out.update(T.lessons_in(os.path.join(top, "lessons.txt"), RANGES["lesson_scripts"][0] & 0xFFFF))
     out.update(T.lists_in(os.path.join(top, "windows.txt"), TABLE, {n: len(was[n]) for n in TABLE}))
+    out.update(F.letters_in(os.path.join(top, "letters.txt")))
     colours = S.colours_in(os.path.join(top, "colours.txt"))
     for block in S.RANGES_HERE:
         (_o, _s, kind, name), = S.parts()[block]

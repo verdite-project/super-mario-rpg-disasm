@@ -1,0 +1,6 @@
+C0:1AE0-C0:3C47 scope=field
+C0:F5D5-C0:F782 scope=field
+C9:4000-C9:E02E scope=field
+DD:A000-DD:AB68 scope=field
+C0:1AFF-C0:1D28 X=MapRecord
+C0:1B13-C0:1BDA Y=GraphicsSet

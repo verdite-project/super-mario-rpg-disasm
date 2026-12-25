@@ -20,7 +20,7 @@ python tools/formats/menu/selftest.py play build/x      # the same with an edite
 
 ## How a page runs
 
-`Page_Run` (`C3:0000`) is the way in from the other banks. `$58` (`pageNumber`) is the number in the table `Pages` (`C3:00BD`), `$59` (`pageParameter`) a value for it. It sets the interrupts, clears
+`Page_Run` (`C3:0000`) is the way in from the other banks. `$58` (`runningPage`) is the number in the table `Pages` (`C3:00BD`), `$59` (`pageParameter`) a value for it. It sets the interrupts, clears
 the direct page from `$60` on and the video memory, and jumps. Every page ends at `Page_Return` with a dark picture and the interrupts off. The scripts of the maps start one with command `4F`
 (page) or `4E` (page and parameter), shops with `4C`, the world map with `4B`.
 
@@ -47,8 +47,8 @@ headers say "On the SA-1"; `python tools/snesdis.py cpu --why ADDRESS` names the
 
 | Records | Struct | Pictures from |
 |---|---|---|
-| eight at `00:3200` | `Figure` | a sprite of the game (tables in bank E5): `Figure_Show`, then in each frame `Figures_Step`, `Figures_MakePictures`, `Figures_Draw`. Two figures at most get a new picture in a frame, those that waited longest |
-| the same eight | `Figure`, view `object` | a packed block of a scene: `Object_Show`, `Objects_Animate`, `Objects_Move`, `Objects_Draw`. Each has a routine for its way |
+| eight at `00:3200` | `PageFigure` | a sprite of the game (tables in bank E5): `Figure_Show`, then in each frame `Figures_Step`, `Figures_MakePictures`, `Figures_Draw`. Two figures at most get a new picture in a frame, those that waited longest |
+| the same eight | `PageFigure`, view `object` | a packed block of a scene: `Object_Show`, `Objects_Animate`, `Objects_Move`, `Objects_Draw`. Each has a routine for its way |
 | 16 at `7E:3400` | `Thing` | tiles that are already in the video memory: a script of the commands `ThingCommands` (`C3:0981`): show, go to, place, form, colours, priority, list, sound, repeat |
 
 All of them end in `Sprites_Add`; `Sprites_Build` makes the object table out of it.

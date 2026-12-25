@@ -62,6 +62,11 @@ BAD = [
     ("course.txt", r"^[0-9A-F]{4} coin", "0140 stone", r"PLACE coin\|mushroom"),
     ("course.txt", r"^0,0$|^\d+,\d+$", "64,1", r"the column is 64"),
     ("course.txt", r"^(\[screens 4\]\n)\d+", r"\g<1>16", r"a picture is 16"),
+    ("letters.txt", r"^\[menu 41\]", "[menu 40]", r"letter 40 of menu is there twice"),
+    ("letters.txt", r"^\[small 41\]", "[tiny 41]", r"is not like: \[menu 41\]"),
+    ("letters.txt", r"^width 8$", "width 9", r"the width is 9"),
+    ("letters.txt", r"^\.{8}\n", "", r"has its width and 12 lines, not 11"),
+    ("letters.txt", r"^\.{8}$", ".......x", r"8 signs out of"),
     ("maps/files.txt", r"^\S{6} ", "", r"a row has 32 cells, not 31"),
     ("maps/files.txt", r"^[0-9A-F]{4}[-hvb][-!] ", "4000-- ", r"is no cell"),
     ("maps/files.txt", r"^[0-9A-F]{4}[-hvb].*\n", "", r"31 rows; 32 are needed"),
@@ -81,6 +86,8 @@ GOOD = [
     ("colours.txt", r"^(\[menu\].*\n)#\w+", r"\1#FF0000", {"MenuScreen006"}),
     ("course.txt", r"^0140 coin (\d+)", r"0100 mushroom 1 height 9\n0140 coin \1", {"MineCart014"}),
     ("maps/files.txt", r"^[0-9A-F]{4}[-hvb][-!] ", "1235b! ", {"MenuScreen026"}),
+    ("letters.txt", r"^(\[menu 41\].*\n)width 8\n\.", r"\1width 7\n#", {"menu_widths", "menu_letters"}),
+    ("letters.txt", r"^(\[small 41\].*\nwidth 8\n)\.", r"\1o", {"small_letters"}),
     ("objects/last.txt", r"^show 0 4$", "show 0 4\nshow 1 5", {"Picture000"}),
 ]
 

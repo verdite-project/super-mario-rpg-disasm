@@ -1,5 +1,5 @@
 # A figure of a page: one of the game's sprites (Figure_Show), or an object of a scene (Object_Show, view=object). Eight records at 00:3200, X or Y holds the address.
-struct Figure size=$24
+struct PageFigure size=$24
   $00 1 flags              # FIGURE_...
   $01 1 waited             # frames since its picture was due, the longest goes first
   $02 1 posesBank

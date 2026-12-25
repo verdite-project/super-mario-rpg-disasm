@@ -19,7 +19,6 @@
 7E:0203 1 pictureStep            in=C0:733F-C0:7F90,C9:E02E-CA:0000 note=place in the list of the scene in front of the title
 7E:0205 1 logoStep               in=C0:733F-C0:7F90,C9:E02E-CA:0000
 7E:D000 $360 titleHdmaTables     in=C0:733F-C0:7F90,C9:E02E-CA:0000
-00:3014 2 titlePadPressed        in=C0:733F-C0:7F90,C9:E02E-CA:0000
 00:301C 2 colourMixFrames        in=C0:733F-C0:7F90,C9:E02E-CA:0000 note=for command $14 of the SA-1
 00:301E 2 colourMixStep          in=C0:733F-C0:7F90,C9:E02E-CA:0000
 00:3060 2 titleSa1Ptr1           in=C0:733F-C0:7F90

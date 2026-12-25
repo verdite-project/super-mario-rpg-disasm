@@ -35,3 +35,4 @@ code C0:808F-C0:80C7 m16 x16 t1
 code C0:8167-C0:8376 m8 x16 t1
 jumptable C0:8376-C0:83AE site=C0:8181 bank=C0 m8 x16
 jumptable C0:83AE-C0:83CE site=C0:06AA bank=C0 m8 x16
+code C0:F5C0-C0:F5D5 m8 x16 t1

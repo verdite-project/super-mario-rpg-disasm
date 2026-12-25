@@ -1,6 +1,6 @@
 # Records: X or Y holds the address of one
-C3:C3BD-C3:C6B4 X=Figure:object Y=ptr
-C3:D05D-C3:D123 X=Figure:object
+C3:C3BD-C3:C6B4 X=PageFigure:object Y=ptr
+C3:D05D-C3:D123 X=PageFigure:object
 C3:D7D8-C3:DE78 X=ArcadeObject Y=ArcadeObject
 # X is the address of the registers
 C3:940B-C3:943D X=ptr
@@ -14,7 +14,7 @@ C3:D011-C3:D01F X=ptr
 C3:D12C-C3:D14E X=ptr
 C3:D1F4-C3:D212 X=ptr
 C3:D382-C3:D3AC X=ptr
-C3:AABF-C3:AAC3 X=Figure
-C3:AAE6-C3:AAEA X=Figure
-C3:BB05-C3:BB09 X=Figure
-C3:C8DA-C3:C8DE X=Figure
+C3:AABF-C3:AAC3 X=PageFigure
+C3:AAE6-C3:AAEA X=PageFigure
+C3:BB05-C3:BB09 X=PageFigure
+C3:C8DA-C3:C8DE X=PageFigure

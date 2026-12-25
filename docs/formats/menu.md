@@ -1,7 +1,7 @@
 # Texts, windows, world map and pictures of the pages and scenes
 
 What bank C3 and the title show, as files below `assets/menu/`. The programs are described in [../menu.md](../menu.md) and [../scenes.md](../scenes.md). `tools/formats/menu/` writes the files and
-builds them back: 59 ranges of the ROM and 102 packed blocks, which it hands to the codec `packed` ([README.md](README.md)).
+builds them back: 63 ranges of the ROM and 102 packed blocks, which it hands to the codec `packed` ([README.md](README.md)).
 
 ```sh
 python tools/formats/menu/cli.py extract
@@ -19,6 +19,7 @@ python tools/formats/menu/selftest.py play build/menu-play     # an edited game 
 | `lessons.txt` | scripts of the lessons | `C3:DE78`, `DE82` |
 | `world.txt`, `names.txt` | areas, points and ways of the world map; names of the points | `FE:F700-FBAF`, `FD00-FF20` |
 | `course.txt` | course of the mine cart | `MineCart014`, `004`, `005` |
+| `letters.txt` | width and picture of the letters of the pages, and of the small ones of the explanations | `E4:9300-9FFF`, `F7:D800` |
 | `colours.txt` | colours of pages and scenes, and of the title's letters (`FF:0000`) | packed blocks |
 | `objects/opening.txt`, `last.txt` | motions and poses of the objects of two scenes | `TitleScreen017`, `Picture000` |
 | `maps/*.txt` | 46 tile maps | packed blocks |
@@ -30,10 +31,15 @@ Descriptions of things and spells, names, and the goods of the shops are in the 
 ## Texts
 
 `[4C]` is a number of a text, hexadecimal; `[number number]` a text that several numbers show. A new line is a new line in the window. In the lessons `{button}` waits for a button, `{clear}` goes on in an
-empty line, `{button_clear}` does both. `{XX}` is any other byte. The labels have the letters of the pages (`LabelWidths`), the lessons those of the texts of the field ([text.md](text.md)).
+empty line, `{button_clear}` does both. `{XX}` is any other byte. The labels have the letters of the pages (`letters.txt`, `menu`), the lessons those of the texts of the field ([text.md](text.md)).
 
 Names of the world map in `names.txt` have the numbers of the points that show them: `[8]`. `[8 end of 2]` shows only the end of another name; the ROM does this where one name ends like another. When the first of
 them is changed, write the second one as a text of its own. A space is 3 points wide, `{01}` to `{03}` move the next letter.
+
+## Letters
+
+`[menu 41]` or `[small 41]` with the number of the letter in the texts, `width N` in dots, then 12 or 8 lines of 8 signs: `.` nothing, `#` the letter, `+` and `o` the two other colours. A letter of a page always takes 8 dots and
+stands in their middle, so its width moves only the picture; behind a small letter the next one begins `width` dots further. The game adds the dark edge. The letters of the field are in `assets/text/` ([text.md](text.md)).
 
 ## Windows
 

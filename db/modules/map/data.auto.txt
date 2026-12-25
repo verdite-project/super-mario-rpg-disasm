@@ -1,0 +1,17 @@
+# Pointer fields derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
+# Words/longs inside data or codec ranges that the generator writes as label references.
+DD:0030 +$10 ptr16 bank=DD  # ptrfield, trace.txt:2
+DD:2D64 +$3FA ptr16 bank=DD  # maps: Ways
+DD:315E +$8 ptr16 end bank=DD  # maps: Ways
+DD:4905 +$3F6 ptr16 bank=DD  # maps: Masks
+DD:4CFB +$A ptr16 end bank=DD  # maps: Masks
+DD:5EBD +$3FC ptr16 bank=DD  # maps: TileChanges
+DD:62B9 +$4 ptr16 end bank=DD  # maps: TileChanges
+DD:8DB0 +$3F8 ptr16 bank=DD  # maps: CellChanges
+DD:91A8 +$8 ptr16 end bank=DD  # maps: CellChanges
+DD:9AAF +$30 ptr16 bank=DD  # maps: MovingTiles
+DD:9ADF +$CE ptr16 end bank=DD  # maps: MovingTiles
+DD:9CF1 +$44 ptr16 bank=DD  # maps: MovingColours
+DD:9D35 +$BA ptr16 end bank=DD  # maps: MovingColours
+E0:E000 +$3FE ptr16 bank=E0  # maps: Floors
+E0:E3FE +$2 ptr16 end bank=E0  # maps: Floors

@@ -4,17 +4,17 @@
 7E:000A 3 pageNmiVector          in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
 7E:000D 1 pageIrqJump            in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=the same for the interrupt of the picture lines
 7E:000E 2 pageIrqVector          in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=its bank is the byte behind it
-7E:0010 2 pad1Held               in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=the buttons of the first pad, as $4218 gives them
-7E:0012 2 pad2Held               in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=those of the second pad
-7E:0014 2 pad1Pressed            in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=those that were not held in the frame before
-7E:0016 2 pad2Pressed            in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
-7E:0018 2 pad1Repeated           in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=pad1Pressed, and a direction that is held comes again: after 22 frames, then every 6
-7E:001A 2 pad2PressedToo         in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=the same as pad2Pressed
+7E:0010 2 pagePad1Held               in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=the buttons of the first pad, as $4218 gives them
+7E:0012 2 pagePad2Held               in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=those of the second pad
+7E:0014 2 pagePad1Pressed            in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=those that were not held in the frame before
+7E:0016 2 pagePad2Pressed            in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
+7E:0018 2 pagePad1Repeated           in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=pagePad1Pressed, and a direction that is held comes again: after 22 frames, then every 6
+7E:001A 2 pagePad2PressedToo         in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=the same as pagePad2Pressed
 7E:0040 1 pageService            in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=number of the service of Packing_Call
 7E:0041 1 pageServiceValue       in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
 7E:0042 1 attractMode            in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=not 0: the scenes in front of the title, which a button ends
 7E:0043 1 attractEnds            in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=a button was pressed
-7E:0058 1 pageNumber             in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=place in the table Pages
+7E:0058 1 runningPage             in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=place in the table Pages
 7E:0059 1 pageParameter          in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
 7E:005F 1 slotWasLoaded          in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=out of the page of the files: 1 a saved game, 0 a new one
 7E:0060 2 pagePtr1               in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=$60-$8E: values handed over and scratch
@@ -49,11 +49,11 @@
 7E:009A 1 fadeFrames             in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=frames for each step
 7E:009B 1 fadeCounter            in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
 7E:009D 1 textIsGrey             in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=what is written gets the other colours
-7E:009E 1 mapRowBytes            in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
+7E:009E 1 pageRowBytes            in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
 7E:009F 1 hdmaChannels           in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
 7E:00A0 8 frameRoutines          in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=up to four routines of the bank that run in each vblank, 0: free
 7E:00A8 2 frameRoutine           in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=place of the running one in the list
-7E:00B0 2 spriteCount            in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=how many stand in newSprites
+7E:00B0 2 pageSpriteCount            in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=how many stand in newSprites
 7E:00B2 1 spriteListReady        in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
 7E:00B3 6 spriteSizes            in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=for the small and for the big sprite: step of the tile to the right, step down, points (Things_SetSizes)
 7E:00B9 1 spriteListSent         in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
@@ -61,12 +61,12 @@
 7E:00BB 1 fixedColourPlanes      in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
 7E:00BC 1 fixedColourStrength    in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
 7E:00BD 2 pageRandom             in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
-7E:00C0 2 scroll1X               in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
-7E:00C2 2 scroll1Y               in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
-7E:00C4 2 scroll2X               in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
-7E:00C6 2 scroll2Y               in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
-7E:00C8 2 scroll3X               in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
-7E:00CA 2 scroll3Y               in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
+7E:00C0 2 pageScroll1X               in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
+7E:00C2 2 pageScroll1Y               in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
+7E:00C4 2 pageScroll2X               in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
+7E:00C6 2 pageScroll2Y               in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
+7E:00C8 2 pageScroll3X               in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
+7E:00CA 2 pageScroll3Y               in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
 7E:0900 2 poseTarget1            in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=where Frame_SendFigurePictures sends the first of two poses in video memory
 7E:0902 2 poseTarget2            in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
 7E:0904 2 poseBytes1             in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
@@ -201,12 +201,12 @@
 7E:09CC 2 worldListPlace         in=C3:7C03-C3:92DB
 7E:09CE 1 worldCountX            in=C3:7C03-C3:92DB
 7E:09CF 1 worldCountY            in=C3:7C03-C3:92DB
-7E:09D0 1 heroXPart              in=C3:7C03-C3:92DB note=the fraction of heroX, as heroYPart
-7E:09D1 2 heroX                  in=C3:7C03-C3:92DB
-7E:09D3 2 heroSpeedX             in=C3:7C03-C3:92DB
-7E:09D5 1 heroYPart              in=C3:7C03-C3:92DB
-7E:09D6 2 heroY                  in=C3:7C03-C3:92DB
-7E:09D8 2 heroSpeedY             in=C3:7C03-C3:92DB
+7E:09D0 1 worldHeroXPart              in=C3:7C03-C3:92DB note=the fraction of worldHeroX, as worldHeroYPart
+7E:09D1 2 worldHeroX                  in=C3:7C03-C3:92DB
+7E:09D3 2 worldHeroSpeedX             in=C3:7C03-C3:92DB
+7E:09D5 1 worldHeroYPart              in=C3:7C03-C3:92DB
+7E:09D6 2 worldHeroY                  in=C3:7C03-C3:92DB
+7E:09D8 2 worldHeroSpeedY             in=C3:7C03-C3:92DB
 7E:09DA 1 windowCloses           in=C3:7C03-C3:92DB
 7E:09DB 2 windowSize             in=C3:7C03-C3:92DB
 7E:09DD 2 flightFrames           in=C3:7C03-C3:92DB
@@ -231,9 +231,6 @@
 7E:C000 $2000 overviewTiles      in=C3:7C03-C3:92DB
 
 # I-RAM. $60-$8E are the scratch cells of the SA-1, as the main processor has them in work RAM; what it is to do stands from $3070 on.
-00:3004 4 sa1Program             in=C3:0000-C3:FFFF note=a jml to what command 1 of the SA-1 runs
-00:3014 2 padPressedSa1          in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
-00:3016 2 pad2PressedSa1         in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
 00:3032 1 savedMemberCount       in=C3:6170-C3:6490,C3:7100-C3:7B4C
 00:3033 5 menuMembers           in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03
 00:3060 2 sa1Ptr1                in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
@@ -261,8 +258,8 @@
 00:308C 2 sa1Scratch7            in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
 00:308E 2 sa1Count3              in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
 00:30B0 2 sa1SpriteCount         in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
-00:3200 288 figures              in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 of=Figure
-00:3400 32 figureOrder           in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=the figures sorted by depth
+00:3200 288 figures              in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 of=PageFigure
+00:3400 32 pageFigureOrder           in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=the figures sorted by depth
 00:3440 64 letterPicture         in=C3:6700-C3:6A00
 00:3480 64 letterOutline         in=C3:6700-C3:6A00
 00:3500 32 fadedColours          in=C3:7C03-C3:92DB

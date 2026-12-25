@@ -1,0 +1,40 @@
+# Records of the pictures of objects; struct MapObject is in the module `script`.
+
+# A sprite in use on the map, at spriteCache
+struct CachedSprite size=$C
+  $00 2 number
+  $02 2 poses
+  $04 2 sequences
+  $06 2 moulds
+  $08 2 pictures       note=less $20
+  $0A 1 posesBank
+  $0B 1 picturesBank
+end
+
+# A set of pictures that several objects share, three at 00:31A0
+struct CommonSet size=6
+  $00 1 kind           note=1 and 3 moulds, 8 and 9 coins, 10 four sprites, FF none
+  $01 1 cachePlace     note=FF: the first object that needs it says which sprite
+  $02 1 inTurn         note=80 its places are taken in turn
+  $03 1 roomCount      note=blocks for those
+  $04 1 firstRoom
+  $05 1 roomsUsed      note=a bit for each place
+end
+
+# A thing that is made while the map runs, 80 at ObjectKinds
+struct ObjectKind size=5
+  $00 1 sprite         note=bits 0-5 less $C0, 6-7 further rows of colours; FF none
+  $01 1 room           note=bits 0-2 blocks less 1, 3-4 in front of the map, 5-7 covered by the map
+  $02 1 flags          note=bits 0-2 height of the picture, 3 stands on objects, 4 meets objects, 5 shadow
+  $03 2 script         note=bits 0-9; 12-15 with which object it goes
+end
+
+# How a person or thing of the maps looks, 512 at Figures
+struct Figure size=7
+  $00 2 sprite         note=bits 0-9, 10-12 directions, 13-15 room for the picture
+  $02 1 cover          note=bits 5-7 covered by the map, 3-4 further rows of colours, 0-2 distance to them
+  $03 1 offset         note=bits 0-4 height of the picture, 5-6 size of the shadow, 7 never in a common set
+  $04 1 size           note=bits 0-3 width, 4-7 depth, less 1
+  $05 1 height         note=bits 0-4, 5 shadow, 6-7 bits 4-5 of +0E
+  $06 1 goesWith       note=bits 4-7 with which object, 0-3 bits 0-3 of +0D
+end

@@ -1,0 +1,62 @@
+# Sample for everyday changes: `jobcmp.py run --sample`. Lines: LIST ID  # what the job was chosen for.
+# Chosen by `jobcmp.py sample` (docs/emulator.md, "The sample"). 60 jobs, 55280 frames per ROM.
+events_f.jsonl event_04F  # action at+each+events+face+map event+warp+z, coverage set forced, group event of events_f.jsonl, input scene, option choices of scene, port 2 none, requires runs, requires started, state party
+events_e.jsonl event_8F5  # group event of events_e.jsonl
+events_c.jsonl event_6C8  # group event of events_c.jsonl
+events_b.jsonl event_D0F  # group event of events_b.jsonl
+events_d.jsonl event_D9A  # group event of events_d.jsonl
+events_d.jsonl event_6D6  # 2706 code bytes no job above runs
+events_a.jsonl event_231  # action at+each+events+face+half+map event+warp+z, group event of events_a.jsonl
+events_f.jsonl event_CD5  # 802 code bytes no job above runs
+events_d.jsonl event_71E  # 3665 code bytes no job above runs
+pages.jsonl world_37  # action world, group world of pages.jsonl, input keys, option gap of keys, option keys of keys, option stop of keys, requires page
+maps_still.jsonl still_1FD  # action at+face+map event+warp+z, group still of maps_still.jsonl, input visit, requires control
+maps_still.jsonl still_019  # action at+face+half+map event+warp+z
+groups_d.jsonl group_157  # action bag+formation+ground, group group of groups_d.jsonl, input fight, option choices of fight, requires command, requires formation
+pages.jsonl shop_19  # action bag+shop, group shop of pages.jsonl
+maps_d.jsonl map_1FE  # action at+face+warp+z, group map of maps_d.jsonl
+maps_c.jsonl map_1E9  # action at+face+half+warp+z, group map of maps_c.jsonl
+maps_b.jsonl map_1FB  # group map of maps_b.jsonl
+maps_a.jsonl map_1F8  # group map of maps_a.jsonl
+maps_c.jsonl map_193  # 1683 code bytes no job above runs
+maps_b.jsonl map_0FC  # 1260 code bytes no job above runs
+maps_d.jsonl map_06A  # 1059 code bytes no job above runs
+maps_c.jsonl map_15F  # 1003 code bytes no job above runs
+pages.jsonl reload  # action script, input none
+pages.jsonl stars  # action flags+poke+script
+pages.jsonl save  # action menu
+groups_e.jsonl group_158  # group group of groups_e.jsonl
+events_long.jsonl command_words  # group command of events_long.jsonl
+groups_c.jsonl group_156  # group group of groups_c.jsonl
+groups_b.jsonl group_0BB  # group group of groups_b.jsonl
+pages.jsonl star_6  # 3348 code bytes no job above runs
+pages.jsonl full_worn  # action bag+script
+groups_f.jsonl group_107  # group group of groups_f.jsonl
+pages.jsonl menu_switch  # action bag+menu+poke, group menu of pages.jsonl
+pages.jsonl menu_stars  # action bag+flags+menu+poke
+pages.jsonl menu_first  # action flags+menu
+pages.jsonl menu_equip  # 2500 code bytes no job above runs
+pages.jsonl menu_map  # 1807 code bytes no job above runs
+groups_a.jsonl group_072  # group group of groups_a.jsonl
+events_c.jsonl event_682  # 1862 code bytes no job above runs
+skills.jsonl run  # action formation
+events_b.jsonl event_08B  # 4908 code bytes no job above runs
+skills.jsonl weapon_9_3  # action formation+party+wear, group weapon of skills.jsonl, requires hurt
+skills.jsonl thing_AF  # action bag+formation+poke, group thing of skills.jsonl
+groups_c.jsonl group_0EC  # 3400 code bytes no job above runs
+groups_c.jsonl group_110  # 1524 code bytes no job above runs
+events_long.jsonl long_EE1  # group long of events_long.jsonl
+skills.jsonl lost  # action formation+poke, requires lost
+skills.jsonl bags_full  # action bag+formation, requires won
+events_long.jsonl command_show_program  # 4713 code bytes no job above runs
+pages.jsonl files  # 4331 code bytes no job above runs
+skills.jsonl spell_5_3  # action formation+party+spells, group spell of skills.jsonl, option first of fight, option mash of fight, requires spent
+skills.jsonl spell_0_1  # 2722 code bytes no job above runs
+skills.jsonl level_attack  # action formation+level+party, field late_pokes, group level of skills.jsonl, requires level
+scenes.jsonl scene_1FD  # group scene of scenes.jsonl, requires map
+pages.jsonl beetle  # action flags+menu+poke
+scenes.jsonl scene_1E6  # 5984 code bytes no job above runs
+scenes.jsonl scene_1FA  # 4111 code bytes no job above runs
+skills.jsonl revive  # action bag+formation+party+poke, requires revived
+bosses_b.jsonl boss_1F0  # field repoke, group boss of bosses_b.jsonl, requires fight
+bosses_a.jsonl boss_171  # group boss of bosses_a.jsonl

@@ -1,0 +1,24 @@
+# db/assets/map.txt -- the tables of the maps, built by tools/formats/map/cli.py from assets/map/.
+# Written by `python tools/formats/map/cli.py manifest`. The packed blocks of the maps go through db/assets/packed.txt.
+!build {python} tools/formats/map/cli.py build --build-dir {build}
+
+D4:8000  +$7017  {build}/assets/map/Objects.bin  label=Map_Objects
+DC:EA00  +$500  {build}/assets/map/MaskKinds.bin  label=Map_MaskKinds
+DC:F600  +$200  {build}/assets/map/CellQuarters.bin  label=Map_CellQuarters
+DC:F800  +$800  {build}/assets/map/Slopes.bin  label=Map_Slopes
+DD:0000  +$30  {build}/assets/map/Screens.bin  label=Map_Screens
+DD:0040  +$2400  {build}/assets/map/Records.bin  label=Map_Records
+DD:2440  +$924  {build}/assets/map/GraphicsSets.bin  label=Map_GraphicsSets
+DD:2D64  +$1BA1  {build}/assets/map/Ways.bin  label=Map_Ways
+DD:4905  +$15B8  {build}/assets/map/Masks.bin  label=Map_Masks
+DD:5EBD  +$2EF3  {build}/assets/map/TileChanges.bin  label=Map_TileChanges
+DD:8DB0  +$CFF  {build}/assets/map/CellChanges.bin  label=Map_CellChanges
+DD:9AAF  +$242  {build}/assets/map/MovingTiles.bin  label=Map_MovingTiles
+DD:9CF1  +$1C5  {build}/assets/map/MovingColours.bin  label=Map_MovingColours
+DD:E000  +$2000  {build}/assets/map/MaskPictures.bin  label=Map_MaskPictures
+E0:E000  +$1DC5  {build}/assets/map/Floors.bin  label=Map_Floors
+E4:A000  +$4DD8  {build}/assets/map/Colours.bin  label=Map_Colours
+F7:A000  +$1E00  {build}/assets/map/ColourRows.bin  label=Map_ColourRows
+FD:C000  +$1800  {build}/assets/map/Ground0.bin  label=Map_Ground0
+FD:D800  +$1800  {build}/assets/map/Ground1.bin  label=Map_Ground1
+FD:FF02  +$1E  {build}/assets/map/ColourRow0.bin  label=Map_ColourRow0

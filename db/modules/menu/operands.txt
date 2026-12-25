@@ -35,5 +35,5 @@ C3:6766 $40
 C3:67F7 $10
 C3:67FA $10
 # The figure behind the one that X stands on
-C3:61E3 .sizeof(Figure)+Figure::xPos
-C3:61EF .sizeof(Figure)+Figure::yPos
+C3:61E3 .sizeof(PageFigure)+PageFigure::xPos
+C3:61EF .sizeof(PageFigure)+PageFigure::yPos

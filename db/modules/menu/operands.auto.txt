@@ -47,7 +47,7 @@ C3:5078 .loword(BagWindow)  # ptrarg $60 of the call at C3:507D
 C3:51EA .loword(ThrowAwayLabels)  # ptrarg $60 of the call at C3:51F4
 C3:52D7 .loword(KeyItemsWindows)  # ptrarg $60 of the call at C3:52DC
 C3:5659 .loword(PathHopIn)  # ptrarg Y of the call at C3:565C
-C3:5929 .loword(data_E50148)  # xptr X holds the address, used as the index of C3:592C
+C3:5929 .loword(Sprites+328)  # xptr X holds the address, used as the index of C3:592C
 C3:5B3E .loword(PathHopOut)  # ptrimm, trace.txt:20
 C3:5BE4 .loword(PathHopIn)  # ptrimm, trace.txt:21
 C3:5CA7 .loword(StarRing)  # ptr24 low word to C3:5CA7, used by [$0062]
@@ -60,8 +60,8 @@ C3:61B7 .loword(OrderLabels)  # ptrarg $60 of the call at C3:61C1
 C3:6511 .loword(PageTexts)  # ptrimm, trace.txt:9
 C3:6C1C .loword(data_FDFF00)  # mvn source of C3:6C25
 C3:6C25 data_FDFF00,$7E0000  # mvn bank of C3:6C25
-C3:6DC9 ^data_E49300  # ptr24 bank byte of the pointer at C3:6DCD
-C3:6DCD .loword(data_E49300)  # ptr24 low word to C3:6DCD, used by [$0060]
+C3:6DC9 ^MenuLetterWidths  # ptr24 bank byte of the pointer at C3:6DCD
+C3:6DCD .loword(MenuLetterWidths)  # ptr24 low word to C3:6DCD, used by [$0060]
 C3:6E77 .loword(WindowTiles)  # ptrarg X of the call at C3:6E81
 C3:6E84 .loword(data_C36EFE)  # ptrarg X of the call at C3:6E8F
 C3:6E92 .loword(data_C36F02)  # ptrarg X of the call at C3:6E9C

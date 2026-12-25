@@ -119,7 +119,7 @@ C3:BAC9 routine Opening_Rest
 C3:BACD routine Opening_Rise
 C3:BAF2 routine Opening_PlaceFigures
 C3:BB13 routine Frame_SetOpeningSplit
-C3:BB33 routine Math_Multiply
+C3:BB33 routine Scene_Multiply
 C3:BB5B routine Opening_Darken
 C3:BB7B routine Frame_DarkenOpening
 C3:BBA1 routine Opening_ShowCraft

@@ -27,7 +27,7 @@ C3:01A2 head In vblank: sends the maps that sendMaps asks for. Bit 0: 7E:4000 to
 C3:01A2 head $0800 (layer 2), bit 2: 7E:5800 to $0C00 (layer 3); how much is in map1Pages, map2Pages, map3Pages, 256 bytes
 C3:01A2 head each. Then nothing is asked for. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $94; keeps Y.
 C3:01A2 head On the main processor.
-C3:0215 head In vblank: the shifts of the three layers, scroll1X to scroll3Y, go to the registers. Called with jsr. Needs
+C3:0215 head In vblank: the shifts of the three layers, pageScroll1X to pageScroll3Y, go to the registers. Called with jsr. Needs
 C3:0215 head 8-bit A and 16-bit index. Clobbers A, X, $0D-$12; keeps Y. On the main processor.
 C3:0249 head In vblank: sends the list of the sprites, 40:35E0, when spriteListReady is set. Out: spriteListSent = 1 when it
 C3:0249 head did. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $B2, $B9; keeps Y. On the main processor.
@@ -82,7 +82,7 @@ C3:0539 head In: $70-$72 = a number of 24 bits, $74 = the word it is divided by.
 C3:0539 head Nothing calls it but code that is not reached. Called with jsr. Needs 16-bit index. Clobbers A, X, $70-$72,
 C3:0539 head $76-$79; keeps Y. On the main processor.
 C3:0565 head Adds a sprite to those of the next picture (40:3800). In: $70 = x with 9 bits, bit 9 a big one; $72 = y; $74 =
-C3:0565 head tile, colours, priority and mirroring as in the object table. Out: spriteCount goes up. For both processors,
+C3:0565 head tile, colours, priority and mirroring as in the object table. Out: pageSpriteCount goes up. For both processors,
 C3:0565 head each with its own $B0. Called with jsr. Needs 16-bit A and index. Clobbers A, $B0-$B1; keeps X, Y. On either
 C3:0565 head processor.
 C3:0586 head Lets the SA-1 turn the sprites that were added into the list of the object table, and asks for it to be sent.
@@ -970,9 +970,11 @@ C3:6D6F head Sends 448 tiles of two planes from 7E:8000 to VRAM as tiles of four
 C3:6D6F head Called with jsr. Needs 16-bit index. Clobbers A, X, Y. On the main processor.
 C3:6D98 head Sends $1C00 bytes from 7E:8000 to VRAM. In: the address in VRAM is set. Called with jsr. Needs 8-bit A. Clobbers
 C3:6D98 head A; keeps X, Y. On the main processor.
-C3:6DC9 head Makes the 224 letters of the menus at 7E:8000, each 8 x 16 pixels in two tiles: in the middle by its width in
-C3:6DC9 head LabelWidths, with an outline. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $60-$62,
-C3:6DC9 head $64-$65, $7C-$7F. On the main processor.
+C3:6DC9 head Makes the letters of the menus at 7E:8000, each 8 x 16 pixels in two tiles: in the middle by its width in
+C3:6DC9 head MenuLetterWidths, with an outline. It makes 224, but there are 128: the last 96 come out of what stands
+C3:6DC9 head behind (the widths of the small letters, and E4:A000-A8FF as pictures), and no text uses them. Called with
+C3:6DC9 head jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $60-$62, $64-$65, $7C-$7F. On the main
+C3:6DC9 head processor.
 C3:6E4B head Clears the map of the bag, 7E:6000-6DFF. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, DB. On the main
 C3:6E4B head processor.
 C3:6E5F head Clears the map of the member list, 7E:6E00-7F7F. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, DB. On
@@ -1273,7 +1275,7 @@ C3:8B08 head Program for the SA-1: 32 words of a wave out of the table of sines,
 C3:8B08 head and 16-bit index. Clobbers A, Y; keeps X. On the SA-1.
 C3:8B4E head In vblank: the shades follow the map; once. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers
 C3:8B4E head A, X, $A0; keeps Y. On the main processor.
-C3:8B6B head One frame of the waves. In: scroll1X, scroll1Y. Called with jsr. Needs 16-bit index; returns with 8-bit A.
+C3:8B6B head One frame of the waves. In: pageScroll1X, pageScroll1Y. Called with jsr. Needs 16-bit index; returns with 8-bit A.
 C3:8B6B head Clobbers A, Y; keeps X. On the main processor.
 C3:8B82 head Program for the SA-1: turns the waves on by one and writes the shifts of 224 lines to 40:4200. Called with jsl.
 C3:8B82 head Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y. On the SA-1.

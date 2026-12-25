@@ -5,6 +5,7 @@
 
 # Dead code (tier 2 in db/seeds.txt)
 C0:02C2  code   sub_C002C2
+C0:80C7  raw    MakersNote
 C0:1110  code   sub_C01110
 C0:1111  code   sub_C01111
 C0:118B  code   sub_C0118B
@@ -124,3 +125,4 @@ FE:FBB0      # UnreadWorldRest: room behind the points of the world map
 FE:FF21      # UnreadNamesRest: behind the last name
 FF:F105      # UnreadParadeRest: an older copy of the letters
 FF:FE00      # UnreadParadeRest2: pieces of the scripts, then zeros
+DC:F200      # Map_UnreadFont: letters of 16 bytes; no instruction names an address of bank DC below F600 but the kinds of masks
