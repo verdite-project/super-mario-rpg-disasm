@@ -316,6 +316,8 @@ class Built:
                 while isinstance(self.at.get(at), L.List) and self.at[at].kind == kind:
                     have += len(self.at[at])
                     at += self.at[at].size
+                if not n:
+                    raise ObjError("%s: the list has to have a value: count is 1 at least" % where)
                 if have < n:
                     raise ObjError("%s: %d values, but at %s stand %d" % (where, n, name, have))
 
@@ -338,6 +340,42 @@ def _code(line):
         elif c == ";" and not quoted:
             return line[:i].strip()
     return line.strip()
+
+
+def _check_tables(rom, built):
+    """Do the tables lead to what the engine takes there, and is none shorter than in the ROM? The engine and the records of the monsters count the places."""
+    old = scans(rom)
+    for name, (range_, address) in SETS_OF.items():
+        b, first = built[range_], RANGES[range_].first & 0xFFFF
+        where = {at: w for w, at, _i in b.items}
+        top = b.table(0)[0] if range_ in ("fighters", "events") else 0
+        sets, have = b.table(top), len(old[range_][0][address & 0xFFFF].values)
+        if len(sets) < have:
+            raise ObjError("%s: this table has %d sets, the game needs %d" % (where.get(top, RANGES[range_].files[0][0]), len(sets), have))
+        for n, a in enumerate(sets):
+            if not isinstance(b.at.get(a), L.List) or b.at[a].kind != "table":
+                raise ObjError("%s: set %d leads to no `table`" % (where[max(at for at in where if at <= top + 2 * n)], n))
+            for k, script in enumerate(b.table(a)):
+                if not isinstance(b.at.get(script), L.Op):
+                    raise ObjError("%s: script %d of set %d is no command" % (where[a], k, n))
+    for name, r in RANGES.items():
+        if r.counted:
+            b, (n, kind) = built[name], r.counted
+            where = {at: w for w, at, _i in b.items}
+            words = b.table(0)
+            if len(words) < n:
+                raise ObjError("%s: this table has %d words, the game needs %d" % (where.get(0, r.files[0][0]), len(words), n))
+            for a in words:
+                if not isinstance(b.at.get(a), L.List) or b.at[a].kind != kind:
+                    raise ObjError("%s: here has to stand `%s`" % (where.get(a, where[0]), kind))
+
+
+def _check_ends(rom, built):
+    """A script that goes on into a list would run its numbers as commands. The ROM has some behind calls that never come back."""
+    for name, b in built.items():
+        for (where, _at, item), after in zip(b.items, b.items[1:] + [None]):
+            if isinstance(item, L.Op) and not item.command.ends and item.command.name not in ("call", "join_monster") and (after is None or not isinstance(after[2], L.Op)):
+                raise ObjError("%s: the script goes on behind %s, but no command stands there" % (where, item.command.name))
 
 
 def _check_sets(built):
@@ -363,6 +401,8 @@ def build(rom, top):
     """{range: Built}"""
     names = names_of(rom, top)
     built = {name: Built(top, name, names) for name in RANGES}
+    _check_tables(rom, built)
+    _check_ends(rom, built)
     _check_sets(built)
     return built
 

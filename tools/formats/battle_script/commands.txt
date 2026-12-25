@@ -179,20 +179,20 @@ AD nothing4 value:h value2:h2 ; nothing
 AE effect2 number:effect ; in the other two voices
 AF effect2_at number:effect pan:u ; the same with its place
 B0 song number:song ; with the full volume
-B1 song_at number:song volume:u2 ; with this volume
-B2 sound_end ; request $0A
-B3 sound_pause ; request $0C
-B4 sound_tempo value:h2 ; request $0D
-B5 sound_fade time:u goal:u ; request $12
-B6 sound_fade2 time:u goal:u ; request $13
-B7 stop_effects ; request $20
+B1 song_fade_in number:song time:u volumes:h ; a song that gets louder: 1/250 s for each step (lower half of the byte, 0 for none), volume at the start (lower half) and at the end (upper half)
+B2 effects_stop ; the effects stop
+B3 song_stop ; the song stops
+B4 song_resume time:u volumes:h ; the stopped song goes on, time and volumes as for song_fade_in
+B5 effects_fade time:u goal:u ; the effects go to this volume, 1/250 s for each step, 0: at once
+B6 song_fade time:u goal:u ; the song goes to this volume, as effects_fade
+B7 sound_stop ; song and effects stop
 B8 change_colour frames:u place:u count:u list:colours ; one colour of the sprite takes one value after the other
 B9 change_colour_step* ; what the object of change_colour does
 BA window_values values:words1 ; words for windowArgs from the second on
 BB choose_target rule:u ; the rules choose; the first target into v0
-BC bag_thing thing:s2 ; into the bag, or out of it when negative; result in v1
+BC bag_thing thing:s2 ; into the bag, or out of it when negative; result in v2
 BD bag_special thing:s2 ; the same for the special things
-BE coins amount:s2 ; gives or takes coins; v1 is not 0 when it does not go in full
+BE coins amount:s2 ; gives or takes coins; v2 is not 0 when it does not go in full
 BF sprite_colours whose:whose distance:u ; other colours for a sprite: a distance in E5
 C0 start_cycle how:h row:u from:u rows:u ; a colour cycle
 C1 bag_equipment thing:s2 ; as bag_thing, for what is worn
@@ -212,13 +212,13 @@ CE judge_press4 back:u start:u good:u good_end:u end:u other:script ; four limit
 CF judge_press2 back:u start:u end:u other:script ; the same with two
 D0 judge_within frames:u other:script ; gives the player so many frames
 D1 start_clock ; the clock of the presses
-D2 judge_many frames:u ; the frames since start_clock; result in v1
-D3 count_turns frames:u2 most:u ; how often the cross changes in this time; result in v1
-D4 hold_button limit1:u limit2:u limit3:u limit4:u frames:u ; how long a button is held; result in v2
+D2 judge_many frames:u ; the frames since start_clock; result in v2
+D3 count_turns frames:u2 most:u ; how often the cross changes in this time; result in v2
+D4 hold_button limit1:u limit2:u limit3:u limit4:u frames:u ; how long a button is held; v2 is the button, 0 when it was let go, $FFFF when none was down; v4 is how many limits were passed
 D5 join_monster how:join monster:monster unread:u ; the object is a monster of the battle, in the first free one of six places
 D6 leave_monster ; it is not any more
 D7 level_up* ; the screen of new levels
-D8 take_target_at last:script ; battleTargets at place v1 into v0; behind the last it jumps
+D8 take_target_at last:script ; battleTargets at the place v2 (0, 1, 2 ...) into v0; behind the last it jumps
 D9 run_away* ; the party runs away
 DA create_here flags:object script:script group:group ; makes an object with a script of this one; `child` has no effect here
 DB create_by_variables table:sets variable:var ; makes an object: v0 = set, the variable = its script

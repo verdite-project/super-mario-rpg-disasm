@@ -54,18 +54,19 @@ s_7004:
 
 - A label ends with a colon. The names say where the place is in the ROM as it was; a new label can have any name. A label is known in its own range only.
 - A line is a command and its fields, `name=value` in this order. A command with one field has the value alone.
-- Numbers are decimal, `$` in front makes them hexadecimal, and a number can stand for any word. Words for bits are joined by `+`.
+- Numbers are decimal, `$` in front makes them hexadecimal, and a number can stand for any word. A negative number is written in two's complement: -1 in a byte is 255. Words for bits are joined by `+`.
 - `table`, `words`, `bytes`, `letters`, `name`, `steps`, `goals`, `colours`, `rows` are lists. What a list has to be is known from the command that leads to it, and the
   codec refuses another kind: `call_by` wants a table, `follow_goals` goals.
 - `names.txt` takes your own words for numbers: `effect 13 = jump`, `picture 5 = clouds`; kinds: effect, song, sprite, picture, ground, common, event. The words for
   monsters and members come from `assets/battle/`.
 - All addresses are worked out new, so a script can get longer or shorter and labels can move. `entry` and `set` are checked: the set has to be there and has to
-  have that many scripts. A bank holds only so much: `cli.py room`.
+  have that many scripts. A table of sets must not get shorter than in the ROM, for the engine and the records of the monsters count its places; a new set goes to the end of the
+  table, because one in the middle gives all sets behind it another number, which the codec cannot see. A bank holds only so much: `cli.py room`.
 
 ### Variables and places
 
-An object has 15 words of variables, `v0` to `v14`; `v15` is the cell with the depth of its calls. Commands that end in `_byte` take the lower byte. What stands on the
-other side of the variable:
+An object has 16 bytes of variables, `v0` to `v15`. The number counts bytes. A command that ends in `_byte` takes one byte; the others take two, so `set v2=5` fills `v2` and `v3`,
+and the words that do not touch each other are `v0`, `v2`, `v4` to `v14`. What stands on the other side of the variable:
 
 | Word | Meaning |
 |---|---|
@@ -77,7 +78,7 @@ other side of the variable:
 | `own_fighter:`, `parent_fighter:`, `target_fighter:` | a field of its record as a fighter |
 | `bank0:`, `shared:` | a cell of I-RAM or a register; a cell in bank 40 |
 
-The target is in `v0`: `take_target` puts it there. The words for the cells (`cells.txt`) are the names of the database.
+The target is in `v0`, a word: `take_target` puts it there. The words for the cells (`cells.txt`) are the names of the database.
 
 ### Moving
 
@@ -101,8 +102,18 @@ the codec writes them all.
 |---|---|
 | `cli.py verify` | all six ranges come back byte for byte, with the same addresses |
 | `selftest.py errors`, `longer` | mistakes are refused with file and line; with lines added in four ranges every address leads to the same command |
-| `objplay.py` | the fetches of the interpreter at C2:0C4F in the emulator: each is the start of a command here, and the one before leads to it |
+| `objplay.py` | the fetches of the interpreter at C2:0C4F in the emulator: each is the start of a command here, and the one before leads to it; 215 of the 219 kinds ran, 196 of them went on to the command behind (the two calls below) |
 | `playedit.py` | two longer scripts, which move everything behind them in the banks C2 and F5, and changed numbers, seen in the running game |
+
+These two calls gave the numbers; the second adds its jobs to those of the first:
+
+```sh
+python tools/formats/battle_script/objplay.py --out build/objjobs --jobs tools/emu/joblists/long.jsonl#credits,tools/emu/joblists/skills.jsonl,tools/emu/joblists/bosses_a.jsonl,tools/emu/joblists/bosses_b.jsonl,tools/emu/joblists/groups_a.jsonl,tools/emu/joblists/groups_b.jsonl,tools/emu/joblists/groups_c.jsonl,tools/emu/joblists/groups_d.jsonl,tools/emu/joblists/groups_e.jsonl,tools/emu/joblists/groups_f.jsonl
+python tools/formats/battle_script/objplay.py --out build/objjobs --jobs tools/formats/battle_script/jobs.jsonl
+```
+
+Four kinds in use never ran. `decrease` stands once, behind the end of a script, where nothing leads. `wait_buttons` is a secret of the parade: the player has to hold B, Y and up for three seconds.
+`song_fade_in` and `change_list` stand once each, in events that these battles did not reach. Their names come from the code.
 
 ## Commands
 
@@ -289,20 +300,20 @@ the codec writes them all.
 | AE | `effect2` | `number` (effect) | in the other two voices |
 | AF | `effect2_at` | `number` (effect) `pan` | the same with its place |
 | B0 | `song` | `number` (song) | with the full volume |
-| B1 | `song_at` | `number` (song) `volume` | with this volume |
-| B2 | `sound_end` |  | request $0A |
-| B3 | `sound_pause` |  | request $0C |
-| B4 | `sound_tempo` | `value` | request $0D |
-| B5 | `sound_fade` | `time` `goal` | request $12 |
-| B6 | `sound_fade2` | `time` `goal` | request $13 |
-| B7 | `stop_effects` |  | request $20 |
+| B1 | `song_fade_in` | `number` (song) `time` `volumes` | a song that gets louder: 1/250 s for each step (lower half of the byte, 0 for none), volume at the start (lower half) and at the end (upper half) |
+| B2 | `effects_stop` |  | the effects stop |
+| B3 | `song_stop` |  | the song stops |
+| B4 | `song_resume` | `time` `volumes` | the stopped song goes on, time and volumes as for song_fade_in |
+| B5 | `effects_fade` | `time` `goal` | the effects go to this volume, 1/250 s for each step, 0: at once |
+| B6 | `song_fade` | `time` `goal` | the song goes to this volume, as effects_fade |
+| B7 | `sound_stop` |  | song and effects stop |
 | B8 | `change_colour` | `frames` `place` `count` `list` (colours) | one colour of the sprite takes one value after the other |
 | B9 | `change_colour_step` ■ |  | what the object of change_colour does |
 | BA | `window_values` | `values` (words) | words for windowArgs from the second on |
 | BB | `choose_target` | `rule` | the rules choose; the first target into v0 |
-| BC | `bag_thing` | `thing` | into the bag, or out of it when negative; result in v1 |
+| BC | `bag_thing` | `thing` | into the bag, or out of it when negative; result in v2 |
 | BD | `bag_special` | `thing` | the same for the special things |
-| BE | `coins` | `amount` | gives or takes coins; v1 is not 0 when it does not go in full |
+| BE | `coins` | `amount` | gives or takes coins; v2 is not 0 when it does not go in full |
 | BF | `sprite_colours` | `whose` (whose) `distance` | other colours for a sprite: a distance in E5 |
 | C0 | `start_cycle` | `how` `row` `from` `rows` | a colour cycle |
 | C1 | `bag_equipment` | `thing` | as bag_thing, for what is worn |
@@ -322,13 +333,13 @@ the codec writes them all.
 | CF | `judge_press2` | `back` `start` `end` `other` (script) | the same with two |
 | D0 | `judge_within` | `frames` `other` (script) | gives the player so many frames |
 | D1 | `start_clock` |  | the clock of the presses |
-| D2 | `judge_many` | `frames` | the frames since start_clock; result in v1 |
-| D3 | `count_turns` | `frames` `most` | how often the cross changes in this time; result in v1 |
-| D4 | `hold_button` | `limit1` `limit2` `limit3` `limit4` `frames` | how long a button is held; result in v2 |
+| D2 | `judge_many` | `frames` | the frames since start_clock; result in v2 |
+| D3 | `count_turns` | `frames` `most` | how often the cross changes in this time; result in v2 |
+| D4 | `hold_button` | `limit1` `limit2` `limit3` `limit4` `frames` | how long a button is held; v2 is the button, 0 when it was let go, $FFFF when none was down; v4 is how many limits were passed |
 | D5 | `join_monster` | `how` (join) `monster` (monster) `unread` | the object is a monster of the battle, in the first free one of six places |
 | D6 | `leave_monster` |  | it is not any more |
 | D7 | `level_up` ■ |  | the screen of new levels |
-| D8 | `take_target_at` | `last` (script) | battleTargets at place v1 into v0; behind the last it jumps |
+| D8 | `take_target_at` | `last` (script) | battleTargets at the place v2 (0, 1, 2 ...) into v0; behind the last it jumps |
 | D9 | `run_away` ■ |  | the party runs away |
 | DA | `create_here` | `flags` (object) `script` (script) `group` (group) | makes an object with a script of this one; `child` has no effect here |
 | DB | `create_by_variables` | `table` (sets) `variable` (var) | makes an object: v0 = set, the variable = its script |

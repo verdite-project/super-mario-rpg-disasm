@@ -2396,13 +2396,13 @@ C2:5F55 head Command AD: nothing; four bytes.
 C2:5F60 head Command AE: an effect in the other two voices, in the middle. None in the demo.
 C2:5F8B head Command AF: the same with its place. None in the demo.
 C2:5FBB head Command B0: a song with the full volume.
-C2:5FF3 head Command B1: a song with this volume.
-C2:602D head Command B2: request $0A of the sound.
-C2:603F head Command B3: request $0C of the sound.
-C2:6051 head Command B4: request $0D of the sound with a word.
-C2:606E head Command B5: request $12 of the sound with two bytes.
-C2:6096 head Command B6: request $13 of the sound with two bytes.
-C2:60BE head Command B7: request $20 of the sound.
+C2:5FF3 head Command B1: a song that starts with a fade: time and volumes are those of SOUND_PLAY_SONG_FADE.
+C2:602D head Command B2: stops the effects of the sound.
+C2:603F head Command B3: stops the song.
+C2:6051 head Command B4: goes on with the stopped song; the word is the time and the volumes of SOUND_RESUME_SONG.
+C2:606E head Command B5: fades the volume of the effects: time and goal.
+C2:6096 head Command B6: fades the volume of the song: time and goal.
+C2:60BE head Command B7: stops song and effects.
 C2:60D0 head Command B8: makes an object that gives one colour of the sprite one value after the other from a list.
 C2:612E head Command B9: what the object of command B8 does.
 C2:613A head By the wait state of the object.
@@ -2412,9 +2412,9 @@ C2:6162 head After them the next colour of the list, in the row of the sprite of
 C2:61D0 head Command BA: puts words into windowArgs from the second on. Needs 16-bit A and index. Clobbers A, X, Y, D,
 C2:61D0 head $60-$61, $E0-$E3 and in what it calls more of the direct page.
 C2:6206 head Command BB: has the rules choose a target by this number; the first one goes to variable 0.
-C2:622E head Command BC: puts a thing into the bag, or takes it out when the word is negative; result in variable 1.
+C2:622E head Command BC: puts a thing into the bag, or takes it out when the word is negative; result in variable 2.
 C2:6266 head Command BD: the same for the special things.
-C2:629E head Command BE: gives or takes coins; variable 1 is $FFFF when it does not go in full. Needs 16-bit A and index.
+C2:629E head Command BE: gives or takes coins; variable 2 is $FFFF when it does not go in full. Needs 16-bit A and index.
 C2:629E head Clobbers A, X, Y, D, $60-$61 and in what it calls more of the direct page.
 C2:62DD head Command BF: other colours for a sprite, a distance in the table of its colours. Needs 16-bit A and index.
 C2:62DD head Clobbers A, X, Y, D, $E0-$E1 and in what it calls more of the direct page.
@@ -2473,12 +2473,15 @@ C2:677E head Takes the number of frames.
 C2:6795 head After them judges.
 C2:67FB head Command D1: starts the clock of the presses. Needs 16-bit A and index. Clobbers A, X, Y, D, $60-$61 and in what
 C2:67FB head it calls more of the direct page.
-C2:6803 head Command D2: judges the frames since command D1 against a number of frames; result in variable 1.
-C2:682D head Command D3: counts how often the player changes the cross, in this many frames; then the rules judge it.
+C2:6803 head Command D2: judges the frames since command D1 against a number of frames; result in variable 2.
+C2:682D head Command D3: counts how often the player changes the cross, in this many frames; then the rules judge it; result in
+C2:682D head variable 2.
 C2:6839 head By the wait state of the object.
 C2:683D head From 0.
 C2:685C head One frame.
 C2:68BB head Command D4: how long the player holds a button down, compared with a list of limits; then the rules judge it.
+C2:68BB head Variable 2 is the button, 0 when it was let go, $FFFF when none was down; variable 4 is how many limits were
+C2:68BB head passed.
 C2:68C7 head By the wait state of the object.
 C2:68CB head Takes the button that is down.
 C2:68F8 head One frame.
@@ -2487,8 +2490,8 @@ C2:6970 head script.
 C2:6A23 head Command D6: the fighter of the object is out of the battle, and the object has no fighter any more. Needs 16-bit
 C2:6A23 head A and index. Clobbers A, X, Y, D, $60-$61, $C0-$C1 and in what it calls more of the direct page.
 C2:6A60 head Command D7: a step of the level-up screen (Rules).
-C2:6A67 head Command D8: battleTargets at the place in variable 1 into variable 0; behind the last it jumps. Needs 16-bit A
-C2:6A67 head and index. Clobbers A, X, Y, D, $60-$61 and in what it calls more of the direct page.
+C2:6A67 head Command D8: battleTargets at the place in variable 2 (0, 1, 2 ...) into variable 0; behind the last it jumps.
+C2:6A67 head Needs 16-bit A and index. Clobbers A, X, Y, D, $60-$61 and in what it calls more of the direct page.
 C2:6A8D head Command D9: the party runs away. Needs 16-bit A and index. Clobbers A, X, Y, D and in what it calls more of the
 C2:6A8D head direct page.
 C2:6A99 head By the wait state of the object; the rest is that of BattleCmd_MemberTurn.
