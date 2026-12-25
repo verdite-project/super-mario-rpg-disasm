@@ -12,12 +12,12 @@
 00:3114 1 waysShut
 00:3115 1 mapChange           note=80 and place: another map
 00:316C 1 eventPlacesBusy     note=a bit for each place
-00:316D 1 eventPlaceRuns      note=its number and 1; 0: none
+00:316D 1 eventPlaceRuns      note=its number plus 1; 0: none
 00:316E 2 eventInPlace0
 00:3176 1 touchMode
 00:3177 1 objectNotTouched    note=this object does not start its event again
 00:3178 1 pageWanted
-00:3180 1 lightState          note=0 dark, 1 lit, 2 and up: on the way
+00:3180 1 lightState          note=0 dark, 1 lit, 2 in one colour, 4 and up: on the way
 00:307E 2 actionObject        in=C0:CA45-C0:F2B1 note=address of the object whose script runs
 00:306F 1 actionIsGiven       in=C0:CA45-C0:F2B1 note=1: the script comes from an event or from `run`
 00:307A 2 actionStatusAt      in=C0:CA45-C0:F2B1 note=address of the byte 70A6
@@ -34,7 +34,7 @@
 00:3066 2 motionAt            in=C0:EB2F-C0:EE35
 
 # BW-RAM; both processors see 40:2000-3FFF at $6000
-40:2000 3360 mapObjects       of=MapObject note=hero, two members, camera, three layers, then the things of the map: 35 in all
+40:2000 3360 mapObjects       of=MapObject note=hero, two members, camera, three layers, then the things of the map: 35 in all, C0:932C
 40:2F58 168 eventPlaces       of=EventPlace
 40:3000 12 scriptWords        note=the words of the scripts begin here, two bytes each; the names below are parts of them
 40:300C 2 actionResult        note=word `result` of the scripts of objects
@@ -48,5 +48,5 @@
 40:30A6 1 actionStatus        note=processor status the scripts of objects keep
 40:30A7 1 itemByte            note=thing that a script and a text mean
 40:30A8 4 objectBytes         note=numbers of objects, for the codes 10 to 13
-40:3100 896 motions           of=Motion
-40:3480 896 motionsKept       of=Motion
+40:3100 832 motions           of=Motion note=26 records, up to oamList; no code checks the number
+40:7480 832 motionsKept       of=Motion note=copy of the motions (Motion_KeepAndStep); room for 26 before shapeTable, no code checks the number

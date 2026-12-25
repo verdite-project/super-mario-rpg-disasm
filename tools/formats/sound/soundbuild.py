@@ -24,7 +24,7 @@ def _write(path, text):
 
 def _read(path):
     try:
-        with open(path, encoding="utf-8") as f:
+        with open(path, encoding="utf-8-sig") as f:
             return f.read()
     except (OSError, UnicodeDecodeError):
         raise SoundError("%s is missing or is no text" % path) from None

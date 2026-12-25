@@ -1,0 +1,177 @@
+# RAM of a battle: of the objects and sprites (C2) and of the windows (C1). Many cells below $0600 and in I-RAM belong to other parts of the game outside a battle.
+
+# The battle and its order. The names of rules (ram.txt there) hold here too.
+7E:0702 2 turnPlace                note=place in turnOrder of the fighter whose turn it is, two for each
+7E:0704 2 reactionPlace            note=the same while the monsters are asked for reactions
+7E:0706 2 battleRunFlags           note=RUN_...
+7E:074E 2 chosenMonster            in=C1:0000-C2:A000   note=the monster that the player aimed at last
+7E:0836 2 newGameMembers           in=C1:0000-C2:A000   note=members that Party_StartNewGame gives
+7E:0060 3 objectScript             in=C2:0000-C2:A000   note=address of the command that the interpreter runs
+7E:0066 2 currentObject            in=C2:0000-C2:A000   note=the object whose script runs; address in bank 40
+
+# What an object asks of a layer picture or of a shape
+7E:0600 2 layerPictureNumber       in=C1:0000-C2:A000   note=or the first value of a shape
+7E:0602 2 layerPictureOrder        in=C1:0000-C2:A000
+7E:0604 2 layerPictureX            in=C1:0000-C2:A000
+7E:0606 2 layerPictureY            in=C1:0000-C2:A000
+7E:0608 2 layerPictureFixed        in=C1:0000-C2:A000   note=one picture of the sequence, 0 for all
+7E:060E 2 shapeChoice              in=C1:0000-C2:A000
+7E:0610 16 shapePoints              in=C1:0000-C2:A000   note=eight words: for a shape with corners x and y of each of the four, else its size, x, y and further values
+
+# Copies of the registers of the picture; Battle_NmiFrame sends them
+7E:0B00 1 bgModeCopy               in=C1:0000-C2:A000
+7E:0B01 1 bg1ScCopy                in=C1:0000-C2:A000
+7E:0B02 1 bg2ScCopy                in=C1:0000-C2:A000
+7E:0B03 1 bg3ScCopy                in=C1:0000-C2:A000
+7E:0B05 1 bg12NbaCopy              in=C1:0000-C2:A000
+7E:0B06 1 bg34NbaCopy              in=C1:0000-C2:A000
+7E:0B07 2 battleLayer1X                  in=C1:0000-C2:A000
+7E:0B09 2 battleLayer1Y                  in=C1:0000-C2:A000
+7E:0B0B 2 battleLayer2X                  in=C1:0000-C2:A000
+7E:0B0D 2 battleLayer2Y                  in=C1:0000-C2:A000
+7E:0B0F 2 battleLayer3X                  in=C1:0000-C2:A000
+7E:0B11 2 battleLayer3Y                  in=C1:0000-C2:A000
+7E:0B13 1 w12SelCopy               in=C1:0000-C2:A000
+7E:0B14 1 w34SelCopy               in=C1:0000-C2:A000
+7E:0B15 1 wObjSelCopy              in=C1:0000-C2:A000
+7E:0B16 1 wh0Copy                  in=C1:0000-C2:A000
+7E:0B17 1 wh1Copy                  in=C1:0000-C2:A000
+7E:0B18 1 wh2Copy                  in=C1:0000-C2:A000
+7E:0B19 1 wh3Copy                  in=C1:0000-C2:A000
+7E:0B1A 1 wBgLogCopy               in=C1:0000-C2:A000
+7E:0B1B 1 wObjLogCopy              in=C1:0000-C2:A000
+7E:0B1C 1 shownLayers              in=C1:0000-C2:A000
+7E:0B1D 1 tsCopy                   in=C1:0000-C2:A000
+7E:0B1E 1 tmwCopy                  in=C1:0000-C2:A000
+7E:0B1F 1 tswCopy                  in=C1:0000-C2:A000
+7E:0B20 1 cgwSelCopy               in=C1:0000-C2:A000
+7E:0B21 1 cgAdSubCopy              in=C1:0000-C2:A000
+7E:0B22 1 colDataCopy              in=C1:0000-C2:A000
+
+# Between the scripts of the objects (C2) and the windows (C1)
+7E:0B60 2 partySizeKept            in=C1:0000-C2:A000
+7E:0B62 2 partyMembersKept         in=C1:0000-C2:A000   note=members of the party while the lesson has its own
+7E:0B64 2 battleIsLesson           in=C1:0000-C2:A000
+7E:0B66 2 battleSongState          in=C1:0000-C2:A000
+7E:0B76 2 windowDone               in=C1:0000-C2:A000   note=what a finished order gives back
+7E:0B78 2 windowFlags              in=C1:0000-C2:A000   note=WINDOW_...: effects that run, are over, or are asked to end
+7E:0B7A 2 windowMarks              in=C1:0000-C2:A000   note=bit 0 the message is shown, bit 1 close it
+7E:0B7C 2 battleRequest            in=C1:0000-C2:A000   note=bits 0-1 leave parts of the start out, bit 2 the test menu
+7E:0B80 2 windowTask               in=C1:0000-C2:A000   note=order to C1, TASK_...; 0 when it is done
+7E:0B82 2 nextBattle               in=C1:0000-C2:A000   note=not 0: the battle goes on with battleFormation
+7E:0B84 18 windowArgs               in=C1:0000-C2:A000   note=nine words, their meaning is that of the order
+7E:0B9E 2 orderObject              in=C1:0000-C2:A000   note=object that gave the order
+7F:7040 2 battleResult part        note=kept copy of 40:3040, the flags f7040.0-2 of the event scripts; bits 0-1: 0 won, 1 lost, 2 got away; bit 2: the song of the field goes on
+7E:FA10 2 battleBackdrop             note=number of the background
+7E:FA1C 1 lastTargetPlace          note=place in turnOrder of the monster that the cursor showed last
+
+# Cells of the windows; C1 has D = $0400
+7E:0400 2 listFlags                in=C1:0000-C2:0000   note=$10 the line with the FP, $20 a list is on the screen
+7E:0401 1 hdmaChannels             in=C1:0000-C2:0000
+7E:0403 2 highLayerFlags           in=C1:0000-C2:0000   note=rows of the tall layer still to send
+7E:0406 1 targetFlags              in=C1:0000-C2:0000
+7E:0407 1 layerKind                in=C1:0000-C2:0000   note=1 layer 2, 2 layer 3
+7E:0408 2 windowTaskResume         in=C1:0000-C2:0000   note=where WindowTasks goes on in the next frame
+7E:040A 2 backdropMotion               in=C1:0000-C2:0000   note=way a background moves
+7E:0414 12 layerScrollKept          in=C1:0000-C2:0000   note=x and y of the three layers
+7E:0424 12 layerSpeeds              in=C1:0000-C2:0000   note=of the same
+7E:0430 2 sendKind                 in=C1:0000-C2:0000   note=what WindowSend_Now sends
+7E:0432 2 layersChanged            in=C1:0000-C2:0000   note=bits 0-2: layers whose rows are to be sent
+7E:043D 3 messageText              in=C1:0000-C2:0000   note=address of the text that is written
+7E:0460 2 polarX                   in=C1:0000-C2:0000
+7E:0462 2 polarY                   in=C1:0000-C2:0000
+7E:0464 2 polarAngle               in=C1:0000-C2:0000
+7E:0466 2 polarRadius              in=C1:0000-C2:0000
+7E:0500 2 swingAngle               in=C1:0000-C2:0000
+7E:0508 2 swingStep                in=C1:0000-C2:0000
+7E:050A 2 swingLayer               in=C1:0000-C2:0000
+7E:0510 2 layerEffectsNext         in=C1:0000-C2:0000
+7E:0512 2 layerEffects             in=C1:0000-C2:0000   note=EFFECT_...: waves, lists of the HDMA, cycles held
+7E:0516 2 currentLayerPicture      in=C1:0000-C2:0000   note=address of a LayerPicture
+7E:0518 2 tintKind                 in=C1:0000-C2:0000
+7E:051A 2 tintSteps                in=C1:0000-C2:0000
+7E:051C 2 tintCount                in=C1:0000-C2:0000
+7E:051E 2 tintState                in=C1:0000-C2:0000
+7E:052A 2 testChoice               in=C1:0000-C2:0000
+7E:052C 2 testValue                in=C1:0000-C2:0000
+7E:052E 2 testCursor               in=C1:0000-C2:0000
+7E:0530 2 stackOfFrame             in=C1:0000-C2:0000   note=stack while a task of the windows runs
+7E:0532 2 stackOfTask              in=C1:0000-C2:0000
+7E:0539 1 listTop                  in=C1:0000-C2:0000   note=first entry that is seen
+7E:053A 1 fadeKind                 in=C1:0000-C2:0000
+7E:053C 2 sendPlace                in=C1:0000-C2:0000   note=place in the video memory
+7E:053E 2 layerScale               in=C1:0000-C2:0000
+7E:0540 2 listCursorObject         in=C1:0000-C2:0000
+7E:0542 2 aimedFighter             in=C1:0000-C2:0000
+7E:0544 2 listKind                 in=C1:0000-C2:0000   note=0 spells, 1 things, 2 the other commands
+7E:0546 3 sa1JumpKept              in=C1:0000-C2:0000
+7E:054A 2 pictureWave              in=C1:0000-C2:0000
+7E:054C 2 pictureXKept             in=C1:0000-C2:0000
+7E:054E 2 pictureYKept             in=C1:0000-C2:0000
+7E:0550 2 layer2Place              in=C1:0000-C2:0000   note=of the map of layer 2 in the video memory
+7E:055C 2 listEntry                in=C1:0000-C2:0000   note=line of the cursor
+7E:0560 2 coloursChanged           in=C1:0000-C2:0000   note=not 0: the colours are to be sent
+7E:0562 2 sequenceIndex            in=C1:0000-C2:0000
+7E:0564 2 sequenceLength           in=C1:0000-C2:0000
+7E:0566 2 cursorObject             in=C1:0000-C2:0000
+7E:056C 2 fadeFirst                in=C1:0000-C2:0000   note=first colour, two for each
+7E:056E 2 fadeEnd                  in=C1:0000-C2:0000
+7E:0570 2 shapeToSend              in=C1:0000-C2:0000
+7E:057C 2 blockNumber              in=C1:0000-C2:0000
+7E:057E 2 blocksLeft               in=C1:0000-C2:0000
+7E:0580 2 listResult               in=C1:0000-C2:0000
+7E:058E 2 sendFrom                 in=C1:0000-C2:0000
+7E:0590 2 sendTo                   in=C1:0000-C2:0000   note=place in the video memory
+7E:0592 2 sendBytes                in=C1:0000-C2:0000
+7E:0594 2 cursorToSend             in=C1:0000-C2:0000
+7E:0598 2 tintFirst                in=C1:0000-C2:0000
+7E:059A 2 tintEnd                  in=C1:0000-C2:0000
+7E:05A6 2 rewardsStep              in=C1:0000-C2:0000
+7E:05B0 16 cursorMemory             in=C1:0000-C2:0000   note=for each member and list the entry that was chosen last
+7E:05E0 32 messageCopy              in=C1:0000-C2:0000
+
+# Buffers in work RAM
+7E:2000 512 battleColours            in=C1:0000-C2:0000   note=the 256 colours that go to the screen
+7E:2200 512 colourSteps              in=C1:0000-C2:0000   note=or a picture of layer 3
+7E:2E00 48 layerPictures            in=C1:0000-C2:A000 of=LayerPicture   note=two
+7E:2E40 96 colourCycles             in=C1:0000-C2:0000   note=six of 16 bytes
+7E:2F20 48 layerWaves               in=C1:0000-C2:0000   note=two of 24 bytes
+7E:3000 256 messageLists             in=C1:0000-C2:0000
+7E:3100 256 hdmaLists                in=C1:0000-C2:0000
+7E:3200 512 shapeEdges1              in=C1:0000-C2:0000
+7E:3400 512 shapeEdges2              in=C1:0000-C2:0000
+7E:3600 512 shapeEdges3              in=C1:0000-C2:0000
+7E:3800 512 shapeEdges4              in=C1:0000-C2:0000
+7E:4000 1536 waveLists                in=C1:0000-C2:0000
+7E:4800 1024 lineColours              in=C1:0000-C2:0000
+7E:5000 8192 layer2Buffer             in=C1:0000-C2:0000
+7E:7000 64 listValues               in=C1:0000-C2:0000
+
+# I-RAM, which both processors see
+00:3000 2 sa1Order                 in=C1:0000-C2:A000   note=bit 0: run the program at battleSa1Program
+00:3005 3 sa1Jump                  in=C1:0000-C2:A000
+00:300D 3 battleSa1IrqJump               in=C1:0000-C2:A000
+00:3010 2 padHeld                  in=C1:0000-C2:A000
+00:3014 2 padPressed               in=C1:0000-C2:A000   note=new in this frame
+00:3018 2 padRepeated              in=C1:0000-C2:A000
+00:3040 2 battleFrame              in=C1:0000-C2:A000   note=counts frames
+00:3042 2 frameWait                in=C1:0000-C2:A000
+00:3044 2 spriteBudget             in=C1:0000-C2:A000   note=bytes of pictures for even and odd frames
+00:3046 2 nmiBusy                  in=C1:0000-C2:A000
+00:3048 2 spriteListState          in=C1:0000-C2:A000
+00:3050 2 battleKindBits           in=C1:0000-C2:A000
+00:3060 2 sa1Done                  in=C1:0000-C2:A000   note=1 when the program of the SA-1 is over
+00:306E 2 battleSa1Program               in=C1:0000-C2:A000   note=address in the bank of sa1Jump
+00:3070 2 nmiHandler               in=C1:0000-C2:A000
+00:3072 2 irqHandler               in=C1:0000-C2:A000
+00:3076 2 sa1IrqHandler            in=C1:0000-C2:A000
+00:3200 256 spriteColours            in=C1:0000-C2:A000   note=eight rows of 16 colours
+00:3480 2 sa1DmaDone               in=C1:0000-C2:A000
+00:3482 2 conversionReady          in=C1:0000-C2:A000
+
+# BW-RAM
+40:2000 5248 battleObjects            in=C1:0000-C2:A000 of=BattleObject   note=places of $80 bytes; the slot lists name those in use
+40:3C00 128 spritesBehind            in=C1:0000-C2:A000   note=addresses of the sprites to draw, a word of depth between
+40:3C80 128 spritesInFront           in=C1:0000-C2:A000
+40:3D00 32 turnOrder                note=addresses of the fighters, the fastest first, 0 behind the last
+40:4000 4096 battleSprites            in=C1:0000-C2:A000 of=BattleSprite   note=64 places

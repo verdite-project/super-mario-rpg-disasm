@@ -40,8 +40,8 @@ C0:6141 routine TextInsert_Number
 C0:619E routine TextInsert_Time
 C0:6240 routine TextInsert_GivenName
 C0:626D routine TextCode_None
-C0:6270 routine Text_DivideForRest
-C0:6282 routine Text_DivideForQuotient
+C0:6270 routine Text_DivideForQuotient
+C0:6282 routine Text_DivideForRest
 C0:6295 routine Text_PlaceLetter
 C0:62E1 routine Text_NewLine
 C0:6322 routine Text_NewPage

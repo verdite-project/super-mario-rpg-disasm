@@ -114,11 +114,15 @@ def show_words(vocabulary):
     return "".join(out + ["%d-%d none\n" % (free[0], free[-1])] if free == list(range(free[0], WORD_COUNT)) else out + ["%d none\n" % i for i in free])
 
 
+def picture_name(c):
+    return "(space)" if c == 0x20 else T.CHAR.get(c, "-")
+
+
 def show_letters(rom):
     out = ["=# Width in pixels and picture of each letter, 16 by 12: . nothing, # the letter, + and o the two other colours. The game adds a dark edge and one free pixel.\n"]
     for n, c in enumerate(T.LETTERS):
         at = off(PICTURES) + n * LETTER_BYTES
-        out.append("\n=== $%02X %s width %d\n" % (c, "(space)" if c == 0x20 else T.CHAR.get(c, "-"), rom[off(WIDTHS) + n]))
+        out.append("\n=== $%02X %s width %d\n" % (c, picture_name(c), rom[off(WIDTHS) + n]))
         for y in range(12):
             row = [(rom[at + 24 * col + 2 * y] >> 7 - x & 1) | (rom[at + 24 * col + 2 * y + 1] >> 7 - x & 1) << 1 for col in range(2) for x in range(8)]
             out.append("".join(PIXELS[v] for v in row) + "\n")
@@ -164,6 +168,14 @@ def sections(name, lines):
         while body and not body[-1][1].strip():
             body.pop()
     return out
+
+
+def refuse_strangers(top):
+    """A text file that nobody reads would silently do nothing."""
+    known = {"%03X.txt" % (BLOCK * i) for i in range(sum(b[1] for b in BANKS))} | {"words.txt", "letters.txt"}
+    for name in sorted(os.listdir(top)) if os.path.isdir(top) else ():
+        if name.endswith(".txt") and name not in known:
+            raise FileError("%s: no file of this name is read" % name)
 
 
 def read_block(top, first, vocabulary):
@@ -249,16 +261,18 @@ def build_words(rom, vocabulary):
 def read_letters(top):
     widths, pictures = {}, {}
     for row, header, body in sections("letters.txt", load(top, "letters.txt")):
-        m = re.match(r"\$([0-9A-F]{2}) .* width (\d+)$", header)
+        m = re.match(r"\$([0-9A-F]{2}) (.*) width (\d+)$", header)
         c = int(m[1], 16) if m else -1
         if c not in T.LETTERS or c in widths:
             raise FileError("letters.txt:%d: `=== $NN letter width N`, each of $20 to $9F once" % row)
-        if int(m[2]) > 15:
+        if m[2].strip() != picture_name(c):
+            raise FileError("letters.txt:%d: $%02X is the letter %s; its picture can change, its number cannot" % (row, c, picture_name(c)))
+        if int(m[3]) > 15:
             raise FileError("letters.txt:%d: a letter is at most 15 pixels wide" % row)
         rows = [t for _r, t in body]
         if len(rows) != 12 or any(len(t) != 16 or t.strip(PIXELS) for t in rows):
             raise FileError("letters.txt:%d: the picture has 12 lines of 16 signs out of %s" % (row, PIXELS))
-        widths[c] = int(m[2])
+        widths[c] = int(m[3])
         pictures[c] = b"".join(bytes(sum((PIXELS.index(t[8 * col + x]) >> plane & 1) << 7 - x for x in range(8)) for plane in range(2)) for col in range(2) for t in rows)
     if len(widths) != len(T.LETTERS):
         raise FileError("letters.txt: %d letters are missing" % (len(T.LETTERS) - len(widths)))
@@ -267,6 +281,7 @@ def read_letters(top):
 
 def build(rom, top):
     """{file of PARTS: bytes}"""
+    refuse_strangers(top)
     vocabulary = read_words(top)
     out, table, number = {"words.bin": build_words(rom, vocabulary)}, bytearray(2 * 8 * BLOCK), 0
     for bank, count, end, room in BANKS:
