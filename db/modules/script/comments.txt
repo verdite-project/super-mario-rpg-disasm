@@ -260,7 +260,8 @@ C0:4CDC head Commands `colours_turn` (89): colours of a row go round: another re
 C0:4CDC head `colours_run` (89): some colours of a row come from one set after the other; `colours_sets` (89): a whole row
 C0:4CDC head comes from one set after the other; `colours_fade` (89): a whole row fades from one set to the next.
 C0:4D12 head Commands `tiles_stop` (FD 88): record n of the moving tiles stops; bit 7: of the moving colours; $3F and $7F:
-C0:4D12 head the last one; `tiles_go` (FD 89): it goes on; `tiles_drop` (FD 8A): it is taken away; `tiles_once` (FD 8B): it
+C0:4D12 head the last one; `tiles_go` (FD 89): it goes on; `tiles_drop` (FD 8A): it is taken away; only the last record
+C0:4D12 head ($3F, $7F): for another one MVN changes Y, and the event goes on at a wrong address; `tiles_once` (FD 8B): it
 C0:4D12 head goes to its end and stops.
 C0:4E03 head Command `palette` (8A): rows + 1 rows of colours from the sets at F7:A000.
 C0:4E23 head Command `colour_get` (8B): result = this colour of the picture.
@@ -371,8 +372,9 @@ C0:53DB head Command `to_squares2` (FD C7): the second place: places to squares.
 C0:53E1 head Command `ground_at` (FD C8): result = the word of the map for this square (7F:B000).
 C0:53E7 head Command `ground_here` (FD C9): the same for the square in the first place.
 C0:53ED head Command `ground_here2` (FD CA): for the square in the second place.
-C0:53F3 head Command `pad_held` (CA): result = the buttons that are held.
-C0:53F8 head Command `pad_pressed` (CB): result = the buttons just pressed.
+C0:53F3 head Command `pad_held` (CA): result = the buttons that are held: B, Y, A, X, up, down, left, right from bit 7 to
+C0:53F3 head 0.
+C0:53F8 head Command `pad_pressed` (CB): result = the buttons just pressed, bits as in `pad_held`.
 C0:5412 head Codes CC, CD, CE, CF: no command. The event ends.
 C0:5415 head Command `goto_event_result` (FD D0): goes on with the event with the number in `result`.
 C0:5421 head Command `goto_event` (D0): goes on with another event.
@@ -427,7 +429,8 @@ C0:56EE head Command `tiles_when_free` (FD FB): 7E:0248 = 1: pictures of tiles g
 C0:56F7 head Command `tiles_always` (FD FC): 7E:0248 = 0.
 C0:5700 head Command `tiles_never` (FD FD): 7E:0248 = 2.
 C0:5709 head Command `flip_3105` (FD FE): 00:3105 changes between 0 and 1; C0:B451 reads it when it draws objects.
-C0:5716 head Command `restart` (FB): the event ends and the program goes back to its main loop.
+C0:5716 head Command `restart` (FB): the event ends and page 10 of bank C3 loads the slot that was used last (C0:02CD): the
+C0:5716 head way back after a lost battle.
 C0:5724 head Command `reset` (FC): the game starts anew.
 C0:5728 head Code FD: no command. The event ends.
 C0:573D head Command `return` (FE): back behind the call, or the end of the event.
@@ -731,8 +734,8 @@ C0:C637 head out the same. Clobbers A. On the main processor.
 C0:C64F head The checks of the wait states 1 to $1B, for Event_RunPlace: the state less 1, twice.
 C0:C685 head The commands F0 to FF behind the number of an object, for Event_ForObject.
 C0:C6A5 head The commands of the events, by code (Event_Run). The codes 00 to 2F are objects.
-C0:C8A5 head Their second page, behind the code FD: 208 entries, 00 to CF. Codes above would read the code behind the
-C0:C8A5 head table.
+C0:C8A5 head Their second page, behind the code FD: 208 entries, for the codes 30 to FF. FD with a lower code would read
+C0:C8A5 head the code behind the table.
 C0:CA45 head The script of one object for a frame, first half, in front of the movement: ends or starts movements. When
 C0:CA45 head none is under way (+29 is 0), its commands run until one of them starts a movement or waits. In: X = object.
 C0:CA45 head 8-bit A, 16-bit index, D = 0, any DB; out the same. The commands that run change the registers and cells. On

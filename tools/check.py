@@ -32,6 +32,7 @@ def parts(build):
     yield "script", [py, "tools/formats/script/cli.py", "verify", "--build-dir", build + "-script"]
     yield "script-edits", [py, "tools/formats/script/selftest.py", "errors"]
     yield "script-longer", [py, "tools/formats/script/selftest.py", "longer"]
+    yield "script-docs", [py, "tools/formats/script/cli.py", "docs", "--check"]
     yield "text", [py, "tools/formats/text/cli.py", "verify", "--build-dir", build + "-text"]
     yield "text-edits", [py, "tools/formats/text/selftest.py", "errors"]
     yield "text-longer", [py, "tools/formats/text/selftest.py", "longer"]

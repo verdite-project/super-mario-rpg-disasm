@@ -152,8 +152,8 @@ C6  get_z  who:obj8  ; result = height of the object
 C7  get_place  who:obj8  ; the first place = x, y, height of the object
 C8  get_place2  who:obj8  ; the second place = x, y, height of the object
 C9  get_way  who:obj  ; result = direction of the object: 0 to the right, then clockwise to 7
-CA  pad_held  ; result = the buttons that are held
-CB  pad_pressed  ; result = the buttons just pressed
+CA  pad_held  ; result = the buttons that are held: B, Y, A, X, up, down, left, right from bit 7 to 0
+CB  pad_pressed  ; result = the buttons just pressed, bits as in `pad_held`
 D0  goto_event*  event:event2  ; goes on with another event
 D1  call_event  event:event2  ; runs another event and comes back; one level only
 D2  goto*  to:label  ; goes on there
@@ -191,7 +191,7 @@ F5  there_off  ; it is not
 F6  active_on  ; the object in 70A8, second row of bits: on
 F7  active_off  ; off
 F8  if_there  [4] map:map@0-8 who:obj@9-14 on:bit@15 to:label@16-31  ; jumps when the object is there (with `on`), or when it is not
-FB  restart*  ; the event ends and the program goes back to its main loop
+FB  restart*  ; the event ends and page 10 of bank C3 loads the slot that was used last (C0:02CD): the way back after a lost battle
 FC  reset*  ; the game starts anew
 FE  return*  ; back behind the call, or the end of the event
 FF  end*  ; the end of the event, also in a call
@@ -241,7 +241,7 @@ FD66  picture  x:n y:n  ; the picture at FF:024A, then 6 frames
 FD67  program_ff  ; the program FF:A000 when the picture is dark
 FD88  tiles_stop  n:x  ; record n of the moving tiles stops; bit 7: of the moving colours; $3F and $7F: the last one
 FD89  tiles_go  n:x  ; it goes on
-FD8A  tiles_drop  n:x  ; it is taken away
+FD8A  tiles_drop  n:x  ; it is taken away; only the last record ($3F, $7F): for another one MVN changes Y, and the event goes on at a wrong address
 FD8B  tiles_once  n:x  ; it goes to its end and stops
 FD8C  colours_from  [3] level:n@0-5 frames:n@6-15 rows:x@16-23  ; the colours of the objects come from this level (32 is normal, in hexadecimal)
 FD8D  wait_tiles  ; waits until all records of the moving tiles have a new picture to show

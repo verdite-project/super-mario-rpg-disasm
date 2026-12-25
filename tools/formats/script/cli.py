@@ -3,6 +3,11 @@
     python tools/formats/script/cli.py extract  [--assets assets/script]
     python tools/formats/script/cli.py build    [--assets assets/script] [--build-dir build/default]
     python tools/formats/script/cli.py verify   [--build-dir build/script]  both, in a fresh directory, and the comparison with the ROM
+    python tools/formats/script/cli.py docs [--check]           writes docs/formats/script-commands.md; with --check: is it what the tool says?
+    python tools/formats/script/cli.py stats                    how many scripts and commands; which commands no script uses
+    python tools/formats/script/cli.py uses battle warp         in which scripts these commands stand
+    python tools/formats/script/cli.py flags [f7044.3]          which scripts set, clear and test a flag; without one: a summary
+    python tools/formats/script/cli.py room                     how much longer the scripts can get
 """
 import argparse
 import os
@@ -14,6 +19,7 @@ if HERE not in sys.path:
     sys.path.append(HERE)
 
 import scriptfiles as F         # noqa: E402
+import scriptpages as P         # noqa: E402
 from snesdis import profile     # noqa: E402
 
 
@@ -29,7 +35,7 @@ def verify(rom, build_dir):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=("extract", "build", "verify"))
+    ap.add_argument("command", choices=("extract", "build", "verify", "docs", "stats", "uses", "flags", "room"))
     ap.add_argument("what", nargs="*")
     ap.add_argument("--assets", default=F.assets_dir())
     ap.add_argument("--build-dir", default=os.path.join(profile.current().root, "build", "script"))
@@ -48,8 +54,19 @@ def main():
             for spec in F.BANKS:
                 with open(os.path.join(folder, "bank_%02x.bin" % spec[0]), "wb") as f:
                     f.write(F.whole_bank(rom, spec, out[spec[0]][0]))
-        else:
+        elif a.command == "verify":
             return verify(rom, a.build_dir)
+        elif a.command == "docs":
+            path = os.path.join(profile.current().root, P.PAGE)
+            if a.check:
+                with open(path, encoding="utf-8") as f:
+                    same = f.read() == P.page(rom)
+                print("%s: %s" % (P.PAGE, "as the tool writes it" if same else "OLD: python tools/formats/script/cli.py docs"))
+                return int(not same)
+            with open(path, "w", encoding="utf-8", newline="\n") as f:
+                f.write(P.page(rom))
+        else:
+            {"stats": lambda: P.stats(rom), "uses": lambda: P.uses(rom, a.what), "flags": lambda: P.flags(rom, a.what), "room": lambda: P.room(rom)}[a.command]()
     except F.FileError as e:
         raise SystemExit("error: %s" % e)
     return 0

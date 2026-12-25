@@ -17,7 +17,7 @@ IDENT = re.compile(r"[A-Za-z_][A-Za-z0-9_]*$")
 OBJECTS = {**{n: "member%d" % n for n in range(7)}, 7: "self", 8: "first", 9: "second", 10: "third", 11: "leader", 12: "camera", 13: "layer1", 14: "layer2", 15: "layer3",
            **{0x10 + n: "in_%04X" % (0x70A8 + n) for n in range(4)}, **{0x14 + n: "thing%d" % n for n in range(28)}}
 # How many there are of the numbers a value names, and how a number without a name is written
-KINDS = {"obj": 0x40, "item": 0x100, "song": 0x100, "effect": 0x100, "map": 0x200, "text": 0x2000, "event": 0x1000, "action": 0x400}
+KINDS = {"obj": 0x40, "item": 0x100, "song": 0x100, "effect": 0x100, "map": 0x200, "text": 0x1000, "event": 0x1000, "action": 0x400}
 HEX = {"map": 3, "text": 4, "event": 3, "action": 3}
 
 
