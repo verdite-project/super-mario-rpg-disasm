@@ -106,35 +106,20 @@ C3:5E21  table  data_C35E21
 C3:5E25  table  data_C35E25
 C3:5E29  table  data_C35E29
 C3:5E2D  table  data_C35E2D
-C3:BA9B  table  data_C3BA9B
-C3:BA9F  table  data_C3BA9F
-C3:BAA3  table  data_C3BAA3
-C3:BAA7  table  data_C3BAA7
-C3:BAAB  table  data_C3BAAB
-C3:BAAF  table  data_C3BAAF
-C3:BAB3  table  data_C3BAB3
-C3:BAB7  table  data_C3BAB7
-C3:BABB  table  data_C3BABB
-C3:BABF  table  data_C3BABF
-C3:BAC3  table  data_C3BAC3
-C3:BAC7  table  data_C3BAC7
-C3:BBF7  table  data_C3BBF7
-C3:BF3B  table  data_C3BF3B
-C3:BF45  table  data_C3BF45
-C3:C6BD  table  data_C3C6BD
-C3:C6C7  table  data_C3C6C7
-C3:C6D1  table  data_C3C6D1
-C3:C6DB  table  data_C3C6DB
-C3:C6E5  table  data_C3C6E5
-C3:C6EF  table  data_C3C6EF
-C3:D092  table  data_C3D092
-C3:D09C  table  data_C3D09C
-C3:D0A6  table  data_C3D0A6
-C3:D0B0  table  data_C3D0B0
-C3:D0BA  table  data_C3D0BA
 # Labels that nothing refers to although all is well.
 C0:F4A8      # FieldSound_Command17: like its neighbours, but for a command that does not exist; no call
 C0:F4E8      # FieldSound_Command16: the same
 C2:9F73      # BattleSound_WaitForSong: no jsr, jsl or table has its address
 C4:036A      # Sound_UnusedReturn: an rts behind a jmp; no branch or table leads to it
 C4:05CB      # SoundEffects_UnusedReadCount: behind an rts; its twin at C4:05DC is the one that is entered
+C0:7797      # UnreadOldTitle and the next: remains of an older title (docs/scenes.md)
+C9:FA83      # UnreadOldTitleEnd
+C3:3818      # UnreadBranch: a branch behind an endless loop
+C3:4978      # UnreadPathStart, and the next three: a few bytes between two parts of the pages that nothing reads
+C3:4C0E      # UnreadBytes
+C3:777C      # UnreadRts
+C3:7C03      # UnreadBytes7C03
+C3:9A05      # UnreadBytes9A05
+C9:E02E      # UnreadMultitapText: the texts of the check for a multitap, which only counts
+C9:E0AC      # UnreadMultitapText2
+FF:A01D      # UnreadAddresses: a table without a reader

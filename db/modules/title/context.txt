@@ -1,0 +1,9 @@
+# X is the address of the registers
+C9:F96C-C9:F99E X=ptr
+C9:F9A9-C9:FA0B X=ptr
+C9:FA16-C9:FA82 X=ptr
+# X is the address of a record at 40:2008-228F
+C0:7460-C0:7600 X=TitleObject
+C9:F05B-C9:F110 X=TitleObject
+C9:F20A-C9:F324 X=TitleObject
+C9:F37C-C9:F969 X=TitleObject Y=TitleObject

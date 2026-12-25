@@ -1,0 +1,223 @@
+# The mine cart (page 9): parts 1 and 3 on a plane in mode 7, parts 2 and 4 from the side. The kernel's cells are in the module menu.
+7E:0A01 1 cartPart               in=C3:92DB-C3:B61D note=1 to 4
+7E:0A02 1 cartDemo               in=C3:92DB-C3:B61D note=1: it drives by a list
+7E:0A03 2 cartDemoButtons        in=C3:92DB-C3:B61D
+7E:0A05 2 cartDemoFrames         in=C3:92DB-C3:B61D
+7E:0A07 2 cartDemoPlace          in=C3:92DB-C3:B61D
+7E:0A09 2 cartTime               in=C3:92DB-C3:B61D note=in frames
+7E:0A0B 1 cartCoins              in=C3:92DB-C3:B61D
+7E:0A0C 2 cartField              in=C3:92DB-C3:B61D note=place in the map of the field that the cart is on
+7E:0A0E 1 cartXPart              in=C3:92DB-C3:B61D note=the fraction of cartX, as cartYPart
+7E:0A0F 2 cartX                  in=C3:92DB-C3:B61D
+7E:0A11 1 cartYPart              in=C3:92DB-C3:B61D
+7E:0A12 2 cartY                  in=C3:92DB-C3:B61D
+7E:0A14 1 cartMushrooms          in=C3:92DB-C3:B61D
+7E:0A15 1 cartBoostFrames        in=C3:92DB-C3:B61D note=frames until the boost gets less
+7E:0A16 1 cartBoost              in=C3:92DB-C3:B61D
+7E:0A17 1 cartSpeed              in=C3:92DB-C3:B61D
+7E:0A18 1 cartSpeedNow           in=C3:92DB-C3:B61D note=both together
+7E:0A19 1 cartSteerable          in=C3:92DB-C3:B61D
+7E:0A1A 1 cartPausable           in=C3:92DB-C3:B61D
+7E:0A1B 1 cartBrakes             in=C3:92DB-C3:B61D
+7E:0A1C 1 cartBrakedBefore       in=C3:92DB-C3:B61D
+7E:0A1D 1 cartBrakeSoundFrames   in=C3:92DB-C3:B61D
+7E:0A1E 1 cartSparkPicture       in=C3:92DB-C3:B61D
+7E:0A1F 1 cartRailSoundCount     in=C3:92DB-C3:B61D
+7E:0A20 2 planeMiddleX           in=C3:92DB-C3:B61D
+7E:0A22 2 planeMiddleY           in=C3:92DB-C3:B61D
+7E:0A24 2 planeHeight            in=C3:92DB-C3:B61D
+7E:0A26 2 planeHeightBase        in=C3:92DB-C3:B61D
+7E:0A28 1 planeAngle             in=C3:92DB-C3:B61D
+7E:0A2A 1 cartDirection          in=C3:92DB-C3:B61D note=times 64, the angle in which it drives
+7E:0A2C 1 cartEndPhase           in=C3:92DB-C3:B61D note=0: the part goes on
+7E:0A2D 1 cartEndFrames          in=C3:92DB-C3:B61D
+7E:0A2E 1 cartEndMotion          in=C3:92DB-C3:B61D
+7E:0A2F 2 courseLength           in=C3:92DB-C3:B61D
+7E:0A31 1 planeTurns             in=C3:92DB-C3:B61D
+7E:0A32 1 planeAngleWanted       in=C3:92DB-C3:B61D
+7E:0A33 1 cartLeanWay            in=C3:92DB-C3:B61D
+7E:0A34 1 cartLean               in=C3:92DB-C3:B61D
+7E:0A35 1 cartLeanFrames         in=C3:92DB-C3:B61D
+7E:0A36 2 cartHeight             in=C3:92DB-C3:B61D note=above the rails, with a byte of fraction
+7E:0A38 2 cartHeightSpeed        in=C3:92DB-C3:B61D
+7E:0A3A 1 cartInAir              in=C3:92DB-C3:B61D
+7E:0A3B 1 cartLandingFrames      in=C3:92DB-C3:B61D
+7E:0A3C 2 cartGravity            in=C3:92DB-C3:B61D
+7E:0A3E 1 cartWayBack            in=C3:92DB-C3:B61D note=not 0: after a wrong turn; the speed of the way back
+7E:0A3F 1 cartTurnPhase          in=C3:92DB-C3:B61D note=also the phase of a fade
+7E:0A40 1 cartRampUsed           in=C3:92DB-C3:B61D note=also frames of a fade
+7E:0A41 1 cartDirectionKept      in=C3:92DB-C3:B61D note=also the strength of a fade
+7E:0A42 2 cartTurnX              in=C3:92DB-C3:B61D note=where the turn began
+7E:0A44 2 cartTurnY              in=C3:92DB-C3:B61D
+7E:0A46 1 cartTurnFrames         in=C3:92DB-C3:B61D
+7E:0A47 1 cartJumpPause          in=C3:92DB-C3:B61D
+7E:0A4C 2 planeScrollX           in=C3:92DB-C3:B61D
+7E:0A4E 2 planeHorizon           in=C3:92DB-C3:B61D
+7E:0A50 2 planeHdmaScrollX       in=C3:92DB-C3:B61D
+7E:0A52 2 planeHdmaScrollY       in=C3:92DB-C3:B61D
+7E:0A54 2 planeHdmaCentreY       in=C3:92DB-C3:B61D
+7E:0A56 2 planeCentreX           in=C3:92DB-C3:B61D
+7E:0A58 2 planeCentreY           in=C3:92DB-C3:B61D
+7E:0A5A 2 planeShiftY            in=C3:92DB-C3:B61D
+7E:0A5C 1 wayDonePart            in=C3:92DB-C3:B61D note=the fraction of wayDone
+7E:0A5D 2 wayDone                in=C3:92DB-C3:B61D note=from the side: how far the part is driven
+7E:0A5F 2 wayDoneBefore          in=C3:92DB-C3:B61D
+7E:0A61 1 wavesOn                in=C3:92DB-C3:B61D
+7E:0A62 1 waveAngle1             in=C3:92DB-C3:B61D
+7E:0A63 1 waveAngle2             in=C3:92DB-C3:B61D
+7E:0A64 2 nextColumnAt           in=C3:92DB-C3:B61D
+7E:0A66 1 courseScreen           in=C3:92DB-C3:B61D
+7E:0A67 1 courseColumn           in=C3:92DB-C3:B61D
+7E:0A68 2 courseVram             in=C3:92DB-C3:B61D
+7E:0A6A 2 nextRowAt              in=C3:92DB-C3:B61D note=wayDone at which the next row of things comes
+7E:0A6C 2 courseThings           in=C3:92DB-C3:B61D note=place in the list of the rows
+7E:0A6E 4 rowCounts              in=C3:92DB-C3:B61D note=two rows that run now, a word each: things left
+7E:0A72 4 rowDistances           in=C3:92DB-C3:B61D note=way to the next thing
+7E:0A76 4 rowRecords             in=C3:92DB-C3:B61D
+7E:2000 $3C0 cartHdmaTables      in=C3:92DB-C3:B61D
+7E:5C00 $400 planeMap            in=C3:92DB-C3:B61D note=the 64 by 64 fields as the tiles of layer 2 would be
+7E:6000 $1000 courseScreens      in=C3:92DB-C3:B61D note=16 by 16 fields each
+7E:7000 $1000 courseFields       in=C3:92DB-C3:B61D note=four tiles for each kind of field
+7E:E000 $1000 cartCourse         in=C3:92DB-C3:B61D note=block 14: words with the places of its lists, then the lists
+40:7D00 80 cartThings            in=C3:92DB-C3:B61D note=on the plane x, y of 8 mushrooms; from the side CartThing
+7F:F8CD 2 bestCartTime           in=C3:92DB-C3:B61D note=in the saved game, in frames
+
+# The scenes: opening, star piece, last picture, the fall
+7E:0A7A 2 sceneList              in=C3:B61D-C3:C6F1,C3:C6F1-C3:CD34,C3:CD34-C3:D123 note=place in a list of frames and colours or pictures
+7E:0A7C 1 sceneListFrames        in=C3:B61D-C3:C6F1,C3:C6F1-C3:CD34,C3:CD34-C3:D123
+7E:0A7D 1 scenePicture           in=C3:B61D-C3:C6F1,C3:CD34-C3:D123
+7E:0A7E 2 sceneFrames            in=C3:B61D-C3:C6F1,C3:C6F1-C3:CD34,C3:D123-C3:D379 note=frames left in the step
+7E:0A80 1 sceneStep              in=C3:B61D-C3:C6F1,C3:C6F1-C3:CD34
+7E:0A81 1 sceneStepIsNew         in=C3:B61D-C3:C6F1
+7E:0A82 2 sceneX                 in=C3:B61D-C3:C6F1,C3:C6F1-C3:CD34
+7E:0A84 2 sceneY                 in=C3:B61D-C3:C6F1
+7E:0A86 1 flashFrames            in=C3:B61D-C3:C6F1
+7E:0A87 2 lightMiddleX           in=C3:C6F1-C3:CD34
+7E:0A89 2 lightMiddleY           in=C3:C6F1-C3:CD34
+7E:0A8D 2 craftScale             in=C3:B61D-C3:C6F1
+7E:0A8D 2 starLightSize          in=C3:C6F1-C3:CD34
+7E:0A8F 1 screwPicture           in=C3:B61D-C3:C6F1
+7E:0A90 2 circleSizes            in=C3:CD34-C3:D123 note=place in the list of its sizes
+7E:0A92 2 circleFrames           in=C3:CD34-C3:D123
+7E:0A94 2 craftSpeedX            in=C3:B61D-C3:C6F1
+7E:0A96 2 craftSpeedY            in=C3:B61D-C3:C6F1
+7E:0A98 1 craftXPart             in=C3:B61D-C3:C6F1
+7E:0A99 2 craftX                 in=C3:B61D-C3:C6F1
+7E:0A9B 1 craftYPart             in=C3:B61D-C3:C6F1
+7E:0A9C 2 craftY                 in=C3:B61D-C3:C6F1
+7E:0A9E 2 glitterRow2            in=C3:C6F1-C3:CD34
+7E:0A9E 2 circleWanted           in=C3:CD34-C3:D123
+7E:0AA0 2 circleNow              in=C3:CD34-C3:D123
+7E:0AA0 2 starLightColour        in=C3:C6F1-C3:CD34
+7E:0A9E 1 fallAngle              in=C3:D123-C3:D379
+7E:0AA0 2 fallScale              in=C3:D123-C3:D379
+7E:4000 $600 sceneHdmaTables     in=C3:C6F1-C3:CD34,C3:CD34-C3:D123
+
+# The game with the shells (page 0 of the SA-1 is I-RAM). Its best results stay in 40:30E3 and 30E5, words 70E3 and 70E5 of the events.
+00:30D0 16 arcadeGroups          in=C3:D379-C3:DE78 note=for each group its first record, and how many
+00:30E0 2 arcadeFrames           in=C3:D379-C3:DE78
+00:30E2 1 arcadeWait             in=C3:D379-C3:DE78
+00:30E3 1 arcadeCountdown        in=C3:D379-C3:DE78
+00:30E4 1 arcadeShellSpeed       in=C3:D379-C3:DE78
+00:30E5 1 arcadeDamage           in=C3:D379-C3:DE78
+00:30E6 1 arcadePresses          in=C3:D379-C3:DE78
+00:30E7 1 arcadeTicks            in=C3:D379-C3:DE78
+00:30E8 2 sceneSound             in=C3:B61D-C3:C6F1,C3:C6F1-C3:CD34,C3:CD34-C3:D123,C3:D123-C3:D379,C3:D379-C3:DE78
+00:30EA 1 arcadeListHalf         in=C3:D379-C3:DE78
+00:30F0 4 arcadePoints           in=C3:D379-C3:DE78 note=eight decimal digits, as the next
+00:30F4 4 arcadeMostPoints       in=C3:D379-C3:DE78
+00:30F8 2 arcadeHelpAt           in=C3:D379-C3:DE78 note=points from which the next help comes, their upper four digits
+00:30FA 1 arcadeEndFrames        in=C3:D379-C3:DE78
+00:30FB 1 arcadeShellCount       in=C3:D379-C3:DE78
+00:30FC 2 arcadePieceCount       in=C3:D379-C3:DE78
+40:2000 2112 arcadeObjects       in=C3:D379-C3:DE78 of=ArcadeObject
+00:31E0 2 circleX                in=C3:C6F1-C3:CD34,C3:CD34-C3:D123,C3:D123-C3:D379
+00:31E2 2 circleY                in=C3:C6F1-C3:CD34,C3:CD34-C3:D123,C3:D123-C3:D379
+00:31E4 2 circleSize             in=C3:C6F1-C3:CD34,C3:CD34-C3:D123,C3:D123-C3:D379
+7E:2000 1 lastPictureHdma        in=C3:CD34-C3:D123
+7E:C000 $2000 planeTiles         in=C3:92DB-C3:B61D
+
+# The parade (bank FF). D = 0 for the main processor, page 0 of the SA-1 is I-RAM. Cells $E0-$EE are values handed over.
+00:3040 2 paradeServices         in=FF:A000-FF:BC00 note=bits: what the SA-1 is to do in this frame
+00:3042 2 paradeSa1State         in=FF:A000-FF:BC00
+00:3044 2 paradeSa1Count         in=FF:A000-FF:BC00
+00:3048 2 paradeSends            in=FF:A000-FF:BC00 note=for the vblank: bit 1 a column, 2 the colours of the sky, 3 a block, 4 letters
+00:306E 2 paradeSa1Program       in=FF:A000-FF:BC00
+00:3070 2 paradeNmiRoutine       in=FF:A000-FF:BC00
+00:3072 2 paradeIrqRoutine       in=FF:A000-FF:BC00
+00:3076 2 paradeSa1IrqRoutine    in=FF:A000-FF:BC00
+00:3084 2 blockTarget            in=FF:A000-FF:BC00
+00:3088 2 blockSource            in=FF:A000-FF:BC00
+00:308A 2 blockSourceBank        in=FF:A000-FF:BC00
+00:308C 2 blockSize              in=FF:A000-FF:BC00
+00:30A0 2 effectsLeft            in=FF:A000-FF:BC00
+00:30A2 2 effectRecord           in=FF:A000-FF:BC00
+00:30B0 2 mixDone                in=FF:A000-FF:BC00
+00:30B2 2 mixSteps               in=FF:A000-FF:BC00
+00:30B4 2 mixShare1              in=FF:A000-FF:BC00
+00:30B6 2 mixShare2              in=FF:A000-FF:BC00
+00:30B8 2 mixColour1             in=FF:A000-FF:BC00
+00:30BA 2 mixColour2             in=FF:A000-FF:BC00
+00:30BC 2 mixResult              in=FF:A000-FF:BC00
+00:30D0 2 paradeTemp1            in=FF:A000-FF:BC00
+00:30D2 2 paradeTemp2            in=FF:A000-FF:BC00
+00:30D4 2 paradeTemp3            in=FF:A000-FF:BC00
+00:30D8 2 paradeTemp4            in=FF:A000-FF:BC00
+00:30E0 2 paradeArg1             in=FF:A000-FF:BC00
+00:30E2 2 paradeArg2             in=FF:A000-FF:BC00
+00:30E4 2 paradeArg3             in=FF:A000-FF:BC00
+00:30E6 2 paradeArg4             in=FF:A000-FF:BC00
+00:30E8 2 paradeArg5             in=FF:A000-FF:BC00
+00:30EA 2 paradeArg6             in=FF:A000-FF:BC00
+00:30EC 2 paradeArg7             in=FF:A000-FF:BC00
+00:30EE 2 paradeArg8             in=FF:A000-FF:BC00
+00:330A 2 newGroundAt            in=FF:A000-FF:BC00
+00:330C 2 newGroundNumber        in=FF:A000-FF:BC00
+00:330E 2 newGroundColumns       in=FF:A000-FF:BC00
+00:3310 2 groundMode             in=FF:A000-FF:BC00 note=twice the place in ParadeGroundModes
+00:3312 2 groundColumn           in=FF:A000-FF:BC00 note=next column of the piece, 0 to 9
+00:3314 2 groundPiece            in=FF:A000-FF:BC00
+00:3316 2 groundVram             in=FF:A000-FF:BC00
+00:3318 2 groundPlace            in=FF:A000-FF:BC00
+00:331A 2 groundPlaceBefore      in=FF:A000-FF:BC00
+00:3320 2 layerObject1           in=FF:A000-FF:BC00 note=address of the object that layer 1 follows, $FFFF none
+00:3322 2 paradeScroll1X         in=FF:A000-FF:BC00
+00:3324 2 paradeScroll1Y         in=FF:A000-FF:BC00
+00:3328 2 layerObject2           in=FF:A000-FF:BC00
+00:332A 2 paradeScroll2X         in=FF:A000-FF:BC00
+00:332C 2 paradeScroll2Y         in=FF:A000-FF:BC00
+00:3330 2 layerObject3           in=FF:A000-FF:BC00
+00:3332 2 paradeScroll3X         in=FF:A000-FF:BC00
+00:3334 2 paradeScroll3Y         in=FF:A000-FF:BC00
+00:3440 32 groundColumnTiles     in=FF:A000-FF:BC00
+7E:0060 3 paradeScript           in=FF:A000-FF:BC00 note=place of the command in the script of the object
+7E:0066 2 paradeObject           in=FF:A000-FF:BC00 note=the object whose script runs, in 40:0000 on
+7E:006E 1 paradeBrightnessPart   in=FF:A000-FF:BC00
+7E:006F 1 paradeBrightnessNow    in=FF:A000-FF:BC00
+7E:0040 1 paradeService          in=FF:A000-FF:BC00
+7E:0044 2 paradeServiceValue     in=FF:A000-FF:BC00
+7E:0046 2 paradeServiceResult    in=FF:A000-FF:BC00
+7E:00A0 2 unpackSource           in=FF:A000-FF:BC00
+7E:00A2 1 unpackSourceBank       in=FF:A000-FF:BC00
+7E:00A3 2 unpackTarget           in=FF:A000-FF:BC00
+7E:00A5 1 unpackTargetBank       in=FF:A000-FF:BC00
+7E:00A8 2 paradeCopyTo           in=FF:A000-FF:BC00
+7E:00B0 2 paradeCopyFrom         in=FF:A000-FF:BC00
+7E:00B2 2 paradeCopySize         in=FF:A000-FF:BC00
+7E:00D0 2 paradeMainTemp         in=FF:A000-FF:BC00
+7E:00E0 2 newObjectValue1        in=FF:A000-FF:BC00
+7E:00E2 2 newObjectValue2        in=FF:A000-FF:BC00
+7E:00E4 2 newObjectValue3        in=FF:A000-FF:BC00
+7E:00EA 2 newObjectSets          in=FF:A000-FF:BC00
+7E:00EC 2 newObjectSetsBank      in=FF:A000-FF:BC00
+7E:0700 2 paradeState            in=FF:A000-FF:BC00 note=bit 0 it ends, 1 it begins again, 6 the objects stand still, 15 the picture is on
+7E:0800 11 paradeWait            in=FF:A000-FF:BC00 note=the code of ParadeWaitLoop
+7E:0B00 40 paradeRegisters       in=FF:A000-FF:BC00 note=copies of registers, written in vblank
+7E:0B7E 2 paradeRandom           in=FF:A000-FF:BC00
+7E:D800 $2800 paradeUnpacked     in=FF:A000-FF:BC00
+40:3A00 256 paradeEffects        in=FF:A000-FF:BC00 of=ParadeEffect note=eight for the colours
+40:3B00 256 paradeTexts          in=FF:A000-FF:BC00 of=ParadeEffect note=eight for the names
+40:3D00 32 skyColours            in=FF:A000-FF:BC00
+40:3E00 512 paradeColours2       in=FF:A000-FF:BC00 note=the colours as they are now
+00:3060 2 paradeSa1Busy          in=FF:A000-FF:BC00
+00:30C0 12 mixParts              in=FF:A000-FF:BC00 note=red, green and blue of both colours, times their shares

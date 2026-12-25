@@ -1,0 +1,8 @@
+# The lists of the objects of a scene: how many, then records of ten bytes with the address of a routine at the end
+unit C3:BA99-C3:BAC9
+unit C3:BBEE-C3:BBF9
+unit C3:BF32-C3:BF47
+unit C3:C6B4-C3:C6F1
+unit C3:D089-C3:D0BC
+ptrimm C3:C971 bank=C3
+ptrimm FF:A85E bank=FF

@@ -16,16 +16,16 @@ C3:A96E .loword(Packed_MineCartTable+20)  # xptr X holds the address, used as th
 C3:AA1D .loword(Packed_MineCartTable+18)  # xptr X holds the address, used as the index of C3:B5F4
 C3:AA26 .loword(Packed_MineCartTable+22)  # xptr X holds the address, used as the index of C3:B5F4
 C3:B1A3 .loword(Packed_MineCartTable+26)  # xptr X holds the address, used as the index of C3:B5F4
-C3:B9C3 .loword(data_C3C6B4)  # ptrarg $60 of the call at C3:B9C8
-C3:BBC0 .loword(data_C3BBEE)  # ptrarg $60 of the call at C3:BBC5
-C3:BE65 .loword(data_C3BF32)  # ptrarg $60 of the call at C3:BE6A
-C3:C3BD .loword(data_C3C3C3)  # ptrimm, seeds.txt:95
-C3:C421 .loword(data_C3C427)  # ptrimm, seeds.txt:97
-C3:C459 .loword(data_C3C45F)  # ptrimm, seeds.txt:99
-C3:C493 .loword(data_C3C499)  # ptrimm, seeds.txt:101
-C3:C4CD .loword(data_C3C4D3)  # ptrimm, seeds.txt:103
-C3:C54B .loword(data_C3C551)  # ptrimm, seeds.txt:105
-C3:C568 .loword(data_C3C56E)  # ptrimm, seeds.txt:107
+C3:B9C3 .loword(OpeningObjects)  # ptrarg $60 of the call at C3:B9C8
+C3:BBC0 .loword(OpeningCraft)  # ptrarg $60 of the call at C3:BBC5
+C3:BE65 .loword(OpeningHero)  # ptrarg $60 of the call at C3:BE6A
+C3:C3BD .loword(ButterflyRightSteps)  # ptrimm, seeds.txt:95
+C3:C421 .loword(ButterflyLeftSteps)  # ptrimm, seeds.txt:97
+C3:C459 .loword(ButterflyFarRightSteps)  # ptrimm, seeds.txt:99
+C3:C493 .loword(ButterflyFarLeftSteps)  # ptrimm, seeds.txt:101
+C3:C4CD .loword(CraftSteps)  # ptrimm, seeds.txt:103
+C3:C54B .loword(HeroShadowSteps)  # ptrimm, seeds.txt:105
+C3:C568 .loword(OpeningHeroSteps)  # ptrimm, seeds.txt:107
 C3:C751 .loword(Packed_StarScreenTable+6)  # xptr X holds the address, used as the index of C3:CD1C
 C3:C78A .loword(Packed_StarScreenTable+8)  # xptr X holds the address, used as the index of C3:CD1C
 C3:C7C3 .loword(Packed_StarScreenTable+10)  # xptr X holds the address, used as the index of C3:CD1C
@@ -35,10 +35,11 @@ C3:C86E .loword(Packed_StarScreenTable+4)  # xptr X holds the address, used as t
 C3:C8F6 .loword(Packed_StarScreenTable+14)  # xptr X holds the address, used as the index of C3:CD1C
 C3:C8FF .loword(Packed_StarScreenTable+12)  # xptr X holds the address, used as the index of C3:CD1C
 C3:C908 .loword(Packed_StarScreenTable+12)  # xptr X holds the address, used as the index of C3:CD1C
-C3:C978 .loword(data_C3CA5C)  # xcell stored to $0A7A, which indexes C3:C9CC
-C3:C9DC .loword(data_C3CC05)  # xcell stored to $0A7A, which indexes C3:C9CC
-C3:C9EC .loword(data_C3CC3D)  # xcell stored to $0A7A, which indexes C3:C9CC
-C3:CAC5 .loword(data_C3CC3D)  # xptr X holds the address, used as the index of C3:CABF
+C3:C971 .loword(StarFlashes)  # ptrimm, trace.txt:7
+C3:C978 .loword(StarNoFlashes)  # xcell stored to $0A7A, which indexes C3:C9CC
+C3:C9DC .loword(GlitterFast)  # xcell stored to $0A7A, which indexes C3:C9CC
+C3:C9EC .loword(GlitterSlow)  # xcell stored to $0A7A, which indexes C3:C9CC
+C3:CAC5 .loword(GlitterSlow)  # xptr X holds the address, used as the index of C3:CABF
 C3:CD21 .loword(Packed_StarScreenTable)  # ptrimm, trace.txt:82
 C3:CD7E .loword(Packed_PictureTable+8)  # xptr X holds the address, used as the index of C3:D10C
 C3:CDB7 .loword(Packed_PictureTable+10)  # xptr X holds the address, used as the index of C3:D10C
@@ -47,8 +48,8 @@ C3:CE34 .loword(Packed_PictureTable+2)  # xptr X holds the address, used as the 
 C3:CE6D .loword(Packed_PictureTable+12)  # xptr X holds the address, used as the index of C3:D10C
 C3:CE76 .loword(Packed_PictureTable+14)  # xptr X holds the address, used as the index of C3:D10C
 C3:CE85 .loword(Packed_PictureTable+4)  # xptr X holds the address, used as the index of C3:D10C
-C3:CF1A .loword(data_C3D089)  # ptrarg $60 of the call at C3:CF1F
-C3:D0BC .loword(data_C3D0C2)  # ptrimm, seeds.txt:109
+C3:CF1A .loword(LastPictureObjects)  # ptrarg $60 of the call at C3:CF1F
+C3:D0BC .loword(LastPictureHeroSteps)  # ptrimm, seeds.txt:109
 C3:D15A .loword(Packed_StarScreenTable+16)  # xptr X holds the address, used as the index of C3:CD1C
 C3:D163 .loword(Packed_StarScreenTable+20)  # xptr X holds the address, used as the index of C3:CD1C
 C3:D1E0 .loword(Packed_StarScreenTable+18)  # xptr X holds the address, used as the index of C3:CD1C
@@ -61,24 +62,27 @@ C3:D3D1 .loword(Packed_PictureTable+20)  # ptrimm, trace.txt:6
 C3:D3D6 .loword(Packed_PictureTable+28)  # ptrimm, trace.txt:7
 C3:D461 .loword(Packed_PictureTable+16)  # xptr X holds the address, used as the index of C3:D10C
 C3:D4AE .loword(Packed_PictureTable+18)  # xptr X holds the address, used as the index of C3:D10C
-C3:D846 .loword(sub_C3D859-1)  # retaddr pushed for RTS/RTL, $D858+1 is a labelled instruction
-C3:D88E .loword(data_C3D894)  # ptrimm, seeds.txt:75
-C3:D964 .loword(data_C3D96A)  # ptrimm, seeds.txt:77
-C3:D997 .loword(data_C3D99D)  # ptrimm, seeds.txt:79
-C3:DABD .loword(data_C3DAC3)  # ptrimm, seeds.txt:81
-C3:DB91 .loword(data_C3DB97)  # ptrimm, seeds.txt:83
-C3:DC0D .loword(data_C3DC13)  # ptrimm, seeds.txt:85
-C3:DCF1 .loword(data_C3DCF7)  # ptrimm, seeds.txt:87
-C3:DD53 .loword(data_C3DD59)  # ptrimm, seeds.txt:89
+C3:D510 .loword(ArcadeLabels)  # ptrarg $60 of the call at C3:D51A
+C3:D566 .loword(ArcadeEndLabels)  # ptrarg $60 of the call at C3:D570
+C3:D846 .loword(Arcade_MoveNext-1)  # retaddr pushed for RTS/RTL, $D858+1 is a labelled instruction
+C3:D88E .loword(ArcadePlayerSteps)  # ptrimm, seeds.txt:75
+C3:D964 .loword(ArcadeShotSteps)  # ptrimm, seeds.txt:77
+C3:D997 .loword(ArcadeShellSteps)  # ptrimm, seeds.txt:79
+C3:DABD .loword(ArcadePieceSteps)  # ptrimm, seeds.txt:81
+C3:DB91 .loword(ArcadeHurtSteps)  # ptrimm, seeds.txt:83
+C3:DC0D .loword(ArcadePointsSteps)  # ptrimm, seeds.txt:85
+C3:DCF1 .loword(ArcadeCountSteps)  # ptrimm, seeds.txt:87
+C3:DD53 .loword(ArcadeHeartSteps)  # ptrimm, seeds.txt:89
 FF:A4F1 .loword(loc_FFA4F7-1)  # retaddr pushed for RTS/RTL, $A4F6+1 is the instruction after the jump
 FF:A50F .loword(loc_FFA515-1)  # retaddr pushed for RTS/RTL, $A514+1 is the instruction after the jump
 FF:A52C .loword(loc_FFA532-1)  # retaddr pushed for RTS/RTL, $A531+1 is the instruction after the jump
 FF:A549 .loword(loc_FFA54F-1)  # retaddr pushed for RTS/RTL, $A54E+1 is the instruction after the jump
 FF:A567 .loword(loc_FFA56D-1)  # retaddr pushed for RTS/RTL, $A56C+1 is the instruction after the jump
-FF:A6A0 .loword(data_FFA239)  # xptr Y holds the address, used as the index of FF:A127
-FF:A6A9 .loword(data_FFA2B6)  # xptr Y holds the address, used as the index of FF:A127
+FF:A6A0 .loword(ParadePictureRegisters)  # xptr Y holds the address, used as the index of FF:A127
+FF:A6A9 .loword(ParadeCpuRegisters)  # xptr Y holds the address, used as the index of FF:A127
 FF:A740 .loword(data_FFBBFF)  # ptr24 low word to FF:A740, used by [$00EA]
 FF:A745 ^data_FFBBFF  # ptr24 bank byte of the pointer at FF:A740
+FF:A85E .loword(UnusedCycleList)  # ptrimm, trace.txt:8
 FF:A98F .loword(Packed_Parade000)  # ptr24 low word to FF:A98F, used by [$00A0]
 FF:A994 ^Packed_Parade000  # ptr24 bank byte of the pointer at FF:A98F
 FF:AA3C .loword(Packed_Parade002)  # ptr24 low word to FF:AA3C, used by [$00A0]

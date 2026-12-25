@@ -1,0 +1,7 @@
+# Texts of the pages: words that hand over an address
+ptrarg C3:6A15 $60 bank=C3
+ptrarg C3:6F0A $60 bank=C3
+ptrarg C3:48EE Y bank=C3
+ptrarg C3:6EB6 X bank=C3
+ptrimm C3:6511 bank=FE
+ptrimm C3:2344 bank=C3

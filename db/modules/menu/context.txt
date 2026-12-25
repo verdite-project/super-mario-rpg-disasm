@@ -1,0 +1,26 @@
+# Records: X or Y holds the address of one
+C3:0721-C3:0751 Y=Thing X=Thing
+C3:077A-C3:08AA X=Thing
+C3:08AA-C3:0906 X=Thing Y=ptr
+C3:094F-C3:0A83 Y=Thing
+C3:0A83-C3:0A89 X=Thing
+C3:0A9C-C3:0ABD Y=Thing
+C3:0B77-C3:0C44 X=Figure Y=Figure
+C3:0D43-C3:0D9A X=Figure Y=Figure
+C3:0DAD-C3:0E11 X=Figure
+C3:0E78-C3:0FF0 X=Figure
+C3:10E3-C3:12DC X=Figure Y=ptr
+C3:12E2-C3:1353 X=Figure Y=ptr
+C3:1353-C3:143E X=Figure Y=Figure
+C3:143E-C3:146D X=Figure:object
+C3:1484-C3:1568 Y=Figure
+# X is the address of the registers
+C3:0218-C3:0248 X=ptr
+C3:6A56-C3:6A96 X=ptr
+C3:7C11-C3:7C3F X=ptr
+C3:7E16-C3:7E52 X=ptr
+C3:80B5-C3:80F2 X=ptr
+C3:8706-C3:8740 X=ptr
+C3:5B8E-C3:5BB0 X=Figure
+C3:5C84-C3:5D8E X=Figure
+C3:5D8E-C3:5DDD X=Figure Y=Figure

@@ -1,0 +1,30 @@
+# A thing beside the rails (parts 2 and 4 of the mine cart), 16 at 40:7D00
+struct CartThing size=5
+  $00 1 kind               # 0 free, 1 coin, 2 mushroom
+  $01 2 xPos
+  $03 2 yPos
+end
+
+# An object of the game with the shells, 96 at 40:2000
+struct ArcadeObject size=22
+  $00 1 kind               # 0 free, 1 to 8
+  $01 1 step
+  $02 1 flags              # ARCADE_...
+  $03 1 xPart
+  $04 2 xPos
+  $06 1 yPart
+  $07 2 yPos
+  $09 2 speedX
+  $0B 2 speedY
+  $0D 1 row                # length of the row of hits
+  $0E 2 count
+  $10 2 count2
+  $12 2 tile
+  $12 2 safeFrames         view=player
+end
+
+# An effect of the parade: eight for colours at 40:3A00, eight for texts at 40:3B00
+struct ParadeEffect size=$20
+  $00 2 kind               # bit 7 in use, below it the number in ParadeEffectKinds
+  $02 2 step
+end

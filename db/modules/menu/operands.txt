@@ -1,0 +1,7 @@
+# Addresses put into the registers of the HDMA byte by byte
+C3:8428 <WorldModeTable
+C3:842D >WorldModeTable
+C3:8432 ^WorldModeTable
+C3:8A00 <LightWindowTable
+C3:8A06 >LightWindowTable
+C3:8A0C ^LightWindowTable

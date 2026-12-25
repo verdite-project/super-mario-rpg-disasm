@@ -1,0 +1,166 @@
+# <address> head|pre|eol <text>: module title
+C0:733F head For bank C9: a number by chance. In: X = how many there are. Out: X = one of them, from 0 on. Called with jsl.
+C0:733F head Needs 8-bit A and 16-bit index. Clobbers A, X, $80-$87; keeps Y. On the main processor.
+C0:7343 head For bank C9: FieldSound_FadeSong. In: $80 = frames of each step, $81 = 0. Called with jsl. Needs 8-bit A and
+C0:7343 head 16-bit index. Clobbers A, X, $00-$02; keeps Y. On the main processor.
+C0:7347 head From power-on to the choice of a file: the logos, the opening, a show of the game, the title, and again from the
+C0:7347 head start, until a button is pressed. attractMode is 1 while they run. Called with jsr. Needs 8-bit A and 16-bit
+C0:7347 head index. Clobbers A, X, Y, DB, D, $20-$21, $42-$43, $80-$82 and in what it calls more of the direct page. On the
+C0:7347 head main processor.
+C0:73DD head Unpacks to bank 7E. In: $20 = address in bank FF, X = where to. A block of FF is packed as those of module
+C0:73DD head packing. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $22-$2B. On the main processor.
+C0:73EB head Unpacks the picture for command `picture` of the scripts and prepares its map and its HDMA tables; the vblanks
+C0:73EB head that follow send it, by pictureStep. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X,
+C0:73EB head Y, $20-$2B, $80-$83. On the main processor.
+C0:7413 head Unpacks the pictures of the title and shows it; the screen is dark at the end. Called with jsr. Needs 16-bit
+C0:7413 head index; returns with 8-bit A. Clobbers A, X, Y, DB, D, $20-$21 and in what it calls more of the direct page. On
+C0:7413 head the main processor.
+C0:7434 head The scene in which the sword falls out of the clouds into the castle, with song $39. Called with jsr. Needs
+C0:7434 head 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $20-$21, $80-$82 and in what it calls more of the direct page.
+C0:7434 head On the main processor.
+C0:7460 head Program for the SA-1, its command $0F: clears the list of sprites and adds those of the title and of the sword
+C0:7460 head scene: the sword, the big star, the seven stars, the sparks, the falling stars and what rises from the sword.
+C0:7460 head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB. On the SA-1.
+C0:75E5 head In: X = a record TitleObject. Out: $60, $61 = x, $62 = y, $70 = number of the picture. Called with jsr. Needs
+C0:75E5 head 8-bit A and 16-bit index. Clobbers A; keeps X, Y. On the SA-1.
+C0:75F6 head The sword: a big sprite on top and three below it, each part only when it is in the picture. In: as
+C0:75F6 head TitleObject_Load leaves it. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X; keeps Y. On the
+C0:75F6 head SA-1.
+C0:766F head The big star of the sword scene: six big sprites. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A,
+C0:766F head X; keeps Y. On the SA-1.
+C0:76CC head One of the seven stars; swordStars says which colours. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers
+C0:76CC head A, X; keeps Y. On the SA-1.
+C0:76F5 head A spark: one sprite. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X; keeps Y. On the SA-1.
+C0:7709 head One of the falling stars behind the letters, of 8; none at y = 0. Called with jsr. Needs 8-bit A and 16-bit
+C0:7709 head index. Clobbers A, X; keeps Y. On the SA-1.
+C0:7723 head The same for the twelve smaller ones. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X; keeps Y.
+C0:7723 head On the SA-1.
+C0:773D head The same for the twenty smallest ones. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X; keeps Y.
+C0:773D head On the SA-1.
+C0:775A head What rises from the sword: a sprite, and a second one below it but for picture 4. Called with jsr. Needs 8-bit A
+C0:775A head and 16-bit index. Clobbers A, X; keeps Y. On the SA-1.
+C0:7793 head For bank C9: Math_Multiply of the field. In: $80, $82 = words. Out: $84-$87 = the product. Called with jsl.
+C0:7793 head Needs 8-bit A and 16-bit index. Clobbers A, $84-$87; keeps X, Y. On the main processor.
+C9:E04B head Looks for an adapter for five pads at both sockets: with the latch set it answers with 1 for eight reads, then
+C9:E04B head it does not. Out: $41 bit 7 for the first socket, bit 6 for the second. Nothing reads the answer. Called with
+C9:E04B head jsl. Any widths. Clobbers A, X, Y, $41, $60, $62, $64, $66. On the main processor.
+C9:E0F6 head The two logos, one turning into the other, with the line on the rights; the screen is dark at the end. The
+C9:E0F6 head pictures are unpacked at 7E:2000. It takes no button. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers
+C9:E0F6 head A, X, Y, DB, $80-$81 and in what it calls more of the direct page. On the main processor.
+C9:E2A0 head The colours of the first logo as start and of nothing as target, for the way between two sets. Called with jsr.
+C9:E2A0 head Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, DB. On the main processor.
+C9:E2BD head The target colours for the red mark of the second logo. Called with jsr. Needs 16-bit index; returns with 8-bit
+C9:E2BD head A. Clobbers A, X, Y, DB, $00, $10. On the main processor.
+C9:E2DD head The end of Title_BlendAndSend with the picture dark. Nothing calls it. Called with jsr. Needs 8-bit A and 16-bit
+C9:E2DD head index. Clobbers A, X, Y. On the main processor.
+C9:E304 head Sends three rows of tiles of the change between the logos, one of nine pictures by logoStep. Called with jsr.
+C9:E304 head Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $60-$61, $80-$81. On the main processor.
+C9:E356 head The picture gets light in 8 frames. Called with jsr. Needs 8-bit A. Clobbers A, $60; keeps X, Y. On the main
+C9:E356 head processor.
+C9:E36A head The picture gets dark in 8 frames and is switched off. Called with jsr. Needs 8-bit A. Clobbers A, $60; keeps X,
+C9:E36A head Y. On the main processor.
+C9:E385 head Waits A frames. Out: carry set when a button was pressed. Called with jsr. Needs 8-bit A and 16-bit index.
+C9:E385 head Clobbers A, X, Y, DB, D, $60 and in what it calls more of the direct page. On the main processor.
+C9:E396 head Waits A frames. Called with jsr. Needs 8-bit A. Clobbers A, $60; keeps X, Y. On the main processor.
+C9:E3A1 head Reads the pads. Out: carry set and titleEnds = 1 when A, B, X, Y or Start is pressed. Called with jsr. Needs
+C9:E3A1 head 8-bit A and 16-bit index. Clobbers A, X, Y, DB, D, $43 and in what it calls more of the direct page. On the main
+C9:E3A1 head processor.
+C9:E3B9 head Has the SA-1 mix 16 colours (its command $14) and sends them with the next vblank to the number that the caller
+C9:E3B9 head writes to $2121; the caller starts the DMA. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y.
+C9:E3B9 head On the main processor.
+C9:E3E0 head Puts the map of the picture for command `picture` together at 7E:B800 and makes four HDMA tables at 7F:7E20:
+C9:E3E0 head colours, window and layers for the band in which it stands. Called with jsl. Needs 8-bit A and 16-bit index.
+C9:E3E0 head Clobbers A, X, Y, $80-$83. On the main processor.
+C9:E4AD head The table with the number of the colour. In: X = where in 7F, $81 = height of the band in lines. Called with
+C9:E4AD head jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y. On the main processor.
+C9:E50D head A table of words or bytes for the band. In: X = where in 7F, Y = the value outside, $82 = the value inside, $81
+C9:E50D head = height. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y. On the main processor.
+C9:E58D head In vblank, by pictureStep: sends tiles, map and colours of the picture in five steps, then switches the HDMA
+C9:E58D head channels on. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y. On the main processor.
+C9:E640 head The title: the castle, with the sword when the game was seen to its scene before; the letters come in slowly
+C9:E640 head after the show of the game, or stand there at once. It waits 900 frames, for a button or the end. Called with
+C9:E640 head jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, D, $00-$03, $07, $60 and in what it calls more of the
+C9:E640 head direct page. On the main processor.
+C9:E740 head The letters come: falling stars shine through their form, then the colours change. Out: carry set when a button
+C9:E740 head was pressed. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, D and in what it calls more
+C9:E740 head of the direct page. On the main processor.
+C9:E862 head When a button was pressed: the picture gets darker by 2. Out: carry set when it is dark. Called with jsr. Needs
+C9:E862 head 8-bit A. Clobbers A; keeps X, Y. On the main processor.
+C9:E87E head One step of the light in the background, which gets stronger and weaker: sets the way between the two sets of
+C9:E87E head colours for the SA-1. Nothing while glowOn is 0. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X,
+C9:E87E head Y, DB. On the main processor.
+C9:E8ED head In vblank: sends the 16 colours of the light. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y.
+C9:E8ED head On the main processor.
+C9:E916 head Sends tiles, maps and colours of the title; the pictures are unpacked at 7E:2000. Called with jsr. Needs 8-bit A
+C9:E916 head and 16-bit index. Clobbers A, X, Y, $80-$81 and in what it calls more of the direct page. On the main processor.
+C9:E9D5 head The rows of the map in which the letters stand, all at once or empty. Called with jsr. Needs 8-bit A and 16-bit
+C9:E9D5 head index. Clobbers A, X, Y, DB, $00, $10, $80-$81. On the main processor.
+C9:EA1B head The sword scene, from the star in the clouds to the letters and the stars that fly away. At the end 40:0FFE = 1:
+C9:EA1B head the title shows the sword from now on. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB,
+C9:EA1B head $00-$06, $62, $6C-$6F, $80-$81 and in what it calls more of the direct page. On the main processor.
+C9:EDE5 head Every third frame the picture gets darker by one. Called with jsr. Needs 8-bit A. Clobbers A, $6C-$6D; keeps X,
+C9:EDE5 head Y. On the main processor.
+C9:EDF9 head One frame: light, sprites on the SA-1, vblank, scroll, sprites sent. Called with jsr. Needs 8-bit A and 16-bit
+C9:EDF9 head index. Clobbers A, X, Y, DB, $0D-$10, $26-$27. On the main processor.
+C9:EE18 head One frame of Title_ShowLetters: mixes and sends the colours of the letters and the sprites. Called with jsr.
+C9:EE18 head Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB. On the main processor.
+C9:EE3A head One frame in which the background gets darker while the picture shakes. Called with jsr. Needs 8-bit A and
+C9:EE3A head 16-bit index. Clobbers A, X, Y, $0D-$10, $26-$27. On the main processor.
+C9:EE5B head A frames with stars, sword and what rises from it. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A,
+C9:EE5B head X, Y, DB, $6F and in what it calls more of the direct page. On the main processor.
+C9:EE71 head Two HDMA tables at 7F:7E00: in the lines of the letters, and only there, the colours are added. By lettersPlace;
+C9:EE71 head it takes the letters out of the map. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y. On the
+C9:EE71 head main processor.
+C9:EF83 head Adds a falling star now and then, at a place that goes on by a fixed way, and moves all. Called with jsr. Needs
+C9:EF83 head 8-bit A and 16-bit index. Clobbers A, X, $00, $02-$04, $80-$87; keeps Y. On the main processor.
+C9:F0B7 head One star: down by 1 and to the right by 2, its next picture every fourth frame; behind the letters it is out.
+C9:F0B7 head Out: X = the next record. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $00, $02-$04; keeps Y.
+C9:F0B7 head On the main processor.
+C9:F110 head The colours of the letters start from black. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers
+C9:F110 head A, X, Y, DB, $00, $10, $80-$81. On the main processor.
+C9:F165 head Clears two rows of tiles at 7E:62C0. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X,
+C9:F165 head $80-$81; keeps Y. On the main processor.
+C9:F187 head Which two sets of colours are mixed, by letterStep, and how far the way is. In: letterFrame, which goes on by
+C9:F187 head one. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB. On the main processor.
+C9:F20A head The sword begins above the picture. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $00-$07;
+C9:F20A head keeps Y. On the main processor.
+C9:F22F head The next of eight pictures of the turning sword, faster and faster. Called with jsr. Needs 8-bit A and 16-bit
+C9:F22F head index. Clobbers A, X, $03-$05, $07; keeps Y. On the main processor.
+C9:F257 head The four things that rise from the sword. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $00,
+C9:F257 head $02, $05, $08, $0A, $0D, $10, $12, $15, $18, $1A, $1D; keeps Y. On the main processor.
+C9:F298 head One frame: up by 2, five pictures, then again from the sword after 18 frames. Called with jsr. Needs 8-bit A and
+C9:F298 head 16-bit index. Clobbers A, X, $02-$05, $80; keeps Y. On the main processor.
+C9:F2EC head The same, but none starts again. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $02-$05, $80;
+C9:F2EC head keeps Y. On the main processor.
+C9:F324 head When the picture of the sword has changed: sends its six rows of tiles. Called with jsr. Needs 8-bit A and
+C9:F324 head 16-bit index. Clobbers A, X, Y, $60, $80-$81. On the main processor.
+C9:F37C head The big star changes between two pictures, faster and faster. Called with jsr. Needs 8-bit A and 16-bit index.
+C9:F37C head Clobbers A, X, $03-$05; keeps Y. On the main processor.
+C9:F39A head The big star breaks into seven stars: their places and speeds. Called with jsr. Needs 8-bit A and 16-bit index.
+C9:F39A head Clobbers A, X and in what it calls more of the direct page; keeps Y. On the main processor.
+C9:F431 head They fly apart and fall. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $00, $02, $06, $80,
+C9:F431 head $82; keeps Y. On the main processor.
+C9:F479 head Four sparks for each of the seven stars. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y and
+C9:F479 head in what it calls more of the direct page. On the main processor.
+C9:F56D head The sparks fly and fall; they go when they fall fast. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers
+C9:F56D head A, X, $00, $02, $06, $80, $82; keeps Y. On the main processor.
+C9:F5BF head Their pictures, a new one every fourth frame. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X,
+C9:F5BF head $03-$04, $80; keeps Y. On the main processor.
+C9:F5E8 head The seven stars begin to go around the sword. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X,
+C9:F5E8 head $00, $02-$04, $70, $72, $80-$8B; keeps Y. On the main processor.
+C9:F61E head One frame of it: the circle goes down and gets wider up to a height of 140. Called with jsr. Needs 8-bit A and
+C9:F61E head 16-bit index. Clobbers A, X, $00, $02-$04, $70, $72, $80-$8B; keeps Y. On the main processor.
+C9:F71B head The next picture of each of the seven stars, every sixth frame. Called with jsr. Needs 8-bit A and 16-bit index.
+C9:F71B head Clobbers A, X, $03-$04, $70; keeps Y. On the main processor.
+C9:F745 head The seven stars leave, one after the other, each with four sparks behind it. Called with jsr. Needs 8-bit A and
+C9:F745 head 16-bit index. Clobbers A, X and in what it calls more of the direct page; keeps Y. On the main processor.
+C9:F7FE head One frame of it. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $00, $02-$04, $07, $70,
+C9:F7FE head $72-$73. On the main processor.
+C9:F932 head Moves them up by one when the picture moves down. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A,
+C9:F932 head X, $02, $70; keeps Y. On the main processor.
+C9:F969 head In vblank: layers 1 and 2 by cameraShake and titleCameraY, and the window for the castle's edge. Called with
+C9:F969 head jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $0D-$10, $26-$27; keeps Y. On the main processor.
+C9:F99F head The registers of the picture for the logos; the screen is off. Called with jsr. Needs 8-bit A and 16-bit index.
+C9:F99F head Clobbers A, X and in what it calls more of the direct page; keeps Y. On the main processor.
+C9:FA0C head The registers of the picture for the title; the screen is off. Called with jsr. Needs 8-bit A and 16-bit index.
+C9:FA0C head Clobbers A, X and in what it calls more of the direct page; keeps Y. On the main processor.
