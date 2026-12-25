@@ -142,3 +142,4 @@ C4:05CB      # SoundEffects_UnusedReadCount: behind an rts; its twin at C4:05DC 
 
 # Data that nothing reads
 C2:A274  typed  UnusedScripts
+DC:F200      # Map_UnreadFont: letters of 16 bytes; no instruction names an address of bank DC below F600 but the kinds of masks

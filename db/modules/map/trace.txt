@@ -1,0 +1,17 @@
+# The addresses of the tables of the maps
+ptrfield DD:0030 ptr16 bank=DD stride=2 count=8
+unit FD:C000-FD:F000      # Map_CopyPackedGround and Map_SpreadGround count from the first
+ptrimm C0:2466 bank=F7      # + 30 x the number of a row of colours; the address goes to MovingColours::first, read with bank $F7
+ptrimm C0:2C09 bank=E4      # + $D4 x the number of the colours
+ptrimm C9:CE70 bank=FD      # + $1800 x the number of the ground records
+ptrimm C0:987B bank=D4      # first word less the address of the table: how many maps have a list
+ptrimm C0:5E62 bank=FD      # row 0 of the colours again, behind the menu
+ptrimm C0:668A bank=FD      # pictures at FD:F000 that the texts put into video memory
+filler DC:EF00-DC:F200
+filler DD:9EB6-DD:A000
+filler DD:AB68-DD:B000
+filler E0:FDC5-E1:0000
+filler E4:EDD8-E5:0000
+filler F7:BE00-F7:C000
+filler D4:F017-D5:0000
+filler DD:DFE0-DD:E000      # behind the 119 records of data_DDDE00 that the lists of objects name

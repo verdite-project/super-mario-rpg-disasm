@@ -36,5 +36,5 @@ callers, or every use of a RAM address.
 |---|---|---|
 | ROM | byte-identical | `python tools/build.py --build-dir build/x` |
 | Code found | 266,856 bytes for both processors, 4,241 of them never used; every jump has its targets, and nothing else looks like code | `python tools/dis/trace.py`, `python tools/dis/dispatch.py --untraced` |
-| Names | sound, unpackers, field scripts and texts, and the rules of the battle are named; the rest has automatic names | `python tools/lint.py` |
-| Files to edit | 5,120 scripts and 4,096 texts of the field, 256 scripts of monsters, the tables of the battle, sound, and 957 packed blocks as unpacked files ([docs/formats](docs/formats/README.md)) | `python tools/check.py` |
+| Names | sound, unpackers, maps, field scripts and texts, and the rules of the battle are named; the rest has automatic names | `python tools/lint.py` |
+| Files to edit | 512 maps for the editor Tiled, 5,120 scripts and 4,096 texts of the field, 256 scripts of monsters, the tables of the battle, sound, and 957 packed blocks as unpacked files ([docs/formats](docs/formats/README.md)) | `python tools/check.py` |
