@@ -581,6 +581,7 @@ immptr C2:8CB8 C2:06CC
 immptr C2:8CFF C2:8F74
 immptr C2:8D05 C2:907B
 immptr C2:8D0B C2:907C
+immptr C2:8DE9 C2:8F5B
 immptr C2:8E51 C2:8F5B
 immptr C2:8F3D C2:8F5B
 code C2:8F5B-C2:9091 m16 x16 t1
@@ -601,6 +602,7 @@ immptr C2:9A54 C2:9CA9
 immptr C2:9A5A C2:9E75
 immptr C2:9A60 C2:9DD4
 immptr C2:9ADF C2:9D8E
+immptr C2:9B44 C2:9DBB
 immptr C2:9B9F C2:9DBB
 code C2:9CA9-C2:9DE9 m16 x16 t1
 code C2:9DE9-C2:9E89 m16 x16 t1
@@ -627,6 +629,7 @@ code C2:A0FD-C2:A111 m8 x16 t1
 code C2:A111-C2:A112 m8 x16 t1
 code C2:A112-C2:A17C m16 x16 t1
 code C2:A17C-C2:A19F m16 x16 t2
+immptr C2:A188 C2:D2C6
 immptr C2:A188 C2:D2C6
 code C2:A19F-C2:A1EA m16 x16 t1
 immptr C2:A1C0 C2:D729
@@ -721,20 +724,16 @@ code C2:D0FB-C2:D1A7 m16 x16 t1
 code C2:D1A7-C2:D1D8 m16 x16 t2
 code C2:D1D8-C2:D1E0 m16 x16 t1
 jumptable C2:D1E0-C2:D220 site=C2:D1DD bank=C2 m16 x16
-code C2:D220-C2:D2C6 m16 x16 t1
-code C2:D2C6-C2:D30C m16 x16 t2
+code C2:D220-C2:D30C m16 x16 t1
 jumptable C2:D30C-C2:D324 site=C2:D309 bank=C2 m16 x16
-code C2:D324-C2:D3A5 m16 x16 t2
-code C2:D3D2-C2:D4FE m16 x16 t2
-code C2:D6B0-C2:D6D0 m16 x16 t2
+code C2:D324-C2:D3A5 m16 x16 t1
+code C2:D3D2-C2:D4FE m16 x16 t1
+code C2:D6B0-C2:D6D0 m16 x16 t1
 jumptable C2:D6D0-C2:D6D6 site=C2:D6CD bank=C2 m16 x16
-code C2:D6D6-C2:D6F2 m16 x16 t2
-code C2:D6FC-C2:D729 m16 x16 t2
-code C2:D729-C2:D763 m16 x16 t1
+code C2:D6D6-C2:D6F2 m16 x16 t1
+code C2:D6FC-C2:D763 m16 x16 t1
 jumptable C2:D763-C2:D769 site=C2:D748 bank=C2 m16 x16 call
-code C2:D769-C2:DBB8 m16 x16 t1
-code C2:DBB8-C2:DC49 m16 x16 t2
-code C2:DC49-C2:DD84 m16 x16 t1
+code C2:D769-C2:DD84 m16 x16 t1
 code C2:DD92-C2:DD9E m16 x16 t1
 jumptable C2:DD9E-C2:DDBC site=C2:DD9B bank=C2 m16 x16
 code C2:DDBC-C2:DDC6 m16 x16 t1
@@ -1376,6 +1375,7 @@ code FF:A353-FF:A373 m16 x16 t2
 code FF:A373-FF:A3FE m8 x16 t2
 code FF:A3FE-FF:A4BB m16 x16 t2
 immptr FF:A403 FF:A426
+immptr FF:A403 FF:A426
 code FF:A4BB-FF:A51E m16 x16 t1
 code FF:A51E-FF:A53A m8 x16 t1
 code FF:A53A-FF:A558 m16 x16 t2
@@ -1390,6 +1390,7 @@ immptr FF:A668 FF:A558
 immptr FF:A6AF FF:A899
 immptr FF:A6B5 FF:A978
 immptr FF:A6BB FF:A979
+immptr FF:A770 FF:AFB5
 immptr FF:A7B5 FF:AFB5
 code FF:A7FA-FF:A874 m16 x16 t2
 code FF:A878-FF:A88F m16 x16 t2

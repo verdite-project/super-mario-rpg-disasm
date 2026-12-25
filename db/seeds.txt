@@ -51,7 +51,7 @@ overlay 00:0800 copy10 C2:8F51      # word by word at C2:8CCA; the same ten byte
 skipcall 00:3062
 
 # Command 1 of the SA-1 calls the program whose address the main processor has put behind the `jml` in I-RAM (`hook $3005`, `immarg C3:0651`)
-ijump C0:8188 C2:0692 FF:A51E C1:02A0 C3:0597 C3:06FA C3:0DA1 C3:0E78 C3:10E3 C3:13BF C3:143E C3:1484 C3:5833 C3:5B8E C3:5C84 C3:68DD C3:8354 C3:8B08 C3:8B82 C3:9FF8 C3:A0C8 C3:A0DD C3:A209 C3:A843 C3:D5C8 C3:D6FA C3:D72A
+ijump C0:8188 C2:0692 FF:A51E C1:02A0 C3:0597 C3:06FA C3:0DA1 C3:0E78 C3:10E3 C3:13BF C3:143E C3:1484 C3:5833 C3:5B8E C3:5C84 C3:610E C3:68DD C3:8354 C3:8B08 C3:8B82 C3:9FF8 C3:A0C8 C3:A0DD C3:A209 C3:A843 C3:C0C9 C3:CC94 C3:D5C8 C3:D6FA C3:D72A
 hook $3098 ptr16 m16 x16      # C1:0262 has the SA-1 call C1:02A0, which jumps here: the routine in A at C1:0262
 immarg C1:0262 A m16 x16
 # Loop over the records of a battle: $68 is the place where it goes on, one for each of two ways to pass over a record
@@ -62,7 +62,7 @@ ijump C2:0D11 C2:0C01 C2:0C1E
 # Bank C3. Four cells from $A0 hold routines that the NMI handler calls each frame (C3:013E, by `rts`); C3:015B puts Y into a free one, C3:018A takes it out
 immarg C3:015B Y m8 x16
 ptrarg C3:018A Y bank=C3
-ijump C3:0152 C3:0287 C3:02B5 C3:0CFF C3:0FF0 C3:1F63 C3:4B38 C3:5964 C3:5981 C3:59BF C3:59CD C3:5A6E C3:5ADD C3:5F11 C3:5F30 C3:6012 C3:604C C3:6064 C3:60C9 C3:610E C3:6607 C3:668A C3:6D12 C3:7145 C3:770B C3:8022 C3:8416 C3:861E C3:8B4E C3:8BD6 C3:9FCB C3:AF91 C3:B09D C3:B51E C3:B53E C3:BB13 C3:BB7B C3:BBD2 C3:BC15 C3:BCD6 C3:BD28 C3:BE20 C3:BE74 C3:BFFE C3:C08B C3:C0C9 C3:C35E C3:CA10 C3:CAE6 C3:CB71 C3:CC7D C3:CC94 C3:D001 C3:D04D C3:D2FF C3:D64D
+ijump C3:0152 C3:0287 C3:02B5 C3:0CFF C3:0FF0 C3:1F63 C3:4B38 C3:5964 C3:5981 C3:59BF C3:59CD C3:5A6E C3:5ADD C3:5F11 C3:5F30 C3:6012 C3:604C C3:6064 C3:60C9 C3:6607 C3:668A C3:6D12 C3:7145 C3:770B C3:8022 C3:8416 C3:861E C3:8B4E C3:8BD6 C3:9FCB C3:AF91 C3:B09D C3:B51E C3:B53E C3:BB13 C3:BB7B C3:BBD2 C3:BC15 C3:BCD6 C3:BD28 C3:BE20 C3:BE74 C3:BFFE C3:C08B C3:C35E C3:CA10 C3:CAE6 C3:CB71 C3:CC7D C3:D001 C3:D04D C3:D2FF C3:D64D
 # States of an object of bank C3: a word for each value of its byte 1, counted from -1; C3:D879 jumps to it (`rts`)
 codetable C3:D894-C3:D89A m8 x16 site=C3:D88D
 ptrimm C3:D88E bank=C3
@@ -106,6 +106,7 @@ codetable C3:C6BD-C3:C6F1 m8 x16 stride=10 site=C3:145A
 codetable C3:D092-C3:D0BC m8 x16 stride=10 site=C3:145A
 codetable C3:BBF7-C3:BBF9 m8 x16 stride=10 site=C3:145A
 codetable C3:BF3B-C3:BF47 m8 x16 stride=10 site=C3:145A
+seed C2:D2C6 m16 x16 t1      # put into $306E at C2:E631, which runs, and at C2:A188, which is dead
 seed C0:818C m8 x16 t1 entry      # the called program comes back here (`rtl`): C0:8184 pushes C0 and $818B
 
 # Buttons in the menus of C1: C1:0DDA takes a table in X and the pressed buttons in A, and counts from bit 15 to the first one that is set. The first of the 13
@@ -147,8 +148,13 @@ tablelen C1:06E4 15      # rep #$30 at C1:0705
 setmx C1:074E m16 x16      # an entry of that table, entered with 8 bits: C1:AFCF, which it calls first, returns with 16
 
 # Two stores to the same cell in one stretch of straight code; the trace keeps the last.
+immslot C2:8DE9-C2:8DEF $306E m16 x16
 immslot C2:9ADF-C2:9AE5 $306E m16 x16
+immslot C2:9B44-C2:9B4A $306E m16 x16
 immslot C2:9DF9-C2:9DFF $3076 m16 x16
+immslot C2:A188-C2:A18E $306E m16 x16
+immslot FF:A403-FF:A409 $306E m16 x16
+immslot FF:A770-FF:A776 $306E m16 x16
 
 # What follows a call that the trace sees no return of
 ptrimm C3:5F25 bank=C3
