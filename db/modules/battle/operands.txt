@@ -1443,6 +1443,8 @@ C2:70FD $400000+BattleSprite::flags
 C2:710D $400000+BattleSprite::flags
 C2:7114 $400000+BattleSprite::work
 C2:711A $400000+BattleSprite::number
+C2:7121 Sprites+2
+C2:7127 Sprites
 C2:713F $400000+BattleSprite::colours
 C2:7148 $400000+BattleSprite::pictures
 C2:715A $400000+BattleSprite::animation
@@ -1475,6 +1477,8 @@ C2:730A $400000+BattleSprite::flags
 C2:7313 $400000+BattleSprite::flags
 C2:731A $400000+BattleSprite::work
 C2:7320 $400000+BattleSprite::number
+C2:7327 Sprites+2
+C2:732D Sprites
 C2:7345 $400000+BattleSprite::colours
 C2:734E $400000+BattleSprite::pictures
 C2:7360 $400000+BattleSprite::animation
