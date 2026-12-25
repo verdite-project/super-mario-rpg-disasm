@@ -1,0 +1,135 @@
+# The battle
+
+How a battle runs, from the formation to the end, and which part does what. The rules (damage, turns' order, monsters' scripts, rewards) are in
+[battle-rules.md](battle-rules.md), the scripts of everything that moves in [formats/battle-scripts.md](formats/battle-scripts.md).
+
+| Range | Module | What |
+|---|---|---|
+| C2:0000-9FFF | `battle`, `battle/battle.s` | start, loop, end, interrupts; the objects and the interpreter of their scripts; sprites; the level-up screen |
+| C1:0000-FFFF | `battle`, `battle/commands.s` | the windows: lists, choice of targets, messages, layer pictures, effects on layers, backgrounds |
+| C2:A000-E654 | `rules` | what an action does; scripts of the monsters |
+| C2:E654, F5, FA:6000, FF:BBFF | `battle`, codec `battle_script` | the scripts of the objects, of the events, of the parade |
+
+## Course
+
+`Battle_Enter` (C2:0009) is what the field calls. In `$48` it gets the pack of formations, in `$4A` which of its three, in `$4B` the background.
+
+1. `Battle_Run` (C2:8C88) puts its handlers into `nmiHandler`, `irqHandler` and `sa1IrqHandler`, sets the registers and loads the effects of the sound.
+   `Battle_ChooseFormation` finds the formation. Pack `$FFFF` is the lesson: formation 3 with members and a bag of its own.
+2. For each formation: all objects and sprites are freed, `Battle_PlaceFighters` fills the records of the fighters, makes an object and a sprite for each and puts their
+   addresses into `turnOrder`. It also makes the object that leads the battle, and the object of the event that belongs to the formation or to the background.
+   The order `TASK_LOAD_GROUND` loads the background. After four frames in the dark the picture gets light.
+3. The loop, once a frame: `BattleObject_RunAll` (the scripts of all objects), `Windows_Run` (C1), then the SA-1 makes the sprites (`BattleSa1_BuildFrame`) and the main
+   processor waits for the NMI. It ends with `BATTLE_OVER` in `battleFlags`.
+4. With `nextBattle` set the same begins again with the formation in `battleFormation`: a monster's script can change to another battle.
+5. `Battle_KeepResults` writes HP, FP, coins and variables back into the saved game. When a member has enough experience, `LevelUp_Run` shows the level-up screen, which has a
+   loop of its own. `battleResult` says how it ended: 0 won, 1 lost, 2 got away.
+
+## A turn
+
+The object that leads the battle runs `lead_battle` (`BattleCmd_LeadBattle`, C2:1CF5):
+
+- A round begins with `BattleLead_StartRound`: `battleRound` + 1, and `turnOrder` is sorted by speed. Then each fighter gets the bit `OBJECT_HAS_TURN` in its object, and the leader waits
+  until the bit is gone.
+- The script of a member stands at `member_turn` (C2:1F24), that of a monster at `monster_turn` (C2:24A4). They wait for the bit. Then the states count down, and the first of
+  them says how it goes on: asleep gives the turn back, poison shows a number first, confused attacks somebody.
+- A member gets the four buttons above it (set 18 of the common scripts, `choose_action`): A attacks, Y special moves, X things, B the rest. The object of the choice asks the windows for a
+  list (`TASK_LIST`), and the answer comes back in `battleAction`, `actionNumber` and `battleTargets`.
+- A monster asks its script (`Rules_RunScript`), which sets the same three.
+- Then the rules work out the action, and the fighter goes on with another script of its set, which shows it.
+
+### A hit
+
+The script of the attacker comes to `start_hit`: every fighter in `battleTargets` gets the script of a hit from its own set, and `BATTLE_HIT_SHOWN` is on. The leader now steps through
+three marks, `BATTLE_HIT_PART1` to `BATTLE_HIT_PART3`: each is set when no fighter that was hit has the bit `OBJECT_IN_HIT` any more. By them the numbers, the hit and the way back follow one another.
+At the end `BATTLE_REACTIONS` is set, and the fighters that were hit get a turn for what follows: a monster runs the second part of its script, one who is beaten leaves.
+
+The presses of buttons come from the NMI: `padRing` keeps those of the last 128 frames, `padRingPosition` is the place of the next. `judge_hit`, `judge_prepare`, `judge_press2` and
+their like say when the time for a press begins and ends; the rules look into the ring afterwards.
+
+### The end
+
+When a side is beaten the rules set `BATTLE_SIDE_BEATEN` and `beatenSides`, and the script of the leader comes to `end_battle` (`BattleCmd_EndBattle`, C2:4C36). It plays the song, has the
+members rejoice, shows the rewards (effect 12 of `layer_fx`, with the game of the lucky boxes), and sets `BATTLE_OVER`.
+
+## Who does what
+
+| When | Main processor | SA-1 |
+|---|---|---|
+| in the frame | scripts of the objects, rules, windows | the movement of each object (`BattleSa1_MoveObject`), numbers into digits, letters, edges of shapes, wave lists, pieces of large pictures: one program at a time, the main processor waits |
+| end of the frame | waits for the NMI | `BattleSa1_BuildFrame`: steps the sequences of all sprites, sorts them, makes the list of the hardware sprites, copies the tiles of new pictures into BW-RAM |
+| vblank | `Battle_NmiFrame`: list, tiles and colours of the sprites; `Windows_Vblank`: layers; registers from their copies at 7E:0B00; one random number; pads | |
+
+A program of the SA-1 in C2 is started by its address in `sa1Program` and bit 0 of `sa1Order`; it sets `sa1Done`. The main processor waits in a loop in work RAM at 00:0800, so that it does not take the ROM from the SA-1.
+The windows use `Windows_CallSa1` (C1:0262) with a loop of their own at 00:04F0; there the SA-1 runs with D = `$3000` and DB = `$40`.
+
+When the SA-1 is not done at the NMI, sprites and layers stay as they are for this picture, and only the windows go on.
+
+## Objects
+
+An object is a `BattleObject` of `$80` bytes in BW-RAM from 40:2000 on. The three lists at `BattleObjectSlots1` (C2:01B1) name the places in the order in which they run: 8 for the leader and the
+fighters, 16 for shadows and the like, the rest for effects. A new object gets the first free place from its group on. An object with 0 in `flags` is free.
+
+`BattleObject_RunCommand` (C2:0C4F) reads a command at `objectScript` and jumps through `BattleCommands` (C2:0C5C). A command goes back to it for the next one, or to
+`BattleObject_EndFrame` when the object is done for this frame. A command that takes several frames keeps its step in `BattleObject::step` and is read again in each frame.
+Calls keep their way back in the record itself, from its end downwards, over the last variables.
+
+Mistakes in a script do not stop the game: `Battle_Fault` makes an object that shows their number.
+
+What is seen of an object is a `BattleSprite` of `$40` bytes from 40:4000 on, 64 places. Two lists, `spritesInFront` and `spritesBehind`, name those that are drawn; both are sorted by y in each frame. In a frame only
+so many bytes of new tiles are sent as `spriteBudget` allows, another number for even and odd frames. The windows lower it when they have much to send.
+
+### Pictures of the sprites (bank E5)
+
+The battle reads the same tables as the field and the menus. `BattleSprite_Create` (C2:70F2), `BattleSprite_SetPicture` (C2:7301) and `LayerPicture_ReadRecord` (C1:89F8) are the readers:
+
+- E5:0000, 4 bytes for each sprite: bits 0-8 of the first word are the number of its tiles, bits 9-11 which row of colours behind the first; the second word is the number of its animation.
+- E5:1800, 4 bytes for each set of tiles: the upper 12 bits of the first word are the address, its lower 4 bits + `$E8` the bank; the second word is the address of the colours in E5.
+- E5:2000, 3 bytes for each animation: its address. It begins with offsets to its sequences and its arrangements of tiles ("molds") and the number of tiles. A sequence is pairs of a time and a mold, ended by 0.
+- E5:1000, 4 bytes for each layer picture, and E5:2C00, 3 bytes for each: address.
+
+## Windows and effects (C1)
+
+What takes longer than a frame in C1 is a coroutine. `Windows_RunFrame` (C1:02C3) has a stack of its own for it (`stackOfTask`). `Window_YieldAt` (C1:0318) keeps the address to go on in `windowTaskResume` and gives the
+processor back until the next frame; `Window_AwaitSend` (C1:035E) first has something sent in vblank.
+
+A script asks for one of them with `windowTask` and up to nine words in `windowArgs`; 0 in `windowTask` says that it is done. There is one order at a time.
+
+| `windowTask` | |
+|---|---|
+| 1 | test menu |
+| 2 | loads a background |
+| 3 | a message: `show_message` |
+| 4 | layer picture: loads, starts, stops, drops |
+| 5 | the lists: spells, things, the other commands; then the target |
+| 6, 16, 18 | colour cycles: change, start, hold |
+| 7 | fades the colours of a picture, a sprite, the background |
+| 8 | layers swing |
+| 10 | tints the layers |
+| 11 | a wave runs through a layer |
+| 12 | light or dark from above or below |
+| 13 | one of the 22 large effects, `layer_fx` |
+| 14 | box with the name of the monster that is aimed at |
+| 15 | a colour for each line |
+| 17 | a shape cut out by the windows of the picture chip |
+
+What goes on by itself afterwards (pictures, waves, fades, shapes) is stepped in every frame by `Windows_StepEffects` (C1:19ED); `windowFlags` says what runs and what is over.
+
+What monsters say is written by `MessageBox_WriteText` (C1:5598); numbers and names in it come from codes in the text.
+
+### Test menus
+
+The cartridge has two menus for tests: effects, songs, sprites, backgrounds, waves, any formation. `WindowTask_TestMenu` (C1:069E) opens only when Start is pressed and
+four bytes in the header of the cartridge are 0; in this one they are not. `TestMenu2_Show` (C1:07F1) is called by nothing. So nothing behind them is ever reached; the headers say "Not reached".
+
+## Level-up screen and parade
+
+`LevelUp_Enter` (C2:0012) shows the level-up screen from the field as well. It has its own NMI (`LevelUp_NmiFrame`) and draws its letters on a bitmap that the SA-1 turns into tiles while they are sent.
+
+The parade at the end of the game (FF:A000) uses the engine of the objects through the far entries C2:0018-002A, with scripts and 20 further steps of its own (command `E3`).
+
+## Checked
+
+- `objplay.py` (see [formats/battle-scripts.md](formats/battle-scripts.md#proof)) compares what the interpreter reads in the emulator with the script files.
+- Moved builds of the banks C1, C2, F5, FA and FF run the same battles as the original: `tools/build.py --shift "shuffle=1,areas=BANK_C1+BANK_C2+BANK_F5+BANK_FA+BANK_FF"` and
+  `tools/emu/jobcmp.py`.

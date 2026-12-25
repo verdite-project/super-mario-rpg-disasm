@@ -266,12 +266,13 @@ C1:1287 head A. Clobbers A, X; keeps Y.
 C1:12B7 head $10: the pictures of a background, one of six parts, by $053C, which counts on. Needs 8-bit A and 16-bit index.
 C1:12B7 head Clobbers A, X; keeps Y.
 C1:12C7 head The six parts.
-C1:12D3 head Needs 8-bit A and 16-bit index. Clobbers A, X; keeps Y.
-C1:12F0 head Needs 8-bit A and 16-bit index. Clobbers A, X; keeps Y.
-C1:130D head Needs 8-bit A and 16-bit index. Clobbers A, X; keeps Y.
-C1:132A head Needs 8-bit A and 16-bit index. Clobbers A, X; keeps Y.
-C1:1347 head Needs 8-bit A and 16-bit index. Clobbers A, X; keeps Y.
-C1:1364 head Needs 8-bit A and 16-bit index. Clobbers A, X; keeps Y.
+C1:12D3 head First $700 bytes of the tiles of layer 2 at 7E:7000 to $5000. In vblank. Needs 8-bit A and 16-bit index.
+C1:12D3 head Clobbers A, X; keeps Y.
+C1:12F0 head The other $700 bytes, from 7E:7700, to $5380. In vblank. Needs 8-bit A and 16-bit index. Clobbers A, X; keeps Y.
+C1:130D head First 2 KB at 7E:7000 to $4000. In vblank. Needs 8-bit A and 16-bit index. Clobbers A, X; keeps Y.
+C1:132A head The next 2 KB, from 7E:7800, to $4400. In vblank. Needs 8-bit A and 16-bit index. Clobbers A, X; keeps Y.
+C1:1347 head 2 KB at 7E:7000 to $5800. In vblank. Needs 8-bit A and 16-bit index. Clobbers A, X; keeps Y.
+C1:1364 head The next 2 KB, from 7E:7800, to $5C00. In vblank. Needs 8-bit A and 16-bit index. Clobbers A, X; keeps Y.
 C1:1381 head $0F: HDMA for the colour of the frame of the windows and the fixed colour. Needs 16-bit index; returns with
 C1:1381 head 8-bit A. Clobbers A, X; keeps Y.
 C1:13F0 head $0D: the fixed colour is black. Needs 8-bit A. Clobbers A; keeps X, Y.
@@ -312,7 +313,7 @@ C1:1CDE head index. Clobbers A, X, Y.
 C1:1D00 head In: A = bits of the layers, Y = distance, X = layer. Out: the next one. Needs 16-bit A and index. Clobbers A, X;
 C1:1D00 head keeps Y.
 C1:1D14 head One step of the fade of the background's colours. Needs 16-bit A and index. Clobbers A, X, Y.
-C1:1D1F head By layerTintStep.
+C1:1D1F head By tintState.
 C1:1D27 head 0: keeps the colours at 7E:7000 and sets the parts of the chosen ones to the most. Needs 16-bit A and index.
 C1:1D27 head Clobbers A, X, Y.
 C1:1D82 head 1: waits. Any widths; returns with 16-bit A and index. All registers are kept.
@@ -410,8 +411,10 @@ C1:2A74 head Points of the second shape. Needs 16-bit A. Clobbers A; keeps X, Y.
 C1:2A94 head Layer 2 moves by a line in eight frames. Needs 16-bit A and index. Clobbers A, X, $03, $08-$09; keeps Y.
 C1:2AAD head Two objects. Needs 16-bit A and index. Clobbers A, X, Y, $DA-$DD, $E0-$E5, $EA-$ED.
 C1:2ABA head Frees them. Needs 16-bit index. Clobbers A, X, $E0-$E1; keeps Y.
-C1:2AC9 head Needs 16-bit A. Clobbers A, X, Y, $DA-$DD, $E0-$E5, $EA-$ED.
-C1:2AE7 head Needs 16-bit A. Clobbers A, X, Y, $DA-$DD, $E0-$E5, $EA-$ED.
+C1:2AC9 head The left spark: an object 12 pixels left of the middle at 7E:3F86, 3F88. Out: X = object. Needs 16-bit A.
+C1:2AC9 head Clobbers A, X, Y, $DA-$DD, $E0-$E5, $EA-$ED.
+C1:2AE7 head The right spark: 8 pixels to the right and 36 above the middle. Out: X = object. Needs 16-bit A. Clobbers A, X,
+C1:2AE7 head Y, $DA-$DD, $E0-$E5, $EA-$ED.
 C1:2B07 head The values that both share. Needs 16-bit A. Clobbers A, X, Y, $DA-$DD, $E0-$E5, $EA-$ED.
 C1:2B27 head A list for CGADD at 7E:9000. Needs 16-bit A and index. Clobbers A, X; keeps Y.
 C1:2B3E head $18: HDMA for one colour that gets darker from line to line. Any widths; returns with 8-bit A and 16-bit index.
@@ -528,7 +531,7 @@ C1:45CA head 2: not any more. Needs 16-bit A. Clobbers A; keeps X, Y.
 C1:45D1 head 3: layer 2 follows the object of the monster at FD80. Needs 16-bit A. Clobbers A; keeps X, Y.
 C1:45D8 head 4: not any more. Needs 16-bit A. Clobbers A; keeps X, Y.
 C1:45DF head 5: layer 1 is moved out of the picture. Needs 16-bit A. Clobbers A; keeps X, Y.
-C1:45F0 head Any widths. All registers are kept.
+C1:45F0 head A step that does nothing. Any widths. All registers are kept.
 C1:45F1 head In: A = number. Needs 16-bit A. Clobbers A; keeps X, Y.
 C1:45FF head Puts the layer at 7E:7000 in the order of the video memory and sends it. Needs 16-bit index; returns with 16-bit
 C1:45FF head A. Clobbers A, X, $03, $08-$09; keeps Y.
@@ -841,8 +844,10 @@ C1:6EB6 head Routine for each button, as in BattleList_Buttons.
 C1:6ED0 head Takes the entry: its number to actionNumber. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03,
 C1:6ED0 head $08-$09, $30-$31.
 C1:6F01 head Another button. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
-C1:6F21 head Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09.
-C1:6F2F head Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09.
+C1:6F21 head The entry above; above the first comes the second again. Any widths; returns with 16-bit A and index. Clobbers
+C1:6F21 head A, X, Y, $03, $08-$09.
+C1:6F2F head The entry below; below the second comes the first again. Any widths; returns with 16-bit A and index. Clobbers
+C1:6F2F head A, X, Y, $03, $08-$09.
 C1:6F3D head In: A = entry. Needs 8-bit A; returns with 16-bit A and index. Clobbers A, X, Y, $03, $08-$09.
 C1:6F4E head Whether there is somebody for it. In: $0490 = kinds of targets: with TARGET_BEATEN a beaten member is needed,
 C1:6F4E head with TARGET_ANY another one who is there. Out: $0490 and A = 0 for yes. Any widths. Clobbers A; keeps X, Y.
@@ -876,8 +881,8 @@ C1:761A head $03, $08-$09, $30-$31.
 C1:7643 head Shows all three. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, $03, $08-$09; keeps Y.
 C1:7680 head Writes experience and coins. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
 C1:7696 head The cursor is a battle object. Needs 16-bit A and index. Clobbers A, X, Y, $DA-$DD, $E0-$E5, $EA-$ED.
-C1:76BF head Needs 16-bit A and index. Clobbers A, X, Y.
-C1:76CF head Needs 16-bit index. Clobbers A, X, $E0-$E1; keeps Y.
+C1:76BF head Puts the cursor, the object in 7E:3F8A, at the chosen box. Needs 16-bit A and index. Clobbers A, X, Y.
+C1:76CF head Takes the cursor away. Needs 16-bit index. Clobbers A, X, $E0-$E1; keeps Y.
 C1:76D7 head Out: A = x, Y = y. Needs 16-bit A and index. Clobbers A, Y; keeps X.
 C1:7705 head Colours and an empty picture. Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09.
 C1:776A head Sends the letters and layer 3. Needs 16-bit A; returns with 16-bit index. Clobbers A, X, $03, $08-$09, $30-$31;
@@ -891,7 +896,8 @@ C1:786F head In: A = number of a text of the table FA:[0014], Y = place. Needs 1
 C1:7891 head Draws the letters at 7E:05E0 and their tiles. Needs 16-bit A and index. Clobbers A, X, Y.
 C1:78FD head Three battle objects; their records at $3F84, $3F86, $3F88. Needs 16-bit index; returns with 16-bit A. Clobbers
 C1:78FD head A, X, $03, $08-$09; keeps Y.
-C1:791F head Needs 16-bit index. Clobbers A, X, $E0-$E1; keeps Y.
+C1:791F head Takes the three boxes away, the objects in 7E:3F84, 3F86, 3F88. Needs 16-bit index. Clobbers A, X, $E0-$E1;
+C1:791F head keeps Y.
 C1:7935 head In: A = x; $3FB2 = y. Needs 16-bit A and index. Clobbers A, X; keeps Y.
 C1:793A head In: A = x; $3FB2 = y. Needs 16-bit A and index. Clobbers A, X; keeps Y.
 C1:793F head In: A = x; $3FB2 = y. Needs 16-bit A and index. Clobbers A, X; keeps Y.
@@ -1120,20 +1126,25 @@ C1:93F2 head $08-$09, $30-$31, $DA-$DD, $E0-$E5, $EA-$ED.
 C1:93FD head Needs 16-bit A and index. Clobbers A, X, Y, $03, $08-$09, $30-$31.
 C1:9407 head The cursor over the fighter; then a frame. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03,
 C1:9407 head $08-$09.
-C1:9422 head Any widths; returns with 16-bit A and index. Clobbers A, X, $E0-$E1; keeps Y.
+C1:9422 head Takes the cursor away, the object in cursorObject. Any widths; returns with 16-bit A and index. Clobbers A, X,
+C1:9422 head $E0-$E1; keeps Y.
 C1:942C head A whole side: a cursor over each of them. Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $03,
 C1:942C head $08-$09, $DA-$DD, $E0-$E5, $EA-$ED.
 C1:943E head Waits for a button. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, $03, $08-$09; keeps Y.
 C1:9456 head Routine for each button.
-C1:9470 head Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09, $30-$31, $E0-$E1.
-C1:9483 head Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09, $30-$31, $E0-$E1.
-C1:948A head Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09, $30-$31, $E0-$E1.
+C1:9470 head Back without a choice: a sound, all cursors away, the list wiped, battleTargets empty. Out: A = 1. Needs 16-bit
+C1:9470 head A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09, $30-$31, $E0-$E1.
+C1:9483 head Button A with all targets marked: goes back in the lists 1 and up (listKind), else takes them. Needs 16-bit A;
+C1:9483 head returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09, $30-$31, $E0-$E1.
+C1:948A head Button Y with all targets marked: goes back in the list 0, else takes them. Needs 16-bit A; returns with 16-bit
+C1:948A head index. Clobbers A, X, Y, $03, $08-$09, $30-$31, $E0-$E1.
 C1:948F head Needs 16-bit A; returns with 16-bit index. Clobbers A, X, Y, $03, $08-$09, $30-$31, $E0-$E1.
 C1:949F head Makes the cursors; battleTargets = all who are there. Any widths; returns with 16-bit A and index. Clobbers A,
 C1:949F head X, Y, $DA-$DD, $E0-$E5, $EA-$ED.
 C1:94D9 head In: X = record, Y = place in the list. Nothing for one that is not there or beaten. Needs 16-bit A and index.
 C1:94D9 head Clobbers A, Y, $DA-$DD, $E0-$E5, $EA-$ED; keeps X.
-C1:94F1 head Any widths; returns with 16-bit A and index. Clobbers A, X, Y, $E0-$E1.
+C1:94F1 head Takes the cursors away whose objects stand at 7E:7130, up to a 0. Any widths; returns with 16-bit A and index.
+C1:94F1 head Clobbers A, X, Y, $E0-$E1.
 C1:9507 head In: X = record of a fighter. Out: X = object of the cursor. Needs 16-bit index; returns with 16-bit A. Clobbers
 C1:9507 head A, X, $DA-$DD, $E0-$E5, $EA-$ED; keeps Y.
 C1:952F head In: X = record of a fighter. Out: A = x, Y = y over its head. Any widths; returns with 16-bit A and index.
@@ -1314,18 +1325,24 @@ C1:B0B2 head Y.
 C1:B0E0 head In: A = letter code, Y = place in the picture of layer 3, $54 = tile of the first letter. Needs 16-bit index;
 C1:B0E0 head returns with 8-bit A. Clobbers A, Y; keeps X.
 C1:B0F8 head Nothing calls it. Needs 8-bit A and 16-bit index. Clobbers Y; keeps A, X.
-C1:B0FE head 7,938 bytes that nothing reads.
+C1:B0FE head 7,938 bytes that look like tiles and then zeros. Nothing reads them: no operand of any code points in here, and
+C1:B0FE head the runs of docs/battle.md never touched them.
 C1:D000 head Offset of the packed tiles.
 C1:D002 head Offset of the packed picture; the two blocks follow.
 C1:EAE0 head 16 colours.
 C1:EB02 head Colours for LineColours, one for each line.
-C1:ED00 head Tiles of the marks of the windows.
+C1:ED00 head $140 bytes of tiles, the marks of the windows, for video memory $3300.
+C1:EE40 head Seven rows of 16 colours. Nothing reads them.
 C1:EF20 head 16 colours. Not reached.
 C1:EF42 head Colour of the letters of a list.
-C1:EF4A head Colours of the lines of a list.
-C1:EF52 head Colours of an entry that is refused.
-C1:F200 head Tiles of the windows.
-C1:FA00 head Tiles of layer 3 at $5000: letters and frames.
+C1:EF4A head Colour of the letters of an entry that is refused; three more colours that nothing reads.
+C1:EF52 head Colour of the letters of the entry under the cursor.
+C1:EF54 head Three colours, then tiles, 684 bytes. Nothing reads them.
+C1:F200 head $600 bytes of tiles, the frames of the windows, for video memory $3000.
+C1:F800 head 512 bytes 0 behind the tiles. Nothing reads them.
+C1:FA00 head Tiles of layer 3 for video memory $5000: letters and frames. $400 bytes are sent for the lists, $500 for the
+C1:FA00 head numbers of the rewards.
+C1:FF00 head 256 bytes in the form of cells of a layer. Nothing reads them.
 C2:0000 head Far entry, see BattleEntry_NewGame. The jumps from here to C2:002A are the interface of the bank. Any widths.
 C2:0000 head Clobbers A, X, $B0-$B1; keeps Y.
 C2:0003 head Far entry, see BattleEntry_Nothing. Any widths. Clobbers A; keeps X, Y.
@@ -1434,9 +1451,9 @@ C2:0747 head Fills a new object: script, no fighter, no parent, no sprite, no sp
 C2:0747 head BattleObject_CreateIn1. Needs 16-bit A and index. Clobbers A, Y, $DA-$DD; keeps X.
 C2:07DF head Gives an object another script. In: X = object, $E2, $E4, $EA-$EC as BattleObject_CreateIn1. Needs 16-bit A and
 C2:07DF head index. Clobbers A, Y, $DA-$DD; keeps X.
-C2:07FB head Makes an object for the windows: a cursor, a letter, a box of the lucky game. The set in objectForWindow, script
-C2:07FB head 0, the third group, the place in $0B86-$0B8A, the sprite in $0B8C-$0B94. Out: X = object. Needs 16-bit A and
-C2:07FB head index. Clobbers A, X, Y, $DA-$DD, $E0-$E5, $EA-$ED.
+C2:07FB head Makes an object for the windows: a cursor, a letter, a box of the lucky game. The set in the first word of
+C2:07FB head windowArgs, script 0, the third group, the place in $0B86-$0B8A, the sprite in $0B8C-$0B94. Out: X = object.
+C2:07FB head Needs 16-bit A and index. Clobbers A, X, Y, $DA-$DD, $E0-$E5, $EA-$ED.
 C2:0851 head Takes the sprite of the object X away and frees it. X or the sprite that are no addresses of such records count
 C2:0851 head as faults (Battle_Fault with $10, $12). Needs 16-bit A and index. Clobbers A, $E0-$E1; keeps X, Y.
 C2:0894 head Sets BATTLE_SIDE_BEATEN and BEATEN_MEMBERS when none of the members stands. Nothing calls it. Needs 16-bit A and
@@ -1779,7 +1796,7 @@ C2:31A8 head it calls more of the direct page.
 C2:31CE head Command 42: the object is the shadow of its parent.
 C2:31DA head By the wait state of the object.
 C2:31DE head Takes the sprite of a shadow and puts the parent into variable 0.
-C2:3240 head Each frame: the place of the parent on the ground, seen or not as shadowFlags of the parent says; ends when they
+C2:3240 head Each frame: the place of the parent on the ground, seen or not as figureShown of the parent says; ends when they
 C2:3240 head are 0.
 C2:32CA head Command 43: starts a sequence of the sprite: its number in the lower half, how it runs in bits 4 and 5, turned
 C2:32CA head round with bit 7. Needs 16-bit A and index. Clobbers A, X, Y, D, $60-$61, $E0-$E5 and in what it calls more of
@@ -2224,7 +2241,7 @@ C2:641D head Command C3: the object shows a figure of this kind (BattleObject_Nu
 C2:6491 head Command C4: ends it.
 C2:64BB head Command C5: the object has nothing to show any more. Needs 16-bit A and index. Clobbers A, X, Y, D, $60-$61 and
 C2:64BB head in what it calls more of the direct page.
-C2:64C9 head Command C6: the values of the figure, bytes from shapeValues on, and shows it.
+C2:64C9 head Command C6: the values of the figure, bytes from value1 on, and shows it.
 C2:64FE head Command C7: makes the picture light, by this step in each frame. Needs 16-bit A and index. Clobbers A, X, Y, D
 C2:64FE head and in what it calls more of the direct page.
 C2:650A head By the wait state of the object.
@@ -2525,3 +2542,19 @@ C2:9E75 head keeps X, Y.
 C2:9E89 head IRQ of the SA-1 when the main processor has started the conversion: starts its DMA and sets $3480. Runs on the
 C2:9E89 head SA-1. Any widths; returns with 8-bit A. Clobbers A; keeps X, Y.
 C2:9FCA head $FF to the end of the part.
+C2:E654 head The scripts of the objects that belong to the engine itself: 56 addresses of sets, then sets and scripts. Read
+C2:E654 head by create_common (BattleCmd_CreateCommon). Codec battle_script.
+C2:F967 head Seven words for BattleCmd_ShowWord: addresses, then a count and the letters. Behind them $FF to the end of the
+C2:F967 head bank.
+F5:0000 head The scripts of members and monsters: the address of the table of sets, 512 addresses, sets, scripts. Codec
+F5:0000 head battle_script.
+FA:6000 head The events of the battle: the address of the table with their sets, the one of the table for backgrounds, then
+FA:6000 head sets and scripts. Codec battle_script.
+FF:BBFF head The scripts of the parade at the end of the game: 49 addresses of sets, then sets and scripts. The engine is
+FF:BBFF head that of the battle. Codec battle_script.
+FF:E8E4 head 117 words that the step write (E3 12) puts on the screen: addresses, then a count and the letters.
+FF:F105 head Nothing reads these $6FB bytes: no pointer in a table, a script or the code leads here. The first $4FB are the
+FF:F105 head same as those from FF:F905 on, so they are an older copy of the letters.
+FF:F800 head Tiles of the letters of the parade, $600 bytes, sent to the video memory at $5000.
+FF:FE00 head Nothing reads these $200 bytes: the transfer of the letters ends in front of them. They look like words of the
+FF:FE00 head parade.

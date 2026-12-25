@@ -8,7 +8,7 @@ C2:AE37 ^FighterRecords  # ptr24 bank byte of the pointer at C2:AE32
 C2:AE49 .loword(MonsterRecords)  # ptrimm, trace.txt:5
 C2:AE53 .loword(FighterRecords)  # ptr24 low word to C2:AE53, used by [$00A6]
 C2:AE58 ^FighterRecords  # ptr24 bank byte of the pointer at C2:AE53
-C2:DED4 .loword(data_C2E654)  # ptr24 low word to C2:DED4, used by [$00EA]
-C2:DED9 ^data_C2E654  # ptr24 bank byte of the pointer at C2:DED4
-C2:E160 .loword(data_C2E654)  # ptr24 low word to C2:E160, used by [$00EA]
-C2:E165 ^data_C2E654  # ptr24 bank byte of the pointer at C2:E160
+C2:DED4 .loword(BattleScript_Common)  # ptr24 low word to C2:DED4, used by [$00EA]
+C2:DED9 ^BattleScript_Common  # ptr24 bank byte of the pointer at C2:DED4
+C2:E160 .loword(BattleScript_Common)  # ptr24 low word to C2:E160, used by [$00EA]
+C2:E165 ^BattleScript_Common  # ptr24 bank byte of the pointer at C2:E160

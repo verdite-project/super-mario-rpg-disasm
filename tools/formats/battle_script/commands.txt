@@ -1,0 +1,254 @@
+# The commands of the battle objects, C2:0C5C: code, name, fields, what it does. A star behind the name: the script does not go on behind it.
+# Fields: u s h = a byte as number, with sign, in hex; u2 s2 h2 = a word; the others are in objlang.py (TYPES).
+# Behind the command E3 stands the number of a step of the parade (FF:B75D) with fields of its own: the lines "E3.xx".
+# What a command asks of its reader: docs/formats/battle-scripts.md; that page's table is made from this file.
+00 sprite way:flags slot:flags2 number:sprite sequence:u look:h vram:h2 ; gives the object a sprite. way: bits of BattleSprite+0; slot: bits of +1; vram: its place in the video memory
+01 place from:place x:s2 y:s2 height:s2 ; puts the object somewhere: axes, and from what the numbers count
+02 stay* ; the script stays here; the object goes on moving
+03 change_sprite way:flags slot:flags2 number:sprite sequence:turned ; another picture for the sprite, in a frame with an even number
+04 wait_motion until:until frames:u2 ; waits until all the named goals are reached, or the ground, or the frames are over
+05 remove_sprite ; takes the sprite away
+06 create flags:object set:set entry:entry group:group ; makes an object with a script of a set of this bank
+07 end* ; frees the object
+08 speed axes:speeds speed:s2 goal:s2 change:s2 ; for the named axes: the speed, the speed it goes to, the change in a frame; 256 is one pixel
+09 jump* to:script ; goes on there
+0A next_frame ; goes on in the next frame
+0B goal from:place x:s2 y:s2 height:s2 ; where the object stops
+0C aim way:aim value:s2 value2:s2 ; works out the speeds that lead to the goal
+0D chase frames:u2 speed:s2 ; turns towards the goal in each frame until it is there or the frames are over
+0E clear_goals ; no goals
+0F stop ; all speeds 0
+10 call to:script ; a piece of script that ends with return
+11 return* ; back behind the call
+12 wait_speed axes:axes ; until the speed of one of these axes is below one pixel, or is its goal
+13 lead_battle* ; gives the turns: the first object of the battle
+14 member_turn* ; the turn of a member
+15 monster_turn* ; the turn of a monster
+16 end_turn ; gives the turn back
+17 sprite_from_variables ; as sprite, with the values from v1 on
+18 wait_flags flags:battle ; until one of these bits of battleFlags is set
+19 wait_no_turn ; until no fighter has the turn
+1A set_sprite_flags bits:flags ; bits of BattleSprite+0
+1B clear_sprite_flags bits:flags ; the same
+1C set_sprite_flags2 bits:flags2 ; bits of BattleSprite+1
+1D clear_sprite_flags2 bits:flags2 ; the same
+1E set_object_flags bits:object ; bits of the object
+1F clear_object_flags bits:object ; the same
+20 set_byte place:source ; a byte into a variable
+21 set place:source ; a word into a variable
+22 store_byte place:source ; the byte of a variable to that place
+23 store place:source ; the word of a variable to that place
+24 if_byte_equal place:source to:script ; jumps when both are the same
+25 if_equal place:source to:script ; the same for words
+26 if_byte_other place:source to:script ; jumps when they are not the same
+27 if_other place:source to:script ; the same for words
+28 if_byte_less place:source to:script ; jumps when the variable is less, by the sign of the difference
+29 if_less place:source to:script ; the same for words
+2A if_byte_not_less place:source to:script ; jumps when it is not less
+2B if_not_less place:source to:script ; the same for words
+2C add_byte place:source ; to a variable
+2D add place:source ; the same for words
+2E subtract_byte place:source ; from a variable
+2F subtract place:source ; the same for words
+30 increase_byte variable:var ; plus 1
+31 increase variable:var ; the same for a word
+32 decrease_byte variable:var ; minus 1
+33 decrease variable:var ; the same for a word
+34 clear_byte variable:var ; 0
+35 clear variable:var ; the same for a word
+36 set_bits variable:var bits:h ; bits of a variable
+37 clear_bits variable:var bits:h ; the same
+38 if_bits variable:var bits:h to:script ; jumps when one of them is set
+39 if_no_bits variable:var bits:h to:script ; jumps when none of them is
+3A start_hit ; the objects of all fighters in battleTargets get script 2 of their sets
+3B hit_part_done ; this object has done its part of the hit
+3C wait_no_flags flags:battle ; until none of these bits of battleFlags is set
+3D picture_time value:u ; prepares an order of the windows that no script can give
+3E show_amount ; the number of the last hit flies up from the object
+3F create_common flags:object set:common entry:entry group:group ; as create, with a set of common.txt
+40 wait_bits variable:var bits:h ; until one of them is set
+41 wait_no_bits variable:var bits:h ; until none of them is
+42 be_shadow* ; the object is the shadow of its parent
+43 animate sequence:sequence ; starts a sequence of the sprite
+44 goal_in_row distance:u ; a goal on the diagonal of the fighter in v0
+45 take_target ; the first of battleTargets into v0
+46 resume_after_hit* ; the hit is done; a fighter that has hit itself goes on with its own script
+47 call_by variable:var table:scripts ; calls the piece that the table has for the value of a variable
+48 jump_by* variable:var table:scripts ; goes on there
+49 choose_action* ; the player chooses with the four buttons what the member does
+4A choose_other* ; between defence and running away
+4B choose_enemy* ; the target of the weapon
+4C choose_special* ; a special move
+4D choose_thing* ; a thing
+4E wait_sequence ; until the sequence of the sprite has come to its end
+4F stop_if_gone ; the object stops here when its fighter is beaten and taken out
+50 if_beaten to:script ; jumps when its fighter is beaten
+51 if_not_beaten to:script ; jumps when it is not
+52 if_flags flags:battle to:script ; jumps when one of these bits of battleFlags is set
+53 if_no_flags flags:battle to:script ; jumps when none of them is
+54 wait_hit1 ; for the first part of the hit
+55 wait_hit2 ; for the second
+56 wait_hit3 ; for the third
+57 wait_amount ; until the number of the hit is gone
+58 make_shadow ; makes the shadow of the object
+59 show_shadow ; the shadow is seen
+5A hide_shadow ; it is not
+5B set_flags flags:battle ; bits of battleFlags
+5C clear_flags flags:battle ; the same
+5D lend whom:lend number:u script:script ; the object of a fighter runs this script and then goes on with its own
+5E end_lent* ; the end of such a script
+5F if_member member:member to:script ; jumps when this member is among the three
+60 if_no_member member:member to:script ; jumps when it is not
+61 next_frame2 ; as next_frame
+62 show_members* ; the three members, to choose one
+63 show_name what:h ; the name of a monster, a spell or a thing by the number in v0, for $30 frames
+64 call_by_first table:scripts ; as call_by, with v0
+65 jump_by_first* table:scripts ; as jump_by, with v0
+66 look_up_byte table:words variable:var ; the byte for v0 from a table of words
+67 look_up table:words variable:var ; the word
+68 create_own table:sets entry:entry ; makes an object with a set of this script; v0 = its number
+69 take_action ; actionNumber into v0
+6A random_byte variable:var below:u ; a random number into a variable
+6B random variable:var below:u2 ; the same for a word
+6C show_hit ; the picture of a member that is hit, by the hit and by the states
+6D stand_after_hit ; the picture in which a member stands after it
+6E show_fall ; a member without HP falls
+6F follow_path way:path steps:u2 list:steps frames:u ; from step to step, x and y
+70 layer_over_sprites ; the third layer over the picture, half and half
+71 layers_plain ; no colour sum
+72 show_picture end:end number:picture ; loads a layer picture at the place of the object
+73 remove_picture ; ends it and wipes its layer
+74 wait_window_flags bits:h2 ; until one of these bits of windowFlags is set
+75 wait_no_window_flags bits:h2 ; until none of them is
+76 forget_picture ; the layer picture stays where it is, without the object
+77 show_layer how:layers ; starts the layer picture and shows its layer
+78 hide_layer how:layers ; stops it and hides the layer
+79 change_cycle which:u first:u last:u frames:u ; changes one of the two colour cycles of the background
+7A show_message how:message number:u ; a text in the window for messages
+7B wait_window ; until the windows have no order
+7C create_event flags:object set:event entry:entry group:group ; as create, with a set of the events
+7D end_battle* ; what follows when one side is beaten
+7E fade_picture_out frames:u ; the colours of the layer picture go to black
+7F stand_still ; sequence 0 of the sprite
+80 turn_colours way:u places:h frames:u ; makes an object that turns the colours of the sprite
+81 end_colours ; frees the object itself, not that one
+82 turn_colours_step* ; what the object of turn_colours does
+83 copy_sprite how:flags ; a sprite that shows what that of the parent shows
+84 sprite_row whose:whose row:h ; another row of colours for a sprite; bit 7 of whose: its former one
+85 tint_colours what:tint frames:u ; fades colours of the picture
+86 start_swing layers:h2 x:u y:u speed:s2 ; layers swing to and fro
+87 end_swing ; they stop
+88 show_sprite ; the sprite is seen
+89 hide_sprite ; it is not
+8A fade_picture_in frames:u ; the colours of the layer picture come from black
+8B set_layers shown:h2 sum:h2 ; TM and TS, CGWSEL and CGADSUB
+8C thaw ; everything moves again
+8D freeze ; all objects that are there now stand still
+8E tint_layers what:h how:h ; colours of the background go to another colour and back
+8F set_window kind:u ; the registers of the windows, from a row of WindowKinds
+90 clear_window ; no windows
+91 nothing2 value:h ; nothing
+92 nothing3 value:h2 ; nothing
+93 nothing5 value:h2 value2:h2 ; nothing
+94 word_letters* ; what the object of show_word does
+95 make_word ; prepares the object that brings the letters
+96 show_word unread:u number:u x:s y:s ; writes a word with letters that are objects
+97 end_word ; waits for it and takes it away
+98 show_bonus ; the word of the bonus that the fighter has won
+99 fixed_colour way:h red:u green:u blue:u ; the fixed colour, with the colour sum unless bit 7 of way is set
+9A no_fixed_colour ; black
+9B light way:light speed:u colour:h ; light from above or below comes or goes; waits for it
+9C start_wave layer:h way:u speed:s2 height:u2 length:s2 ; a wave runs through a layer
+9D end_wave layer:h ; it ends
+9E sprite_depth whose:whose depth:h ; between which layers the sprite stands
+9F await_turn_end ; until no turn is under way
+A0 event_over ; the event is over
+A1 leave_battle ; the fighter goes, as script 4 of its set says
+A2 follow_goals from:place way:aim until:until count:u list:goals ; one goal after the other
+A3 layer_fx number:fx ; one of the large effects on the layers
+A4 show_puff ; the cloud in which a beaten monster goes
+A5 take_parent ; has its parent back
+A6 leave_parent ; the object does not move with its parent
+A7 judge_hit good:script ; waits for the sequence, works the attack out and judges the press; a good one jumps
+A8 wait_window_done bits:h2 ; until one of these bits of windowDone is set
+A9 nothing5b value:h2 value2:h2 ; nothing
+AA sound request:h2 values:h2 ; any request to the sound
+AB effect number:effect ; in the middle
+AC effect_at number:effect pan:u ; with its place, 0 left, 255 right
+AD nothing4 value:h value2:h2 ; nothing
+AE effect2 number:effect ; in the other two voices
+AF effect2_at number:effect pan:u ; the same with its place
+B0 song number:song ; with the full volume
+B1 song_at number:song volume:u2 ; with this volume
+B2 sound_end ; request $0A
+B3 sound_pause ; request $0C
+B4 sound_tempo value:h2 ; request $0D
+B5 sound_fade time:u goal:u ; request $12
+B6 sound_fade2 time:u goal:u ; request $13
+B7 stop_effects ; request $20
+B8 change_colour frames:u place:u count:u list:colours ; one colour of the sprite takes one value after the other
+B9 change_colour_step* ; what the object of change_colour does
+BA window_values values:words1 ; words for windowArgs from the second on
+BB choose_target rule:u ; the rules choose; the first target into v0
+BC bag_thing thing:s2 ; into the bag, or out of it when negative; result in v1
+BD bag_special thing:s2 ; the same for the special things
+BE coins amount:s2 ; gives or takes coins; v1 is not 0 when it does not go in full
+BF sprite_colours whose:whose distance:u ; other colours for a sprite: a distance in E5
+C0 start_cycle how:h row:u from:u rows:u ; a colour cycle
+C1 bag_equipment thing:s2 ; as bag_thing, for what is worn
+C2 raise_by_target what:raise ; the place or the goal higher by the height of the fighter in v0
+C3 start_shape kind:shape ; the object shows a shape from now on
+C4 end_shape ; it does not
+C5 forget_shape ; the shape stays, without the object
+C6 shape_values values:bytes1 ; the bytes of the shape, and shows it
+C7 fade_in step:u ; makes the picture light
+C8 fade_out step:u ; makes it dark
+C9 load_ground number:ground ; another background
+CA judge_defence ; the press of a member that is hit; after a good one the object ends
+CB sprite_speed speed:u ; how fast the sequences run: 1, 2 or 4 times
+CC judge_prepare ; the press while a spell begins
+CD judge_end ; the press at the end of a spell
+CE judge_press4 back:u start:u good:u good_end:u end:u other:script ; four limits, from so many frames back on; without a good press it jumps
+CF judge_press2 back:u start:u end:u other:script ; the same with two
+D0 judge_within frames:u other:script ; gives the player so many frames
+D1 start_clock ; the clock of the presses
+D2 judge_many frames:u ; the frames since start_clock; result in v1
+D3 count_turns frames:u2 most:u ; how often the cross changes in this time; result in v1
+D4 hold_button limit1:u limit2:u limit3:u limit4:u frames:u ; how long a button is held; result in v2
+D5 join_monster how:join monster:monster unread:u ; the object is a monster of the battle
+D6 leave_monster ; it is not any more
+D7 level_up* ; the screen of new levels
+D8 take_target_at last:script ; battleTargets at place v1 into v0; behind the last it jumps
+D9 run_away* ; the party runs away
+DA create_here flags:object script:script group:group ; makes an object with a script of this one
+DB create_by_variables table:sets variable:var ; makes an object: v0 = set, the variable = its script
+DC number_colours ; the second row of colours for the numbers
+DD start_line_colours band:u length:u colour:u lines:u times:u ; another colour on each line; waits for it
+DE end_line_colours ; it ends
+DF freeze_fighters ; the fighters stand still, everything else goes on
+E0 bag_thing_of_first ; as bag_thing, with v0
+E1 call_event set:event entry:entry ; a script of the events
+E2 return_event* ; back into this bank
+E4 change_list ; the sprite before the others or behind them
+E5 hold_cycles on:u ; the colour cycles stand still or go on
+E6 revive_members ; beaten members stand up with 1 HP
+E3.00 mix_rows steps:u frames:u row1:u row2:u to:u first:u last:u ; a row of colours goes from one of the packed rows to another
+E3.01 play_rows list:rows count:u to:u first:u last:u ; one packed row after the other, each for its frames
+E3.02 turn_row frames:u row:h first:u last:u ; turns the colours of a row, with bit 7 the other way
+E3.03 mix_sprite_rows steps:u frames:u row1:u row2:u first:u last:u ; the same as mix_rows for the colours of the object's sprite
+E3.04 end_rows ; ends what turn_row has begun
+E3.05 freeze_others off:u ; 0: the other objects stand still; else they go on
+E3.06 play_rows2 list:rows count:u to:u first:u last:u ; as play_rows, among the second objects
+E3.07 roll_in way:u picture:u row:u to:u ; a picture comes into the first layer, column by column; the object stands on it
+E3.08 create_parade flags:object set:u entry:entry group:group ; as create, with a set of the parade
+E3.09 if_right_of x:s2 to:script ; jumps when the object is at this place or right of it
+E3.0A wait_left x:s2 ; until it is there or left of it
+E3.0B wait_right x:s2 ; until it is right of it
+E3.0C wait_up y:s2 ; until it is there or above it
+E3.0D mix_colours steps:u frames:u colour1:h2 colour2:h2 ; the colours of the first row go from a mix with one colour to a mix with the other
+E3.0E set_row from:u to:u ; a packed row at once
+E3.0F random_place ; one of 32 places
+E3.10 send from:h2 vram:h length:h ; sends pictures: all three without their lower byte
+E3.11 wait_buttons ; $B4 frames; the object ends unless the player holds B, Y and up all the time
+E3.12 write number:u at:h look:h2 frames:u ; writes a word letter by letter on layer 3
+E3.13 wait_song ; until the song is over

@@ -24,3 +24,10 @@ ptrfield C1:5933 ptr16 bank=C1
 ptrfield C1:5936 ptr16 bank=C1
 ptrfield C1:5939 ptr16 bank=C1
 ptrfield C1:593C ptr16 bank=C1
+
+# Free space behind the scripts: nothing in the tables or in any script leads there (docs/formats/battle-scripts.md)
+filler C2:F9A3-C3:0000
+filler F5:FEEB-F6:0000
+filler FA:ED44-FB:0000
+filler FF:F105-FF:F800
+notptr C1:7E1F-C1:7E23      # the first two of LayerFx17_Steps are the numbers of polygons

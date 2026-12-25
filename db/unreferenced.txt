@@ -19,6 +19,7 @@ C0:F4A8  code   sub_C0F4A8
 C0:F4E8  code   sub_C0F4E8
 C1:0018  code   Windows_Nothing
 C1:07F1  code   TestMenu2_Show
+C1:087D  raw    TestMenu_BytesUnread
 C1:0911  code   LayerWave_MakeOldList
 C1:0C7E  code   LayerFx_TestLines
 C1:0CFC  code   LayerFx_TestLight
@@ -34,9 +35,8 @@ C1:67C9  code   BattleList_MoveCursorOld
 C1:6CA1  code   MonsterName_TimesEight
 C1:778E  code   Rewards_FillTilesOld
 C1:784A  code   Rewards_TwoDigitsOld
+C1:7D2B  raw    ShapeTest_Points5Unread
 C1:A254  code   SpriteTest_ColourSum
-C1:B0B2  code   Window_WriteWordsOld
-C1:B0F8  code   Window_PutTileOld
 C2:0015  code   LevelUp_Enter2
 C2:0277  code   Battle_FadeOutSlow
 C2:02DE  code   Battle_WaitFramesInA
@@ -144,10 +144,16 @@ C4:05CB      # SoundEffects_UnusedReadCount: behind an rts; its twin at C4:05DC 
 C2:A274  typed  UnusedScripts
 
 # Data of the battle that nothing reads: no routine names the address, and the tables in front of them end by their readers' counts
-C1:087D  raw    TestMenu_BytesUnread
-C1:7D2B  raw    ShapeTest_Points5Unread
-C1:B0FE  raw    WindowsBankFiller
+C1:B0B2  code   Window_WriteWordsOld
+C1:B0F8  code   Window_PutTileOld
+C1:B0FE  raw    WindowsBankUnread
+C1:EE40  raw    WindowColoursUnread
+C1:EF54  raw    ListTilesUnread
+C1:F800  raw    FrameTilesUnread
+C1:FF00  raw    LetterTilesUnread
 C2:3119  raw    AmountPlacesUnread
 C2:455D  raw    HitColoursUnread
 C2:7E0F  raw    SpriteBitsUnread
 C2:9FCA  raw    BattleEndFiller
+FF:F105  raw    ParadeLettersUnread
+FF:FE00  raw    ParadeLettersEndUnread

@@ -1,0 +1,53 @@
+# The words of the script files for cells of the game: where, address or place, name, how many of them ("name[3]").
+# The names are those of the database (db/modules/*/ram.txt and structs.txt); selftest.py compares them.
+work $0700 battleFlags
+work $0724 forbiddenCommands
+work $072A battleAction
+work $072C actionNumber
+work $0730 battleTargets
+work $0750 actingFighter
+work $078E savedTarget
+work $0B80 windowTask
+work $E000 scriptVariables 32
+work $FA00 battleRound
+work $FA1F battleBonusFlag
+bank0 $3014 padPressed
+bank0 $304E pressAlwaysGood
+object $00 flags
+object $0A fighter
+object $0C parent
+object $0E sprite
+object $2A figure
+object $2C layerPicture
+object $32 xPos
+object $36 yPos
+object $3A height
+object $40 xGoal
+object $42 yGoal
+object $44 heightGoal
+object $47 figureShown
+object $4F numberDone
+object $60 v 16
+sprite $03 number
+sprite $2E vramPlace
+fighter $00 status
+fighter $01 number
+fighter $11 hp
+fighter $1A experience
+fighter $1D armour
+fighter $1E accessory
+fighter $20 spells
+fighter $2D bonusWon
+fighter $2E weaponNumber
+fighter $3B xPos
+fighter $3C yPos
+fighter $3D height
+fighter $40 states
+fighter $41 protection
+fighter $43 stateTurns
+fighter $64 ownVariable
+fighter $70 speedNow
+fighter $72 attackNow
+fighter $74 defenceNow
+fighter $76 magicAttackNow
+fighter $78 magicDefenceNow
