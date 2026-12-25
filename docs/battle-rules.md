@@ -196,7 +196,7 @@ Proved by the code; whether they show in the game is said for each.
 | `Timing_AddCharge` | Stores $0100 at `hitDamage` where the other routines set `targetIsMember` and `attackerIsMember`. The spell itself has left the values of its last target there, a monster, so that `Fighter_Defeat` still takes the right way. |
 | `Member_AddThing` | Magic defence has no lower limit, as the four other values have. |
 | `ThingSpecial_AddValues` | The lasting values are bytes that are added without a limit: above 255 they start from 0. |
-| `Bag_AddSpecial`, `Bag_RemoveSpecial` | They look at 30 places, but the 30th, 7F:F8BD, is the first of the lasting variables of the monsters' scripts. |
+| `Bag_AddSpecial`, `Bag_RemoveSpecial` | They look at 30 places, but only 15 belong to the bag: behind them are the coins (7F:F8AF), the FP and the lasting variables of the monsters' scripts. A 16th special thing would be written there as soon as one of these bytes is $FF. |
 | `Rules_Chance` with 100 | A certain capture fails once in 101 times. |
 
 ## Work of the SA-1

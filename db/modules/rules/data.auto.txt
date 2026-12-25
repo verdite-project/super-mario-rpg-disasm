@@ -2,3 +2,12 @@
 # Words/longs inside data or codec ranges that the generator writes as label references.
 C2:D3A5 +$A ptr16 bank=C2  # loaded at C2:D381 into pointer $00E4
 C2:D4FE +$24 ptr16 bank=C2  # loaded at C2:D2E0 into pointer $00E8
+F9:0026 +$200 ptr16 bank=F9  # battle: monster_addresses
+F9:142A +$200 ptr16 bank=F9  # battle: reward_addresses
+F9:30AA +$200 ptr16 bank=F9  # monster: addresses
+F9:6554 +$200 ptr16 bank=F9  # battle: speech_addresses
+F9:9FD1 +$200 ptr16 bank=F9  # battle: thought_addresses
+FA:0000 +$2 ptr16 bank=FA  # loaded at C1:787A, used as the index of C1:7881
+FA:26F1 +$5C ptr16 bank=FA  # battle: notice_addresses
+FA:2B80 +$36 ptr16 bank=FA  # battle: spell_text_addresses
+FA:2F20 +$200 ptr16 bank=FA  # battle: thing_text_addresses

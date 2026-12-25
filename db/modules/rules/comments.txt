@@ -253,10 +253,10 @@ C2:AD74 head battleTargets = a fighter chosen before, or 0; 16-bit A and index, 
 C2:AD74 head With nobody to choose from, a random pick divides by 0 (Rules_Random). Clobbers A, X, Y, $44, $46, $A4-$AF,
 C2:AD74 head targetCandidates.
 C2:ADE8 head The list to choose from for bits 3 and 4 of targetRules.
-C2:ADF0 head One fighter: the one chosen before, else a random one of the side that TARGET_MEMBERS says. In: targetRules;
+C2:ADF0 head One fighter: the one chosen before, else a random one of the side that TARGET_FOES says. In: targetRules;
 C2:ADF0 head 16-bit A and index, D = DB = 0; out the same. Out: candidateList, listEnd, TARGET_ANY set. Clobbers A.
 C2:AE2D head All fighters. In: 16-bit A and index, D = DB = 0; out the same. Out: candidateList, listEnd. Clobbers A.
-C2:AE3D head The side that TARGET_MEMBERS says. In: targetRules; 16-bit A and index, D = DB = 0; out the same. Out:
+C2:AE3D head The side that TARGET_FOES says. In: targetRules; 16-bit A and index, D = DB = 0; out the same. Out:
 C2:AE3D head candidateList, listEnd. Clobbers A.
 C2:AE5E head Takes the FP of a spell from the monster. In: ruleFighter, actionNumber = the spell; 16-bit A and index, D = DB
 C2:AE5E head = 0; out the same. Out: scriptArg1 = 1, the FP paid and targetRules = who may be a target; or scriptArg1 = 0 and

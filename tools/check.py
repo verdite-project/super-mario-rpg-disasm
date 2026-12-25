@@ -29,6 +29,9 @@ def parts(build):
     yield "shiftcheck", [py, "tools/dis/shiftcheck.py", "selftest"]
     yield "sound", [py, "tools/formats/sound/cli.py", "verify", "--build-dir", build + "-sound"]
     yield "sound-edits", [py, "tools/formats/sound/selftest.py", "errors"]
+    for name in ("battle", "monster"):
+        yield name, [py, "tools/formats/%s/cli.py" % name, "verify", "--build-dir", "%s-%s" % (build, name)]
+        yield name + "-edits", [py, "tools/formats/%s/selftest.py" % name, "errors"]
     yield "build", [py, "tools/build.py", "--build-dir", build, "--strict-assets"]
     for name in test_classes():
         yield "unit-" + name.split(".tests.")[-1], [py, "-m", "unittest", name]

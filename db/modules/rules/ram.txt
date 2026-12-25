@@ -30,7 +30,11 @@
 7F:F800 100 memberRecords        note=20 bytes for each member, as Fighter from level to spells
 7F:F864 30 bagEquipment
 7F:F882 30 bagThings
-7F:F8A0 29 bagSpecials          note=the code looks at 30 places; the last is lastingVariables
+7F:F8A0 15 bagSpecials          note=Bag_AddSpecial and Bag_RemoveSpecial look at 30 places, up to lastingVariables
+7F:F8AF 2 savedCoins
+7F:F8B1 1 savedFp
+7F:F8B2 1 savedMostFp
+7F:F8B3 2 savedFrogCoins
 7F:F8BD 16 lastingVariables      note=saved copy of the last 16 script variables
 
 # Scratch
