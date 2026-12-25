@@ -1,0 +1,103 @@
+# The objects of a battle, in bank 40 from 2000 on. X is the address of one. BattleObjectSlots1-3 are the lists of the places.
+struct BattleObject size=$80
+  $00 2 flags              # OBJECT_...
+  $02 2 script             # address of the next command
+  $04 2 scriptBank         # upper byte 0
+  $06 2 count              # frames that a command still waits; in a fade the lower byte is the step, the upper one the light
+  $08 2 step               # step of a command that takes several frames, 0 at its start
+  $0A 2 fighter            # record in bank 7E, $FFFF for none
+  $0C 2 parent             # object that made it, $FFFF for none
+  $0E 2 sprite             # record in bank 40, $FFFF for none
+  $10 2 xSpeed             # 1/256 points for each frame
+  $12 2 xSpeedGoal
+  $14 2 xSpeedStep
+  $16 2 xWay               # points in this frame
+  $18 2 ySpeed
+  $1A 2 ySpeedGoal
+  $1C 2 ySpeedStep
+  $1E 2 yWay
+  $20 2 heightSpeed
+  $22 2 heightSpeedGoal
+  $24 2 heightSpeedStep
+  $26 2 heightWay
+  $2A 2 shapeKind          # shape that goes with the object (BattleObject_ShapeKinds), $FFFF for none; bit 8: the second pair of windows
+  $2C 2 layerPicture       # place of a layer picture that goes with the object, $FFFF for none; bit 15: in each frame
+  $2E 2 colourObject       # object of an effect of colours on this one
+  $30 2 xFraction          # the upper byte counts
+  $32 2 xPos
+  $34 2 yFraction
+  $36 2 yPos
+  $38 2 heightFraction
+  $3A 2 height
+  $3C 2 command            # number of the command that runs
+  $3E 2 parentBefore
+  $40 2 xGoal              # $8000 for none
+  $42 2 yGoal
+  $44 2 heightGoal
+  $47 1 shownFlags         # not 0: the shape is put down in each frame; for the shadow bit 0 seen, 0 in all ends it
+  $48 2 value1             # of the shape; a colour effect keeps its own things here
+  $4A 2 value2
+  $4C 2 value3
+  $4E 2 value4
+  $4F 1 numberDone         # bit 0
+  $50 2 lentFlags          # these five: what the object had when a script was lent to it, $FFFF for none
+  $52 2 lentScript
+  $54 2 lentScriptBank
+  $56 2 lentStep
+  $58 2 lentParent
+  $5C 2 messageLow         # of the text that a monster says while this object waits
+  $5E 2 messageHigh
+  $60 30 variables         # v0 to v14, two bytes each when a command takes a word
+  $7E 2 stackDepth         # 0, then -2 for each address of a call that is kept below the end of the record
+end
+
+# What is seen of an object, in bank 40 from 4000 on. X is the address of one. BattleSpriteSlots is the list of the places.
+struct BattleSprite size=$40
+  $00 1 flags              # SPRITE_...
+  $01 1 state              # SPRITE_FIRST and the four behind it in consts.txt; bit 1 a copy, bits 6-7 keep the picture
+  $02 1 work               # bit 0 done in this frame, 1 a picture is to be prepared, 2-3 speed, 5 new, 6 nothing to show, 7 made of blocks
+  $03 2 number             # in E5:0000; of a copy the address of the sprite it is copied from
+  $05 1 sequenceWanted
+  $06 1 sequence
+  $07 2 sequencePos        # address in the animation
+  $09 1 frame              # place in the sequence
+  $0A 1 frameCount
+  $0B 1 frameLength
+  $0C 2 mold               # address of the arrangement of tiles
+  $0E 2 moldBefore
+  $10 2 pictures           # address and bank of the tiles
+  $12 1 picturesBank
+  $13 2 colours            # address in bank E5
+  $15 1 coloursOffset
+  $16 2 animation          # address and bank
+  $18 1 animationBank
+  $19 1 tileCount          # places in the video memory, 16 bytes to a unit
+  $1C 2 moldPart
+  $1E 2 moldPartBank
+  $20 1 sequenceBefore     # while a window is open
+  $24 2 tileBuffer         # address in bank 40 of the tiles to send
+  $26 2 tileBytes          # how many, 0 for none
+  $28 2 tileBufferNext
+  $2A 1 listPlace          # in the list of the hardware sprites
+  $2B 1 listCount
+  $2C 1 attributes
+  $2D 1 attributes2        # colours and depth, as in the hardware sprite
+  $2E 2 vramPlace
+  $30 2 xPos
+  $32 2 yPos
+  $34 2 height
+end
+
+# One of the two pictures of a layer that a command shows, 7E:2E00 and 7E:2E18. X or Y is the address.
+struct LayerPicture size=$18
+  $00 2 number             # $FFFF for none
+  $02 2 xScroll
+  $04 2 yScroll
+  $06 2 xOffset
+  $08 2 yOffset
+  $0A 2 layer              # 1: layer 2; 2: layer 3
+  $0C 3 sequence           # address of the pairs (length, picture)
+  $10 2 sequencePos
+  $12 2 framesLeft
+  $14 2 fixedPicture
+end

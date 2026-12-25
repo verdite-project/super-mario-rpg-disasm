@@ -1,0 +1,34 @@
+# Addresses in the code of the battle
+ptrimm C2:73CD bank=C2      # BattleSprite_LeaveBack as battleSa1Program, like C2:73D2
+ptrimm C1:2220 bank=F4      # colours of a background, F4:D000 on
+ptrarg C1:8FFC X bank=C1
+ptrarg C1:AD78 X bank=C1
+ptrarg C1:AD88 X bank=C1
+ptrimm C1:81AB bank=C1
+ptrimm C1:81B0 bank=C1
+ptrimm C1:7DC6 bank=C1
+ptrimm C1:7DCE bank=C1
+ptrimm C1:7DD6 bank=C1
+ptrfield C1:7E23 ptr16 bank=C1 stride=2 count=16
+ptrfield C1:5912 ptr16 bank=C1
+ptrfield C1:5915 ptr16 bank=C1
+ptrfield C1:5918 ptr16 bank=C1
+ptrfield C1:591C ptr16 bank=C1
+ptrfield C1:591F ptr16 bank=C1
+ptrfield C1:5922 ptr16 bank=C1
+ptrfield C1:5926 ptr16 bank=C1
+ptrfield C1:5929 ptr16 bank=C1
+ptrfield C1:592C ptr16 bank=C1
+ptrfield C1:592F ptr16 bank=C1
+ptrfield C1:5933 ptr16 bank=C1
+ptrfield C1:5936 ptr16 bank=C1
+ptrfield C1:5939 ptr16 bank=C1
+ptrfield C1:593C ptr16 bank=C1
+
+# Free space behind the scripts: nothing in the tables or in any script leads there (docs/formats/battle-scripts.md)
+filler C2:F9A3-C3:0000
+filler F5:FEEB-F6:0000
+filler F4:F16A-F5:0000      # behind the 47 sets of GroundColours; the highest number in the records of the backgrounds is $2E
+filler FA:ED44-FB:0000
+filler FF:F105-FF:F800
+notptr C1:7E1F-C1:7E23      # the first two of LayerFx17_Steps are the numbers of polygons
