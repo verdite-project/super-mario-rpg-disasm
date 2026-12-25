@@ -54,9 +54,11 @@
 5D  touch_ground  ; 00:3177 = the object the hero stands on: it is not touched again
 5E  window_letters  ; starts the third window of the title (00:3197 = 1)
 5F  window_outline  ; makes an outline of the picture in work RAM (00:3198 = 1)
-60  say  [3] text:text@0-12 close:n@13-14? wait:bit@15 who:obj@16-21 lines:bit@22 far:bit@23  ; a text in a window; close: how it ends; wait: the event waits until the text ends; see script.md
-61  say_result  [2] close:n@5-6? wait:bit@7 who:obj@8-13 lines:bit@14 far:bit@15 rest0:n@0-4?  ; the same with the number of the text in `result`
-62  say_on  [2] text:text@0-12 close:n@13-14? wait:bit@15  ; a text without a window
+60/1@23  say  [3] text:text@0-12 close:n@13-14? wait:bit@15 who:obj@16-21 tall:bit@22  ; a text in a window with a frame, above or below, where the object is not; tall: three lines, else one; close: 0 the window stays, 1 it goes away at the end, 2 or 3 after 90 frames; wait: the event waits until the text ends
+60/0@23  say_at  [3] text:text@0-12 close:n@13-14? wait:bit@15 row:n@16-17 frame:bit@21 tall:bit@22 rest12:x@18-20?  ; the same with the window above (row 0), in the middle (1) or below (2), and with or without a frame
+61/1@15  say_result  [2] close:n@5-6? wait:bit@7 who:obj@8-13 tall:bit@14 rest0:n@0-4?  ; as `say`, with the number of the text in `result`
+61/0@15  say_result_at  [2] close:n@5-6? wait:bit@7 row:n@8-9 frame:bit@13 tall:bit@14 rest0:n@0-4? rest10:n@10-12?  ; as `say_at`, with the number of the text in `result`
+62  say_on  [2] text:text@0-12 close:n@13-14? wait:bit@15  ; a text in the window of the last one, as it is
 63  say_on_result  [1] close:n@5-6? wait:bit@7 rest0:n@0-4?  ; the same with the number in `result`
 64  close_window  ; the text and its window go away
 65  wait_text  ; waits until the text has ended
@@ -336,13 +338,13 @@ FF  drop_step  ; the movement in which it is ends at once
 15  bits_0c  n:x  ; the low three bits of +0C; nothing in the field reads them
 20  motion  axes:x  ; gives records for a motion to x (bit 0), y (bit 1) and height (bit 2), and takes the others away
 21  motion_off  ; takes all of them away
-22  wait_motion  ; waits until the object has none; another script of it takes them away
+22  wait_motion  ; waits until the object has none any more
 23  wait_motion_axes  axes:x  ; the same for some
 24  motion_speed  x:s2 y:s2  ; speed for x and y, and nothing else in these records
 25  motion_speed_z  speed:s2 pull:s2  ; speed and change of the speed for the height
-26  motion_x  [15] speed:s2@0-15 pull:s2@16-31 lead:n@32-39 angle:n@40-47 swing:x2@48-63 damp:x2@64-79 grow:s2@80-95 turn:s2@96-111 mode:n@112-114 keep:bit@118 stay:bit@119  ; the whole record for x: speed, its change, and a swing as wide as `swing`, by the sine of an angle that turns
-27  motion_y  [15] speed:s2@0-15 pull:s2@16-31 lead:n@32-39 angle:n@40-47 swing:x2@48-63 damp:x2@64-79 grow:s2@80-95 turn:s2@96-111 mode:n@112-114 keep:bit@118 stay:bit@119  ; for y
-28  motion_z  [15] speed:s2@0-15 pull:s2@16-31 lead:n@32-39 angle:n@40-47 swing:x2@48-63 damp:x2@64-79 grow:s2@80-95 turn:s2@96-111 mode:n@112-114 keep:bit@118 stay:bit@119  ; for the height
+26  motion_x  [15] speed:s2@0-15 pull:s2@16-31 lead:n@32-39 angle:n@40-47 swing:x2@48-63 damp:x2@64-79 grow:s2@80-95 turn:s2@96-111 mode:n@112-114? bit6:bit@118 place:bit@119  ; the whole record for x: speed and its change, in 256ths of a pixel; a swing: the sine of an angle that goes on by `turn` in each frame, times `swing`, which becomes swing * damp / 256 + grow; the swing is a speed, with `place` the distance from the middle. Nothing reads `lead`, `mode` and `bit6`
+27  motion_y  [15] speed:s2@0-15 pull:s2@16-31 lead:n@32-39 angle:n@40-47 swing:x2@48-63 damp:x2@64-79 grow:s2@80-95 turn:s2@96-111 mode:n@112-114? bit6:bit@118 place:bit@119  ; for y
+28  motion_z  [15] speed:s2@0-15 pull:s2@16-31 lead:n@32-39 angle:n@40-47 swing:x2@48-63 damp:x2@64-79 grow:s2@80-95 turn:s2@96-111 mode:n@112-114? bit6:bit@118 place:bit@119  ; for the height
 29  motion_to  who:obj  ; the motion aims at an object
 2A  motion_aim  angle:n turn:n speed:x2  ; x and y go to the aim: angle at the start, how fast it turns, speed
 2B  motion_aim_z  angle:n turn:n speed:x2  ; the same for the height
@@ -350,11 +352,11 @@ FF  drop_step  ; the movement in which it is ends at once
 2D  motion_pull_y  by:s2  ; y
 2E  motion_pull_z  by:s2  ; the height
 2F  motion_chase  who:obj angle:n turn:n speed:x2 faster:s  ; as motion_to and motion_aim, and the speed changes by `faster`
-30  motion_mark_x  by:s2  ; +12 of the record for x = x of the object and this
-31  motion_mark_y  by:s2  ; for y
-32  motion_mark_z  by:s2  ; for the height
-33  motion_mark_at  x:n y:n  ; +12 of the records = this square
-34  motion_mark_height  z:n  ; +12 of the record for the height
+30  motion_mark_x  by:s2  ; +12 of the record for x = x of the object and this; nothing in the field reads it
+31  motion_mark_y  by:s2  ; for y; nothing in the field reads it
+32  motion_mark_z  by:s2  ; for the height; nothing in the field reads it
+33  motion_mark_at  x:n y:n  ; +12 of the records = this square; nothing in the field reads it
+34  motion_mark_height  z:n  ; +12 of the record for the height; nothing in the field reads it
 35  motion_word  axis:n word:n  ; word n of the record for this axis = result
 36  motion_stop  ; the motions rest
 37  motion_go  ; they go on
@@ -551,10 +553,10 @@ FD22  motion_angle_place  ; the angle of the swing for x and y: towards the seco
 FD23  motion_angle  a:obj b:obj  ; the direction from one object to another
 FD24  get_angle  a:obj b:obj  ; result = the direction from one object to another, 256 to a turn
 FD25  motion_angle_result  ; the angle of the swing = result
-FD30-FD32  motion_mark  mark:code x:s2 y:s2 z:s2  ; +12, +14 or +16 of the three records = place of the object and these
-FD33  motion_marks_z  a:n b:n c:n  ; +12, +14 and +16 of the record for the height, so many squares higher
-FD34  motion_mark_place  ; +12 of the records = the second place
-FD35  motion_mark_square  ; the same when it holds squares
+FD30-FD32  motion_mark  mark:code x:s2 y:s2 z:s2  ; +12, +14 or +16 of the three records = place of the object and these; nothing in the field reads it; nothing in the field reads them
+FD33  motion_marks_z  a:n b:n c:n  ; +12, +14 and +16 of the record for the height, so many squares higher; nothing in the field reads it; nothing in the field reads them
+FD34  motion_mark_place  ; +12 of the records = the second place; nothing in the field reads it; nothing in the field reads them
+FD35  motion_mark_square  ; the same when it holds squares; nothing in the field reads them
 FD3D  if_jumping  who:obj to:label  ; jumps when the object is in the air (+0C bit 6)
 FD3E  create_with_event  kind:n event:event2 to:label  ; as `create`, and this event belongs to the object
 FD3F  create_follow  kind:n to:label  ; as `create`, and the object goes with the one in 70A8

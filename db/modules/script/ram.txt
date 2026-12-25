@@ -1,0 +1,13 @@
+# Memory of the scripts of the field. Most of it lies in I-RAM and BW-RAM: docs/script.md
+7E:0094 2 eventPlace          in=C0:3C47-C0:57FD note=address of the place whose event runs
+7E:007A 2 eventStatusAt       in=C0:3C47-C0:57FD note=address of its byte for the processor status, 70A0 and on
+7E:007C 2 eventResultAt       in=C0:3C47-C0:57FD note=address of its word `result`, 7000 and on
+7E:0250 8 eventClocks         note=four words: event in bits 0-11, 12-14 as in the command `timer`, 15 runs
+7F:F800 100 savedMembers      note=five members of 20 bytes: +01 life, +03 most life, +0C-0E what they wear
+7F:F864 30 bagToWear
+7F:F882 30 bagToUse
+7F:F8A0 15 bagOfStory
+7F:F8AF 2 coins
+7F:F8B1 1 spellPoints
+7F:F8B2 1 spellPointsMost
+7F:F8B3 2 otherCoins

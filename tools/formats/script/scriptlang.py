@@ -36,12 +36,12 @@ class Command:
     def __init__(self, language, line, number):
         head, _, self.what = line.partition(" ; ")
         words = head.split()
-        m = re.match(r"(FD)?([0-9A-F]{2})(?:-(?:FD)?([0-9A-F]{2}))?(?:/(\d+)@(\d+)-(\d+))?$", words[0])
+        m = re.match(r"(FD)?([0-9A-F]{2})(?:-(?:FD)?([0-9A-F]{2}))?(?:/(\d+)@(\d+)(?:-(\d+))?)?$", words[0])
         if not m or len(words) < 2:
             raise ValueError("commands.txt:%d: %s" % (number, line))
         self.language, self.second = language, bool(m[1])
         self.codes = range(int(m[2], 16), int(m[3] or m[2], 16) + 1)
-        self.pick = Pick(int(m[4]), int(m[5]), int(m[6]) - int(m[5]) + 1) if m[4] else None
+        self.pick = Pick(int(m[4]), int(m[5]), int(m[6] or m[5]) - int(m[5]) + 1) if m[4] else None
         self.name, self.ends = words[1].rstrip("*"), words[1].endswith("*")
         rest = words[2:]
         self.size = int(rest.pop(0)[1:-1]) if rest and rest[0][0] == "[" else None
