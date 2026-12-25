@@ -171,6 +171,9 @@ In formation 158 (event 41) this can make the processor run data as code. Seen i
 In the original the first bytes of the table are, as code, `txy` and a `bne` to an `rts`, so nothing happens. In a ROM in which the table has moved its bytes are others, and the game can stop there: it does in
 the build `--shift shuffle=1`. `Timing_Spell` (C2:CAC6) has the same weakness.
 
+`Action_Spell` (C2:BCE6) has it, too. With $FFFF for the number it reads a record behind the last spell, takes one of its bytes for the number of a special routine and jumps through a word far behind
+`SpellSpecialTable`. Seen in formation 154, job `group_154`: byte $61, and the processor goes on in the middle of the battle's code at C2:091F. In a moved ROM the byte is another one.
+
 The table would have to stay at C2:D053 to keep the old behaviour (a line of its own with `fixed` in `db/modules.txt`). The build then has no room for longer code in C2:0000-D053, because the free bytes
 of the bank are behind it. So it is not held. A changed game does better to test `actionNumber` in `Timing_PrepareSpell`.
 

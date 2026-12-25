@@ -1,0 +1,6 @@
+# What may differ from the original on the moved ROM `pad` (pad=16,data=16); why: docs/emulator-runs.md, "Moved ROMs".
+# id	frames	video	apu	spc	map	ppu	spcio
+*	?	=	=	=	=	=	=
+# Hidden sprites: bytes that the battle does not write
+map_0FC	?	=	=	=	=	?@342	=
+scene_1FA	?	=	=	=	=	?@2126	=

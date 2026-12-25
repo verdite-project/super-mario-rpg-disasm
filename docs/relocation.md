@@ -6,8 +6,8 @@ says what is special in this game. The jobs: [emulator-runs.md](emulator-runs.md
 ```
 python tools/build.py --build-dir build/x --moved                                     two moved ROMs, checked without an emulator
 python tools/game/tablecheck.py --rom build/x-pad/smrpg.sfc                           every pointer of every table, followed
-make sample                                                                           60 jobs on two moved ROMs, a few minutes
-python tools/emu/movedcheck.py build/x --list tools/emu/joblists/proof.txt --layout pad=pad=16,data=16 --layout even=shuffle=1,keep=2
+make sample                                                                           59 jobs on two moved ROMs, a few minutes
+make proof                                                                            259 jobs that run all code any job runs, 15 minutes
 ```
 
 ## The layouts
@@ -25,11 +25,11 @@ over the middle of a bank in its place. `rotate=16,areas=BANK_C1` moves these to
 
 Why the clocks matter: the SA-1 needs one more for a jump to `8000-FFFF` and for a taken branch to an odd address there. With code at an odd distance a frame comes sooner or later here and there. A
 random number is drawn in every frame, so from then on a blow does other damage and an object takes another way, and the picture says nothing about addresses any more. With an even distance inside the same half of
-a bank the clocks stay, and every channel of a job has to be the same, the sound too.
+a bank these clocks stay, and the picture of every job has to be the same. What may differ in other channels, and why: [emulator-runs.md](emulator-runs.md#moved-roms).
 
-For the other two layouts `tools/emu/samecommands.py` compares, one script at a time, the commands that battles, events and objects read, and the state at the end; `--steady` holds the random number still in both
-ROMs. With it all jobs of the sample that have another picture on `shuffle=1` or `rotate` end in the same state, and their scripts read the same commands. In one, `revive`, an object of the battle gets another
-place in the table of objects.
+For the other two layouts there is `tools/emu/samecommands.py` ([emulator-runs.md](emulator-runs.md#moved-roms)). `rotate` proves little here: it moves about a quarter of what the two others move together.
+
+What an even distance cannot show: code that depends on bit 0 of an address. `tools/build.py --moved` builds `rotate` too, and its check without an emulator has no fault there.
 
 ## What no layout moves
 
@@ -50,6 +50,22 @@ The proof for them is another one: each codec has a self-test with longer conten
 
 What would set them free:
 
+- **`Picture` and `MineCart`:** a changed game can write `clc` and `adc #.loword(Packed_PictureTable)` in place of `ora #$8000` (`C3:D110` and the like in the loader of `F8:8000`), as the loaders of the other
+  tables do. Then the two files need no `fixed`. The original cannot: its bytes are the `ora`.
 - **Pictures:** the build knows addresses of 16 and 24 bits, not one of bank and address in a single word. With such a kind of field, and an alignment of 16 for each set, they would move like the rest.
 - **Scripts and texts:** `hooks.py` of the codec would have to name every address inside (`pointer_fields`), and the readers use a name in place of `$0000`.
 - **Sound:** a label for every song and every sample, and blocks that may lie over the edge of a bank.
+
+## How a wrong address shows
+
+An address that the database takes for a number stays what it was when its target moves. Each way to look finds another kind:
+
+| way | finds | does not find |
+| --- | --- | --- |
+| `tools/build.py --moved` | a known address that does not lead where it should | an address nobody has marked |
+| `tools/game/tablecheck.py` | an entry of a table of data that leads to other bytes | an address in code |
+| `make proof` | code that ran and gave another picture or sound; also what DMA sends | code that no job runs (14 %), an address whose wrong target holds the same bytes |
+| `tools/emu/samereads.py` | an instruction that reads another place, also when the picture is the same | what DMA reads |
+
+The usual form in this game is a constant that is added to a number: `asl a` some times, then `adc #$5000`, with the bank in another place of the program. `ptrimm` in `db/modules/*/trace.txt` marks it.
+@@READS@@

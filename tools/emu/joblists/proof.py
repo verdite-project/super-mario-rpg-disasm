@@ -10,8 +10,8 @@ what the others do together; it repeats that with other weights and keeps the sh
     python tools/emu/movedcheck.py build/x --list tools/emu/joblists/proof.txt --layout pad=pad=16,data=16 --layout even=shuffle=1,keep=2
 
 The log of the code does not say with which widths of the registers a byte ran, nor on which processor: another width of the same instruction is not looked for.
-FAULTS are jobs in which the original itself runs data as code (battles 158, 154, 0 and others with a choice that a script takes away: docs/battle.md) or plays code as a song (`event_C04`, `song8_back`
-without a song before it): no proof can be made with them, and what only they run is not asked for.
+FAULTS are jobs in which the original itself takes $FFFF for the number of an action and jumps through what is no table
+(docs/battle.md, "A choice that a script takes away"), or plays code as a song (`event_C04`): no proof can be made with them, and what only they run is not asked for.
 """
 import argparse
 import glob

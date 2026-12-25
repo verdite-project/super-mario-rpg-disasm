@@ -81,43 +81,54 @@ profile `fight` and `opening.inp` press A at chance moments, so they meet the wi
 
 ## What the original reads by chance
 
-Two faults of the original read bytes that have nothing to do with the purpose. In a moved ROM other bytes lie there, so the picture differs although no address is wrong.
-Before a job starts, the plug-in (`even_out` in `tools/game/emu.py`) sets both right, in the original ROM and in the moved one alike:
+In some places the original reads bytes that have nothing to do with the purpose. In a moved ROM other bytes lie there, so the result differs although no address is wrong.
 
-| place | fault | what the plug-in does |
+The first two spoil many jobs. Before a job starts, the plug-in (`even_out` in `tools/game/emu.py`) sets both right, in the original ROM and in the moved one alike, in the memory of the emulator only:
+
+| place | what the original does | what the plug-in does |
 | --- | --- | --- |
-| `C1:2214` | the address of `GroundColours` is added twice for the first colour of a battlefield; the game reads a word out of the battle scripts | takes one of the two away, in the memory of the emulator only |
-| `C9:4F3E` | the end of the lists of changes of map `1FE`, the last one, is never set; the game goes through thousands of changes that are none | sets the end to the start |
+| `C1:2214` | adds the address of `GroundColours` twice for the first colour of a battlefield; the game reads a word out of the battle scripts | takes one of the two away |
+| `C9:4F3E` | never sets the end of the lists of changes of map `1FE`, the last one; the game goes through thousands of changes that are none | sets the end to the start; not in a job from power-on, where the lists do not exist yet |
 
-So a comparison says nothing about these two places themselves. The files of the ROM are not changed. A run of `run.py` or `compare.py` with an
-input script has neither, and `audit.py` names C1:2226 among the "reads that reach another byte": it looks at the operand before the change.
+So a comparison says nothing about these two places themselves. A run of `run.py` or `compare.py` with an input script has neither, and `audit.py` names C1:2226 among the "reads that reach another byte": it looks at the operand before
+the change. The others meet single jobs:
 
-## Another picture in a moved ROM: time or fault?
+| place | what the original does | jobs |
+| --- | --- | --- |
+| `C2:BD0D`, `C2:D053`, `C2:CAC6` | uses the number $FFFF for an action and jumps through what stands behind or in front of a table ([battle.md](battle.md#a-choice-that-a-script-takes-away)) | `group_154`, `group_158`, `event_088`, `event_096` |
+| `C4:2748` | song 0 is "no song", but its entry in the table is the address `C1:8010`. The command `song8_back` without a song before it plays code as a song | `event_C04` |
+| `E1:FFFF` | an event started by force on a map that lacks its object sends an object to a script that is not there, at the last byte of the bank | `long_A66` |
 
-It depends on the layout. On `pad=16,data=16` and on `shuffle=1,keep=2` the clocks stay, and every channel of a job has to be the same: another picture is a fault, of the build or of the original.
-On `rotate` and `shuffle=1` code moves by odd distances too, a frame comes sooner or later, other random numbers are drawn, and the picture decides nothing. [relocation.md](relocation.md) says why, and which banks
-each of them moves. What to know most of all: **`pad` moves nothing in C1**, the code of the windows and commands of the battle, because the bank has no room, and nothing in C4; `rotate` moves
-nothing in C9 and C4; no layout moves C5 to C8, DE, DF, E2, E3 and E8 to F2.
+The first five prove nothing in a moved ROM, so neither `sample.txt` nor `proof.txt` has them.
 
-For the layouts that do not keep the clocks `samecommands.py` compares the commands that the scripts of the battle, of the events and of the objects read, one script at a time, and the state at the end. With `--steady`
-no random number differs, so what is left is time alone.
+## Moved ROMs
+
+`make sample` plays `sample.txt` on two ROMs in which code and data lie elsewhere, `make proof` plays `proof.txt`. Every frame is compared with the original: picture, sound registers, state of the sound CPU, map and video memory.
+Which layouts, why these, and what none of them moves: [relocation.md](relocation.md).
+
+| job list | `pad` | `even` |
+| --- | --- | --- |
+| `sample.txt`, 59 jobs, 55,000 frames | the same picture and sound in all; 57 identical in every channel | 59 identical in every channel |
+| `proof.txt`, 259 jobs, 312,000 frames | the same picture in all; 237 identical in every channel | the same picture in all; 258 identical in every channel |
+
+**A picture that differs is a fault**, of the build or of the original. The proof list found five addresses that the database had taken for numbers, which no job of the sample meets: the arrow of the answers (`C0:689D`), the colours of
+the end of the game (`FF:B042`, `B059`, `B160`) and the row of colours of the command `extra_colours_on` (`C0:56D5`).
+
+The files `sample_pad.tsv`, `proof_pad.tsv` and so on beside the lists say what else may differ; `?@N` is a channel that is not judged from frame N on. There are three reasons for a row in them:
+
+1. **Hidden sprites** (`ppu`). The battle empties the list of the sprites by writing y = $E0, below the picture, into each entry (`C2:6DC4`). The other three bytes stay what they were, and
+   the part of the game before used this I-RAM for something else, addresses among it. In a moved ROM the addresses are others. Looked at in every frame of these jobs: only entries with y from $E0 on differ, and
+   the colours and the tiles in video memory are the same.
+2. **Clocks of the main processor** (`spc`, `apu`, `ppu` for some frames in `cart`). An indexed read needs one clock more when it crosses a page, and a pointer into packed data gets its carry at another byte. So a sound command can reach the
+   sound CPU a few clocks sooner or later, and a screen that is filled while the picture is dark is some cells further at the end of a frame. The random number does not depend on it, so the picture is the same.
+3. **`long_A66`**, see above.
+
+On a layout with odd distances (`rotate`, plain `shuffle=1`) a frame comes sooner or later, other random numbers are drawn, and the picture decides nothing. There `samecommands.py` compares the commands that the scripts of the battle, of the
+events and of the objects read, one script at a time, and the state at the end. With `--steady` no random number differs, so what is left is time alone.
 
 ```
 python tools/emu/samecommands.py tools/emu/joblists/sample.txt --ids map_193,boss_1F0 --rom build/x/rot/smrpg.sfc --states build/x/states --steady
 ```
-
-## Moved ROMs
-
-`make sample` plays a list on two ROMs in which code and data lie elsewhere, and compares every frame with the original:
-
-| layout | what moves | what stays |
-| --- | --- | --- |
-| `pad=16,data=16` | 16 bytes between the pieces of code and of data | all of `C1`, which has no room; most of `C9`, all of `C4` |
-| `shuffle=1,keep=2` | the pieces of a bank change places, each by an even distance; also most of `C1`, and parts of `C4` and `C9` | |
-| both | | the sound data `C5-C8`, and `DE`, `DF`, `E2`, `E3`, `E8-F2`, whose files are `fixed` in `db/modules.txt` |
-
-**Why an even distance:** the SA-1 reads the ROM two bytes at a time. An instruction that comes to lie at an odd address in place of an even one costs other clocks, and from there on
-the frames differ although nothing is wrong. `rotate` and plain `shuffle=1` move by odd distances, too: there use `samecommands.py`, not the picture.
 
 ## Job lists
 
@@ -153,8 +164,8 @@ A result of the original is stored: the next run of the same job takes no time a
 
 | what to run | jobs | frames | time with 4 processes | code bytes run |
 | --- | --- | --- | --- | --- |
-| `sample.txt` (`make sample` plays it on the original and on moved ROMs) | 60 | 55,000 | 2 to 3 minutes for each ROM | 68 % |
-@@PROOF@@
+| `sample.txt` (`make sample` plays it on the original and on moved ROMs) | 59 | 55,000 | 2 to 3 minutes for each ROM | 68 % |
+| `proof.txt` (`make proof`): the fewest jobs that run every byte of code the lists run, chosen by `proof.py` | 259 | 312,000 | 15 minutes for both moved ROMs with 6 processes, 4 more when the original has to be played | 85.9 % |
 | all lists | 1900 | 1,712,000 | 70 minutes | 85.9 % |
 
 All 1900 jobs do what they say. They run 84 % of the code of the main processor, 89 % of that of the SA-1 and 93 % of what both run. Of the 4401 pieces of code with a label of their

@@ -1,0 +1,5 @@
+# What may differ from the original on the moved ROM `even` (shuffle=1,keep=2); why: docs/emulator-runs.md, "Moved ROMs".
+# id	frames	video	apu	spc	map	ppu	spcio
+*	?	=	=	=	=	=	=
+# Clocks of the main processor
+flight_1	?	=	=	?@70	=	=	=
