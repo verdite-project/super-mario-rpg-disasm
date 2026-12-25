@@ -96,11 +96,7 @@ jumptable C0:EE35-C0:EE73 site=C0:CA7F bank=C0 m8 x16
 jumptable C0:EE73-C0:EEB1 site=C0:CD35 bank=C0 m8 x16
 jumptable C0:EEB1-C0:F0B1 site=C0:CE50 bank=C0 m8 x16
 jumptable C0:F0B1-C0:F2B1 site=C0:E2FD bank=C0 m8 x16
-code C0:F2B1-C0:F4A8 m8 x16 t1
-code C0:F4A8-C0:F4B0 m8 x16 t2
-code C0:F4B0-C0:F4E8 m8 x16 t1
-code C0:F4E8-C0:F4F0 m8 x16 t2
-code C0:F4F0-C0:F6A0 m8 x16 t1
+code C0:F5C0-C0:F6A0 m8 x16 t1
 code C0:F6A0-C0:FBCC m16 x16 t1
 jumptable C0:FBCC-C0:FBEE site=C0:F7C8 bank=C0 m8 x16
 code C1:0000-C1:0015 m16 x16 t1
@@ -608,10 +604,6 @@ immptr C2:9DF3 C2:9E75
 immptr C2:9DF9 C2:9E89
 immptr C2:9E6E C2:9DD4
 code C2:9E89-C2:9EA5 m16 x16 t1
-code C2:9EA5-C2:9F51 m16 x16 t1
-code C2:9F59-C2:9F73 m16 x16 t1
-code C2:9F73-C2:9F90 m8 x16 t2
-code C2:9F90-C2:9FCA m16 x16 t1
 code C2:A000-C2:A00C m16 x16 t1
 code C2:A00C-C2:A012 m16 x16 t2
 code C2:A012-C2:A01E m16 x16 t1
@@ -1046,7 +1038,8 @@ code C3:78EC-C3:790A m8 x16 t1
 code C3:790A-C3:7925 m8 x16 t2
 code C3:7925-C3:7977 m8 x16 t1
 code C3:7977-C3:7A96 m8 x16 t1
-code C3:7A96-C3:7C03 m16 x16 t1
+code C3:7A96-C3:7ABE m16 x16 t1
+code C3:7B4C-C3:7C03 m8 x16 t1
 code C3:7C05-C3:7EF5 m8 x16 t1
 code C3:7EF5-C3:7F78 m16 x16 t1
 code C3:7F78-C3:7FE1 m16 x16 t1
@@ -1257,27 +1250,6 @@ code C3:DCFF-C3:DD59 m8 x16 t1
 jumptable C3:DD59-C3:DD61 site=C3:D88D bank=C3 m8 x16
 code C3:DD61-C3:DDE0 m8 x16 t1
 code C3:DDE0-C3:DE78 m16 x16 t1
-code C4:0000-C4:0003 m16 x16 t1
-code C4:0003-C4:0004 m8 x16 t2
-code C4:0004-C4:0007 m8 x16 t1
-code C4:0007-C4:0008 m8 x16 t2
-code C4:0008-C4:000B m8 x16 t1
-code C4:000B-C4:0010 m8 x16 t2
-code C4:0010-C4:005D m8 x16 t1
-code C4:005D-C4:0075 m8 x16 t1
-code C4:0075-C4:036A m8 x16 t1
-code C4:036A-C4:036B m8 x16 t2
-code C4:036B-C4:05CB m8 x16 t1
-code C4:05CB-C4:05D1 m8 x16 t2
-code C4:05D1-C4:088D m8 x16 t1
-code C4:088D-C4:0893 m8 x16 t1
-jumptable C4:0893-C4:08F3 site=C4:004D bank=C4 m8 x16 call
-jumptable C4:08F3-C4:0917 site=C4:0065 bank=C4 m8 x16 call
-code C4:0939-C4:0984 m16 x16 t1
-code C4:0984-C4:09B1 m8 x16 t1
-jumptable C4:09B1-C4:09C9 site=C4:0974 bank=C4 m8 x16 call
-jumptable C4:09B1-C4:09C9 site=C4:09A8 bank=C4 m8 x16 call
-code C4:09C9-C4:0D0D m8 x16 t1
 code C9:4000-C9:4232 m8 x16 t1
 code C9:4232-C9:43C8 m16 x16 t1
 code C9:43C8-C9:45FA m8 x16 t1

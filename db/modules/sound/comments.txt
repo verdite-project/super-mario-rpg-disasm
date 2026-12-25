@@ -1,0 +1,303 @@
+C0:F2B1 head Clears the state of the sound of the field for a new location program: no song asked for, volume $7F, no song
+C0:F2B1 head replaced. In: 8-bit A, any index width, DB = 0; out the same. Clobbers A. Runs on the main processor, like all
+C0:F2B1 head of this module: the ports of the sound CPU are only there.
+C0:F2D4 head Waits, frame by frame, until the tasks of a song that loads are done (FieldSound_RunTask), and one frame more.
+C0:F2D4 head In: 8-bit A, 16-bit index, D = 0; out the same, DB = 0. Clobbers A.
+C0:F2D9 eol waits for the next frame
+C0:F2EA head Starts the song of a new location. By $310B, how the location is entered: 0 a new game: that of the location;
+C0:F2EA head 1 a saved game: the song that was playing, once more; 2 back from another screen: none; 3 from another
+C0:F2EA head location: that of the location, unless song 8 has been put in its place (loadedSongPlays); pitch and tempo
+C0:F2EA head become normal, unless a script has slowed the song (songIsSlow). None when locationSongOff is set, when the
+C0:F2EA head location has song 0 or its song plays already. In: 8-bit A, 16-bit index, D = 0; out the same, DB = 0.
+C0:F2EA head Clobbers A, X, fieldParam1-3.
+C0:F2F3 eol back from another screen
+C0:F2F7 eol from another location
+C0:F340 eol the volume once more as two equal nibbles
+C0:F352 head Starts a song at volume 23, and lets it rise to 127, one step in 2/250 s. In: fieldParam1 = song; 8-bit A,
+C0:F352 head 16-bit index, D = 0; out the same. Clobbers A, X, fieldParam1-3.
+C0:F36B head Starts a song, unless it plays already or the sound of the field is off. replacedSong is taken for
+C0:F36B head replacingSong. In: fieldParam1 = song, fieldParam2 = 1/250 s for each step of the fade (0: none), fieldParam3
+C0:F36B head = volumes in the low (start) and the high nibble (goal), n * 8 + 7; 8-bit A, 16-bit index, D = 0; out the
+C0:F36B head same; any DB. Clobbers A, X, fieldParam1.
+C0:F36F head The same without the test whether the sound of the field is off.
+C0:F39C head Puts the song aside and starts another. In, out, clobbers: as FieldSound_PlaySong; but it also starts the song
+C0:F39C head that plays already.
+C0:F3C4 head Goes on with the song put aside. In: fieldParam2 = 1/250 s for each step of the fade (0: none), fieldParam3 =
+C0:F3C4 head volumes as for FieldSound_PlaySong; 8-bit A, 16-bit index, D = 0; out the same; any DB. Clobbers A, X.
+C0:F3D9 head The same, also when the sound of the field is off, and without a change of fieldSong: after a battle. In:
+C0:F3D9 head fieldParam2, fieldParam3; 8-bit A, 16-bit index, D = 0; out the same; any DB. Clobbers A, X.
+C0:F3DE head Loads song 8 by tasks and starts it, in the place of the song of the location. Its instruments are not loaded
+C0:F3DE head (fieldParam3 = 1): it has to do with those that are there. In: 8-bit A, 16-bit index, D = 0; out the same; any
+C0:F3DE head DB. Clobbers A, X, fieldParam1-3.
+C0:F3F9 head Loads the song back that FieldSound_LoadSong8 has replaced. In, out, clobbers: the same.
+C0:F421 head Called once a frame: does the next piece of the tasks. When none is left, the song is loaded, and a song other
+C0:F421 head than 8 is again that of the location. In: 8-bit A, D = 0, DB = 0, any index width; out the same. Clobbers A.
+C0:F439 eol song 8 plays: the location has not got its song back
+C0:F441 head FieldSound_PlayEffect for other banks (jsl). In: fieldParam1 = effect; 8-bit A, 16-bit index, D = 0; out the
+C0:F441 head same; any DB. Clobbers A, X, fieldParam2.
+C0:F445 head Plays an effect in the middle on the voices 6 and 7. In: fieldParam1 = effect; 8-bit A, 16-bit index, D = 0;
+C0:F445 head out the same; any DB. Clobbers A, X, fieldParam2. FieldSound_PlayEffectPan takes the pan from fieldParam2: 0
+C0:F445 head left, $80 middle, $FF right.
+C0:F452 head The same on the voices 4 and 5. FieldSound_PlayEffect2Pan takes the pan from fieldParam2.
+C0:F45F head Stops the song. In: 8-bit A, 16-bit index, D = 0; out the same; any DB. Clobbers A, X.
+C0:F45F head FieldSound_StopSongAlways does it also when the sound of the field is off.
+C0:F46E head Goes on with the song FieldSound_StopSong has stopped; fieldSong stays 0. In: fieldParam2 = 1/250 s for each
+C0:F46E head step of the fade (0: none), fieldParam3 = volumes as for FieldSound_PlaySong; 8-bit A, 16-bit index, D = 0;
+C0:F46E head out the same; any DB. Clobbers A, X.
+C0:F481 head Starts the song in the sound memory from its beginning. Its volume is what the last command has left in
+C0:F481 head soundParam1. In: 8-bit A, 16-bit index, D = 0; out the same; any DB. Clobbers A, X.
+C0:F486 head Fades the tempo. In: fieldParam1 = 1/250 s for each step, 0: at once; fieldParam2 = goal, added to the length
+C0:F486 head of a tick (signed: less is faster); 8-bit A, 16-bit index, D = 0; out the same; any DB. Clobbers A, X.
+C0:F48E head Fades the volume of the song. In: fieldParam1 = 1/250 s for each step of 1, 0: at once; fieldParam2 = goal,
+C0:F48E head 0-$7F, also kept in fieldSongVolume; 8-bit A, 16-bit index, D = 0; out the same; any DB. Clobbers A, X.
+C0:F48E head FieldSound_FadeSongForNow does not keep it.
+C0:F4A0 head Fades the pitch of the song. In: fieldParam1 = 1/250 s for each step of 1/8 semitone, 0: at once; fieldParam2
+C0:F4A0 head = goal in semitones (signed); 8-bit A, 16-bit index, D = 0; out the same; any DB. Clobbers A, X.
+C0:F4A8 head Not used. Command $17 does not exist: Sound_Command would only note an error. In: fieldParam1, fieldParam2;
+C0:F4A8 head 8-bit A, 16-bit index, D = 0; out the same; any DB. Clobbers A, X.
+C0:F4B0 head Lets the tracks of the song leave the loops that wait for the main processor (`loop_until`). In: fieldParam1 =
+C0:F4B0 head the number of rounds that ends them; 8-bit A, 16-bit index, D = 0; out the same; any DB. Clobbers A, X.
+C0:F4B8 head Lets the song sink by 12 semitones and get slower (SOUND_SLOW_DOWN). In: 8-bit A, 16-bit index, D = 0; out the
+C0:F4B8 head same; any DB. Clobbers A, X.
+C0:F4C2 head Brings pitch and tempo of the song back. In: 8-bit A, 16-bit index, D = 0; out the same; any DB. Clobbers A,
+C0:F4C2 head X.
+C0:F4CC head Silences voices of the song. In: fieldParam1 = the voices, one bit each, 0: none; 8-bit A, 16-bit index, D =
+C0:F4CC head 0; out the same; any DB. Clobbers A, X, fieldParam2.
+C0:F4D8 head Stops all effects. In: 8-bit A, 16-bit index, D = 0; out the same; any DB. Clobbers A, X.
+C0:F4E0 head Fades the volume of the effects. In: fieldParam1 = 1/250 s for each step of 1, 0: at once; fieldParam2 = goal;
+C0:F4E0 head 8-bit A, 16-bit index, D = 0; out the same; any DB. Clobbers A, X.
+C0:F4E8 head Not used. Command $16 does not exist, either. In, out, clobbers: as FieldSound_Command17.
+C0:F4F0 head Calls Sound_Command with three parameters. I-RAM $317F is 1 in that time: the SA-1 waits for 0 (C0:F5C0)
+C0:F4F0 head before it asks for a sound. In: A = command, fieldParam1-3; 8-bit A, 16-bit index, D = 0; out the same; any
+C0:F4F0 head DB. Clobbers A, X.
+C0:F50D head The same with fieldParam1 and fieldParam2.
+C0:F526 head The same with fieldParam1.
+C0:F53B head The same without parameters: soundParam1-3 stay as they are.
+C0:F54C head The same with fieldParam2 and fieldParam3.
+C0:F56E head Does what the SA-1 asks for by its message $8D (C0:F5C0): I-RAM $3050 = kind, $3051 and $3052 = parameters.
+C0:F56E head Kind 0 effect, 1 effect with pan, 4 and 5 the same on the voices 4 and 5, 2 fade of the effects (time, goal),
+C0:F56E head 3 a command that does not exist, any other: stop the effects. In: 8-bit A, 16-bit index, D = 0; out the same,
+C0:F56E head DB = 0. Clobbers A, X, I-RAM $3052.
+C0:F5AA eol there is no such command
+C2:9EA5 head Starts a song in a battle. In: A = song, or with bit 15 set the song of the battle: bits 2 to 4 of 7E:FA1E
+C2:9EA5 head choose it from BattleSound_Songs. The first call for it puts the song of the field aside, later ones do not.
+C2:9EA5 head Bit 7 of 7E:FA1E: the song of the field goes on; bit 6: no other songs in this battle. When 7E:0B64 is set, no
+C2:9EA5 head song starts, and bit 2 of 7F:7040 tells the field that none has been put aside. 16-bit A, 16-bit index, D = 0,
+C2:9EA5 head DB = 0; out the same. Clobbers A, X, $B0.
+C2:9EB2 eol bit 2 of 7F:7040: nothing to get back after the battle
+C2:9F59 head Fades the song of the battle to 0, one step in 2/250 s, unless the song of the field has gone on. In: 16-bit
+C2:9F59 head A, any index width, DB = 0; out the same. Clobbers A.
+C2:9F59 eol options of the battle
+C2:9F73 head Not used: waits until the song has ended or its cue is 0. In: any widths, DB = 0; out the same. Clobbers A (8
+C2:9F73 head bits).
+C2:9F90 head Plays an effect in the middle. In: A = effect * $100, + 1 for the voices 4 and 5; 16-bit A, any index width,
+C2:9F90 head DB = 0; out the same. Clobbers A.
+C2:9F9E head Stops the effects and loads another set of them; waits until it is there. In: A = set * $100: $100 those of
+C2:9F9E head the field, $200 those of the battles; 16-bit A, 16-bit index, DB = 0; out the same. Clobbers A, X.
+C3:7ABE head Plays an effect in the middle. The vertical blank interrupt is off in that time. In: menuParam1 = effect; any
+C3:7ABE head widths, D = 0, DB = $7E or a bank that shows the low RAM; out the same. Clobbers A (8 bits).
+C3:7AE3 head The same on the voices 4 and 5.
+C3:7B0A head Starts a song at full volume. In: menuParam1 = song; any widths, D = 0, DB = $7E or a bank that shows the low
+C3:7B0A head RAM; out the same. Clobbers A (8 bits).
+C3:7B25 head Fades the volume of the song. The vertical blank interrupt is off in that time. In: menuParam1 = 1/250 s for
+C3:7B25 head each step of 1, menuParam2 = goal; any widths, D = 0, DB = $7E or a bank that shows the low RAM; out the same.
+C3:7B25 head Clobbers A (8 bits).
+C4:0000 head Runs the command in soundCommand with soundParam1-3 (Sound_RunCommand). The three jumps at the start of the
+C4:0000 head bank are all that other code calls.
+C4:0004 head Does the next piece of the waiting tasks (Sound_RunTask).
+C4:0008 head Starts the sound after power-on (Sound_RunBoot).
+C4:0010 head Runs a command: $00-$2F by Sound_Commands, $80-$90 by Sound_HigherCommands. Waits first until the sound CPU
+C4:0010 head has taken the last effect. In: soundCommand, soundParam1-3; any widths, D and DB. Out: answers in
+C4:0010 head soundParam1-3 or soundAnswer; keeps all registers and widths. The routines of the commands run with 8-bit A,
+C4:0010 head 16-bit index, D = $1D00, DB = 0.
+C4:0024 eol B = 0
+C4:0027 eol a call from an interrupt while a command or a task runs
+C4:003E eol the sound CPU shows the serial of the effect it has taken
+C4:0081 head Commands without a routine: notes an error and sets soundCommand to $FF. In: 8-bit A, 16-bit index, D = $1D00,
+C4:0081 head DB = 0; out the same. Clobbers A.
+C4:008B head Command $00: plays an effect on the voices 6 and 7, unless its priority is below priorityLimit or an effect
+C4:008B head with a higher one has them. In: soundParam1 = effect, soundParam2 = pan (0 left, $80 middle); 8-bit A, 16-bit
+C4:008B head index, D = $1D00, DB = 0; out the same. Clobbers A, X, Y.
+C4:00A5 head Command $01: the same on the voices 4 and 5.
+C4:00BF head Finds the priority of an effect (a nibble; the even effects have the low one), takes the next serial and notes
+C4:00BF head both. In: soundParam1 = effect; 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Out: A = $FF and
+C4:00BF head effectRequest, or A = 0: the priority is too low. Clobbers A, X, Y.
+C4:00D0 eol C: odd effect, high nibble
+C4:0103 head Command $04: stops all sound, loads a song with its instruments and starts it. A song that is there already is
+C4:0103 head not sent again. In: soundParam1 = song, soundParam2 = volume; 8-bit A, 16-bit index, D = $1D00, DB = 0; out
+C4:0103 head the same. Clobbers A, X, Y.
+C4:0121 head Command $05: the same with a fade. In: soundParam1 = song, soundParam2 = 1/250 s for each step of the volume
+C4:0121 head (low nibble; 0: starts at the goal), soundParam3 = volume at the start (low nibble) and goal (high nibble), n
+C4:0121 head * 8 + 7, but 0 for 0; 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Clobbers A, X, Y.
+C4:0130 head Command $06: puts the song aside and starts another. SOUND_POP_SONG brings it back. In: soundParam1 = song,
+C4:0130 head soundParam2 = volume; 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Clobbers A, X, Y.
+C4:015A head Command $07: the same with a fade. In: soundParam1-3 as for command $05; 8-bit A, 16-bit index, D = $1D00, DB
+C4:015A head = 0; out the same. Clobbers A, X, Y.
+C4:01A3 head Command $0C: stops the song. In: 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Clobbers A.
+C4:01AB head Command $0A: stops all effects. In: 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Clobbers A.
+C4:01B3 head Command $0D: goes on with the stopped song. In: soundParam2 = 1/250 s for each step of the volume, soundParam3
+C4:01B3 head = volumes, as for command $05; 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Clobbers A, X.
+C4:01DF head Command $0E: loads the song again that SOUND_PUSH_SONG has put aside, and goes on where it was. In:
+C4:01DF head soundParam2 = 1/250 s for each step of the volume, soundParam3 = volumes, as for command $05; 8-bit A, 16-bit
+C4:01DF head index, D = $1D00, DB = 0; out the same. Clobbers A, X, Y.
+C4:021F head Sends a song and its instruments, unless it is there already. In: newSong, newSongVolume, newSongSetsEcho;
+C4:021F head 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Out: A = 0, or $FF: no such song (0 or from Song_Count
+C4:021F head on), zero flag as A. Clobbers A, X, Y, soundParam1-3.
+C4:0250 eol soundParam1 = the command
+C4:0266 head Reads song, time and volumes from soundParam1-3 to newSong, newSongVolume, newSongFadeTime and newSongGoal;
+C4:0266 head equal volumes give the time 0. In: 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Clobbers A.
+C4:0275 eol n * 8 + 7
+C4:0291 head Sends the first three bytes of a song: delay, feedback and volume of the echo. Without newSongSetsEcho it only
+C4:0291 head goes past them. In: songSource, songOffset at the start of the song; 8-bit A, 16-bit index, D = $1D00, DB = 0;
+C4:0291 head out the same. Out: songOffset behind them. Clobbers A, Y.
+C4:02B9 head Stops all sound. In: 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Clobbers A.
+C4:02BD head Command $10: sends a command that does nothing. In: 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same.
+C4:02BD head Clobbers A.
+C4:02C2 head Command $11: fades the tempo of the song. In: soundParam1 = 1/250 s for each step, 0: at once; soundParam2 =
+C4:02C2 head goal, a number added to the length of a tick; 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Clobbers
+C4:02C2 head A.
+C4:02D0 head Command $12: fades the volume of the effects. In: soundParam1 = 1/250 s for each step, 0: at once; soundParam2
+C4:02D0 head = goal; 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Clobbers A.
+C4:02DE head Command $13: fades the volume of the song. In: soundParam1 = 1/250 s for each step, 0: at once; soundParam2 =
+C4:02DE head goal; 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Clobbers A.
+C4:02F0 head Command $14: sends a command that does nothing. In: 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same.
+C4:02F0 head Clobbers A.
+C4:02F5 head Command $15: fades the pitch of the song. In: soundParam1 = 1/250 s for each step of 1/8 semitone, 0: at once;
+C4:02F5 head soundParam2 = goal in semitones, signed; 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Clobbers A.
+C4:0303 head Command $1D: lets the song rise by 12 semitones, a step in 16/250 s, and shortens its ticks by 24/8000 s.
+C4:0303 head Nothing in the game calls it. In: 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Clobbers A, X,
+C4:0303 head soundParam1-2.
+C4:0317 head Command $1E: lets the song sink by 12 semitones, a step in 10/250 s, and lengthens its ticks by 64/8000 s. In:
+C4:0317 head 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Clobbers A, X, soundParam1-2.
+C4:032B head Command $1F: brings pitch and tempo back, a step in 1/250 s. In: 8-bit A, 16-bit index, D = $1D00, DB = 0; out
+C4:032B head the same. Clobbers A, X, soundCommand, soundParam1-2.
+C4:0347 head Command $20: stops song and effects. In: 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Clobbers A.
+C4:034F head Command $21: starts the song in sound memory from its beginning. In: soundParam1 = volume; 8-bit A, 16-bit
+C4:034F head index, D = $1D00, DB = 0; out the same. Clobbers A, newSongVolume.
+C4:0365 head Command $22: soundParam1 = number of rounds with which loops with `loop_until` end. In: 8-bit A, 16-bit index,
+C4:0365 head D = $1D00, DB = 0; out the same. Clobbers A.
+C4:036A pre A lone rts that nothing reaches.
+C4:036B head Command $23: reads the state of the song. In: 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Out:
+C4:036B head soundParam1 = cue, soundParam2 = length of a tick, soundParam3 = how often all tracks have passed their loop
+C4:036B head point. Clobbers A.
+C4:0370 head Command $24: soundParam1 = 0 stereo, 1 mono. In: 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same.
+C4:0370 head Clobbers A, soundParam1.
+C4:037E head Command $25: soundParam1 = priorityMask, soundParam2 = priorityBits: what is done to the priority of each
+C4:037E head effect. In: 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Clobbers X.
+C4:0383 head Command $26: soundParam1 = priorityLimit. In: 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Clobbers
+C4:0383 head A.
+C4:0388 head Command $27: soundParam1 = main volume, with bit 7 it stays. In: 8-bit A, 16-bit index, D = $1D00, DB = 0; out
+C4:0388 head the same. Out: soundParam3 = the volume before. Clobbers A, soundParam1-2.
+C4:038D head Command $28: with bit 0 of soundParam2 the voices in soundParam1 are taken from the song. In: 8-bit A, 16-bit
+C4:038D head index, D = $1D00, DB = 0; out the same. Out: soundParam1 = the voices it must not use. Clobbers A,
+C4:038D head soundParam2-3.
+C4:0392 head Command $2A: echo of the song. In: soundParam1 = delay (low nibble) and filter (high nibble), soundParam2 =
+C4:0392 head feedback, soundParam3 = volume; 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Clobbers A.
+C4:0397 head Command $2C: soundParam1 = turned phases, bits 0 to 3: left, right, echo left, echo right. In: 8-bit A, 16-bit
+C4:0397 head index, D = $1D00, DB = 0; out the same. Clobbers A, soundParam1. Sound_SetOutput, which it shares with command
+C4:0397 head $24: A = the other bits.
+C4:03AE head Command $80: loads the instruments of a list like that of a song. In: soundParam1-3 = address of the list;
+C4:03AE head 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Clobbers A, X, Y. A mistake: the bank goes to the low
+C4:03AE head byte of songSource and not to its third, so the address is wrong. Nothing in the game calls it.
+C4:03AE head Song_LoadInstruments does the work, for songs too: it takes instruments that are not in the list out of the
+C4:03AE head sound memory (not those in keptInstruments), closes the gaps and sends what is missing. In: songSource,
+C4:03AE head songOffset. Out: songOffset behind the list.
+C4:03E9 eol closes the gaps
+C4:0410 head Command $81: loads instruments that songs do not unload, at volume $7F. In: soundParam1-3 = address of their
+C4:0410 head numbers, ended by a byte with bit 7; 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Clobbers A, X, Y,
+C4:0410 head soundParam1-3.
+C4:0432 head Command $82: sends an instrument: volume, loop, envelope and tuning, and the sample, if it is not there
+C4:0432 head already. No interrupt comes between two bytes that belong together; afterwards interrupts are allowed. In:
+C4:0432 head soundParam1 = instrument, soundParam2 = volume, soundParam3 = kept, when a song does not need it; 8-bit A,
+C4:0432 head 16-bit index, D = $1D00, DB = 0; out the same. Clobbers A, X, Y.
+C4:0471 eol * 3
+C4:04C4 eol the sound CPU has the sample: only the settings are new
+C4:04E3 eol length of the sample in the ROM
+C4:04F4 eol / 3, rounded up
+C4:052B eol the first group goes with $12
+C4:052E head Command $86: sends groups of three bytes. In: sendLength = number of groups, sendSource, Y = offset, sendCount
+C4:052E head = value for port 0; 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Clobbers A, X, Y.
+C4:056F head Commands $2D and $84: loads a set of effects with its priorities, unless it is there. In: soundParam1 = set, 1
+C4:056F head field, 2 battles; soundParam2 = not 0: by tasks; soundParam3 = not 0: only gives the number of sets in
+C4:056F head soundParam1; 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Clobbers A, X, Y, soundParam1.
+C4:05CB pre Nothing leads here: the end of SoundEffects_ReadCount once more.
+C4:05D2 head Command $2E: the same, also when the set is there. In, out, clobbers: the same.
+C4:05E3 head Command $88: sends pairs of bytes from the start of sendSource. SndCmd_SendPairsFrom (command $87) begins at
+C4:05E3 head sendOffset. In: sendLength = number of bytes, sendSource, soundParam1 = command for the sound CPU, soundParam2
+C4:05E3 head for port 1; 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Clobbers A, X, Y, soundParam1.
+C4:062C head Command $85: takes an instrument out of the sound memory, closes the gap, and sends the settings of the others
+C4:062C head again. In: soundParam1 = instrument, with bit 7: none, only the rest; 8-bit A, 16-bit index, D = $1D00, DB =
+C4:062C head 0; out the same. Clobbers A, X, Y, soundParam1-3.
+C4:067B head Command $89: sends a command that is answered by 8 bytes. In: soundParam1 = the command, soundParam2 for port
+C4:067B head 1; 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Out: soundAnswer. Clobbers A, X, Y.
+C4:06B4 head Command $8A: reads a byte of the sound memory. In: soundParam1-2 = address; 8-bit A, 16-bit index, D = $1D00,
+C4:06B4 head DB = 0; out the same. Out: soundParam3. Clobbers A, soundParam1-2.
+C4:06B9 head Command $8B: writes a byte of the sound memory; but the byte is what port 3 holds from before, nothing puts
+C4:06B9 head soundParam3 there. In: soundParam1-2 = address; 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Out:
+C4:06B9 head soundParam3 = the byte before. Clobbers A, soundParam1-2.
+C4:06BE head Command $8C: reads a register of the sound chip. In: soundParam1 = register; 8-bit A, 16-bit index, D = $1D00,
+C4:06BE head DB = 0; out the same. Out: soundParam3. Clobbers A, soundParam1-2.
+C4:06C3 head Command $8D: writes a register of the sound chip. In: soundParam1 = register, soundParam3 = value; 8-bit A,
+C4:06C3 head 16-bit index, D = $1D00, DB = 0; out the same. Clobbers A.
+C4:06C8 head Command $83: finds what the tables say about a sample. In: soundParam1 = sample; 8-bit A, 16-bit index, D =
+C4:06C8 head $1D00, DB = 0; out the same. Out: soundAnswer = envelope, tuning (words), +6 length of the sample,
+C4:06C8 head sampleSource; soundParam1 = $FF: no such sample. Clobbers A, X, Y.
+C4:0706 head In: A = song, newSongVolume; 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Out: songSource,
+C4:0706 head songOffset = 0, currentSong, currentSongVolume. Clobbers A, X.
+C4:072A head Command $8E: stops everything and starts anew: no song, the common instruments, the effects of the field, full
+C4:072A head volume, stereo. In: 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Clobbers A, X, Y, soundParam1-3
+C4:072A head and the other variables from 7E:1D00 to 7E:1E00.
+C4:078F head Command $8F: gives the address of the name of the sound program. In: 8-bit A, 16-bit index, D = $1D00, DB = 0;
+C4:078F head out the same. Out: soundParam1-3. Clobbers A, X.
+C4:0799 head Sends a command and takes its answer. In: A = command, soundParam1-2 for ports 1 and 2; 8-bit A, 16-bit index,
+C4:0799 head D = $1D00, DB = 0; out the same. Out: soundParam1-3 = ports 1 to 3. Clobbers A.
+C4:07C6 head Sends a command and waits until it is done. In: A = command, soundParam1-3 for ports 1 to 3; 8-bit A, 16-bit
+C4:07C6 head index, D = $1D00, DB = 0; out the same. Out: A = 0. Clobbers A.
+C4:07DC head Waits until the sound CPU has done a command: it shows a byte with bit 7 until port 0 is 0. In: 8-bit A, any
+C4:07DC head index width, DB = 0; out the same, A = 0. Clobbers A.
+C4:07EC head Sends the program of the sound CPU to its boot ROM, starts it and sets up the sound (SndCmd_Reset). A program
+C4:07EC head that runs is brought back to the boot ROM by $FF in port 0. In: any widths, D and DB. Keeps all registers and
+C4:07EC head widths.
+C4:0816 eol anything but 0: a block follows
+C4:085D eol start at $0200
+C4:088E head In: A = bits for soundErrors; 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Clobbers A.
+C4:0939 head Does a piece of the task in work, when no command runs and the sound CPU has taken the last effect. In: any
+C4:0939 head widths, D and DB. Keeps all registers and widths. Bit SOUND_TASKS_WAIT of soundState tells whether it has to
+C4:0939 head be called again.
+C4:0984 head Task 0: takes the next task from the queue and begins it, or notes that none is left. In: 8-bit A, 16-bit
+C4:0984 head index, D = $1D00, DB = 0; out the same. Clobbers A, X, Y.
+C4:09C9 head Task 1, and the end of the others: waits until the sound CPU has done the command. In, out, clobbers: as
+C4:09C9 head SoundCpu_WaitDone.
+C4:09D9 head Task 2: starts the song at the volume newSongVolume. In: 8-bit A, 16-bit index, D = $1D00, DB = 0; out the
+C4:09D9 head same. Clobbers A.
+C4:09EA head Task 3: stops the song. Nothing makes this task. In: 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same.
+C4:09EA head Clobbers A.
+C4:09F6 head Task 4: sends the song at songSource + songOffset. In: 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same.
+C4:09F6 head Clobbers A, X, Y.
+C4:0A15 head Task 5: sends a set of effects. In: soundTaskParam1 = set; 8-bit A, 16-bit index, D = $1D00, DB = 0; out the
+C4:0A15 head same. Clobbers A, X, Y.
+C4:0A40 head Task 6: sends an instrument, like SndCmd_LoadInstrument. In: soundTaskParam1 = instrument, soundTaskParam2 =
+C4:0A40 head volume, soundTaskParam3 = kept; 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Clobbers A, X, Y.
+C4:0A40 head When the sound CPU has the instrument already, volume and kept come from newSoundTaskParam2-3, the task added
+C4:0A40 head last, and not from its own: a mistake of the game.
+C4:0B47 head Task 7: takes an instrument out. In: soundTaskParam1 = instrument; 8-bit A, 16-bit index, D = $1D00, DB = 0;
+C4:0B47 head out the same. Clobbers A, X.
+C4:0B6D head Tasks 8 and 9: closes the gaps between the samples. In: 8-bit A, 16-bit index, D = $1D00, DB = 0; out the
+C4:0B6D head same. Clobbers A.
+C4:0B7E head Task 10: sends 32 bytes more. SoundTask_SendPairs sends the first ones. In: soundTaskSource, soundTaskOffset,
+C4:0B7E head soundTaskLength in pairs; SoundTask_SendPairs: soundTaskCount = command; 8-bit A, 16-bit index, D = $1D00, DB
+C4:0B7E head = 0; out the same. Clobbers A, X, Y.
+C4:0BE1 head Task 11: sends 30 bytes more. SoundTask_SendTriples sends the first ones. In: soundTaskSource,
+C4:0BE1 head soundTaskOffset, soundTaskLength in groups of three; SoundTask_SendTriples: soundTaskCount = value for port 0;
+C4:0BE1 head 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Clobbers A, X, Y.
+C4:0C4B head Forgets all tasks. In: 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Clobbers A.
+C4:0C56 head Puts a task at the end of the queue. Nothing tests whether it is full. In: newSoundTask, newSoundTaskParam1-3;
+C4:0C56 head 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Clobbers A, X.
+C4:0C73 head Command $08: stops the song and makes tasks that load another and start it; effects go on. In: soundParam1 =
+C4:0C73 head song, soundParam2 = volume, soundParam3 = not 0: without its instruments; 8-bit A, 16-bit index, D = $1D00, DB
+C4:0C73 head = 0; out the same. Clobbers A, X, Y.
+C4:0CAF head Makes the tasks that change the instruments. In: songSource, songOffset at the list of the song, soundParam3 =
+C4:0CAF head not 0: only goes past the list; 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Out: songOffset behind
+C4:0CAF head the list. Clobbers A, X, Y.
+C4:0CFE head Command $90: makes a task that loads an instrument. In: soundParam1 = instrument, soundParam2 = volume,
+C4:0CFE head soundParam3 = kept; 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Clobbers A, X.

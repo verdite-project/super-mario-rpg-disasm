@@ -1,0 +1,9 @@
+# Pointer fields derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
+# Words/longs inside data or codec ranges that the generator writes as label references.
+C4:0924 +$6 ptr24  # sound: effect_sets
+C4:092D +$6 ptr24  # sound: priority_sets
+C4:2333 +$1E ptr24  # loaded at C4:0475/C4:047D as address and bank
+C4:2333 +$1E ptr24  # sound: sample_table
+C4:2363 +$12C ptr24  # sound: sample_table
+C4:274B +$DB ptr24  # loaded at C4:0713/C4:071B as address and bank
+C4:274B +$DB ptr24  # sound: song_table
