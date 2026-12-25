@@ -15,7 +15,18 @@ python tools/formats/map/mapwalk.py [--ways]        where the hero can walk and 
 python tools/build.py --build-dir build/x --mod --assets DIR
 ```
 
-`mapemu.py run` and `mapwalk.py` need a saved state: `python tools/emu/mkstate.py --states build/states/base`.
+`mapemu.py run` and `mapwalk.py` need a saved state: `python tools/emu/mkstate.py --states build/states/base`. The state holds addresses, so both are
+for the original and for edited builds whose code stays; `load` starts from power-on and also takes a moved build (`tools/build.py --shift`).
+
+In the tables of lists the words behind the last list are the end of the table, for the game reads a list up to the next
+word. An edited build writes these words as the end of the edited table. A build of the unedited files writes them as the label of the table behind it,
+so padding between two tables would be read as a list (bank DD has five such places). Test builds that pad leave bank DD out, or pad only in front of tables that follow no list:
+
+```
+python tools/build.py --build-dir build/pad --shift pad=16,data=16,without=BANK_DD
+python tools/build.py --build-dir build/dd --shift data=16,at=DD:0040+DD:2440+DD:2D64+D4:8000
+python tools/formats/map/mapemu.py load --rom build/pad/smrpg.sfc --out build/map-emu-pad
+```
 
 ## The files
 

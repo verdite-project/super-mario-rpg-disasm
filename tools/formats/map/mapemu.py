@@ -110,13 +110,13 @@ def spread(data):
 def play(job):
     """Load the maps from `first` on. -> (home, how many were begun)"""
     from snesdis.emu import inputs as inp, mesen
-    path, home, inputs = job
+    path, home, inputs, place = job
     shutil.rmtree(home, ignore_errors=True)
     os.makedirs(home)
     m = mesen.Mesen(home)
     m.load(path)
     parts = "{%s}" % ", ".join('{"%s", %d, %d}' % p for p in PARTS)
-    sid = m.load_script("maps", "OUT_PATH = %r\nFIRST = %d\nPLACE = %d\nPARTS = %s\n%s" % (os.path.join(home, "maps.bin").replace("\\", "/"), int(os.path.basename(home)[3:6]), packing_emu.MAP_LOADED, parts, LUA))
+    sid = m.load_script("maps", "OUT_PATH = %r\nFIRST = %d\nPLACE = %d\nPARTS = %s\n%s" % (os.path.join(home, "maps.bin").replace("\\", "/"), int(os.path.basename(home)[3:6]), place, parts, LUA))
     source = inp.InputSource.from_file(inputs)
     ctx = type("Ctx", (), {})()
     ctx.m, ctx.frame, ctx.rom = m, 0, path
@@ -368,9 +368,15 @@ def load(args):
     where = os.path.join(ROOT, args.out)
     with ProcessPoolExecutor(M.JOBS, max_tasks_per_child=1) as pool:
         if not args.again:
-            packing_emu.MAP_LOAD = GAME_START
             with open(os.path.join(ROOT, args.rom) if args.rom else profile.current().rom_path, "rb") as f:
                 rom = f.read()
+            moved = shift_map(args.rom) if args.rom else None
+            at = lambda a: a & 0xFF0000 | moved.image(a) & 0xFFFF if moved else a
+            packing_emu.MAP_LOAD, packing_emu.MAP_LOADED = at(GAME_START), at(packing_emu.MAP_LOADED)
+            if moved:
+                packing_emu.UNREAD = 0xC0FF00                   # behind the code that moved
+                if len(set(rom[0xFF00:0xFF80])) != 1:
+                    raise SystemExit("mapemu: no room for the loop at C0:FF00")
             inputs, each = os.path.join(ROOT, "inputs/power_on.inp"), L.MAPS // M.JOBS
             shutil.rmtree(where, ignore_errors=True)
             os.makedirs(where)
@@ -379,7 +385,7 @@ def load(args):
                 path = os.path.join(where, "maps%03d.sfc" % first)
                 with open(path, "wb") as f:
                     f.write(packing_emu.maps_rom(rom, first, end - first))
-                return first, end, pool.submit(play, (path, os.path.join(where, "run%03d-%03d" % (first, end)), inputs))
+                return first, end, pool.submit(play, (path, os.path.join(where, "run%03d-%03d" % (first, end)), inputs, packing_emu.MAP_LOADED))
             todo = [start(k * each, (k + 1) * each if k < M.JOBS - 1 else L.MAPS) for k in range(M.JOBS)]
             while todo:
                 first, end, part = todo.pop(0)
@@ -419,6 +425,13 @@ def arrivals(files):
         for _c, _l, _h, to, x, y, z, _f in mapwalk.ways(files, n):
             out.setdefault(to, (x, y, z >> 1))
     return out
+
+
+def shift_map(rom):
+    """Where things are in a moved build (tools/build.py --shift), None for the others"""
+    from snesdis.emu.wramptr import ShiftMap
+    path = os.path.join(os.path.dirname(os.path.abspath(rom)), "shift-map.tsv")
+    return ShiftMap(path) if os.path.isfile(path) else None
 
 
 def visit(job):
