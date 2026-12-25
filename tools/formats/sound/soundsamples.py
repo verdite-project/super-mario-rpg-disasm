@@ -19,6 +19,7 @@ tries all of them and takes the nearest. An unedited sample gives the bytes of t
 """
 import os
 import struct
+import sys
 import wave
 
 from soundlayout import SoundError
@@ -210,7 +211,7 @@ def _read_text(name, text):
 def read_files(path):
     """-> (blocks, loop, envelope, tuning, blocks that are only the nearest)."""
     try:
-        with open(path + ".blocks", encoding="utf-8") as f:
+        with open(path + ".blocks", encoding="utf-8-sig") as f:
             text = f.read()
     except (OSError, UnicodeDecodeError):
         raise SoundError("%s.blocks is missing or is no text" % path) from None
@@ -219,6 +220,9 @@ def read_files(path):
         with wave.open(path + ".wav", "rb") as w:
             if w.getnchannels() != 1 or w.getsampwidth() != 2:
                 raise SoundError("%s.wav: want 16-bit mono" % path)
+            if w.getframerate() != RATE:
+                print("sound: %s.wav: %d values a second and not %d: it sounds %s than in a player; `tuning` can change that"
+                      % (os.path.basename(path), w.getframerate(), RATE, "lower" if w.getframerate() > RATE else "higher"), file=sys.stderr)
             raw = w.readframes(w.getnframes())
     except FileNotFoundError:
         raise SoundError("%s.wav is missing" % path) from None
