@@ -2,6 +2,7 @@
 ptrfield DD:0030 ptr16 bank=DD stride=2 count=8
 unit FD:C000-FD:F000      # Map_CopyPackedGround and Map_SpreadGround count from the first
 ptrimm C0:2466 bank=F7      # + 30 x the number of a row of colours; the address goes to MovingColours::first, read with bank $F7
+ptrimm C0:56D5 bank=F7      # row 6, for the command `extra_colours_on`; the same field
 ptrimm C0:2C09 bank=E4      # + $D4 x the number of the colours
 ptrimm C9:CE70 bank=FD      # + $1800 x the number of the ground records
 ptrimm C0:987B bank=D4      # first word less the address of the table: how many maps have a list

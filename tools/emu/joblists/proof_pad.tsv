@@ -1,0 +1,26 @@
+# What may differ from the original on the moved ROM `pad` (pad=16,data=16); why: docs/emulator-runs.md, "Moved ROMs".
+# id	frames	video	apu	spc	map	ppu	spcio
+*	?	=	=	=	=	=	=
+# Hidden sprites: bytes that the battle does not write (the rows with `spc`: a sound command some clocks earlier or later)
+event_ED5	?	=	=	=	=	?@222	=
+event_994	?	=	=	=	=	?@498	=
+event_62F	?	=	=	=	=	?@914	=
+event_6FE	?	=	=	=	=	?@300	=
+event_C33	?	=	=	=	=	?@856	=
+event_ECD	?	=	=	=	=	?@399	=
+group_12B	?	=	=	=	=	?@114	=
+credits	?	=	=	=	=	?@110	=
+opening	?	=	=	?@21929	=	?@5362	=
+title_show	?	=	=	?@13465	=	?@6658	=
+map_0FC	?	=	=	=	=	?@342	=
+map_121	?	=	=	=	=	?@264	=
+map_169	?	=	=	=	=	?@329	=
+map_16A	?	=	=	=	=	?@433	=
+scene_01C	?	=	=	=	=	?@647	=
+scene_1FA	?	=	=	=	=	?@2126	=
+# Clocks of the main processor
+event_1D1	?	=	?@350	?@349	=	=	?@350
+event_932	?	=	=	?@349	=	=	=
+event_12A	?	=	=	?@342	=	=	=
+cart	?	=	=	?@4359	=	?@4351	=
+flight_1	?	=	=	?@70	=	=	=

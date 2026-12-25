@@ -80,3 +80,4 @@ FF:A60C local copyByte
 FF:A626 local nextItem
 FF:A631 local flagsDone
 FF:A634 local done
+F8:5000 data ParadeColours

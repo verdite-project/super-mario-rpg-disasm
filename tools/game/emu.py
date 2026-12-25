@@ -769,12 +769,15 @@ class MarioRpg(EmuGame):
             raise RuntimeError("no `lda f:GroundColours,x` at %06X" % at)
         for i in (0, 1):
             m.write(at + i, 0, MEM_PRGROM)
-        for a in CHANGES_END:
-            put(m, a, le(get(w, a - 2, 2)))
+        if w is not None:
+            for a in CHANGES_END:
+                put(m, a, le(get(w, a - 2, 2)))
 
     def job_frame(self, m, st, job, w, rel):
         if rel == 0:
             self.even_out(m, w)
+        elif rel == 1 and not job.get("action"):        # from power-on: the lists are not in memory yet
+            self.even_out(m, None)
         if job.get("action") and self.m is m:
             self.advance(m, w)
 

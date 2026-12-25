@@ -39,8 +39,10 @@ SCENES = {0x002, 0x00D, 0x00E, 0x00F, 0x018, 0x019, 0x01C, 0x01D, 0x036, 0x03D, 
 # events with the commands that few others have (docs/formats/script-commands.md, `cli.py uses NAME`), played on for 1200 frames
 LONGER = {0x122, 0x149, 0x14B, 0x175, 0x177, 0x1D5, 0x200, 0x208, 0x251, 0x25C, 0x2C4, 0x455, 0x456, 0x47A, 0x531, 0x533, 0x56B, 0x574, 0x600, 0x623, 0x652, 0x664, 0x6CA,
           0x6D2, 0x730, 0x80B, 0x8E7, 0x8F4, 0x935, 0x9C1, 0x9C6, 0xA1A, 0xA3B, 0xA46, 0xA66, 0xC00, 0xC74, 0xC8A, 0xD16, 0xD18, 0xD1B, 0xD98, 0xE0E, 0xED5, 0xEDC, 0xEDE, 0xEE1}
+# the map where the objects of such an event are, when the event itself does not say it
+LONGER_AT = {0xA66: 0x027}
 # single commands that the events come to only behind a choice or a flag
-ONLY_HERE = {"outline": "5F", "letters": "5E", "circle": "7B", "circle_with": "87004004", "hurt": "5600", "wait_text": "FD60", "restart": "FB", "show_program": "FDF8", "reset": "FC", "lesson": "FD4C00", "songs": "FD9E05FD9F", "colours": "FD8C9002FF", "slow": "FDA4FDA0FDFEFDFE",
+ONLY_HERE = {"outline": "5F", "letters": "5E", "circle": "7B", "circle_with": "87004004", "hurt": "5600", "wait_text": "FD60", "restart": "FB", "sword_scene": "FDF8", "reset": "FC", "lesson": "FD4C00", "songs": "FD9E05FD9F", "colours": "FD8C9002FF", "slow": "FDA4FDA0FDFEFDFE",
              "words": "FDB300FDB700FDCAFD5AFD55FD56FD51A90005"}
 CHOICES = ("special attack item defend", "defend special attack item", "attack item special defend", "item defend special attack")
 OWN_SPELLS = {0: range(0, 6), 1: range(6, 12), 2: range(12, 16), 3: range(16, 21), 4: range(21, 27)}
@@ -273,11 +275,11 @@ def event_jobs(r):
 def long_jobs(r):
     d, home = r.d, romdata.homes(r.d)
     for n in sorted(LONGER):
-        at = next((min(home[k]) for k in range(n, -1, -1) if k in home and min(home[k]) < MAPS), 0x10)
+        at = LONGER_AT.get(n) or next((min(home[k]) for k in range(n, -1, -1) if k in home and min(home[k]) < MAPS), 0x10)
         yield job("long_%03X" % n, dict(r.place(at), **{"map event": False, "events": ["%03X" % n], "each": 1200}), 1400, [{"started": 1}], profile="scene",
                   profile_opt={"choices": "attack"}, input_after=100)
     for name, script in ONLY_HERE.items():
-        yield job("command_" + name, {"script": script}, 1500 if name == "show_program" else 500, [], profile="scene", input_after=100)
+        yield job("command_" + name, {"script": script}, 1500 if name == "sword_scene" else 500, [], profile="scene", input_after=100)
 
 
 def check(j):

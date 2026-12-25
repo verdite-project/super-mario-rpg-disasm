@@ -7,6 +7,11 @@ unit C3:C6B4-C3:C6F1
 unit C3:D089-C3:D0BC
 ptrimm C3:C971 bank=C3
 ptrimm FF:A85E bank=FF
+# The rows of colours of the credits: + 32 x the number of a row, + 2 x that of a colour; the bank $F8 is written into the record of the effect
+ptrimm FF:B042 bank=F8
+ptrimm FF:B059 bank=F8
+ptrimm FF:B160 bank=F8
+unit F8:5000-F8:5400
 # Tables whose columns are read each by its own address
 unit C3:980F-C3:983B
 unit C3:C034-C3:C061

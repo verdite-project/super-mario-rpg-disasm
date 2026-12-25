@@ -101,8 +101,11 @@ FF:AB35 .loword(ParadeLetters)  # ptr24 low word to FF:AB35, used by [$4302]
 FF:AB3B ^ParadeLetters  # ptr24 bank byte of the pointer at FF:AB35
 FF:AB77 .loword(data_F852C0)  # mvn source of FF:AB81
 FF:AB81 data_F852C0,$400000  # mvn bank of FF:AB81
-FF:ACE8 .loword(data_F85000)  # mvn source of FF:ACF0
-FF:ACF0 data_F85000,$400000  # mvn bank of FF:ACF0
+FF:ACE8 .loword(ParadeColours)  # mvn source of FF:ACF0
+FF:ACF0 ParadeColours,$400000  # mvn bank of FF:ACF0
+FF:B042 .loword(ParadeColours)  # ptrimm, trace.txt:11
+FF:B059 .loword(ParadeColours)  # ptrimm, trace.txt:12
+FF:B160 .loword(ParadeColours)  # ptrimm, trace.txt:13
 FF:B461 .loword(data_F85002)  # mvn source of FF:B469
 FF:B469 data_F85002,$400000  # mvn bank of FF:B469
 FF:B491 .loword(BattleScript_ParadeWords)  # ptr24 low word to FF:B491, used by [$00E0]
