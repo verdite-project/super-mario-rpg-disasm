@@ -44,8 +44,8 @@ record 0-4 with the member's number counts as one. Elements and boosts of the th
 
 `Action_HitTargets` does this for one target after the other:
 
-1. **Hit or miss** (`Hit_Roll`). An attack that defeats at once misses whoever is protected from it. A chance of 100 hits.
-   Else a monster first evades with its own chance (one for physical, one for magic hits), and then the chance of the hit
+1. **Hit or miss** (`Hit_Roll`). A chance of 100 always hits. Else an attack that defeats at once misses whoever is protected from it,
+   a monster evades with its own chance (one for physical, one for magic hits), and then the chance of the hit
    decides. Both draw from 0-99. A member has no evasion.
    A member's weapon has 99 %, a thing 100 %, a spell and a monster's attack what their records say.
 2. A fighter with `STATE_UNTOUCHABLE` or `PROTECT_ALL` is passed over, unless the hit heals.
@@ -55,7 +55,7 @@ record 0-4 with the member's number counts as one. Elements and boosts of the th
 6. At 0 HP the target is beaten (`Fighter_Defeat`), but not a monster with bit 0 of `traits`. A member's weapon may then
    bring the **bonus** of the monster.
 
-An attack that defeats at once and misses still does the usual damage of its values.
+A spell that defeats at once and misses still does the usual damage of its values. Such an attack of a monster does nothing when it misses.
 
 ### Damage
 
@@ -75,11 +75,11 @@ An attack that defeats at once and misses still does the usual damage of its val
 | Elements | below | below | `Damage_ByElement` |
 | Limit | 9,999 | 9,999 | `Damage_Compute` |
 
-- *v* is the spread in the record of the weapon. An attack of 0 stays 0: only then can a hit take nothing.
+- *v* is the spread in the record of the weapon. An attack that is 0 behind the spread stays 0: only then, and by the elements, can a hit take nothing.
 - The power of a monster's magic attack is the number of its strength, 0-7. So a magic attack of strength 0 takes nothing, and strength
   3 adds 3 to the magic attack and then multiplies the difference by 4.
 - The two steps "half" and "half more" do not count for healing, all others do.
-- A thing has the flags "fixed" and "no defence": its damage or healing is its power, changed only by states and elements.
+- A thing has the flags "fixed" and "no defence": its damage is its power, changed only by states and elements. Things that heal have a special routine (below).
 - A physical hit ends `STATE_ASLEEP`.
 
 **Elements** (`Damage_ByElement`). The bits are $10-$80, and a hit can have several. When *all* of them are among the elements that
@@ -223,7 +223,7 @@ Proved by the code. None was seen in the running game: most need a script or a n
 
 ## Work of the SA-1
 
-C2:D237-DC49 runs on the SA-1, with its direct page at $3000 (`python tools/snesdis.py cpu` lists the ranges): `Timing_JudgePress` and
+C2:D237-DC49 runs on the SA-1, whose direct page is the I-RAM that the main processor has at $3000 (`python tools/snesdis.py cpu` lists the ranges): `Timing_JudgePress` and
 `Timing_CountRecent`, `BattleText_Build` (makes `battleTextQueue`, 40:7E00, out of a message: letter, font and place, 4 bytes each) and `BattleText_Draw`
 (draws some of them in each frame into `battleTextPicture`, 40:6800, through its view with one byte for each point, 61:A000). The main
 processor puts the address into `$306E`, clears `$3060`, sets bit 0 of `$3000` and waits in RAM until `$3060` is 1.

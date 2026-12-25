@@ -133,9 +133,10 @@ C2:A59A head Command $E8, 2 bytes: sets a variable to 0. In: Y; 16-bit A and ind
 C2:A59A head Y.
 C2:A5D3 head Command $E9, 3 bytes: leaves the script as after an action, but without one. No script of the game has it. In:
 C2:A5D3 head Y; 16-bit A and index, D = DB = 0; out the same. Clobbers A, X, Y, scriptPos.
-C2:A5DF head Command $EA, 4 bytes: takes the chosen fighters out of the battle as beaten (first byte 0) or puts them back
-C2:A5DF head (else). With a second byte that is not 0 one that comes back gets the HP from before the last hit. When the
-C2:A5DF head choice had to take somebody at random, nothing happens and text $FF is asked for. In: Y; 16-bit A and index, D =
+C2:A5DF head Command $EA, 4 bytes: takes the chosen fighters out of the battle as beaten (first byte 0) or puts them
+C2:A5DF head back (else). One that comes back has all its HP, or with a second byte that is not 0 those it had when it
+C2:A5DF head was taken out (0 for a monster that a hit has beaten); then the script goes on at once. When the choice
+C2:A5DF head had to take somebody at random, nothing happens and text $FF is asked for. In: Y; 16-bit A and index, D =
 C2:A5DF head DB = 0; out the same. Out: ACTION_REMOVE. Clobbers A, X, Y, $40, $44, $46, $A0, $AA-$AF, $CA, $CE, $D0,
 C2:A5DF head scriptPos, actionNumber, actionValue.
 C2:A654 head Command $EB, 3 bytes: PROTECT_ALL and PROTECT_DEFEAT on (first byte 0) or off (else) for the first chosen
@@ -154,8 +155,9 @@ C2:A6EE head Command $F0, 4 bytes: one of three spells; $FB is none. In: Y; 16-b
 C2:A6EE head Out, clobbers: as MonsterCommand_Spell.
 C2:A730 head Command $F1, 2 bytes: a sequence of the monster's own object. In: Y; 16-bit A and index, D = DB = 0; out the
 C2:A730 head same. Out: ACTION_SEQUENCE. Clobbers A, X, Y.
-C2:A743 head Command $F2, 3 bytes: the monster in a place (second byte 1-8, 0 the monster itself) is out of the battle (first
-C2:A743 head byte 0) or in it again (else). In: Y; 16-bit A and index, D = DB = 0; out the same. Clobbers A, X, Y, $A0.
+C2:A743 head Command $F2, 3 bytes: the monster in a place (second byte 1-8, 0 the monster itself) is out of the battle
+C2:A743 head (first byte 0) or in it again (else), which also takes back that the side of the monsters is beaten. In:
+C2:A743 head Y; 16-bit A and index, D = DB = 0; out the same. Clobbers A, X, Y, $A0.
 C2:A78B head Command $F3, 3 bytes: takes the bits of the second byte out of forbiddenCommands (first byte 0) or makes them
 C2:A78B head its only ones (else). In: Y; 16-bit A and index, D = DB = 0; out the same. Clobbers A, X, Y, $A0, $A2.
 C2:A7B9 head Command $F4, 4 bytes: one of 32 special jobs with two parameters. In: Y; 16-bit A and index, D = DB = 0; out the
@@ -327,8 +329,8 @@ C2:B2DD head the same, A = the number. Keeps X, Y. Clobbers $40, $44, $46.
 C2:B2F2 head Yes or no: draws a number from 0 to randomHigh and says yes when it is below randomLow. With randomHigh = 99
 C2:B2F2 head randomLow is a percentage. In: randomLow, randomHigh; 8-bit A, 16-bit index, D = DB = 0; out the same, A = 1 for
 C2:B2F2 head yes, 0 for no, with Z to match. Keeps X, Y. Clobbers $40, $44, $46.
-C2:B30A head In: X = a fighter; any widths, any D and DB. Out: 8-bit A = 1 for a member, 0 for a monster, with Z to match;
-C2:B30A head index width as it was. Keeps X, Y.
+C2:B30A head In: X = a fighter; 16-bit index, any A, any D and DB. Out: 8-bit A = 1 for a member, 0 for a monster,
+C2:B30A head with Z to match. Keeps X, Y.
 C2:B31F head Shifts a number in the direct page to the right. In: X = its place, A = a bit: $02 is one step, $10 four; 8-bit
 C2:B31F head A, 16-bit index; out the same. Keeps X, Y. Clobbers A, shiftBits. Nothing calls it.
 C2:B32E head Shifts a number of three bytes to the right. In: X = its address, A = a bit: $02 is one step, $10 four; 8-bit A,
@@ -478,9 +480,9 @@ C2:BD1D head A thing out of the bag. A special routine in its record does the wh
 C2:BD1D head actionNumber = its place in the bag; else as Action_Attack. Out: actionNumber = the thing, else as
 C2:BD1D head Action_Attack.
 C2:BD45 head Special routines of the things, 0-7.
-C2:BD55 head Sets hitFlags to hitBoosts for an attack: a member hits with 99 %, its weapon's element and no states; a monster
-C2:BD55 head as its attack says. In: attacker, attackerIsMember, recordNumber; 8-bit A, 16-bit index, D = DB = 0; out the
-C2:BD55 head same. Clobbers A, X, Y, $D0, $DA, $DC-$E3.
+C2:BD55 head Sets hitFlags to hitBoosts for an attack: a member hits with 99 %, the elements of its equipment and no
+C2:BD55 head states; a monster as its attack says. In: attacker, attackerIsMember, recordNumber; 8-bit A, 16-bit
+C2:BD55 head index, D = DB = 0; out the same. Clobbers A, X, Y, $D0, $DA, $DC-$E3.
 C2:BDB7 head The same for a spell, and hitResult = the special routine or $FF. In: recordNumber; 8-bit A, 16-bit index, D =
 C2:BDB7 head DB = 0; out the same. Clobbers A, X, Y, $D0, $DA, $DC-$EB.
 C2:BDF7 head The same for a thing in the bag, which leaves its place unless THING_KEPT is set. In: actionNumber = the place;
@@ -522,10 +524,10 @@ C2:C148 head Special routine 6 of the things: raises the most FP, up to 99, and 
 C2:C148 head index, D = DB = 0; out the same. Clobbers A.
 C2:C15E head Special routine 7 of the things: as ThingSpecial_Capture for all targets, without a thing in return. In, out: as
 C2:C15E head ThingSpecial_Capture, without battleThing. Clobbers A, X, Y, $40-$47, $C6, $CA, $CE, $D0, $DA, $DB.
-C2:C19E head Hit or miss. hitChance 100 always hits. A KIND_DEFEAT or an attack that defeats misses a fighter with
-C2:C19E head PROTECT_DEFEAT (HIT_DEFEATS). A monster evades first with its own chance, that for magic unless HIT_PHYSICAL is
-C2:C19E head set; then hitChance decides. In: target, targetIsMember, hitFlags, hitChance; 8-bit A, 16-bit index, D = DB = 0;
-C2:C19E head out the same, A = 1 for a hit, 0 for a miss, with Z to match. Keeps Y. Clobbers X, $40, $44, $46, $DA, $DB.
+C2:C19E head Hit or miss. hitChance 100 always hits. Else HIT_DEFEATS misses a fighter with PROTECT_DEFEAT. A monster
+C2:C19E head evades first with its own chance, that for magic unless HIT_PHYSICAL is set; then hitChance decides. In:
+C2:C19E head target, targetIsMember, hitFlags, hitChance; 8-bit A, 16-bit index, D = DB = 0; out the same, A = 1 for a
+C2:C19E head hit, 0 for a miss, with Z to match. Keeps Y. Clobbers X, $40, $44, $46, $DA, $DB.
 C2:C1F4 head Works out hitDamage: 0 for HIT_NO_DAMAGE, 9,999 for one that defeats and hits, a share of the HP in sixteenths
 C2:C1F4 head for KIND_SHARE, else attack less defence with all that changes it. 9,999 at most. In: attacker, target,
 C2:C1F4 head targetIsMember, attackerIsMember, hitResult, hitFlags to hitElement; 8-bit A, 16-bit index, D = DB = 0; out the
@@ -568,8 +570,9 @@ C2:C504 head special moves. In: X = the fighter; 8-bit A, 16-bit index; out the 
 C2:C55E head Takes hitDamage from the HP or adds it, and writes down what happened: hpBefore, amount, and in a monster who
 C2:C55E head did it and with what. In: attacker, target, targetIsMember, hitDamage, hitKind, battleAction, actionNumber;
 C2:C55E head 8-bit A, 16-bit index, D = DB = 0; out the same, hitHp = the new HP. Clobbers A, X.
-C2:C5C8 head Marks a fighter as beaten: keeps its states, its HP become 0, and PROTECT_JUST_BEATEN is all the protection it
-C2:C5C8 head has. Then looks whether its side still stands. For a member the caller has set hpBefore. In: target,
+C2:C5C8 head Marks a fighter as beaten: keeps its states, its HP become 0, and PROTECT_JUST_BEATEN is all the
+C2:C5C8 head protection it has. Then looks whether its side still stands. hpBefore gets the HP that a monster has at
+C2:C5C8 head this moment, so 0 when a hit has beaten it; for a member the caller has set it. In: target,
 C2:C5C8 head targetIsMember; 16-bit index, any A, D = DB = 0; out the same. Clobbers A, X, Y, $D0.
 C2:C641 head Puts a beaten fighter back with all its HP. A monster gets the protection of its record and its script starts
 C2:C641 head anew. In: target, targetIsMember; 16-bit index, any A, D = 0; out the same, X = target. Keeps Y. Clobbers A.
@@ -671,57 +674,60 @@ C2:D1E0 head One routine for each spell.
 C2:D220 head In, out: any state. Clobbers nothing.
 C2:D221 head battleTargets = all monsters that the spell has hit, out of formerTargets. In: 16-bit A and index, D = DB = 0;
 C2:D221 head out the same. Clobbers A, X.
-C2:D237 head Runs on the SA-1. Judges one press by the ring of the pads: there must be one frame only with a new press of A,
-C2:D237 head B, X or Y between the outer limits. In a demonstration every press is good. In: $D0, $D2, $D4, $D6 = twice the
-C2:D237 head frames from padRingPosition to the outer start, inner start, inner end and outer end; 16-bit A and index, D =
-C2:D237 head $3000, DB = 0; out the same, $DE = 0 none, 1 good, 2 between the inner limits; $3060 = 1. Clobbers A, X, Y, $D8,
-C2:D237 head $DA.
-C2:D28F head Runs on the SA-1. Counts the frames with a new press in the time behind. In: $D0 = twice the number of frames;
-C2:D28F head 16-bit A and index, D = $3000, DB = 0; out the same, $DE; $3060 = 1. Clobbers A, X, Y, $D8, $DA.
-C2:D2AB head Runs on the SA-1. In: $D8 = first place in the ring, $DA = frames less 1; 16-bit A and index, D = $3000; out the
-C2:D2AB head same, Y = frames with a new press. Clobbers A, X, $DA.
-C2:D2C6 head Runs on the SA-1. Puts a message into the queue of letters, each with its font and place. With bit 15 of the
-C2:D2C6 head number it is set in the middle of the line. In: $F0 = message, $F2 = place, $3498-$349C = its parameters; any A,
-C2:D2C6 head 16-bit index, D = $3000, DB = 0; out: 16-bit A and index; $3060 = 1. Clobbers A, X, Y, $D0-$FF, BMAP.
-C2:D2FB head One byte of the message: a letter, a command below $0C, or 0, the end. In: Y = place in it, $E8 = its address,
-C2:D2FB head $EC = place on the screen; 16-bit index, any A, D = $3000. Out, clobbers: as BattleText_Build.
+C2:D237 head Runs on the SA-1. Judges one press by the ring of the pads: there must be one frame only with a new press
+C2:D237 head of A, B, X or Y between the outer limits. In a demonstration every press is good. In: $D0, $D2, $D4, $D6
+C2:D237 head = twice the frames from padRingPosition to the outer start, inner start, inner end and outer end; 16-bit
+C2:D237 head A and index, D = 0, DB = 0; out the same, $DE = 0 none, 1 good, 2 between the inner limits; $3060 = 1.
+C2:D237 head Clobbers A, X, Y, $D8, $DA.
+C2:D28F head Runs on the SA-1. Counts the frames with a new press in the time behind, and the oldest place of the ring
+C2:D28F head with them. In: $D0 = twice the number of frames; 16-bit A and index, D = 0, DB = 0; out the same, $DE;
+C2:D28F head $3060 = 1. Clobbers A, X, Y, $D8, $DA.
+C2:D2AB head Runs on the SA-1. In: $D8 = first place in the ring, $DA = frames less 1; 16-bit A and index, D = 0; out
+C2:D2AB head the same, Y = frames with a new press. Clobbers A, X, $DA.
+C2:D2C6 head Runs on the SA-1. Puts a message into the queue of letters, each with its font and place. With bit 15 of
+C2:D2C6 head the number it is set in the middle of the line. In: $F0 = message, $F2 = place, $3498-$349C = its
+C2:D2C6 head parameters; any A, 16-bit index, D = 0, DB = 0; out: 16-bit A and index; $3060 = 1. Clobbers A, X, Y,
+C2:D2C6 head $D0-$FF, BMAP.
+C2:D2FB head One byte of the message: a letter, a command below $0C, or 0, the end. In: Y = place in it, $E8 = its
+C2:D2FB head address, $EC = place on the screen; 16-bit index, any A, D = 0. Out, clobbers: as BattleText_Build.
 C2:D324 head In: A = the letter, else as BattleText_NextByte.
 C2:D32D head Ends the message and moves it to the middle. In, out, clobbers: as BattleText_NextByte.
-C2:D361 head Commands 1 and all without another meaning: clears the picture of the text in bank 40. In: Y; 16-bit index, any
-C2:D361 head A, D = $3000. Clobbers A, X.
-C2:D372 head Command 2, 2 bytes: the name of the member in a parameter. In: Y; 16-bit index, any A, D = $3000. Clobbers A, X,
-C2:D372 head Y, $E4-$E6, $EE and what a letter clobbers.
+C2:D361 head Commands 1 and all without another meaning: clears the picture of the text in bank 40. In: Y; 16-bit
+C2:D361 head index, any A, D = 0. Clobbers A, X.
+C2:D372 head Command 2, 2 bytes: the name of the member in a parameter. In: Y; 16-bit index, any A, D = 0. Clobbers A,
+C2:D372 head X, Y, $E4-$E6, $EE and what a letter clobbers.
 C2:D3A5 head The names of the five members, each with a 0 behind it.
 C2:D3D2 head Command 3, 2 bytes: the name of the spell in a parameter, without its first letter and the spaces behind it. In,
 C2:D3D2 head clobbers: as BattleTextCommand_Name, and $E0.
-C2:D428 head Command 4, 2 bytes: goes to the right. In: Y; 16-bit index, any A, D = $3000. Clobbers A, Y, $EE.
-C2:D43B head Command 8, 3 bytes: a parameter and its places; with bit 7 a short number stands to the right. In, clobbers: as
-C2:D43B head BattleTextCommand_Name, and $D0-$E3.
+C2:D428 head Command 4, 2 bytes: goes to the right. In: Y; 16-bit index, any A, D = 0. Clobbers A, Y, $EE.
+C2:D43B head Command 8, 3 bytes: a parameter and its places, at most 4. Places that a short number does not fill stay
+C2:D43B head empty in front of it; with bit 7 they are left out. In, clobbers: as BattleTextCommand_Name, and $D0-$E3.
 C2:D49E head Command 9, 3 bytes: the same with the large digits.
 C2:D4FE head Addresses of the messages.
-C2:D6B0 head Runs on the SA-1. Puts a letter behind the queue and goes on by its width. In: A = letter and font << 8, $EC =
-C2:D6B0 head place; 16-bit A and index, D = $3000, bank 00-3F as DB; out the same. Clobbers A, X, $FC.
+C2:D6B0 head Runs on the SA-1. Puts a letter behind the queue and goes on by its width. In: A = letter and font << 8,
+C2:D6B0 head $EC = place; 16-bit A and index, D = 0, bank 00-3F as DB; out the same. Clobbers A, X, $FC.
 C2:D6D6 head Font 0: ten points. In: $EC; any A; out 16-bit A. Clobbers A.
 C2:D6DF head Font 1, the large digits. In: $EC, $FC; 16-bit index, any A; out 16-bit A. Clobbers A, X.
 C2:D6FC head Font 2: the letters of all other texts; from $80 on, the picture of $3F. In: $EC, $FC; 16-bit index, any A; out
 C2:D6FC head 16-bit A. Clobbers A, X.
-C2:D729 head Runs on the SA-1. Draws letters from the end of the queue into the picture in bank 40, as many as one frame
-C2:D729 head allows: 8 small ones or their like. In: 16-bit index, any A, D = $3000, DB = 0; out 16-bit A; $3060 = 1.
-C2:D729 head Clobbers A, X, Y, $E0-$FF, BMAP.
-C2:D769 head Font 0. In: $F0 = letter, $F2 = place; 16-bit index, any A, D = $3000; out 16-bit A. Clobbers A, X, Y, $E0-$EF.
+C2:D729 head Runs on the SA-1. Draws letters from the end of the queue into the picture in bank 40, as many as one
+C2:D729 head frame allows: 8 small ones or their like. In: 16-bit index, any A, D = 0, DB = 0; out 16-bit A; $3060 =
+C2:D729 head 1. Clobbers A, X, Y, $E0-$FF, BMAP.
+C2:D769 head Font 0. In: $F0 = letter, $F2 = place; 16-bit index, any A, D = 0; out 16-bit A. Clobbers A, X, Y,
+C2:D769 head $E0-$EF.
 C2:D77F head Font 1. In, out, clobbers: as BattleText_DrawIcon; when the frame has no time left $FE becomes 0 and the letter
 C2:D77F head stays.
 C2:D7A0 head Font 2. In, out, clobbers: as BattleText_DrawDigit.
-C2:D7BB head Turns the picture of a letter, 8 by 12 points in two planes, into one byte for each point. In: $F0; 16-bit
-C2:D7BB head index, any A, D = $3000; out 16-bit A. Clobbers A, X, Y, $E8, $ED, BMAP.
+C2:D7BB head Turns the picture of a letter, 8 by 12 points in two planes, into one byte for each point. In: $F0;
+C2:D7BB head 16-bit index, any A, D = 0; out 16-bit A. Clobbers A, X, Y, $E8, $ED, BMAP.
 C2:D86A head The same for a large digit, 16 by 24 points.
 C2:D99C head The same for a letter of 8 or 16 by 12 points. Takes its cost from $FE, and does nothing more when that falls
 C2:D99C head below 0. In, out, clobbers: as BattleText_LoadIcon, and $EA, $EC, $FE.
-C2:DB2C head Puts the points of the letter that are set into the picture. In: $F2 = place; 16-bit index, any A, D = $3000;
+C2:DB2C head Puts the points of the letter that are set into the picture. In: $F2 = place; 16-bit index, any A, D = 0;
 C2:DB2C head out 16-bit A. Clobbers A, X, Y, $E0-$E3, $E8, $ED, BMAP.
 C2:DB6B head Puts colour 3 around these points. In, out, clobbers: as BattleText_CopyLetter.
-C2:DBB8 head Runs on the SA-1. In: $D0 = number up to 9,999; 16-bit index, any A, D = $3000, DB = 0; out 16-bit A, $D2-$D5 =
-C2:DBB8 head its digits, $FF for a leading 0, $D8 = how many. Clobbers A, X, $D0, $D6.
+C2:DBB8 head Runs on the SA-1. In: $D0 = number up to 9,999; 16-bit index, any A, D = 0, DB = 0; out 16-bit A, $D2-$D5
+C2:DBB8 head = its digits, $FF for a leading 0, $D8 = how many. Clobbers A, X, $D0, $D6.
 C2:DC49 head Shares an amount of experience outside a battle. With memberLevels = 0, the first call of the field (C0:07E2),
 C2:DC49 head it only notes the members and their levels; each later call (C0:07D8) gives the entry of Battle_FieldExperience.
 C2:DC49 head In: $4C = its number, memberLevels; 16-bit A and index, D = DB = 0. Out: $4F = anyLevelWon; 16-bit A and index.

@@ -55,7 +55,7 @@ Lengths: C2:B234. The table that the codec uses is `COMMANDS` in `tools/formats/
 | `E7 f v b` | `set V, BITS`, `unset V, BITS` | sets or takes away bits of a variable |
 | `E8 v` | `clear V` | variable = 0 |
 | `E9 a b` | `leave A, B` | leaves as after an action, without one; no script has it |
-| `EA f x c` | `remove C`, `bring_back C`, `bring_back_as_before C` | out of the battle as beaten; in it again, with all HP; with the HP from before the last hit |
+| `EA f x c` | `remove C`, `bring_back C`, `bring_back_as_before C` | out of the battle as beaten; in it again, with all HP; with the HP it had when it was taken out, which are 0 when a hit has beaten it. Behind these two the script goes on |
 | `EB f c` | `protect C`, `unprotect C` | nothing hurts the first of the chosen fighters; the end of this |
 | `EC` | `end_battle` | |
 | `ED n` | `random N` | 0 to N-1 into the variable `random` |
