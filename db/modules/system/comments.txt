@@ -17,7 +17,7 @@ C0:0276 head = 0; out the same. Clobbers A (low byte).
 C0:0283 head Handler of the vblank interrupt, behind the jump at $0008. The field does not use it: it only reads RDNMI.
 C0:0283 head Keeps all registers. 16-bit A and index; out the same. Clobbers nothing.
 C0:02A2 head Handler of the interrupt, behind the jump at $000C: serves a message of the SA-1. Keeps all registers.
-C0:02A2 head 16-bit A and index; out the same. Clobbers nothing.
+C0:02A2 head 16-bit A and index; out the same. Clobbers $A0-$A8 (message $A).
 C0:02BE head Target of the vectors that are not used: waits for ever. 16-bit A and index; does not return. Clobbers
 C0:02BE head nothing.
 C0:02C2 head An rti that nothing reaches. 8-bit A, 16-bit index; out the same. Clobbers nothing.
@@ -65,7 +65,7 @@ C0:05CD head Y, $60-$6E, $70-$7D, $80-$88, $8A-$8F, $94-$95, $F0-$F1.
 C0:0691 head What System_Nmi calls: nothing. 8-bit A, 16-bit index; out the same. Clobbers nothing.
 C0:0692 head Reads the number of the message from the SA-1 (SFR bits 0-3), confirms the interrupt, and jumps through
 C0:0692 head Sa1Messages. Nothing when another source gave the interrupt. 8-bit A, 16-bit index, DB = 0; out the same.
-C0:0692 head Clobbers A, X, Y.
+C0:0692 head Clobbers A, X, Y, $A0-$A8 (message $A).
 C0:06AD head End of a message with an answer: tells the SA-1 that it is there (messageDone). 8-bit A, 16-bit index, DB =
 C0:06AD head 0; out the same. Clobbers nothing.
 C0:06B0 head End of a message without an answer. 8-bit A, 16-bit index; out the same. Clobbers nothing.
@@ -76,9 +76,11 @@ C0:06E0 head Message 7: the 12 bytes of the record of a cell of the ground from 
 C0:06E0 head in 7F:B000. Out: messageAnswer. 8-bit A, 16-bit index, DB = 0; out the same. Clobbers A, X, Y.
 C0:0705 head Message 8: 6 bytes at 7E:6000 + X to $3080. Nothing sends it. In: $3048 = offset. 8-bit A, 16-bit index, DB
 C0:0705 head = 0; out the same. Clobbers A, X, $3080-$3085.
-C0:0724 head Message 9: a byte from 7F:D200 and one from 7F:E300. In: $3048 = offset. Out: messageAnswer. 8-bit A, 16-bit
-C0:0724 head index, DB = 0; out the same. Clobbers A (low byte), X.
-C0:0738 head Message $A: C9:6FB7. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, $30C1, $A0-$A8.
+C0:0724 head Message 9: marks and kinds of a cell (placeMarks, placeKinds). In: $3048 = number of the cell. Out:
+C0:0724 head messageAnswer = the marks, messageAnswer+1 = the kinds. 8-bit A, 16-bit index, DB = 0; out the same.
+C0:0724 head Clobbers A (low byte), X.
+C0:0738 head Message $A: Map_FindPlace, which way out and which floor the hero touches in a cell. 8-bit A, 16-bit
+C0:0738 head index, D = 0, DB = 0; out the same. Clobbers A, X, $30C1, $A0-$A8.
 C0:073F head Message $B: Actor_LoadFreeColours. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X.
 C0:0745 head Message $D: FieldSound_ServeSa1, a sound for an object. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.
 C0:0745 head Clobbers A (low byte), X.
@@ -328,3 +330,15 @@ C0:83AE head What the main processor does for the 16 messages of the SA-1.
 C0:F5C0 head On the SA-1: sends message $D, a sound, when the main processor has done with the last one, and waits until
 C0:F5C0 head it is taken. In: A = kind, 0 an effect, $3051 = its number. Out: messageDone. 8-bit A, 16-bit index, D = 0;
 C0:F5C0 head out the same. Clobbers A (low byte).
+00:0460 head Copies the 32 bytes of a tile to bank 40, from bank E8 or from the one that was written into this program
+00:0460 head at $3465. In: X = the tile, Y = the place. Out: X, Y behind them. 16-bit A and index; out the same.
+00:0460 head Clobbers A, DB. SA-1.
+7F:F760 head Waits until the SA-1 has no work any more: sa1Waits is not 0. 8-bit A, DB = 0; out the same. Clobbers A
+7F:F760 head (low byte).
+7F:F766 head Waits until the SA-1 has set sa1Halfway. Meanwhile it copies ground records for the SA-1, which cannot
+7F:F766 head see work RAM: when cellWanted is set, the record of the cell at messageAddress goes to messageAnswer.
+7F:F766 head 8-bit A, 16-bit index, DB = 0; out the same. Clobbers A, X, Y, cellService, cellWanted, $3050-$305B.
+7F:F7A5 head Waits for the beginning of the next vblank; a vblank that already runs does not count. 8-bit A, DB = 0;
+7F:F7A5 head out the same. Clobbers A (low byte).
+7F:F7B2 head Waits like Wait_Sa1Free and copies ground records meanwhile like Wait_Sa1HalfwayServing. 8-bit A, 16-bit
+7F:F7B2 head index, DB = 0; out the same. Clobbers A, X, Y, cellService, cellWanted, $3050-$305B.

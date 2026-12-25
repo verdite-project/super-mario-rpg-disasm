@@ -108,7 +108,8 @@ runs, `+13` the mould, bit 7 mirrored.
 
 **Room for pictures.** The sprites of the field use the video memory `$6000-7FFF`; the SA-1 puts pictures together at `40:4000`, and the main processor sends one half of it in each frame. So a new picture can be
 seen a frame later than its place. A block is 2 x 2 tiles, eight blocks in a row. Persons have blocks of their own, and only the mould that is shown is there. Up to three *common sets*
-(`struct CommonSet`) hold all moulds of a thing that many objects have, such as coins; they are chosen by the picture setting of the map.
+(`struct CommonSet`) hold all moulds of a thing that many objects have, such as coins; they are chosen by the picture setting of the map. `Actor_LeaveSetRoom` is to give a place in a common set back. A fault of the original: it finds the right bit only for
+the first row of the set (`C0:A0F2`), so a place further down stays in use until the map is loaded again.
 
 **Drawing.** x is (`+00` + `+5C` - camera) / 16 + 8; y is (`+02` + `+5E` - `+5A` - height - camera) / 16 + 8. A mould of 3 tiles goes from x - 12 to x + 11, one of 4 from x - 16 to x + 15; its lower edge
 is at y + 4. A mirrored point x is at -1 - x. In a common set the left edge is always x - 12 (mirrored: x - 20 for the sets with `+16` bits 5-6 = 1), so such a picture can stand some pixels beside its

@@ -43,11 +43,11 @@
 40:3C00 128 figureRights      scope=field
 40:3C80 128 figureSprites     scope=field note=number of its first sprite; count in bits 0-5, priority in bits 6-7
 40:3D00 128 figureOrder       scope=field note=offsets of the figures from the front to the back
-7F:5000 4096 keptWork         scope=field note=7E:3000-3FFF while another part runs
-7F:6000 5184 keptObjects      scope=field note=40:2000-343F while a battle runs
-7F:7440 624 keptIram          scope=field note=I-RAM $3490-$36FF
-7F:76B0 64 keptBits           scope=field note=40:3D80-3DBF
-7F:D200 2560 keptColours      scope=field note=7E:2000-29FF
+7F:5000 4096 keptWork         in=C0:0936-C0:09DF note=7E:3000-3FFF while another part runs
+7F:6000 5184 keptObjects      in=C0:0936-C0:09DF note=40:2000-343F while a battle runs
+7F:7440 624 keptIram          in=C0:0936-C0:09DF note=I-RAM $3490-$36FF
+7F:76B0 64 keptBits           in=C0:0936-C0:09DF note=40:3D80-3DBF
+7F:D200 2560 keptColours      in=C0:0936-C0:09DF note=7E:2000-29FF
 # Work cells of the list of the sprites
 00:3060 2 figureDepth         in=C0:6C87-C0:6D71
 00:3062 2 figureFoot          in=C0:6C87-C0:6D71

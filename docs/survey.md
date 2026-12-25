@@ -177,10 +177,10 @@ the main processor alone. While both read the ROM, each slows the other, so the 
 
 | At | Waits |
 |---|---|
-| `7F:F760` | until the SA-1 is free (`$3001`) |
-| `7F:F766` | for the mark `$3002`; meanwhile it fetches cells of the map for the SA-1 (`$304C`, `$304D`, address `$3048`, answer `$3050`) |
-| `7F:F7A5` | for the next vblank |
-| `7F:F7B2` | like the first, but fetching cells |
+| `7F:F760` `Wait_Sa1Free` | until the SA-1 is free (`$3001`) |
+| `7F:F766` `Wait_Sa1HalfwayServing` | for the mark `$3002`; meanwhile it fetches cells of the map for the SA-1 (`$304C`, `$304D`, address `$3048`, answer `$3050`) |
+| `7F:F7A5` `Wait_NextVblank` | for the beginning of the next vblank |
+| `7F:F7B2` `Wait_Sa1FreeServing` | like the first, but fetching cells |
 
 **What runs where.** `python tools/snesdis.py cpu` follows the code from the starts of each processor, its interrupts, the 28 commands and the handler cells:
 
