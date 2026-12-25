@@ -22,3 +22,4 @@ trap = []
 [plugins]
 overlays = "tools/game/programs.py"      # the programs that run from RAM
 emulator = "tools/game/emu.py"
+codecs = "tools/formats/plugin.py"

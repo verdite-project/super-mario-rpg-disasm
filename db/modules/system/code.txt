@@ -15,6 +15,7 @@ code C0:0087-C0:0138 m8 x16 t1
 immptr C0:010A C0:0283
 immptr C0:010F C0:02A2
 code C0:013A-C0:0283 m8 x16 t1
+immptr C0:0210 C0:7FA0
 immptr C0:021F C0:808F
 immptr C0:0225 C0:80AB
 code C0:0283-C0:02C2 m16 x16 t1

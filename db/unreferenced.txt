@@ -133,3 +133,9 @@ C3:D09C  table  data_C3D09C
 C3:D0A6  table  data_C3D0A6
 C3:D0B0  table  data_C3D0B0
 C3:D0BA  table  data_C3D0BA
+# Labels that nothing refers to although all is well.
+C0:F4A8      # FieldSound_Command17: like its neighbours, but for a command that does not exist; no call
+C0:F4E8      # FieldSound_Command16: the same
+C2:9F73      # BattleSound_WaitForSong: no jsr, jsl or table has its address
+C4:036A      # Sound_UnusedReturn: an rts behind a jmp; no branch or table leads to it
+C4:05CB      # SoundEffects_UnusedReadCount: behind an rts; its twin at C4:05DC is the one that is entered

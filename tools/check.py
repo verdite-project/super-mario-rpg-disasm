@@ -27,13 +27,15 @@ def parts(build):
     yield "trace", [py, "tools/dis/trace.py", "--check"]
     yield "lint", [py, "tools/lint.py"]
     yield "shiftcheck", [py, "tools/dis/shiftcheck.py", "selftest"]
+    yield "sound", [py, "tools/formats/sound/cli.py", "verify", "--build-dir", build + "-sound"]
+    yield "sound-edits", [py, "tools/formats/sound/selftest.py", "errors"]
     yield "build", [py, "tools/build.py", "--build-dir", build, "--strict-assets"]
     for name in test_classes():
         yield "unit-" + name.split(".tests.")[-1], [py, "-m", "unittest", name]
 
 
 # These read or copy assets/, which the build writes in a fresh clone or after a codec changed: they wait for its end.
-AFTER_BUILD = set()
+AFTER_BUILD = {"sound-edits"}
 
 
 def test_classes():
