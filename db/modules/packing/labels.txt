@@ -1,6 +1,6 @@
 # The way in from the other banks, and the unpacker
 C0:0000 routine Packing_Call
-C0:0004 local begin
+C0:0004 entry Packing_BeginCall
 C0:0016 local chooseService
 C0:002F local readPadsByHand
 C0:0035 local gatherSave

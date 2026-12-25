@@ -5,3 +5,9 @@ ptrimm C3:D3C5 bank=DA
 ptrimm C3:D3CC bank=DA
 ptrimm C3:D3D1 bank=DA
 ptrimm C3:D3D6 bank=DA
+
+# The C1 programs (menus of the battle) are coroutines. `ldx #next-1 / jmp C1:0318` gives up the processor: C1:031A keeps X in $0408, sets the stack
+# pointer back, and the next turn of the loop comes to C1:038E, which pushes $0408 and returns to it with m16 x16. C1:0161 has set D and DB before.
+# These are all the places with these six bytes, and each names the byte in front of the instruction behind the jump.
+immarg C1:0318 X slot=$0408 m16 x16 minus1 entry D=$0400 DB=$7E
+ijump C1:0399 slot=$0408

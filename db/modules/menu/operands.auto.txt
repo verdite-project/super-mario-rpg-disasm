@@ -1,0 +1,37 @@
+# Operand expressions derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
+# A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
+C3:014B .loword(sub_C30153-1)  # retaddr pushed for RTS/RTL, $0152+1 is a labelled instruction
+C3:0673 .loword(Program_7EFA00)  # mvn source of C3:067C
+C3:067C Program_7EFA00,$7E0000  # mvn bank of C3:067C
+C3:1454 .loword(loc_C3145B-1)  # retaddr pushed for RTS/RTL, $145A+1 is a labelled instruction
+C3:16F9 .loword(data_C3170D)  # mvn source of C3:1702
+C3:1702 data_C3170D,$7E0000  # mvn bank of C3:1702
+C3:183C .loword(sub_C36D12)  # ptrarg Y of the call at C3:183F
+C3:4858 .loword(data_C34875)  # mvn source of C3:4861
+C3:4861 data_C34875,$7F0000  # mvn bank of C3:4861
+C3:486C .loword(sub_C36D12)  # ptrarg Y of the call at C3:486F
+C3:5929 .loword(data_E50148)  # xptr X holds the address, used as the index of C3:592C
+C3:5CA7 .loword(data_C35D80)  # ptr24 low word to C3:5CA7, used by [$0062]
+C3:5CAC ^data_C35D80  # ptr24 bank byte of the pointer at C3:5CA7
+C3:5F25 .loword(sub_C35F30)  # ptrimm, seeds.txt:162
+C3:5FEA .loword(sub_C36D12)  # ptrarg Y of the call at C3:5FED
+C3:602E .loword(data_C3603F)  # ptr24 low word to C3:602E, used by [$4372]
+C3:6034 ^data_C3603F  # ptr24 bank byte of the pointer at C3:602E
+C3:6C1C .loword(data_FDFF00)  # mvn source of C3:6C25
+C3:6C25 data_FDFF00,$7E0000  # mvn bank of C3:6C25
+C3:6DC9 ^data_E49300  # ptr24 bank byte of the pointer at C3:6DCD
+C3:6DCD .loword(data_E49300)  # ptr24 low word to C3:6DCD, used by [$0060]
+C3:71F8 .loword(data_C37207)  # mvn source of C3:7201
+C3:7201 data_C37207,$7E0000  # mvn bank of C3:7201
+C3:7D79 .loword(data_FDFF00)  # mvn source of C3:7D82
+C3:7D82 data_FDFF00,$7E0000  # mvn bank of C3:7D82
+C3:7FA5 .loword(data_C38033)  # mvn source of C3:7FAE
+C3:7FAE data_C38033,$7E0000  # mvn bank of C3:7FAE
+C3:8898 .loword(data_FDFF20)  # mvn source of C3:88A1
+C3:88A1 data_FDFF20,$7E0000  # mvn bank of C3:88A1
+C3:8907 .loword(data_C392BC)  # xptr X holds the address, used as the index of C3:9215
+C3:8CC3 .loword(data_C38CEC)  # xptr X holds the address, used as the index of C3:8F3E
+C3:8D5F .loword(data_C38E13)  # xcell stored to $09CC, which indexes C3:8D8C
+C3:8D6B .loword(data_C38D79)  # xptr X holds the address, used as the index of C3:8F3E
+C3:8E87 .loword(data_C38EB5)  # xptr X holds the address, used as the index of C3:8F3E
+C3:9052 .loword(sub_C38BD6)  # ptrarg Y of the call at C3:9055

@@ -1,0 +1,54 @@
+# Code map written by tools/dis/trace.py -- do not edit by hand.
+# Change the seeds (db/seeds.txt, trace.txt in this directory) and re-run the tracer.
+# code <range> <A width> <index width> <tier>   tier 1 = reached from a vector or a
+#   hand-verified seed, tier 2/3 = heuristic (see docs/database.md)
+# jumptable <range> ...  16-bit code pointers read by the dispatch at site= (minus1: the byte before,
+#   as RTS takes it)
+# immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
+#   (minus1: of the byte before it)
+code C0:3C47-C0:42FF m8 x16 t1
+code C0:42FF-C0:5347 m16 x16 t1
+code C0:5347-C0:5495 m16 x16 t1
+code C0:5495-C0:5798 m16 x16 t1
+code C0:5798-C0:579C m8 x16 t2
+code C0:579C-C0:57FD m8 x16 t1
+code C0:B88B-C0:B8AF m8 x16 t1
+code C0:B8B6-C0:BC8E m8 x16 t1
+code C0:BC8E-C0:BD08 m8 x16 t1
+code C0:BD08-C0:BD0B m8 x16 t1
+code C0:BD0B-C0:BD1B m16 x16 t1
+code C0:BD1B-C0:BD1E m8 x16 t1
+code C0:BD1E-C0:BD37 m16 x16 t1
+code C0:BD37-C0:BD3A m8 x16 t1
+code C0:BD3A-C0:BD4B m16 x16 t1
+code C0:BD4B-C0:BD4E m8 x16 t1
+code C0:BD4E-C0:BD78 m16 x16 t1
+code C0:BD78-C0:BD99 m16 x16 t1
+code C0:BD99-C0:BDAD m16 x16 t1
+code C0:BDAD-C0:BDC2 m16 x16 t1
+code C0:BDC2-C0:BDDB m16 x16 t1
+code C0:BDDB-C0:BDF1 m16 x16 t1
+code C0:BDF1-C0:BDFB m16 x16 t1
+code C0:BDFB-C0:BE04 m16 x16 t1
+code C0:BE04-C0:BE0E m16 x16 t1
+code C0:BE0E-C0:BE18 m16 x16 t1
+code C0:BE18-C0:BE71 m16 x16 t1
+code C0:BE71-C0:BE7C m8 x16 t1
+code C0:BE7C-C0:BE7F m8 x16 t1
+code C0:BE7F-C0:BE93 m16 x16 t1
+code C0:BE93-C0:BE9B m16 x16 t1
+code C0:BE9B-C0:BE9E m8 x16 t1
+code C0:BE9E-C0:BEA6 m16 x16 t1
+code C0:BEA6-C0:BEA9 m8 x16 t1
+code C0:BEA9-C0:BEF0 m16 x16 t1
+code C0:BEF0-C0:BF06 m16 x16 t1
+code C0:BF06-C0:BF0D m16 x16 t1
+code C0:BF0D-C0:C1AE m8 x16 t1
+code C0:C1AE-C0:C1B1 m8 x16 t1
+code C0:C1B1-C0:C1C2 m16 x16 t1
+code C0:C1C2-C0:C1E0 m16 x16 t1
+code C0:C1E0-C0:C64F m16 x16 t1
+jumptable C0:C64F-C0:C685 site=C0:3CEA bank=C0 m8 x16
+jumptable C0:C685-C0:C6A5 site=C0:3F95 bank=C0 m8 x16
+jumptable C0:C6A5-C0:C8A5 site=C0:3EA2 bank=C0 m8 x16
+jumptable C0:C8A5-C0:CA45 site=C0:573A bank=C0 m8 x16

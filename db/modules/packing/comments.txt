@@ -10,6 +10,9 @@ C0:0000 head   5  the SA-1 does 3, and this waits for it
 C0:0000 head   6  copy cells of the I-RAM into what a save holds, 7F:FBC0 on (C0:0B43)
 C0:0000 head   7  read both controllers bit by bit (C9:E04B)
 C0:0000 head Other numbers do nothing. For 4 and 5 the numbers lie in I-RAM, $3020-$3025, which the caller fills in itself. No caller uses 4 or 5.
+C0:0002 head The second way in, for the SA-1; C3:CC94 is the one caller. Calls C9:D9E5, which goes round a ring in 64 steps from the words $31E0, $31E2
+C0:0002 head and the size $31E4. Called with jsl; any width, any D and DB. Clobbers A, X and Y; keeps D, DB, the widths and all flags.
+C0:0004 head The body of Packing_Call.
 C0:003A eol command 5 of the SA-1
 C0:003F eol wait until the SA-1 is done
 C0:0045 eol command 6 of the SA-1

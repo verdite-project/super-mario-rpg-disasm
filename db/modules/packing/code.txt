@@ -7,7 +7,9 @@
 # immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
 #   (minus1: of the byte before it)
 code C0:0000-C0:0002 m16 x16 t1
-code C0:0004-C0:006D m16 x16 t1
+code C0:0002-C0:006D m8 x16 t1
+code C0:006D-C0:0087 m8 x16 t1
+code C0:0087-C0:0088 m8 x16 t1
 code C0:F782-C0:FBCC m8 x16 t1
 jumptable C0:FBCC-C0:FBEC site=C0:F7C8 bank=C0 m8 x16
 code FF:A57A-FF:A637 m16 x16 t1

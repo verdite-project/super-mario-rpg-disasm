@@ -1,0 +1,8 @@
+# X = $1D00, the address of soundCommand
+C0:F4FD-C0:F50B X=ptr
+C0:F51A-C0:F524 X=ptr
+C0:F533-C0:F539 X=ptr
+C0:F548-C0:F54A X=ptr
+C0:F559-C0:F563 X=ptr
+C0:F590-C0:F594 X=ptr
+C0:F5AF-C0:F5BB X=ptr

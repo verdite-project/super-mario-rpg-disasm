@@ -1,12 +1,7 @@
 # Operand expressions derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
-C0:09E2 .loword(data_C009F2)  # mvn source of C0:09EB
-C0:09EB data_C009F2,$7F0000  # mvn bank of C0:09EB
-C0:2E72 .loword(data_FDC000)  # mvn source of C0:2E7C
-C0:2E7C data_FDC000,$7E0000  # mvn bank of C0:2E7C
-C0:3BBB .loword(data_FDFF02)  # mvn source of C0:3BC4
-C0:3BC4 data_FDFF02,$7E0000  # mvn bank of C0:3BC4
-C0:7355 .loword(Packed_IntroScreenTable)  # ptrimm, trace.txt:83
-C0:73F2 .loword(Packed_IntroScreenTable)  # ptrimm, trace.txt:84
-C0:741D .loword(Packed_IntroScreenTable)  # ptrimm, trace.txt:85
-C0:7441 .loword(Packed_IntroScreenTable)  # ptrimm, trace.txt:86
+C0:010A .loword(sub_C00283)  # jml stub: address of the JML built at $0008
+C0:0114 ^sub_C00283  # jml stub: bank of the JML built at $0008
+C0:09E2 .loword(Program_7FF760)  # mvn source of C0:09EB
+C0:09EB Program_7FF760,$7F0000  # mvn bank of C0:09EB
+C0:8185 .loword(sub_C0818C-1)  # retaddr pushed for RTS/RTL, $818B+1 is the instruction after the jump

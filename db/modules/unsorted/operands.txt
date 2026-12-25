@@ -1,2 +1,0 @@
-# Not the bank of an address: the word behind it, in bank C3
-C3:D56B $0000

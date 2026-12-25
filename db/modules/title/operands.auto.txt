@@ -1,0 +1,35 @@
+# Operand expressions derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
+# A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
+C0:7355 .loword(Packed_IntroScreenTable)  # ptrimm, trace.txt:83
+C0:73F2 .loword(Packed_IntroScreenTable)  # ptrimm, trace.txt:84
+C0:741D .loword(Packed_IntroScreenTable)  # ptrimm, trace.txt:85
+C0:7441 .loword(Packed_IntroScreenTable)  # ptrimm, trace.txt:86
+C9:E159 .loword(data_FF0000)  # ptr24 low word to C9:E159, used by [$4302]
+C9:E15F ^data_FF0000  # ptr24 bank byte of the pointer at C9:E159
+C9:E172 .loword(data_FF0060)  # ptr24 low word to C9:E172, used by [$4302]
+C9:E178 ^data_FF0060  # ptr24 bank byte of the pointer at C9:E172
+C9:E2A2 .loword(data_FF0000)  # mvn source of C9:E2AB
+C9:E2AB data_FF0000,$000000  # mvn bank of C9:E2AB
+C9:E2AE .loword(data_FF0040)  # mvn source of C9:E2B7
+C9:E2B7 data_FF0040,$000000  # mvn bank of C9:E2B7
+C9:E2CE .loword(data_FF0020)  # mvn source of C9:E2D7
+C9:E2D7 data_FF0020,$000000  # mvn bank of C9:E2D7
+C9:E5FA .loword(data_FF0082)  # ptr24 low word to C9:E5FA, used by [$4302]
+C9:E600 ^data_FF0082  # ptr24 bank byte of the pointer at C9:E5FA
+C9:E7BA .loword(data_FF00A8)  # mvn source of C9:E7C3
+C9:E7C3 data_FF00A8,$000000  # mvn bank of C9:E7C3
+C9:E885 .loword(data_FF00A8)  # mvn source of C9:E88E
+C9:E88E data_FF00A8,$000000  # mvn bank of C9:E88E
+C9:E994 .loword(data_FF0088)  # ptr24 low word to C9:E994, used by [$4302]
+C9:E99A ^data_FF0088  # ptr24 bank byte of the pointer at C9:E994
+C9:E9BF .loword(data_FF01A8)  # ptr24 low word to C9:E9BF, used by [$4302]
+C9:ECC4 .loword(data_FF00A8)  # mvn source of C9:ECCD
+C9:ECCD data_FF00A8,$000000  # mvn bank of C9:ECCD
+C9:F13D .loword(data_FF00A8)  # mvn source of C9:F146
+C9:F146 data_FF00A8,$000000  # mvn bank of C9:F146
+C9:F1A2 .loword(data_FF00E8)  # mvn source of C9:F1AB
+C9:F1AB data_FF00E8,$000000  # mvn bank of C9:F1AB
+C9:F1D2 .loword(data_FF0228)  # mvn source of C9:F1DB
+C9:F1DB data_FF0228,$000000  # mvn bank of C9:F1DB
+C9:F1EA .loword(data_FF0228)  # mvn source of C9:F1F3
+C9:F1F3 data_FF0228,$000000  # mvn bank of C9:F1F3

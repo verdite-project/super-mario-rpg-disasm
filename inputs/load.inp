@@ -1,0 +1,7 @@
+# Power-on with a battery file that holds a game in the first slot (tools/game/saveslot.py make): the slot is loaded; then the player has control on most maps.
+wait 700
+press Start 4 120
+press Start 4 200
+press A 4 330
+save loaded
+wait 10

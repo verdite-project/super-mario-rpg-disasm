@@ -1,0 +1,166 @@
+# Operand expressions derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
+# A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
+C1:007E .loword(data_C100A6)  # mvn source of C1:0084
+C1:0084 data_C100A6,$7E0000  # mvn bank of C1:0084
+C1:0092 .loword(Program_0004F0)  # mvn source of C1:0098
+C1:0098 Program_0004F0,$000000  # mvn bank of C1:0098
+C1:0C39 .loword(data_F901C0)  # xcell stored to $0486, which indexes C1:20ED
+C1:0DA4 .loword(data_C19564)  # ptr24 low word to C1:0DA4, used by [$4302]
+C1:0DAA ^data_C19564  # ptr24 bank byte of the pointer at C1:0DA4
+C1:0DC0 .loword(data_C19564)  # ptr24 low word to C1:0DC0, used by [$4302]
+C1:0DC6 ^data_C19564  # ptr24 bank byte of the pointer at C1:0DC0
+C1:0F20 .loword(data_F90100)  # xcell stored to $0486, which indexes C1:20ED
+C1:1129 .loword(data_C19564)  # ptr24 low word to C1:1129, used by [$4302]
+C1:112F ^data_C19564  # ptr24 bank byte of the pointer at C1:1129
+C1:1145 .loword(data_C19564)  # ptr24 low word to C1:1145, used by [$4302]
+C1:114B ^data_C19564  # ptr24 bank byte of the pointer at C1:1145
+C1:1162 .loword(data_C19564)  # ptr24 low word to C1:1162, used by [$4302]
+C1:1168 ^data_C19564  # ptr24 bank byte of the pointer at C1:1162
+C1:11FA .loword(data_C1FA00)  # ptr24 low word to C1:11FA, used by [$4302]
+C1:1200 ^data_C1FA00  # ptr24 bank byte of the pointer at C1:11FA
+C1:121A .loword(data_C1ED00)  # ptr24 low word to C1:121A, used by [$4302]
+C1:1220 ^data_C1ED00  # ptr24 bank byte of the pointer at C1:121A
+C1:1253 .loword(data_C1F200)  # ptr24 low word to C1:1253, used by [$4302]
+C1:1259 ^data_C1F200  # ptr24 bank byte of the pointer at C1:1253
+C1:141D .loword(data_C19564)  # ptr24 low word to C1:141D, used by [$4302]
+C1:1423 ^data_C19564  # ptr24 bank byte of the pointer at C1:141D
+C1:1439 .loword(data_C19564)  # ptr24 low word to C1:1439, used by [$4302]
+C1:143F ^data_C19564  # ptr24 bank byte of the pointer at C1:1439
+C1:1456 .loword(data_C19564)  # ptr24 low word to C1:1456, used by [$4302]
+C1:145C ^data_C19564  # ptr24 bank byte of the pointer at C1:1456
+C1:1472 .loword(data_C19564)  # ptr24 low word to C1:1472, used by [$4302]
+C1:1478 ^data_C19564  # ptr24 bank byte of the pointer at C1:1472
+C1:188A .loword(data_C19564)  # ptr24 low word to C1:188A, used by [$4302]
+C1:1890 ^data_C19564  # ptr24 bank byte of the pointer at C1:188A
+C1:19C2 .loword(data_C119E2)  # ptr24 low word to C1:19C2, used by [$4342]
+C1:19C8 ^data_C119E2  # ptr24 bank byte of the pointer at C1:19C2
+C1:2B60 .loword(data_C12B7E)  # ptr24 low word to C1:2B60, used by [$4342]
+C1:2B66 ^data_C12B7E  # ptr24 bank byte of the pointer at C1:2B60
+C1:3A05 .loword(data_C19564)  # mvn source of C1:3A0B
+C1:3A0B data_C19564,$7E0000  # mvn bank of C1:3A0B
+C1:438C .loword(data_C14457)  # xcell stored to $3FAC, which indexes C1:43C0
+C1:43C9 .loword(data_C14457)  # xptr X holds the address, used as the index of C1:43C0
+C1:44BE .loword(data_F4D008)  # xptr adc base, then the index of C1:44CA
+C1:522C .loword(data_FDFF00)  # mvn source of C1:5232
+C1:5232 data_FDFF00,$7E0000  # mvn bank of C1:5232
+C1:5287 .loword(data_FDF000)  # ptr24 low word to C1:5287, used by [$4302]
+C1:528D ^data_FDF000  # ptr24 bank byte of the pointer at C1:5287
+C1:52AB .loword(data_C15943)  # ptr24 low word to C1:52AB, used by [$4302]
+C1:52B1 ^data_C15943  # ptr24 bank byte of the pointer at C1:52AB
+C1:52C8 .loword(data_C15A43)  # ptr24 low word to C1:52C8, used by [$4302]
+C1:52CE ^data_C15A43  # ptr24 bank byte of the pointer at C1:52C8
+C1:5360 .loword(data_C15911)  # ptr24 low word to C1:5360, used by [$4342]
+C1:5366 ^data_C15911  # ptr24 bank byte of the pointer at C1:5360
+C1:53D9 .loword(data_C1591B)  # ptr24 low word to C1:53D9, used by [$4342]
+C1:53DF ^data_C1591B  # ptr24 bank byte of the pointer at C1:53D9
+C1:5459 .loword(data_C15925)  # ptr24 low word to C1:5459, used by [$4342]
+C1:545F ^data_C15925  # ptr24 bank byte of the pointer at C1:5459
+C1:54D2 .loword(data_C15932)  # ptr24 low word to C1:54D2, used by [$4342]
+C1:54D8 ^data_C15932  # ptr24 bank byte of the pointer at C1:54D2
+C1:5535 .loword(data_C19564)  # mvn source of C1:553B
+C1:553B data_C19564,$400000  # mvn bank of C1:553B
+C1:583A .loword(data_C19564)  # mvn source of C1:5840
+C1:5840 data_C19564,$400000  # mvn bank of C1:5840
+C1:5CB5 .loword(data_C1EF20)  # mvn source of C1:5CBB
+C1:5CBB data_C1EF20,$7E0000  # mvn bank of C1:5CBB
+C1:5D03 .loword(data_C15D3E)  # xptr X holds the address, used as the index of C1:5D21
+C1:5F40 .loword(data_C15F46)  # ptrimm, seeds.txt:125
+C1:6016 .loword(data_C1639D)  # mvn source of C1:601C
+C1:601C data_C1639D,$7E0000  # mvn bank of C1:601C
+C1:6050 .loword(data_C16424)  # xptr X holds the address, used as the index of C1:6116
+C1:6060 .loword(data_C16501)  # xptr X holds the address, used as the index of C1:6116
+C1:606E .loword(data_C16446)  # xptr X holds the address, used as the index of C1:6116
+C1:619B .loword(data_C19564)  # mvn source of C1:61A1
+C1:61A1 data_C19564,$7E0000  # mvn bank of C1:61A1
+C1:61A9 .loword(data_C19564)  # mvn source of C1:61AF
+C1:61AF data_C19564,$7E0000  # mvn bank of C1:61AF
+C1:61F3 .loword(data_C163F0)  # ptr24 low word to C1:61F3, used by [$4362]
+C1:61F9 ^data_C163F0  # ptr24 bank byte of the pointer at C1:61F3
+C1:620B .loword(data_C1640A)  # ptr24 low word to C1:620B, used by [$4372]
+C1:6211 ^data_C1640A  # ptr24 bank byte of the pointer at C1:620B
+C1:6225 .loword(data_C163FD)  # ptr24 low word to C1:6225, used by [$4362]
+C1:622B ^data_C163FD  # ptr24 bank byte of the pointer at C1:6225
+C1:623D .loword(data_C1640A)  # ptr24 low word to C1:623D, used by [$4372]
+C1:6243 ^data_C1640A  # ptr24 bank byte of the pointer at C1:623D
+C1:63D1 .loword(data_C16417)  # ptr24 low word to C1:63D1, used by [$4362]
+C1:63D7 ^data_C16417  # ptr24 bank byte of the pointer at C1:63D1
+C1:68BE .loword(data_C19564)  # mvn source of C1:68C4
+C1:68C4 data_C19564,$7E0000  # mvn bank of C1:68C4
+C1:68D2 .loword(data_C19564)  # mvn source of C1:68D8
+C1:68D8 data_C19564,$7E0000  # mvn bank of C1:68D8
+C1:6CC8 .loword(data_C19564)  # mvn source of C1:6CCE
+C1:6CCE data_C19564,$7E0000  # mvn bank of C1:6CCE
+C1:6CDC .loword(data_C19564)  # mvn source of C1:6CE2
+C1:6CE2 data_C19564,$7E0000  # mvn bank of C1:6CE2
+C1:6EB0 .loword(data_C16EB6)  # ptrimm, seeds.txt:127
+C1:70A4 .loword(data_C19564)  # mvn source of C1:70AA
+C1:70AA data_C19564,$7E0000  # mvn bank of C1:70AA
+C1:7721 .loword(data_C19564)  # mvn source of C1:7727
+C1:7727 data_C19564,$7E0000  # mvn bank of C1:7727
+C1:7735 .loword(data_C19564)  # mvn source of C1:773B
+C1:773B data_C19564,$400000  # mvn bank of C1:773B
+C1:7749 .loword(data_C19564)  # mvn source of C1:774F
+C1:774F data_C19564,$400000  # mvn bank of C1:774F
+C1:7ABC .loword(data_C1EAE0)  # mvn source of C1:7AC2
+C1:7AC2 data_C1EAE0,$7E0000  # mvn bank of C1:7AC2
+C1:7ACD .loword(data_C1D000)  # ptr24 table base added to an offset, stored to [$0020] (bank $C1)
+C1:928E .loword(data_C192C4)  # ptrimm, seeds.txt:129
+C1:9450 .loword(data_C19456)  # ptrimm, seeds.txt:131
+C1:A036 .loword(data_C1A03C)  # ptrimm, seeds.txt:133
+C1:A132 .loword(data_C1A138)  # ptrimm, seeds.txt:135
+C1:A293 .loword(data_C1A299)  # ptrimm, seeds.txt:137
+C1:A4B5 .loword(data_C1A4BB)  # ptrimm, seeds.txt:139
+C1:A5AA .loword(data_C1A5B0)  # ptrimm, seeds.txt:141
+C1:A691 .loword(data_C1A697)  # ptrimm, seeds.txt:143
+C1:A796 .loword(data_C1A79C)  # ptrimm, seeds.txt:145
+C1:A8D3 .loword(data_C1A8D9)  # ptrimm, seeds.txt:147
+C1:A9CF .loword(data_C1A9D5)  # ptrimm, seeds.txt:149
+C1:AFF6 .loword(data_C19564)  # mvn source of C1:AFFC
+C1:AFFC data_C19564,$7E0000  # mvn bank of C1:AFFC
+C1:B00A .loword(data_C19564)  # mvn source of C1:B010
+C1:B010 data_C19564,$7E0000  # mvn bank of C1:B010
+C1:B028 .loword(data_C19564)  # mvn source of C1:B02E
+C1:B02E data_C19564,$7E0000  # mvn bank of C1:B02E
+C1:B04C .loword(data_C1FA00)  # ptr24 low word to C1:B04C, used by [$4302]
+C1:B052 ^data_C1FA00  # ptr24 bank byte of the pointer at C1:B04C
+C2:0665 .loword(loc_C2066B-1)  # retaddr pushed for RTS/RTL, $066A+1 is the instruction after the jump
+C2:0683 .loword(loc_C20689-1)  # retaddr pushed for RTS/RTL, $0688+1 is the instruction after the jump
+C2:06A0 .loword(loc_C206A6-1)  # retaddr pushed for RTS/RTL, $06A5+1 is the instruction after the jump
+C2:06BD .loword(loc_C206C3-1)  # retaddr pushed for RTS/RTL, $06C2+1 is the instruction after the jump
+C2:06DB .loword(loc_C206E1-1)  # retaddr pushed for RTS/RTL, $06E0+1 is the instruction after the jump
+C2:0BF9 .loword(loc_C20C01)  # ptrimm, seeds.txt:65
+C2:0C16 .loword(loc_C20C1E)  # ptrimm, seeds.txt:66
+C2:248B .loword(data_C3FC02)  # mvn source of C2:2495
+C2:2495 data_C3FC02,$000000  # mvn bank of C2:2495
+C2:2F57 .loword(data_C3FC02)  # mvn source of C2:2F61
+C2:2F61 data_C3FC02,$000000  # mvn bank of C2:2F61
+C2:3DE1 .loword(data_C20127)  # ptr24 low word to C2:3DE1, used by [$00E8]
+C2:3DE6 ^data_C20127  # ptr24 bank byte of the pointer at C2:3DE1
+C2:3DF7 .loword(data_C2012D)  # ptr24 low word to C2:3DF7, used by [$00E8]
+C2:3DFC ^data_C2012D  # ptr24 bank byte of the pointer at C2:3DF7
+C2:4E7F .loword(data_C3FC02)  # mvn source of C2:4E89
+C2:4E89 data_C3FC02,$000000  # mvn bank of C2:4E89
+C2:6B4E .loword(data_C3FC22)  # mvn source of C2:6B57
+C2:6B57 data_C3FC22,$000000  # mvn bank of C2:6B57
+C2:6F27 .loword(data_C3F800)  # ptr24 low word to C2:6F27, used by [$4302]
+C2:6F2D ^data_C3F800  # ptr24 bank byte of the pointer at C2:6F27
+C2:6F52 .loword(data_C3F800)  # ptr24 low word to C2:6F52, used by [$4302]
+C2:6F58 ^data_C3F800  # ptr24 bank byte of the pointer at C2:6F52
+C2:8CF0 .loword(data_C20369)  # xptr Y holds the address, used as the index of C2:0231
+C2:8CF9 .loword(data_C203E6)  # xptr Y holds the address, used as the index of C2:0231
+C2:9724 .loword(data_C29752)  # ptr24 low word to C2:9724, used by [$00C2]
+C2:9729 ^data_C29752  # ptr24 bank byte of the pointer at C2:9724
+C2:99B5 .loword(data_FA0064)  # mvn source of C2:99C0
+C2:99C0 data_FA0064,$7F0000  # mvn bank of C2:99C0
+C2:9A45 .loword(data_C20369)  # xptr Y holds the address, used as the index of C2:0231
+C2:9A4E .loword(data_C203E6)  # xptr Y holds the address, used as the index of C2:0231
+C2:AE22 .loword(data_C2A1EA)  # ptr24 low word to C2:AE22, used by [$00A6]
+C2:AE27 ^data_C2A1EA  # ptr24 bank byte of the pointer at C2:AE22
+C2:AE32 .loword(data_C2A1EA)  # ptr24 low word to C2:AE32, used by [$00A6]
+C2:AE37 ^data_C2A1EA  # ptr24 bank byte of the pointer at C2:AE32
+C2:AE53 .loword(data_C2A1EA)  # ptr24 low word to C2:AE53, used by [$00A6]
+C2:AE58 ^data_C2A1EA  # ptr24 bank byte of the pointer at C2:AE53
+C2:DED4 .loword(data_C2E654)  # ptr24 low word to C2:DED4, used by [$00EA]
+C2:DED9 ^data_C2E654  # ptr24 bank byte of the pointer at C2:DED4
+C2:E160 .loword(data_C2E654)  # ptr24 low word to C2:E160, used by [$00EA]
+C2:E165 ^data_C2E654  # ptr24 bank byte of the pointer at C2:E160
