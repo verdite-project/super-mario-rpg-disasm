@@ -15,7 +15,7 @@ WORDS = {"Ways": L.MAPS + 1, "Floors": L.MAPS, "Objects": L.MAPS, "Masks": L.MAP
 
 def _fields(name, data):
     base = L.bank_offset(name)
-    return [(2 * i, (data[2 * i] | data[2 * i + 1] << 8) - base) for i in range(WORDS[name])]
+    return [(2 * i, (data[2 * i] | data[2 * i + 1] << 8) - base & 0xFFFF) for i in range(WORDS[name])]
 
 
 def pointer_fields(rom):

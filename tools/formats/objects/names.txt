@@ -23,7 +23,7 @@ start 12 = touch_or_land_or_hit
 
 # byte 1, with the speed in bits 0-2
 bit 3 = turns  ; it turns to the hero before the event
-bit 4 = passes  ; it goes on squares that others cannot enter
+bit 4 = barred  ; cells of the ground with `only_party` are closed to it; without this bit an object goes there like the hero
 bit 5 = always  ; without effect: the test that could stop the others is empty (Actor_TestNothing)
 bit 6 = feet  ; its feet move when it walks
 bit 7 = lands  ; it stands on other objects

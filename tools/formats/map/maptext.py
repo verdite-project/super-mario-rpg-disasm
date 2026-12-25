@@ -26,10 +26,12 @@ def hexa(value, digits=2):
 
 class Field:
     """name, first bit, number of bits. form: d decimal, s with a sign, x hexadecimal, flag, or a list of words; low = one more bit below the others;
-    plus = what is added to the stored number; none = the stored number that is left out; always = the part is written even when it is 0"""
+    plus = what is added to the stored number; none = the stored number that is left out; always = the part is written even when it is 0;
+    digits = of a hexadecimal number; last = the greatest number, when not all that fit in the bits have a meaning"""
 
-    def __init__(self, name, at, bits=1, form=None, low=None, plus=0, none=None, always=False):
+    def __init__(self, name, at, bits=1, form=None, low=None, plus=0, none=None, always=False, digits=None, last=None):
         self.name, self.at, self.bits, self.low, self.plus, self.none = name, at, bits, low, plus, none
+        self.digits, self.last = digits or (bits + 3) // 4, last
         self.form = form or ("flag" if bits == 1 else "d")
         self.always = always
         self.mask = ((1 << bits) - 1) << at | (0 if low is None else 1 << low)
@@ -52,7 +54,7 @@ class Field:
         if self.form == "s":
             n -= (n >> self.bits - 1 & 1) << self.bits
         n += self.plus
-        return "%s=%s" % (self.name, hexa(n, (self.bits + 3) // 4) if self.form == "x" else n)
+        return "%s=%s" % (self.name, hexa(n, self.digits) if self.form == "x" else n)
 
     def value(self, text, where):
         """The bits of a part"""
@@ -70,13 +72,63 @@ class Field:
         else:
             n = number(text, "%s: %s: " % (where, self.name)) - self.plus
             low, high = (-(1 << width - 1), (1 << width - 1) - 1) if self.form == "s" else (0, (1 << width) - 1)
+            if self.last is not None and n != self.none:
+                high = self.last - self.plus
             if not low <= n <= high:
-                raise TextError("%s: %s goes from %d to %d" % (where, self.name, low + self.plus, high + self.plus))
+                show = (lambda v: hexa(v, self.digits)) if self.form == "x" else str
+                raise TextError("%s: %s goes from %s to %s" % (where, self.name, show(low + self.plus), show(high + self.plus)))
             n &= (1 << width) - 1
         return self.place(n)
 
     def place(self, n):
         return n << self.at if self.low is None else n >> 1 << self.at | (n & 1) << self.low
+
+
+class Named(Field):
+    """A part whose numbers have words; a number is understood too. names: a function that gives {number: word}; more = where all words can be read"""
+
+    def __init__(self, name, at, bits, names, more=None, none=None, last=None):
+        super().__init__(name, at, bits, none=none, always=none is None, last=last)
+        self.names, self.more = names, more
+
+    def text(self, v):
+        n = self.raw(v)
+        return None if n == self.none else "%s=%s" % (self.name, self.names().get(n, n))
+
+    def value(self, text, where):
+        if text is None:
+            raise TextError("%s: %s needs a value" % (where, self.name))
+        if text[:1].isdigit() or text[:1] in "$-":
+            return super().value(text, where)
+        for n, word in self.names().items():
+            if word == text:
+                return self.place(n)
+        last = text.rpartition("_")[2]
+        near = [w for w in self.names().values() if w.rpartition("_")[2] == last] if self.more else []
+        raise TextError("%s: %s has no word %s; %s" % (where, self.name, text, "with this number it is " + near[0] if near else
+                                                       "it is a number or a word of " + self.more if self.more else "it is a number or one of " + ", ".join(self.names().values())))
+
+
+class Several(Field):
+    """Bits that have a word each, with commas between them: meets=ground,hero"""
+
+    def __init__(self, name, at, bits, names):
+        super().__init__(name, at, bits)
+        self.names = names
+
+    def text(self, v):
+        n = self.raw(v)
+        return "%s=%s" % (self.name, ",".join(self.names()[i] for i in range(self.bits) if n >> i & 1)) if n else None
+
+    def value(self, text, where):
+        by, n = {w: i for i, w in self.names().items()}, 0
+        for word in (text or "").split(","):
+            if word not in by:
+                raise TextError("%s: %s has words with commas between them, of these: %s" % (where, self.name, ", ".join(by)))
+            if n >> by[word] & 1:
+                raise TextError("%s: %s: %s stands there twice" % (where, self.name, word))
+            n |= 1 << by[word]
+        return self.place(n)
 
 
 class Record:
@@ -105,7 +157,10 @@ class Record:
                 raise TextError("%s: %s stands there twice" % (where, name))
             seen.add(name)
             if name == "other":
-                out |= number(text or "", where + ": other: ") & self.bits
+                rest = number(text or "", where + ": other: ")
+                if rest & ~self.bits or rest & self.known:
+                    raise TextError("%s: other has only bits that belong to no part of the line: %s" % (where, hexa(self.bits & ~self.known) if self.bits & ~self.known else "there are none"))
+                out |= rest
             elif name in self.by:
                 out |= self.by[name].value(text, where)
             else:

@@ -25,7 +25,7 @@ There is room for 35 records. Places have 4 bits behind the point: `+00` x, `+02
 | Head | | Goes to |
 |---|---|---|
 | byte 0 | bits 0-3 number of objects less 1, 4-5 kind | `+58` |
-| byte 1 | bits 0-2 speed; 3 turns to the hero; 4 goes on squares that stop others; 5 without effect; 6 feet move; 7 stands on objects | `+06`, `+07`, `+08`, `+09`, `+59`, `+0C` |
+| byte 1 | bits 0-2 speed; 3 turns to the hero; 4 cells of the ground with `only_party` are closed to it; 5 without effect; 6 feet move; 7 stands on objects | `+06`, `+07`, `+08`, `+09`, `+59`, `+0C` |
 | byte 2 | what it meets, a bit each | `+0A` |
 | bytes 3-5 | bits 0-1 what happens at a wall; 2-11 figure; 12-21 script | `+0B`, record at `DD:B800`, `+32` |
 | bytes 6-7 | bits 0-11 event, or for kind 2: 0-8 battle, 9-11 what comes after it; 12-15 what starts it | `+52`, `+53`, `+59` |
@@ -43,7 +43,7 @@ There is room for 35 records. Places have 4 bits behind the point: `+00` x, `+02
 | 1 | chest | **what is inside**: it goes to `+54` and from there to the event. `$FF` when its second bit (`40:3D80`) says that it was taken |
 | 2 | monster | bits 0-3 are added to the script, 4-7 to the battle |
 
-The words for these numbers are in `tools/formats/objects/names.txt`. `python tools/formats/objects/list.py show 010` prints a map with them, `stats` counts:
+The words for these numbers are in `tools/formats/objects/names.txt`; the map files use them ([formats/map.md](formats/map.md#objects)). `python tools/formats/objects/list.py show 010` prints a map with them, `stats` counts:
 3,135 objects in 1,831 groups on 481 maps (2,414 things, 536 monsters, 185 chests), 351 figures, 412 scripts. The word of a script says what its commands do, not more:
 `wanders_005`, `hunts_004`, `walks_091`.
 
