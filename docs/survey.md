@@ -49,7 +49,8 @@ Two processors run code of this ROM at the same time: the main processor of the 
 | title | `C9:E02E-FA83` | check for a multitap (`E04B`), logos and title | main |
 | battle | `C1:0000-10000` | commands, menus, targets and windows of a battle, written as coroutines; test menus | main, some SA-1 |
 | battle | `C2:0000-A000` | battle: start, loop, interrupt, objects and effects, sprites (SA-1), level-up screen | main, sprites SA-1 |
-| battle | `C2:A000-10000` | rules: scripts of the monsters, targets, damage, states, experience; texts of the battle on the SA-1 (`D2C6`) | main, texts SA-1 |
+| rules | `C2:A000-E654` | scripts of the monsters, targets, damage, states, experience; messages of the level-up on the SA-1 (`D2C6`): [battle-rules.md](battle-rules.md) | main, messages SA-1 |
+| battle | `C2:E654-10000` | scripts of battle objects | data |
 | menu | `C3:0000-1568` | kernel of the pages: list of routines for each frame, records, sprites | both |
 | menu | `C3:1568-7C03`, `C3:DE78-10000` | files, menu, shop, saving, item list; tables | main |
 | menu | `C3:7C03-92DB` | world map and the flight between islands | main |
@@ -103,7 +104,7 @@ Which blocks the packed banks hold, by number, and who loads them: [formats/pack
 
 Free bytes: banks C9 to FF end in zeros, D4, DE, DF and E0 in `FF`. C4 to C8, DC, E2, E3 and F7 are full to the last byte.
 
-The words at the start of F9 and FA are the addresses of their tables. Each user adds an index to the word, so these are the places from which the tables can be worked out:
+[formats/battle-data.md](formats/battle-data.md) describes the tables of F9 and FA. The words at their start are the addresses of the tables. Each user adds an index to the word, so these are the places from which the tables can be worked out:
 
 | Word | What | Read at |
 |---|---|---|

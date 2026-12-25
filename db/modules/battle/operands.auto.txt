@@ -4,12 +4,10 @@ C1:007E .loword(data_C100A6)  # mvn source of C1:0084
 C1:0084 data_C100A6,$7E0000  # mvn bank of C1:0084
 C1:0092 .loword(Program_0004F0)  # mvn source of C1:0098
 C1:0098 Program_0004F0,$000000  # mvn bank of C1:0098
-C1:0C39 .loword(data_F901C0)  # xcell stored to $0486, which indexes C1:20ED
 C1:0DA4 .loword(data_C19564)  # ptr24 low word to C1:0DA4, used by [$4302]
 C1:0DAA ^data_C19564  # ptr24 bank byte of the pointer at C1:0DA4
 C1:0DC0 .loword(data_C19564)  # ptr24 low word to C1:0DC0, used by [$4302]
 C1:0DC6 ^data_C19564  # ptr24 bank byte of the pointer at C1:0DC0
-C1:0F20 .loword(data_F90100)  # xcell stored to $0486, which indexes C1:20ED
 C1:1129 .loword(data_C19564)  # ptr24 low word to C1:1129, used by [$4302]
 C1:112F ^data_C19564  # ptr24 bank byte of the pointer at C1:1129
 C1:1145 .loword(data_C19564)  # ptr24 low word to C1:1145, used by [$4302]
@@ -150,17 +148,6 @@ C2:8CF0 .loword(data_C20369)  # xptr Y holds the address, used as the index of C
 C2:8CF9 .loword(data_C203E6)  # xptr Y holds the address, used as the index of C2:0231
 C2:9724 .loword(data_C29752)  # ptr24 low word to C2:9724, used by [$00C2]
 C2:9729 ^data_C29752  # ptr24 bank byte of the pointer at C2:9724
-C2:99B5 .loword(data_FA0064)  # mvn source of C2:99C0
-C2:99C0 data_FA0064,$7F0000  # mvn bank of C2:99C0
+C2:99C0 NewGame_State+56,$7F0000  # mvn bank of C2:99C0
 C2:9A45 .loword(data_C20369)  # xptr Y holds the address, used as the index of C2:0231
 C2:9A4E .loword(data_C203E6)  # xptr Y holds the address, used as the index of C2:0231
-C2:AE22 .loword(data_C2A1EA)  # ptr24 low word to C2:AE22, used by [$00A6]
-C2:AE27 ^data_C2A1EA  # ptr24 bank byte of the pointer at C2:AE22
-C2:AE32 .loword(data_C2A1EA)  # ptr24 low word to C2:AE32, used by [$00A6]
-C2:AE37 ^data_C2A1EA  # ptr24 bank byte of the pointer at C2:AE32
-C2:AE53 .loword(data_C2A1EA)  # ptr24 low word to C2:AE53, used by [$00A6]
-C2:AE58 ^data_C2A1EA  # ptr24 bank byte of the pointer at C2:AE53
-C2:DED4 .loword(data_C2E654)  # ptr24 low word to C2:DED4, used by [$00EA]
-C2:DED9 ^data_C2E654  # ptr24 bank byte of the pointer at C2:DED4
-C2:E160 .loword(data_C2E654)  # ptr24 low word to C2:E160, used by [$00EA]
-C2:E165 ^data_C2E654  # ptr24 bank byte of the pointer at C2:E160

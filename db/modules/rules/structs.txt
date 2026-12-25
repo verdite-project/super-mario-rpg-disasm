@@ -1,0 +1,134 @@
+# The records of a battle in work RAM: members at 7E:FA80, FB00, FB80, monsters at 7E:FC00-FF80. X holds the lower 16 bits of the address of one.
+struct Fighter size=$80
+  $00 1 status             # FIGHTER_...
+  $01 1 number             # member 0-4 or monster 0-255
+  $10 1 level              # the members' alone; from here to $23 a member has the 20 bytes of its record in the saved game
+  $11 2 hp
+  $13 2 maxHp              # from here to $22 a monster has the 16 bytes of its record in bank F9
+  $15 1 speed
+  $16 1 attack
+  $17 1 defence
+  $18 1 magicAttack
+  $19 1 magicDefence
+  $1A 2 experience
+  $1C 1 weapon
+  $1D 1 armour
+  $1E 1 accessory
+  $20 4 spells             # bits, spell 0 is bit 0
+  $1A 1 fp                 view=monster
+  $1B 1 evade              view=monster
+  $1C 1 magicEvade         view=monster
+  $1D 1 traits             view=monster    # bit 0: a hit does not defeat it
+  $1E 1 chances            view=monster    # bits 0-1 protection from the start, bits 2-3 the chance to become a thing
+  $2D 1 bonusWon           view=monster
+  $2E 1 weaponNumber       # the member's own number without a weapon
+  $30 1 statesBefore       # the four are copies from the moment of defeat
+  $31 1 protectionBefore
+  $33 1 stateTurnsBefore
+  $34 1 turnFlagsBefore
+  $35 2 hpBefore           # HP in front of the last hit
+  $37 1 halfWidth
+  $38 1 halfHeight
+  $3B 1 xPos
+  $3C 1 yPos
+  $3D 1 height
+  $3E 2 object             # address of its battle object in bank 40
+  $40 1 states             # STATE_...
+  $41 1 protection         # PROTECT_..., BOOST_...
+  $42 1 timedBlock         # bit 2: the press in front of the last hit was good
+  $43 1 stateTurns
+  $44 1 turnFlags          # TURN_...
+  $45 2 amount             # of the last hit; bit 15: HP came back
+  $4B 1 attackElement
+  $4C 1 nullElements
+  $4D 1 halvedElements
+  $4D 1 weakElements       view=monster
+  $4E 1 immuneStates
+  $4F 1 lastingBoosts
+  $50 2 plainMagicAttack   # copy while a spell changes magicAttackNow
+  $50 2 script             view=monster
+  $52 2 scriptPos          view=monster
+  $54 2 reactions          view=monster
+  $56 2 reactionPos        view=monster
+  $5B 1 cell5B             # set to 0 here, read nowhere in this module
+  $5C 1 windowStart        # frames from the start of an attack to the four limits of the press
+  $5D 1 goodStart
+  $5E 1 goodEnd
+  $5F 1 windowEnd
+  $5E 2 hitUnit            view=spell      # what one more hit of a spell takes
+  $60 2 turns
+  $62 2 lastAttacker
+  $64 2 ownVariable
+  $66 2 lastAction
+  $68 2 lastActionNumber
+  $6A 2 lastElement
+  $70 2 speedNow
+  $72 2 attackNow
+  $74 2 defenceNow
+  $76 2 magicAttackNow
+  $78 2 magicDefenceNow
+  $7A 1 spread             # of the weapon
+end
+
+# The records of the tables in the banks F9 and FA as Record_Read copies them (docs/formats/battle-data.md)
+struct AttackRecord size=4
+  $00 1 flags
+  $01 1 chance
+  $02 1 states
+  $03 1 boosts
+end
+struct SpellRecord size=12
+  $00 1 flags
+  $01 1 kind
+  $02 1 fp
+  $03 1 targets
+  $04 1 element
+  $05 1 power
+  $06 1 chance
+  $07 1 states
+  $08 1 boosts
+  $09 1 unread
+  $0A 1 special
+  $0B 1 flags2
+end
+struct ThingRecord size=18
+  $00 1 flags
+  $01 1 kind
+  $02 1 wearers
+  $03 1 targets
+  $04 1 element
+  $05 1 nullElements
+  $06 1 halvedElements
+  $07 1 states
+  $08 1 boosts
+  $09 1 speed
+  $0A 1 attack
+  $0B 1 defence
+  $0C 1 magicAttack
+  $0D 1 magicDefence
+  $0E 1 spread
+  $0F 1 power
+  $10 1 special
+  $11 1 flags2
+end
+struct RewardRecord size=6
+  $00 2 experience
+  $02 1 coins
+  $03 1 capture
+  $04 1 rareThing
+  $05 1 commonThing
+end
+
+# The battle object that shows new levels, in bank 40 (LevelUp_Step). What it shares with the other objects has no name here.
+struct LevelUp size=$80
+  $06 2 step
+  $08 2 state
+  $52 2 choiceObjects
+  $58 2 cursorObject
+  $60 2 nextState
+  $62 2 member             # counted in the party from 0
+  $64 2 memberObject
+  $66 2 level
+  $68 2 choice
+  $6E 2 newValues
+end

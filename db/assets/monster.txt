@@ -1,0 +1,6 @@
+# The scripts of the monsters, rebuilt by tools/formats/monster/cli.py from assets/monster/: docs/formats/monster-scripts.md.
+# Written by `python tools/formats/monster/cli.py manifest`.
+!build {python} tools/formats/monster/cli.py build --build-dir {build}
+
+F9:30AA  +$200  {build}/assets/monster/addresses.bin  label=MonsterScript_Addresses
+F9:32AA  +$274A  {build}/assets/monster/scripts.bin  label=MonsterScript_Scripts
