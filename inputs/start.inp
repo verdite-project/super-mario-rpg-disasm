@@ -1,0 +1,11 @@
+# From power-on to the first place where the player has control: logos, title, a new game, a name, the opening scene.
+wait 700
+press Start 4 120
+press Start 4 260
+press A 4 200
+press A 4 60
+press Start 4 60
+press A 4 1500
+wait 2000
+save control
+wait 10
