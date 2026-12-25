@@ -6,7 +6,7 @@ ptrimm C2:AE49 bank=C2
 # Room: no address leads into these ranges, and the tables in front of them have their length from their readers.
 filler F9:1C2A-F9:222A
 filler F9:2A2A-F9:2AAA
-filler F9:BC58-F9:C000
+filler F9:BC58-F9:C000      # behind the ten numbers of Battle_FieldExperience. The scripts can ask for 0 to 15 and ask for 0 to 9; 10 to 15 would be read here
 filler F9:F400-FA:0000
 filler FA:1E9F-FA:20F1
 filler FA:55EF-FA:6000

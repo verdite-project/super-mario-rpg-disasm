@@ -1,23 +1,21 @@
 # Labels that nothing refers to although all is well (python tools/unrefcheck.py --prune drops those that have a reference now)
 # <address> <kind: code / typed / table / codec / raw> <label name (for the reader; the address counts)>
 
-# Target of the unused vectors, which the header gives as 00:82BE
-
 # Dead code (tier 2 in db/seeds.txt)
-C0:02C2  code   sub_C002C2
+C0:02C2  code   System_UnreachedRti
 C0:80C7  raw    MakersNote
-C0:1110  code   sub_C01110
-C0:1111  code   sub_C01111
-C0:118B  code   sub_C0118B
-C0:5798  code   sub_C05798
-C0:63B0  code   sub_C063B0
-C0:6BAC  code   sub_C06BAC
-C0:6BBC  code   sub_C06BBC
-C0:A3BD  code   sub_C0A3BD
-C0:B87B  code   sub_C0B87B
-C0:B886  code   sub_C0B886
-C0:F4A8  code   sub_C0F4A8
-C0:F4E8  code   sub_C0F4E8
+C0:1110  code   Actor_Unreached1110
+C0:1111  code   Actor_Unreached1111
+C0:118B  code   Actor_Unreached118B
+C0:5798  code   Map_ObjectToSquareFar
+C0:63B0  code   Text_UnusedClearLetters
+C0:6BAC  code   Math_UnreachedMultiply
+C0:6BBC  code   Math_UnreachedDivide
+C0:A3BD  code   Actor_UnreachedA3BD
+C0:B87B  code   Actor_UnreachedB87B
+C0:B886  code   Actor_UnreachedB886
+C0:F4A8  code   FieldSound_Command17
+C0:F4E8  code   FieldSound_Command16
 C1:0018  code   Windows_Nothing
 C1:07F1  code   TestMenu2_Show
 C1:087D  raw    TestMenu_BytesUnread
@@ -55,7 +53,7 @@ C2:6E1C  code   BattleSprite_SendByList
 C2:6F09  code   BattleSprite_SendNumbersIf
 C2:9857  code   BattleOrder_Remove
 C2:9879  code   BattleOrder_KeepSpeeds
-C2:9F73  code   sub_C29F73
+C2:9F73  code   BattleSound_WaitForSong
 C2:A00C  code   Rules_RunReactions2
 C2:A00F  code   Rules_RunReactions3
 C2:A036  code   Rules_BuildMessage
@@ -65,41 +63,40 @@ C2:D0CD  code   Timing_UnitHalf
 C2:D1A7  code   Timing_UnitSixteenthCopy
 C2:DDC6  code   LevelUp_BeginTest
 C2:E55D  code   Rules_UnusedAddObject
-C3:1952  code   sub_C31952
-C3:1E0D  code   sub_C31E0D
-C3:2371  code   sub_C32371
-C3:2DB2  code   sub_C32DB2
-C3:3F33  code   sub_C33F33
-C3:4A41  code   sub_C34A41
-C3:64AA  code   sub_C364AA
-C3:664D  code   sub_C3664D
-C3:7114  code   sub_C37114
-C3:790A  code   sub_C3790A
-C4:0003  code   sub_C40003
-C4:0007  code   sub_C40007
-C4:000B  code   sub_C4000B
-C4:036A  code   sub_C4036A
-C4:05CB  code   sub_C405CB
-C9:8472  code   sub_C98472
-C9:B263  code   sub_C9B263
-C9:B694  code   sub_C9B694
-C9:B704  code   sub_C9B704
-C9:C052  code   sub_C9C052
-C9:C401  code   sub_C9C401
+C3:1952  code   Menu_UnusedWait
+C3:1E0D  code   Bag_UnusedDrawArrows
+C3:2371  code   Equip_UnusedClearBox
+C3:2DB2  code   Bag_UnusedSort
+C3:3F33  code   Shop_UnusedRefuse
+C3:4A41  code   Files_UnusedDrawSlot
+C3:64AA  code   Menu_UnusedDrawTime
+C3:664D  code   Frame_UnusedSendInfo
+C3:7114  code   Page_UnusedClearTexts
+C3:790A  code   Number_UnusedDraw6
+C4:0003  code   Sound_Gap1
+C4:0007  code   Sound_Gap2
+C4:000B  code   Sound_Gap3
+C4:036A  code   Sound_UnusedReturn
+C4:05CB  code   SoundEffects_UnusedReadCount
+C9:8472  code   Map_Unreached1
+C9:B263  code   Map_Unreached2
+C9:B694  code   Map_Unreached3
+C9:B704  code   Map_Unreached4
+C9:C052  code   Map_Unreached5
+C9:C401  code   Map_Unreached6
 C9:E2DD  code   Title_UnusedBlendAndSend
-FF:A1A3  code   sub_FFA1A3
-FF:A1CA  code   sub_FFA1CA
-FF:A1DD  code   sub_FFA1DD
-FF:A353  code   sub_FFA353
-FF:A362  code   sub_FFA362
-FF:A373  code   sub_FFA373
-FF:A3A9  code   sub_FFA3A9
-FF:A3FE  code   sub_FFA3FE
-FF:A53A  code   sub_FFA53A
-FF:A576  code   sub_FFA576
-FF:A7FA  code   sub_FFA7FA
+FF:A1A3  code   Parade_UnusedWaitFrames
+FF:A1CA  code   Parade_UnusedMeasure
+FF:A1DD  code   Parade_UnusedWriteWord
+FF:A353  code   Parade_UnusedShiftWord
+FF:A362  code   Parade_UnusedShiftLong
+FF:A373  code   Parade_UnusedMultiply16
+FF:A3A9  code   Parade_UnusedMultiply24
+FF:A3FE  code   Parade_UnusedGetDigits
+FF:A53A  code   Parade_UnusedSa1Nmi
+FF:A576  code   Parade_UnusedMvn
+FF:A7FA  code   Parade_UnusedTestPad
 
-# Address of a routine inside a record: the code refers to the start of the list
 # Labels that nothing refers to although all is well.
 C0:F4A8      # FieldSound_Command17: like its neighbours, but for a command that does not exist; no call
 C0:F4E8      # FieldSound_Command16: the same

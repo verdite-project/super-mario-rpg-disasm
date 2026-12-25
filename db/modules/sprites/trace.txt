@@ -2,7 +2,10 @@
 ptrfield E5:1802 ptr16 bank=E5 stride=4 count=338      # colours of a set of pictures; the word in front is its address in a form of its own (docs/formats/sprites.md)
 ptrfield E5:2000 ptr24 stride=3 count=444      # poses
 ptrfield E5:2C00 ptr24 stride=3 count=64      # effects behind the fighters
-# Room behind the tables, the colours, the poses and the effects: 0, and no number or address leads there.
+# Room behind the tables, the colours, the poses and the effects: 0, and no number or address leads there. Up to three bytes behind the last pose
+# or effect of a bank are read along with its end (BattlePiece_ReadHead, LayerPicture_Next: F3:FF89, F4:C944, F6:F170-F172) and not used.
+# The last byte of the four banks of poses, E5, E6, E7 and F6, has to be 0: BattleSprite_SetPicture gives a sprite the pose $FFFF, and when it is drawn before
+# its next step BattleSa1_ReadPiece takes the byte at FFFF for the end of the pose (seen at E6:FFFF).
 filler E5:1200-E5:1800
 filler E5:8A1E-E5:9000
 filler E5:FCED-E6:0000

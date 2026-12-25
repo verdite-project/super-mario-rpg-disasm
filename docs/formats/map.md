@@ -59,8 +59,8 @@ Keep the layers in CSV or in base64 with zlib or gzip, and the map finite.
 the build and `refresh` do not choose: they name the files and stop. To give a set a block of its own, choose a number in `graphics.txt` that no other set uses, and `refresh`.
 Only the blocks that a set of the game names have files here; the others (7 of `MapCells`, 10 of `MapMetatiles`, 10 of `MapTilemap`) are raw files of the codec `packed`.
 
-**Room in the ROM.** Lists and blocks may get longer; the build finds a place or says that there is none. A table with a list for each map stays in its bank. Free there, next to the tables of the original: 9,325 bytes for ways,
-masks, changes and what moves (all in bank `DD`), 4,073 for objects, 571 for floors.
+**Room in the ROM.** Lists and blocks may get longer; the build finds a place or says that there is none. A table with a list for each map stays in its bank. Free there, next to the tables of the original: 9,330 bytes for ways,
+masks, changes and what moves (all in bank `DD`), 4,073 for objects (`D4`), 571 for floors (`E0`): the lines `filler` in `db/modules/map/trace.txt` and `db/modules/actor/trace.txt`.
 
 **Room in memory.** What the game loads for one map has a fixed place, and the game does not test whether it fits. So the build refuses more than 28 objects, 24 masks with 16 different pictures, or 128 cells with a way or a floor
 on a map, and lists of more than 6 `tiles` or 8 colour lines. All maps together have at most 3,424 objects and 256 chests, for the game keeps a bit for each.

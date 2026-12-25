@@ -7,11 +7,11 @@ ptrimm C9:CE70 bank=FD      # + $1800 x the number of the ground records
 ptrimm C0:987B bank=D4      # first word less the address of the table: how many maps have a list
 ptrimm C0:5E62 bank=FD      # row 0 of the colours again, behind the menu
 ptrimm C0:668A bank=FD      # pictures at FD:F000 that the texts put into video memory
-filler DC:EF00-DC:F200
-filler DD:9EB6-DD:A000
+filler DC:EF00-DC:F200      # behind the 256 kinds of masks: the number is a byte
+# In bank DD only a fault reads the room: Map_ApplyChanges on map 1FE (docs/map.md, "Faults of the original")
+filler DD:9EB6-DD:A000      # that fault was seen reading here
 filler DD:AB68-DD:B000
 filler E0:FDC5-E1:0000
-filler E4:EDD8-E5:0000
-filler F7:BE00-F7:C000
+filler E4:EDD8-E5:0000      # behind the 94 sets of colours; the highest number in the maps is 93
+filler F7:BE00-F7:C000      # behind the 256 rows of colours: the number is a byte, and no list of moving colours counts past the last row
 filler D4:F017-D5:0000
-filler DD:DFE0-DD:E000      # behind the 119 records of data_DDDE00 that the lists of objects name

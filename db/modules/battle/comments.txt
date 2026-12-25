@@ -1058,7 +1058,7 @@ C1:7CE0 head (Window_YieldAt): then all registers are lost.
 C1:7CFB head Not reached.
 C1:7D15 head Not reached. It shows the points of test 4. Needs 16-bit A; returns with 16-bit index. Can give the processor
 C1:7D15 head back until a later frame (Window_YieldAt): then all registers are lost.
-C1:7D2B head Points for this test; nothing reads them.
+C1:7D2B head Points for this test, which shows those of test 4. The copy of these, 193 bytes, runs over them; nothing uses them.
 C1:7D5D head Not reached. Needs 16-bit A; returns with 16-bit index. Can give the processor back until a later frame
 C1:7D5D head (Window_YieldAt): then all registers are lost.
 C1:7D73 head Points of shape 1.
