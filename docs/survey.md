@@ -45,8 +45,8 @@ Two processors run code of this ROM at the same time: the main processor of the 
 | script | `C0:B88B-CA45` | starting a script (`B8E6`), the words and flags of the scripts (`BC4A-C2EF`), things and coins (`C2EF-C637`), the command tables | both |
 | script | `C0:CA45-F2B1` | interpreter and commands of the scripts of objects ([script.md](script.md)) | SA-1 |
 | text | `C0:57FD-6953` | windows and letters of the field ([formats/text.md](formats/text.md)) | main |
-| title | `C0:733F-7F90` | logos, title and demo (`7347`); sprites of the title (`7460`, command `0F`) | main, SA-1 |
-| title | `C9:E02E-FA83` | check for a multitap (`E04B`), logos and title | main |
+| title | `C0:733F-7797` | logos, title and demo (`7347`); the scene of the sword (`7434`); sprites of both (`7460`, command `0F`). Behind it, up to `7F90`, a leftover | main, SA-1 |
+| title | `C9:E02E-FA83` | check for a multitap (an adapter for more pads, `E04B`), logos, title and the sword ([scenes.md](scenes.md)) | main |
 | battle | `C1:0000-10000` | commands, menus, targets and windows of a battle, written as coroutines; test menus | main, some SA-1 |
 | battle | `C2:0000-A000` | battle: start, loop, interrupt, objects and effects, sprites (SA-1), level-up screen | main, sprites SA-1 |
 | rules | `C2:A000-E654` | scripts of the monsters, targets, damage, states, experience; messages of the level-up on the SA-1 (`D2C6`): [battle-rules.md](battle-rules.md) | main, messages SA-1 |
@@ -150,7 +150,7 @@ The event command `FB` jumps to `C0:02CD` with a fresh stack: page 10 loads the 
 
 **SA-1.** Reset is `00:FFA0` = `C0:7FA0`, which jumps to `C0:8002`: registers (`C0:803B`), interrupt on (`C0:8073`), then the loop `C0:8167`.
 
-The marks in the ROM at `C0:80C7` and `C9:E02E` are text of the makers, between routines; nothing reads them.
+The texts at `C0:80C7` (a note for the wrong console) and at `C9:E02E` and `E0AC` (marks around the check for a multitap) lie between routines; nothing reads them.
 
 ## Interrupts
 
@@ -251,7 +251,7 @@ A map is loaded in `C0:02FE` (new game), `C0:0346` (saved game) or `C0:03D1` (ne
 
 A script opens a page through `$3178`, which is tested in `C0:0474` and in the frame.
 `$3115` (a script changes the map) and `$3174` (a way out was touched, its record at `$3172` in bank DD) end the loop: `C0:32AA` or `C0:324A` finds the next map, then `C0:03D1`.
-`$0202 = 1` leads to `C0:0591`, a title picture in the middle of the game.
+`$0202 = 1` leads to `C0:0591`, the scene in which the sword falls into the castle ([scenes.md](scenes.md#the-sword)).
 
 ## How the program changes its part
 
@@ -369,7 +369,7 @@ The ranges follow the instructions that name them; the cells named one by one we
 | Range | What |
 |---|---|
 | `7E:0000-01FF` | direct page of the main processor: `0008-000F` interrupt jumps, `42`, `43` demo, `58`, `59` page and parameter, `5F` new or saved game |
-| `7E:0200-03FF` | field: `0202` title picture, `0210-0221` the text that runs, `0330-033C` sound, `0359-036F` copies of the registers for windows and HDMA |
+| `7E:0200-03FF` | field: `0202` the scene of the sword, `0210-0221` the text that runs, `0330-033C` sound, `0359-036F` copies of the registers for windows and HDMA |
 | `7E:04F0`, `0800` | wait loops |
 | `00:0460` (I-RAM) | a block copy that the SA-1 changes and runs for the rows of tiles |
 | `7E:0500-06FF` | bank C1: `0530`, `0532` the two stacks of the coroutines |

@@ -86,7 +86,7 @@ C9:B694  code   sub_C9B694
 C9:B704  code   sub_C9B704
 C9:C052  code   sub_C9C052
 C9:C401  code   sub_C9C401
-C9:E2DD  code   sub_C9E2DD
+C9:E2DD  code   Title_UnusedBlendAndSend
 FF:A1A3  code   sub_FFA1A3
 FF:A1CA  code   sub_FFA1CA
 FF:A1DD  code   sub_FFA1DD
@@ -114,8 +114,8 @@ C3:4C0E      # UnreadBytes
 C3:777C      # UnreadRts
 C3:7C03      # UnreadBytes7C03
 C3:9A05      # UnreadBytes9A05
-C9:E02E      # UnreadMultitapText: the texts of the check for a multitap; page 12 shows a page of its own instead
-C9:E0AC      # UnreadMultitapText2
+C9:E02E      # UnreadMultitapMark: marks where the check for a multitap begins and, in the next line, ends
+C9:E0AC      # UnreadMultitapMark2
 FF:A01D      # UnreadAddresses: a table without a reader
 
 # Data that nothing reads
