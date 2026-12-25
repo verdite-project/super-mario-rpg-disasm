@@ -19,11 +19,11 @@ C0:3CF4 head the same. Clobbers X, Y. On the main processor.
 C0:3CFE head Wait state 2: the picture is dark, lit or in one colour, and no star or circle, no tint, no mosaic and no
 C0:3CFE head change of the strength of the colours (dimState) is under way. 8-bit A, 16-bit index, D = 0, DB = 0; out
 C0:3CFE head the same. The commands that run change the registers and cells. On the main processor.
-C0:3D1E head Wait states 3 to 9, $0B and $19: when the picture is dark ($3180 is 0 or 2), the program goes to where the
-C0:3D1E head state says: 4 a battle, 5 the world map, 6 a page of bank C3 with a value, 7 a page, 8 the show without a
-C0:3D1E head player, 9 the program at FF:A000, $0B the page of a full bag, $19 the program at C2:0012; every other one
-C0:3D1E head another map ($3115 = $80 + place). In: Y = place; 8-bit A, 16-bit index, D = 0, DB = 0; out the same. The
-C0:3D1E head programs change all registers and cells. On the main processor.
+C0:3D1E head Wait states 3 to 9, $0B and $19: when the picture is dark ($3180 is 0 or 2), the program goes to where the state
+C0:3D1E head says: 4 a battle, 5 the world map, 6 a page of bank C3 with a value, 7 a page, 8 the scene of the sword, 9 the
+C0:3D1E head parade, $0B the page of a full bag, $19 the screen for new levels; every other one another map ($3115 = $80 +
+C0:3D1E head place). In: Y = place; 8-bit A, 16-bit index, D = 0, DB = 0; out the same. The programs change all registers and
+C0:3D1E head cells. On the main processor.
 C0:3DC8 head Wait state $0C: no text runs, or it is only closing. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. The
 C0:3DC8 head commands that run change the registers and cells. On the main processor.
 C0:3DDF head Wait state $0D: the text has got the button it waited for (bit 0 of 7E:0213). 8-bit A, 16-bit index, D = 0, DB
@@ -161,11 +161,12 @@ C0:465D head Command `shop` (4C): the page of a shop (page 3 of bank C3). Gives 
 C0:467B head Command `page_with` (4E): a page of bank C3 with a value for it (00:0371). Gives the processor back.
 C0:4687 head Command `page` (4F): a page of bank C3. Gives the processor back.
 C0:4699 head Command `page_save` (FD 4A): page 4 of bank C3: saving. Gives the processor back.
-C0:46A3 head Command `program_c2` (FD 4B): runs C2:A01E at once; result = its answer in 7E:004F.
-C0:46C3 head Command `page_7` (FD 4C): page 7 of bank C3 with a value. Gives the processor back.
-C0:46CD head Command `page_8` (FD 4D): page 8 of bank C3 with a value. Gives the processor back.
-C0:46D7 head Command `page_9` (FD 4E): page 9 of bank C3. Gives the processor back.
-C0:46E1 head Command `page_11` (FD 4F): page 11 of bank C3. Gives the processor back.
+C0:46A3 head Command `experience_give` (FD 4B): Part_AddExperience at once; result = 1 when anybody has risen a level.
+C0:46C3 head Command `page_lesson` (FD 4C): page 7 of bank C3, the menu shown by itself, with a value that says which lesson.
+C0:46C3 head Gives the processor back.
+C0:46CD head Command `page_star_piece` (FD 4D): page 8 of bank C3 with the number of the piece. Gives the processor back.
+C0:46D7 head Command `page_mine_cart` (FD 4E): page 9 of bank C3. Gives the processor back.
+C0:46E1 head Command `page_cart_show` (FD 4F): page 11 of bank C3. Gives the processor back.
 C0:46E5 head Code 4D: no command. The event ends.
 C0:46E8 head Command `give` (50): puts a thing into its bag; when that is full, page 5 comes, where the player may throw
 C0:46E8 head one away.
@@ -195,7 +196,7 @@ C0:47BE head Command `worn` (FD 5D): result = what the member wears: 0 weapon, 1
 C0:47C4 head Command `count_byte` (FD 5E): as `count`, the thing in 70A7.
 C0:47D0 head Command `wait_page` (5B): waits while the menu is wanted that the player opens with X (00:3178). In some
 C0:47D0 head cases it gives the processor back.
-C0:47D9 head Command `if_saved` (5C): jumps when 40:0FFE is not 0.
+C0:47D9 head Command `if_sword_seen` (5C): jumps when the game was once seen up to the scene of the sword (swordWasSeen).
 C0:47EB head Command `touch_ground` (5D): 00:3177 = the object the hero stands on: its event for landing starts once more.
 C0:47FA head Command `window_letters` (5E): starts the third window of the title (00:3197 = 1).
 C0:4808 head Command `window_outline` (5F): makes an outline of the picture of the title in work RAM (00:3198 = 1).
@@ -216,10 +217,10 @@ C0:48CB head Command `wait_text` (65): waits until the text has ended. Gives the
 C0:48D2 head Command `wait_button` (FD 60): waits until the text has waited for a button and got it. Gives the processor
 C0:48D2 head back.
 C0:48E3 head Command `wait_new_page` (FD 61): waits until the text begins a new page. Gives the processor back.
-C0:48F4 head Command `program_c2_with` (FD 64): as program_c2, with `result` as a value for it (7E:004C).
-C0:4914 head Command `program_c2_dark` (FD 65): the program C2:0012 when the picture is dark. Gives the processor back.
-C0:4922 head Command `picture` (FD 66): the picture at FF:024A, then 6 frames. Gives the processor back.
-C0:4946 head Command `program_ff` (FD 67): the program FF:A000 when the picture is dark. Gives the processor back.
+C0:48F4 head Command `experience_begin` (FD 64): Part_BeginExperience with `result` as the number of the entry (7E:004C).
+C0:4914 head Command `level_up` (FD 65): the screen for new levels when the picture is dark. Gives the processor back.
+C0:4922 head Command `picture` (FD 66): Picture_Start with row and number, then 6 frames. Gives the processor back.
+C0:4946 head Command `parade` (FD 67): the parade (FF:A000) when the picture is dark. Gives the processor back.
 C0:4954 head Command `if_text` (FD 62): jumps while a text runs.
 C0:496A head Command `if_second` (66): jumps when the player did not choose the first answer.
 C0:4972 head Command `if_choice` (67): jumps for the second and for the third answer.
@@ -430,8 +431,8 @@ C0:5626 head Command `active_off` (F7): the object in 70A8, second row of bits: 
 C0:5641 head Command `if_there` (F8): jumps when the object is there (with `on`), or when it is not.
 C0:567E head Command `if_active` (FD F0): as if_there for the second row of bits.
 C0:569C head Codes F9, FA: no command. The event ends.
-C0:569F head Command `show_program` (FD F8): the hand-over of the show that runs without a player (00:0202), when the
-C0:569F head picture is dark. Gives the processor back.
+C0:569F head Command `sword_scene` (FD F8): the scene in which the sword falls into the castle, when the picture is dark:
+C0:569F head wait state 8 sets swordScene. Gives the processor back.
 C0:56B3 head Command `extra_colours_on` (FD F9): the record of moving colours at 7E:01D8 starts.
 C0:56E1 head Command `extra_colours_once` (FD FA): the record of moving colours at 7E:01D8 goes to its end and stops.
 C0:56EE head Command `figures_less` (FD FB): in every second frame only $400 bytes of the pictures of the objects go to

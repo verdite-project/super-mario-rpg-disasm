@@ -85,18 +85,20 @@ by HDMA. The waves of layer 3 are tables for HDMA channel 5 that the SA-1 makes 
 
 ## Faults of the original
 
-Found by reading the code; none was looked for in the running game.
+Found by reading the code; only the fault of `Map_StartChanges` was seen in the running game.
 
 | Where | What | When it matters |
 |---|---|---|
 | `Map_StepDownRight`, `Map_StepDownLeft` | One `ldx` where `stx` is meant (C9:A8B7, C9:AC70): the new y of a corner of the body is lost, and the walls are tested with the old one. | Only on maps on which the hero walks around the edge to the other side: five maps, `repeats_x` in the files (`$00E`, `$036`, `$044`, `$095`, `$097`). |
 | `Map_StepUpLeft` | The call of `Map_WrapPlaceX` that the three other slanting ways have is missing at C9:A311: a corner beyond the edge is not brought to the other side. | The same maps |
 | `Map_FindBlock1` to `Map_FindBlock3` | For a layer that is `whole` in the video memory they read its edges with the data bank on work RAM, not on I-RAM where the edges are: a change would be drawn at a wrong place or not at all. | Never: 38 maps have a `whole` layer, and no change of tiles touches one. An edited map can have both. |
+| `Map_StartChanges` | It writes the number of the first change for the maps up to `$1FE`, but not the one behind it, which is the end of the list of `$1FE`. `Map_ApplyChanges` (C9:4F3E) takes what stands in that cell of `tileChangeIndex` and `cellChangeIndex` for it and goes through bytes that are no changes, from the end of the two lists on. | Only on map `$1FE`, which has no change and to which no way and no script leads. The point `$37` of the world map would, but it is without use. |
 
 ## Bytes that nothing reads
 
 - `DC:F200-F600`: a font. The code reads the tables beside it with fixed lengths.
-- Zeros at the ends of the banks and between tables: fillers in `db/modules/map/trace.txt`.
+- Zeros and `$FF` at the ends of the banks and between tables: fillers in `db/modules/map/trace.txt` and `db/modules/actor/trace.txt`. In bank `DD` they are `9EB6-9FFF`, `AB68-AFFF`, `B190-B7FF`, `C600-DDFF` and `DFE0-DFFF`.
+  Only the fault with map `$1FE` (above) reads there: seen in `9EB6-9FFF` and `C600-DDFF`; with another number in the cell it would come to the three others, too. What stands there changes nothing on any other map.
 - In the records of the maps byte `+$11`, bits 7 of `+$C` and bit 12 of ways and floors; bit 13 of a way.
 - 21 of the 156 graphics sets are named by no map, and the blocks that no set names are the raw files of `packed`.
 - `DD:EBE0-10000`, zeros after the last mask picture (no kind names one there), and the mask kinds from 104 on, zero.

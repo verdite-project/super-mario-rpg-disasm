@@ -87,7 +87,7 @@ are calculated.
 | BA44 | 64 * 4 | backdrops of a map area | C0:57EE |
 | BB44 | 256 | bonus for beating a monster | `Bonus_Draw` |
 | BC44 | 10 words | experience for events of the field | `Levels_AddFieldExperience` |
-| BC58-BFFF | | unused: zeros | |
+| BC58-BFFF | | unused: zeros. The scripts take the number of an experience from four bits: 10 to 15 would be read here, and no script or chest has them | |
 | C000 | 512 * 26 | places of a formation: bits of those that are taken and hidden, then number, x, y of eight. Read at its fixed address | C2:9364-9396 |
 | F400-FFFF | | unused: zeros | |
 

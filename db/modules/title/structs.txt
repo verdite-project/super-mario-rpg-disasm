@@ -1,4 +1,6 @@
-# An object of the title, in 40:2008-228F
+# An object of the title, in 40:2008-228F. wait: frames to its next picture. Not all use the last three as they are called:
+# sword and big star: speedX = frames for each picture, speedY = 1: these get fewer; sword: state = 1: its tiles are to be sent;
+# what rises from the sword: speedX = frames until it begins; stars that leave and their sparks: state = the same, $FF = gone
 struct TitleObject size=8
   $00 2 xPos
   $02 1 yPos

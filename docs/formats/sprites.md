@@ -20,7 +20,9 @@ How a map uses the sprites: [../actors.md](../actors.md). Code that reads them: 
 | `DD:B800` | 512 figures: how the persons and things of the maps look, 7 bytes | `figures.txt` |
 | `DD:DE00` | 120 settings of the video memory for a map, 4 bytes; room for 128 | `picture-settings.txt` |
 
-Behind each of them are zeros up to the next. `F4:D000` on are colours of the backgrounds of a battle and belong to no sprite.
+Behind each of them is room up to the next: zeros, in bank `DD` `$FF`. `F4:D000` on are colours of the backgrounds of a battle and belong to no sprite.
+The last byte of the banks of poses (`E5:FFFF`, `E6:FFFF`, `E7:FFFF`, `F6:FFFF`) has to stay 0, and the codec leaves it free: in a battle a sprite that gets another number has the address `$FFFF` for its
+pose until the next step, and `BattleSa1_ReadPiece` reads the end of a pose there.
 
 ## A sprite
 

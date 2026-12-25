@@ -76,7 +76,7 @@ An event gives commands to an object with one of these heads; the lines behind i
 | 57 | `flowers_sub` | `C0:472E` | - | the points for spells less `result`, not below 0 |
 | 58 | `flowers_get` | `C0:4734` | - | result = the points for spells |
 | 5B | `wait_page` | `C0:47D0` | 20 | waits while the menu is wanted that the player opens with X (00:3178) |
-| 5C | `if_saved` to (label) | `C0:47D9` | 1 | jumps when 40:0FFE is not 0 |
+| 5C | `if_sword_seen` to (label) | `C0:47D9` | 1 | jumps when the game was once seen up to the scene of the sword (40:0FFE, kept with the saved games) |
 | 5D | `touch_ground` | `C0:47EB` | 14 | 00:3177 = the object the hero stands on: its event for landing starts once more |
 | 5E | `window_letters` | `C0:47FA` | 1 | starts the third window of the title (00:3197 = 1) |
 | 5F | `window_outline` | `C0:4808` | 1 | makes an outline of the picture of the title in work RAM (00:3198 = 1) |
@@ -245,11 +245,11 @@ No command, the event ends: `43`, `4D`, `59-5A`, `69`, `6C-6F`, `85-86`, `99-9A`
 | FD 48 | `ways_open` | `C0:4559` | - | the ways out of the map work again (00:3114 = 0); one that was just touched is forgotten |
 | FD 49 | `ways_shut` | `C0:4561` | 6 | the ways out of the map do not work |
 | FD 4A | `page_save` | `C0:4699` | 4 | page 4 of bank C3: saving |
-| FD 4B | `program_c2` | `C0:46A3` | 3 | runs C2:A01E at once; result = its answer in 7E:004F |
-| FD 4C | `page_7` value (n) | `C0:46C3` | 3 | page 7 of bank C3 with a value |
-| FD 4D | `page_8` value (n) | `C0:46CD` | 14 | page 8 of bank C3 with a value |
-| FD 4E | `page_9` | `C0:46D7` | 2 | page 9 of bank C3 |
-| FD 4F | `page_11` | `C0:46E1` | 1 | page 11 of bank C3 |
+| FD 4B | `experience_give` | `C0:46A3` | 3 | the members get the experience that experience_begin has chosen; result = 1 when anybody has risen a level |
+| FD 4C | `page_lesson` value (n) | `C0:46C3` | 3 | page 7 of bank C3: the menu shown by itself as a lesson, which one by the value |
+| FD 4D | `page_star_piece` which (n) | `C0:46CD` | 14 | page 8 of bank C3: a star piece (1-7) joins the others; 8: the end of the story |
+| FD 4E | `page_mine_cart` | `C0:46D7` | 2 | page 9 of bank C3: the ride in the mine cart |
+| FD 4F | `page_cart_show` | `C0:46E1` | 1 | page 11 of bank C3: a part of the ride that plays by itself |
 | FD 50 | `give_byte` | `C0:473A` | 19 | as `give`, the thing in 70A7 |
 | FD 51 | `take_byte` | `C0:4740` | 1 | as `take`, the thing in 70A7 |
 | FD 52 | `coins_add_result` | `C0:4746` | 9 | coins + result, up to 999 |
@@ -268,10 +268,10 @@ No command, the event ends: `43`, `4D`, `59-5A`, `69`, `6C-6F`, `85-86`, `99-9A`
 | FD 60 | `wait_button` | `C0:48D2` | 13 | waits until the text has waited for a button and got it |
 | FD 61 | `wait_new_page` | `C0:48E3` | 96 | waits until the text begins a new page |
 | FD 62 | `if_text` to (label) | `C0:4954` | 2 | jumps while a text runs |
-| FD 64 | `program_c2_with` | `C0:48F4` | 4 | as program_c2, with `result` as a value for it (7E:004C) |
-| FD 65 | `program_c2_dark` | `C0:4914` | 3 | the program C2:0012 when the picture is dark |
-| FD 66 | `picture` x (n), y (n) | `C0:4922` | 6 | the picture at FF:024A, then 6 frames |
-| FD 67 | `program_ff` | `C0:4946` | 1 | the program FF:A000 when the picture is dark |
+| FD 64 | `experience_begin` | `C0:48F4` | 4 | for experience_give: notes the members and their levels; `result` = number of the entry of Battle_FieldExperience |
+| FD 65 | `level_up` | `C0:4914` | 3 | the screen for new levels when the picture is dark |
+| FD 66 | `picture` row (n), number (n) | `C0:4922` | 6 | puts a line of letters (0-5) over the map, from the row behind `row` on; then 6 frames |
+| FD 67 | `parade` | `C0:4946` | 1 | the parade when the picture is dark |
 | FD 88 | `tiles_stop` n (x) | `C0:4D12` | 28 | record n of the moving tiles stops; with bit 7 set: of the moving colours; $3F and $FF: the last record of each |
 | FD 89 | `tiles_go` n (x) | `C0:4D12` | 12 | record n of the moving tiles or colours goes on |
 | FD 8A | `tiles_drop` n (x) | `C0:4D12` | - | record n of the moving tiles or colours is taken away; right for the last record only ($3F, $FF): for another one MVN changes Y, and the event goes on at a wrong address |
@@ -322,7 +322,7 @@ No command, the event ends: `43`, `4D`, `59-5A`, `69`, `6C-6F`, `85-86`, `99-9A`
 | FD CA | `ground_here2` | `C0:53ED` | 1 | as `ground_at`, for the square in the second place |
 | FD D0 | `goto_event_result` | `C0:5415` | 1 | goes on with the event with the number in `result` |
 | FD F0 | `if_active` map (map, bits 0-8), who (obj, bits 9-14), [on: bit 15], to (label, bits 16-31) | `C0:567E` | 106 | as if_there for the second row of bits |
-| FD F8 | `show_program` | `C0:569F` | 1 | the hand-over of the show that runs without a player (00:0202), when the picture is dark |
+| FD F8 | `sword_scene` | `C0:569F` | 1 | the scene in which the sword falls into the castle, when the picture is dark; then map 010 |
 | FD F9 | `extra_colours_on` | `C0:56B3` | 2 | the record of moving colours at 7E:01D8 starts |
 | FD FA | `extra_colours_once` | `C0:56E1` | 2 | the record of moving colours at 7E:01D8 goes to its end and stops |
 | FD FB | `figures_less` | `C0:56EE` | 24 | in every second frame only $400 bytes of the pictures of the objects go to the PPU, and changed tiles of the map only in these frames (7E:0248 = 1) |

@@ -1,12 +1,13 @@
-# Scenes: logos, title, opening, star pictures, mine cart, game machine, parade
+# Scenes: logos, title, sword, opening, star pictures, mine cart, game machine, parade
 
 Pictures with a program of their own. Three words of the console come often: **mode 7** is one map that can be turned, shrunk and enlarged; **HDMA** changes a register of the picture between two
 lines, for shades and curved edges; **vblank** is the pause between two pictures, when the video memory can be written. The kernel they share with the pages, its records and its interrupt are in [menu.md](menu.md), the files in [formats/menu.md](formats/menu.md).
 
 | Scene | Started by | Code | Blocks |
 |---|---|---|---|
-| logos, title, show of the game | power-on, `Title_Run` | `C0:7347-7793`, `C9:E150-FA83` | `IntroScreen` |
-| picture with a line of letters | command `FD 66` | `C9:E3E0` | `IntroScreen001` |
+| logos, title, show of the game | power-on, `Title_Run` | `C0:7347-7797`, `C9:E0F6-FA83` | `IntroScreen000`, `002` |
+| the sword falls into the castle | command `FD F8` (`sword_scene`), `SwordScene_Show` | `C0:7434`, `C9:EA1B-EE71`, `C9:F20A-F969` | `IntroScreen002` |
+| picture with a line of letters | command `FD 66` (`picture`) | `C9:E3E0` | `IntroScreen001` |
 | opening | page 14, `Page_Opening` | `C3:B61D-C6F1` | `TitleScreen` |
 | the great star, last picture | page 13, `Page_StarShow` | `C3:C6F1-D123` | `StarScreen000-007`, `Picture000-007` |
 | the fall | page 15, `Page_Fall` | `C3:D123-D379` | `StarScreen008-011` |
@@ -16,6 +17,7 @@ lines, for shades and curved edges; **vblank** is the pause between two pictures
 | parade | command `FD 67`, `Parade_Enter` | `FF:A000-BBFF` | `Parade` |
 
 - [From power-on to the files](#from-power-on-to-the-files)
+- [The sword](#the-sword)
 - [Scenes made of steps](#scenes-made-of-steps)
 - [The mine cart](#the-mine-cart)
 - [The game machine](#the-game-machine)
@@ -26,12 +28,19 @@ lines, for shades and curved edges; **vblank** is the pause between two pictures
 
 `Title_Run` (`C0:7347`) shows the logos, runs page 14, then the show of the game (maps and battles played by scripts, and page 11), then the title, and begins again. A button leads from the opening and from the show to the title, and from there (A or Start) to page 0; the logos take none.
 
-- The first logo turns into the second in nine steps, each a picture of 8 x 3 tiles.
-- `Title_ShowTitle` waits 900 frames. The letters come in slowly after the show, and stand there at once after a button. A byte (`40:0FFE`) says that the game was once seen up to the scene of the sword (`SwordScene_Show`); from then on the title shows the sword.
+- The first logo lights up once, then it turns into the second in eight steps; the nine pictures have 8 x 3 tiles each (`Logos_SendStep`).
+- `Title_ShowTitle` waits 900 frames. The letters come in slowly after the show, and stand there at once after a button. A byte (`swordWasSeen`, `40:0FFE`) says that the game was once seen up to the scene of the sword; from then on the title shows the sword. The command `if_sword_seen` of the scripts looks at it, too.
+- The letters are black at first. The falling stars are added to them, and only to them, so that the stars seem to shine through; then the letters get lighter, turn white and take their colours (`Title_MixLetterColours`, 256, 64 and 16 frames). The SA-1 mixes the colours (command `$14`).
 - The objects of the title are records `TitleObject` at `40:2008`; the SA-1 makes the sprites (`Title_DrawSprites`, command `$0F`).
-- `Pads_FindMultitap` (`C9:E04B`) looks for an adapter for more pads and answers in bits 7 and 6 of `$41`. Page 12 asks it through service 7 of `Packing_Call` ([menu.md](menu.md#the-pages)). Nothing reads the two texts beside the code (`C9:E02E`, `E0AC`).
+- `Pads_FindMultitap` (`C9:E04B`) looks for an adapter for more pads and answers in bits 7 and 6 of `$41`. Page 12 asks it through service 7 of `Packing_Call` ([menu.md](menu.md#the-pages)). The two texts beside the code (`C9:E02E`, `E0AC`) only mark where it begins and ends; nothing reads them.
 
-`FD 66 row number` puts one of six lines over the map: three rows of 32 cells of `IntroScreen001`, sent in five steps, one in each vblank (`C9:E58D`). Four HDMA tables make the band in which it stands (`C9:E3E0`).
+`FD 66 row number` (`picture`) puts one of six lines over the map, from the row behind `row` on: three rows of 32 cells of `IntroScreen001`, sent in five steps, one in each vblank (`C9:E58D`). Four HDMA tables make the band in which it stands (`C9:E3E0`).
+
+## The sword
+
+`SwordScene_Run` (`C9:EA1B`) plays with the pictures of the title and takes no button. The big star turns in the clouds and breaks into seven, these into sparks (`SevenStars_Start`, `Sparks_Start`); the sword comes down while the
+seven go around it (`SevenStars_Circle`), hits the castle, and the picture shakes. The letters come as in the title, then the seven stars fly away one after the other (`StarsLeave_Move`). At the end the byte `40:0FFE` is set, and the field goes on with
+map `010` (`C0:0591`).
 
 ## Scenes made of steps
 
@@ -101,5 +110,8 @@ No instruction has an address in one of these ranges, and no table leads there.
 ## Faults of the original
 
 `RotateColours_Turn` (`FF:B25C`, the instruction at `FF:B2C4`) takes a wrong pointer when it turns the colours backwards. No script of the parade asks for that way, so it is not seen; it is read in the code only.
+
+`SwordScene_Run` calls `SwordScene_StepFadeOut` 100 times (loop `C9:ED94`) before it sets the two cells that count for it (`C9:EDA1`), so it counts with what the field has left there. With 0 in `7E:006D`, as in a run that starts the scene by its command,
+nothing happens in that time; with 1 to 100 the brightness would change too early.
 
 `ArcadePoints_Add` (`C3:DC19`) means to put a new heart of the game machine at the place 0,0, but stores A, which is 8, where it cleared X. The heart starts 8 lines lower, and `ArcadeHeart_Start` chooses the column anyway. Read in the code only.

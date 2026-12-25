@@ -109,3 +109,64 @@ C9:F79F 6*8+TitleObject::state
 C9:F7D5 1*8+TitleObject::state
 C9:F7D9 2*8+TitleObject::state
 C9:F7DD 3*8+TitleObject::state
+# Addresses of records and maps
+C0:74B0 $6000 | titleSword & $1FFF
+C0:74D1 $6000 | titleStar & $1FFF
+C0:74F2 $6000 | fallingStars1 & $1FFF
+C0:7513 $6000 | fallingStars2 & $1FFF
+C0:7534 $6000 | fallingStars3 & $1FFF
+C0:7555 $6000 | titleWisps & $1FFF
+C0:7578 $6000 | sevenStars & $1FFF
+C0:75C7 $6000 | titleSparks & $1FFF
+C9:E127 .loword(logoMap)
+C9:E139 .loword(logoMap)
+C9:E194 .loword(logoMap+$318)
+C9:E1DB .loword(logoMap)
+C9:E1F3 .loword(logoMap+$5C0)
+C9:E41C .loword(pictureMap+$40)
+C9:E5CE .loword(pictureMap)
+C9:E5E2 .loword(pictureMap+$400)
+C9:E677 $6000 | titleSword & $1FFF
+C9:E7C6 $6000 | blackColours & $1FFF
+C9:E828 .loword(titleLetterMap+$180)
+C9:E838 .loword(titleLetterMap+$240)
+C9:E891 $6000 | blackColours & $1FFF
+C9:E9F8 .loword(titleLetterMap)
+C9:EA08 .loword(titleLetterMap+$240)
+C9:EA38 $6000 | titleStar & $1FFF
+C9:ECD0 $6000 | blackColours & $1FFF
+C9:ED37 .loword(titleLetterMap)
+C9:ED68 .loword(titleLetterMap)
+C9:EF6F .loword(titleLetterMap)
+C9:EFCB $6000 | fallingStars3 & $1FFF
+C9:F016 $6000 | fallingStars2 & $1FFF
+C9:F057 $6000 | fallingStars1 & $1FFF
+C9:F08A $6000 | fallingStars3 & $1FFF
+C9:F09B $6000 | fallingStars2 & $1FFF
+C9:F0AC $6000 | fallingStars1 & $1FFF
+C9:F1AE $6000 | whiteColours & $1FFF
+C9:F1C6 $6000 | whiteColours & $1FFF
+C9:F1F6 $6000 | blackColours & $1FFF
+C9:F20F $6000 | titleSword & $1FFF
+C9:F22F $6000 | titleSword & $1FFF
+C9:F25C $6000 | titleWisps & $1FFF
+C9:F298 $6000 | titleWisps & $1FFF
+C9:F2EC $6000 | titleWisps & $1FFF
+C9:F37C $6000 | titleStar & $1FFF
+C9:F39A $6000 | sevenStars & $1FFF
+C9:F3BD $6000 | sevenStars & $1FFF
+C9:F431 $6000 | sevenStars & $1FFF
+C9:F47E $6000 | sevenStars & $1FFF
+C9:F481 $6000 | titleSparks & $1FFF
+C9:F56D $6000 | titleSparks & $1FFF
+C9:F5BF $6000 | titleSparks & $1FFF
+C9:F600 $6000 | sevenStars & $1FFF
+C9:F649 $6000 | sevenStars & $1FFF
+C9:F6F1 $6000 | sevenStars & $1FFF
+C9:F71B $6000 | sevenStars & $1FFF
+C9:F74A $6000 | sevenStars & $1FFF
+C9:F7C3 $6000 | titleSparks & $1FFF
+C9:F7FE $6000 | sevenStars & $1FFF
+C9:F801 $6000 | titleSparks & $1FFF
+C9:F932 $6000 | sevenStars & $1FFF
+C9:F94D $6000 | titleSparks & $1FFF

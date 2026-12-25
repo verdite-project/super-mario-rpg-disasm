@@ -25,7 +25,8 @@ ptrfield C1:5936 ptr16 bank=C1
 ptrfield C1:5939 ptr16 bank=C1
 ptrfield C1:593C ptr16 bank=C1
 
-# Free space behind the scripts: nothing in the tables or in any script leads there (docs/formats/battle-scripts.md)
+# Free space behind the scripts: nothing in the tables or in any script leads there (docs/formats/battle-scripts.md).
+# Commands and letters are read as words, so the last one of a bank takes the byte behind it along (C2:F9A3, F5:FEEB, FF:F105), and the code drops it.
 filler C2:F9A3-C3:0000
 filler F5:FEEB-F6:0000
 filler F4:F16A-F5:0000      # behind the 47 sets of GroundColours; the highest number in the records of the backgrounds is $2E

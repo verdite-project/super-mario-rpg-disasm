@@ -1,4 +1,6 @@
 # X is the address of the registers
+C9:E2C5-C9:E2CE X=ptr
+C9:F134-C9:F13D X=ptr
 C9:F96C-C9:F99E X=ptr
 C9:F9A9-C9:FA0B X=ptr
 C9:FA16-C9:FA82 X=ptr
@@ -7,3 +9,7 @@ C0:7460-C0:7600 X=TitleObject
 C9:F05B-C9:F110 X=TitleObject
 C9:F20A-C9:F324 X=TitleObject
 C9:F37C-C9:F969 X=TitleObject Y=TitleObject
+# The SA-1 has the same block of BW-RAM at $6000 as the main processor
+C0:7460-C0:7793 DB=$00 WIN=$01 scope=field
+C0:7395-C0:73B5 scope=field
+C0:7413-C0:7460 scope=field

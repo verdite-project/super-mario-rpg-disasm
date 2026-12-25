@@ -102,10 +102,12 @@ C0:07BE head Clobbers A, X.
 C0:07C8 head Runs the parade of the end (FF:A000). 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y,
 C0:07C8 head $3060-$3061, $306E-$3073, $3076-$3077, $3080-$3085, $30B2-$30B3, $30B8-$30BB, $30E0-$30E3, $20-$24, $26-$27,
 C0:07C8 head $60-$69, $6E-$6F, $80-$87, $90-$93, $A0-$AF, $DA-$DD, $E0-$E5, $EA-$ED.
-C0:07D8 head Gives the members the experience of a battle outside of one (Rules_AddFieldExperience). 8-bit A, 16-bit
-C0:07D8 head index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $70-$73, $7A-$7B, $80-$83, $8A-$8F.
-C0:07E2 head The same with the levels of the members from before set to 0, so that all levels count as new. 8-bit A,
-C0:07E2 head 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $70-$73, $7A-$7B, $80-$83, $8A-$8F.
+C0:07D8 head Gives the members the experience of an entry of Battle_FieldExperience outside of a battle
+C0:07D8 head (Rules_AddFieldExperience); first Part_BeginExperience. Out: $4F = 1 when anybody has risen a level. 8-bit A,
+C0:07D8 head 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $70-$73, $7A-$7B, $80-$83, $8A-$8F.
+C0:07E2 head For Part_AddExperience: with memberLevels = 0 the same call gives nothing and only notes the members and their
+C0:07E2 head levels. In: $4C = the entry that the next calls give. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.
+C0:07E2 head Clobbers A, X, Y, $70-$73, $7A-$7B, $80-$83, $8A-$8F.
 C0:07F5 head Runs the screen for new levels (C2:0012), then lets the song of the map go on. 8-bit A, 16-bit index, D = 0,
 C0:07F5 head DB = 0; out the same. Clobbers A, X, Y, $3060-$3061, $306E-$3073, $3076-$3077, $308A-$308D, $3098-$3099,
 C0:07F5 head $309D-$309F, $20-$24, $26-$27, $60-$69, $6E-$6F, $80-$87, $90-$93, $9D-$9F, $DA-$DD, $E0-$E5, $EA-$ED.

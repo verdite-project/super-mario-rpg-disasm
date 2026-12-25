@@ -1,40 +1,54 @@
 # The logos and the title. Main processor; the work of a frame goes to 40:2000 on, where the SA-1 makes the sprites from it (Title_DrawSprites).
-7E:0041 1 titleService           in=C0:733F-C0:7F90,C9:E02E-CA:0000
+# The cells below $0100 and the first ones of the I-RAM are used again by each routine.
+7E:0041 1 multitapSockets        in=C9:E04B-C9:E0AC note=bit 7 the first socket, bit 6 the second
 7E:0042 1 attractModeOfTitle     in=C0:733F-C0:7F90,C9:E02E-CA:0000 note=the same cell as attractMode
-7E:0043 1 attractEndsOfTitle     in=C0:733F-C0:7F90,C9:E02E-CA:0000
-7E:0060 3 titlePtr1              in=C0:733F-C0:7F90,C9:E02E-CA:0000
-7E:0062 2 titlePtr2              in=C0:733F-C0:7F90,C9:E02E-CA:0000
-7E:0064 2 titlePtr3              in=C0:733F-C0:7F90,C9:E02E-CA:0000
-7E:0066 2 titlePtr4              in=C0:733F-C0:7F90,C9:E02E-CA:0000
-7E:006C 2 titleTemp1             in=C0:733F-C0:7F90,C9:E02E-CA:0000
-7E:006E 2 titleTemp2             in=C0:733F-C0:7F90,C9:E02E-CA:0000
-7E:0070 2 titleArg1              in=C0:733F-C0:7F90,C9:E02E-CA:0000
-7E:0072 2 titleArg2              in=C0:733F-C0:7F90,C9:E02E-CA:0000
-7E:0080 1 titleCount1            in=C0:733F-C0:7F90,C9:E02E-CA:0000
-7E:0081 1 titleCount2            in=C0:733F-C0:7F90,C9:E02E-CA:0000
-7E:0082 2 titleCount3            in=C0:733F-C0:7F90,C9:E02E-CA:0000
-7E:0085 1 titleTemp3             in=C0:733F-C0:7F90,C9:E02E-CA:0000
-7E:0088 2 titleTemp4             in=C0:733F-C0:7F90,C9:E02E-CA:0000
-7E:008A 2 titleTemp5             in=C0:733F-C0:7F90,C9:E02E-CA:0000
-7E:0203 1 pictureStep            in=C0:733F-C0:7F90,C9:E02E-CA:0000 note=place in the list of the scene in front of the title
-7E:0205 1 logoStep               in=C0:733F-C0:7F90,C9:E02E-CA:0000
-7E:D000 $360 titleHdmaTables     in=C0:733F-C0:7F90,C9:E02E-CA:0000
-00:301C 2 colourMixFrames        in=C0:733F-C0:7F90,C9:E02E-CA:0000 note=for command $14 of the SA-1
-00:301E 2 colourMixStep          in=C0:733F-C0:7F90,C9:E02E-CA:0000
-00:3060 2 titleSa1Ptr1           in=C0:733F-C0:7F90
-00:3062 1 titleSa1Ptr2           in=C0:733F-C0:7F90
-00:3063 1 titleSa1Row            in=C0:733F-C0:7F90
-00:3064 1 titleSa1Column         in=C0:733F-C0:7F90
-00:3065 1 titleSa1Flags          in=C0:733F-C0:7F90
-00:3070 2 titleSa1Arg1           in=C0:733F-C0:7F90
-00:3072 2 titleSa1Arg2           in=C0:733F-C0:7F90
-00:3076 2 titleSa1Arg3           in=C0:733F-C0:7F90
-00:3080 2 titleSa1Count1         in=C0:733F-C0:7F90
-00:308A 2 titleSa1Count2         in=C0:733F-C0:7F90
-00:308C 2 titleSa1Count3         in=C0:733F-C0:7F90
+7E:0043 1 attractEndsOfTitle     in=C0:733F-C0:7F90,C9:E02E-CA:0000 note=the same cell as attractEnds
+7E:0060 1 multitapFree1          in=C9:E04B-C9:E0AC note=eight reads of the first socket without the latch
+7E:0062 1 multitapLatched1       in=C9:E04B-C9:E0AC note=the same with the latch set
+7E:0064 1 multitapFree2          in=C9:E04B-C9:E0AC
+7E:0066 1 multitapLatched2       in=C9:E04B-C9:E0AC
+7E:0060 2 logoStepSource         in=C9:E304-C9:E356 note=address of the picture in bank 7E
+7E:0060 1 titleFadeLevel         in=C9:E356-C9:E385,C9:E640-C9:E740
+7E:0060 1 titleFramesLeft        in=C9:E385-C9:E3A1
+7E:0060 1 swordRowsLeft          in=C9:F324-C9:F37C
+7E:0062 1 sceneRoundsLeft        in=C9:EA1B-C9:EDE5 note=of the shaking, then of the pause in front of the letters
+7E:006C 1 sceneFadeLevel         in=C9:EA1B-C9:EDF9
+7E:006D 1 sceneFadeWait          in=C9:EA1B-C9:EDF9 note=frames to the next step
+7E:006E 1 sceneStepsLeft         in=C9:EA1B-C9:EDE5
+7E:006F 1 sceneFramesLeft        in=C9:EA1B-C9:EDE5,C9:EE5B-C9:EE71 note=of the step
+7E:0070 1 titleStarsLeft         in=C9:F61E-C9:F969 note=of the loop over the seven stars or their sparks
+7E:0072 1 starAngle              in=C9:F61E-C9:F71B note=of the star that is placed
+7E:0072 2 starSparksLeft         in=C9:F745-C9:F932
+7E:0080 1 titleSoundParam1       in=C0:7347-C0:7460,C9:EA1B-C9:EDE5 note=song, effect or time of a step: fieldParam1 to 3 of module sound
+7E:0081 1 titleSoundParam2       in=C0:7347-C0:7460,C9:EA1B-C9:EDE5
+7E:0082 1 titleSoundParam3       in=C0:7347-C0:7460,C9:EA1B-C9:EDE5
+7E:0080 2 titleLoopsLeft         in=C9:E0F6-C9:E304,C9:E916-C9:EA1B,C9:EF83-C9:F324,C9:F37C-C9:F61E
+7E:0080 2 logoStepOffset         in=C9:E304-C9:E356
+7E:0080 1 pictureRowLow          in=C9:E3E0-C9:E58D note=0: with the next cell the row times 256
+7E:0081 1 pictureTop             in=C9:E3E0-C9:E58D note=in: the row of the map; then the line in which the band begins
+7E:0082 1 pictureInside          in=C9:E3E0-C9:E58D note=the value of a table inside of the band; first 0, with the next cell the number of the picture times 256
+7E:0080 2 swordPictureOffset     in=C9:F324-C9:F37C
+7E:0080 2 starFactor1            in=C9:F61E-C9:F71B note=for Title_Multiply
+7E:0082 2 starFactor2            in=C9:F61E-C9:F71B
+7E:0082 1 fallingStarTop         in=C9:EF83-C9:F0B7 note=the line in which a new one begins
+7E:0082 1 titleFallStep          in=C9:F431-C9:F479,C9:F56D-C9:F5BF note=lines of this frame, up or down
+7E:0085 2 starProduct            in=C9:F61E-C9:F71B note=the product without its lowest byte
+7E:0088 2 starMiddleX            in=C9:F61E-C9:F71B
+7E:008A 2 starMiddleY            in=C9:F61E-C9:F71B
+7E:0203 1 pictureStep            note=1 to 5: what the next vblank sends of the picture of command `picture`; 0: nothing
+7E:0205 1 logoStep               in=C0:733F-C0:7F90,C9:E02E-CA:0000 note=0 to 8: the picture between the two logos
+7E:B800 $800 pictureMap             in=C9:E3E0-C9:E58D note=map of layer 3 with the line of letters
+7E:D000 $700 logoMap                in=C9:E0F6-C9:E2A0 note=for the maps of both layers, one after the other
+7E:DBE0 $2C0 titleLetterMap         in=C9:E640-C9:EF83 note=the rows of the map with the letters
+00:301C 2 colourMixSteps         in=C0:733F-C0:7F90,C9:E02E-CA:0000 note=for command $14 of the SA-1: steps of the whole way
+00:301E 2 colourMixLeft          in=C0:733F-C0:7F90,C9:E02E-CA:0000 note=the steps left: 0 gives the colours at 00:3220, all of them those at 00:3200
+00:3070 1 titlePicture           in=C0:75E5-C0:7793 note=picture of the record that is drawn
+00:3072 1 bigStarPartsLeft       in=C0:766F-C0:76CC
+00:3076 1 titleObjectsLeft       in=C0:7460-C0:75E5
+00:3080 1 titleTile              in=C0:766F-C0:7793
 40:2000 1 titleSwordCount        in=C0:733F-C0:7F90,C9:E02E-CA:0000 note=1: the sword is there. The next seven are the same for the others
 40:2001 1 titleBigStar           in=C0:733F-C0:7F90,C9:E02E-CA:0000
-40:2002 1 titleSevenStars        in=C0:733F-C0:7F90,C9:E02E-CA:0000 note=bit 6 the circle, bit 7 the colours
+40:2002 1 titleSevenStars        in=C0:733F-C0:7F90,C9:E02E-CA:0000 note=bits 0-5 how many, bit 6 they go around the sword, bit 7 the colours
 40:2003 1 titleSparkCount        in=C0:733F-C0:7F90,C9:E02E-CA:0000
 40:2004 1 fallingCount1          in=C0:733F-C0:7F90,C9:E02E-CA:0000
 40:2005 1 fallingCount2          in=C0:733F-C0:7F90,C9:E02E-CA:0000
@@ -42,30 +56,30 @@
 40:2007 1 wispCount              in=C0:733F-C0:7F90,C9:E02E-CA:0000
 40:2008 8 titleSword             in=C0:733F-C0:7F90,C9:E02E-CA:0000 of=TitleObject
 40:2010 8 titleStar              in=C0:733F-C0:7F90,C9:E02E-CA:0000 of=TitleObject
-40:2018 56 sevenStars            in=C0:733F-C0:7F90,C9:E02E-CA:0000 of=TitleObject
-40:2050 224 titleSparks          in=C0:733F-C0:7F90,C9:E02E-CA:0000 of=TitleObject
-40:2130 64 fallingStars1         in=C0:733F-C0:7F90,C9:E02E-CA:0000 of=TitleObject
-40:2170 96 fallingStars2         in=C0:733F-C0:7F90,C9:E02E-CA:0000 of=TitleObject
-40:21D0 160 fallingStars3        in=C0:733F-C0:7F90,C9:E02E-CA:0000 of=TitleObject
-40:2270 32 titleWisps            in=C0:733F-C0:7F90,C9:E02E-CA:0000 of=TitleObject
+40:2018 56 sevenStars             in=C0:733F-C0:7F90,C9:E02E-CA:0000 of=TitleObject
+40:2050 224 titleSparks            in=C0:733F-C0:7F90,C9:E02E-CA:0000 of=TitleObject
+40:2130 64 fallingStars1          in=C0:733F-C0:7F90,C9:E02E-CA:0000 of=TitleObject
+40:2170 96 fallingStars2          in=C0:733F-C0:7F90,C9:E02E-CA:0000 of=TitleObject
+40:21D0 160 fallingStars3          in=C0:733F-C0:7F90,C9:E02E-CA:0000 of=TitleObject
+40:2270 32 titleWisps             in=C0:733F-C0:7F90,C9:E02E-CA:0000 of=TitleObject
 40:2290 1 starCircleX            in=C0:733F-C0:7F90,C9:E02E-CA:0000
 40:2291 1 starCircleY            in=C0:733F-C0:7F90,C9:E02E-CA:0000
-40:2292 1 starCircleSize         in=C0:733F-C0:7F90,C9:E02E-CA:0000
+40:2292 2 starCircleSize         in=C0:733F-C0:7F90,C9:E02E-CA:0000
 40:2294 1 starCircleAngle        in=C0:733F-C0:7F90,C9:E02E-CA:0000
 40:2298 2 titleCameraY           in=C0:733F-C0:7F90,C9:E02E-CA:0000
-40:229A 1 cameraShakes           in=C0:733F-C0:7F90,C9:E02E-CA:0000
-40:229C 1 fallingStarsWay        in=C0:733F-C0:7F90,C9:E02E-CA:0000
-40:229E 1 titlePause             in=C0:733F-C0:7F90,C9:E02E-CA:0000
+40:229A 1 cameraShakes           in=C0:733F-C0:7F90,C9:E02E-CA:0000 note=the picture is that much to the side
+40:229C 2 fallingStarsPlace      in=C0:733F-C0:7F90,C9:E02E-CA:0000 note=where the next one begins, 0-255; each goes on by a fixed distance
+40:229E 1 fallingStarsPause      in=C0:733F-C0:7F90,C9:E02E-CA:0000 note=frames without a new one
 40:22A0 1 lettersAtOnce          in=C0:733F-C0:7F90,C9:E02E-CA:0000
-40:22A1 1 titleSwordSeen         in=C0:733F-C0:7F90,C9:E02E-CA:0000
+40:22A1 1 titleSwordSeen         in=C0:733F-C0:7F90,C9:E02E-CA:0000 note=swordWasSeen at the start of the title
 40:22A2 1 titleBrightness        in=C0:733F-C0:7F90,C9:E02E-CA:0000
-40:22A8 1 titleLetterStep        in=C0:733F-C0:7F90,C9:E02E-CA:0000
-40:22A9 1 titleLettersPlace      in=C0:733F-C0:7F90,C9:E02E-CA:0000
-40:22AA 1 titleLetterFrame       in=C0:733F-C0:7F90,C9:E02E-CA:0000
-40:22AC 1 titleKeptTile          in=C0:733F-C0:7F90,C9:E02E-CA:0000
+40:22A8 1 titleLetterStep        in=C0:733F-C0:7F90,C9:E02E-CA:0000 note=0 out of the dark, 1 to white, 2 to their own colours
+40:22A9 1 titleLettersPlace      in=C0:733F-C0:7F90,C9:E02E-CA:0000 note=where they stand: 0 the sword scene, 1 the title without the sword, 2 the title with it
+40:22AA 2 titleLetterFrame       in=C0:733F-C0:7F90,C9:E02E-CA:0000 note=of the step
+40:22AC 2 titleKeptTile          in=C0:733F-C0:7F90,C9:E02E-CA:0000 note=the last tile of the letters, which comes with the lines below them
 40:22B0 1 glowOn                 in=C0:733F-C0:7F90,C9:E02E-CA:0000
-40:22B1 1 glowWay                in=C0:733F-C0:7F90,C9:E02E-CA:0000
+40:22B1 1 glowWay                in=C0:733F-C0:7F90,C9:E02E-CA:0000 note=1: it gets weaker
 40:22B2 1 glowStrength           in=C0:733F-C0:7F90,C9:E02E-CA:0000
-40:22C0 32 emptyTiles            in=C0:733F-C0:7F90,C9:E02E-CA:0000
-40:22E0 32 emptyColours          in=C0:733F-C0:7F90,C9:E02E-CA:0000
-40:0FFE 1 swordWasSeen           in=C0:733F-C0:7F90,C9:E02E-CA:0000,C3:0000-C4:0000 note=kept with the saved games: the title shows the sword
+40:22C0 32 blackColours           in=C0:733F-C0:7F90,C9:E02E-CA:0000
+40:22E0 32 whiteColours           in=C0:733F-C0:7F90,C9:E02E-CA:0000
+40:0FFE 1 swordWasSeen           in=C0:733F-C0:7F90,C9:E02E-CA:0000,C0:47D9-C0:47EB,C3:0000-C4:0000 note=kept with the saved games: the title shows the sword
