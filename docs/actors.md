@@ -66,7 +66,8 @@ With 2, 5 and 11 the hero has to look at it.
 **What it meets** (`+0A`, `C9:C45E`): bit 2 the ground of the map; 3 the hero; 4 the hero and those members that have bit 6; 5 objects that have bit 7; 6 the party meets it; 7 other objects
 meet it. No code was found that reads bits 0 and 1.
 
-**At a wall** (`+0B` bits 0-1): 0 and 2 take back a movement that does not get through and try it again in the next frame; 1 and 3 go as far as it is free, and the rest is lost.
+**At a wall** (`+0B` bits 0-1): 0 and 2 take back a movement that does not get through and try it again in the next frame; 3 goes as far as it is free, and the rest is lost. 1 does as 0
+while the object stands on the middle of a square (`+0B` bit 7), else as 3; a movement by squares ends in front of a closed square (`C0:CB13`).
 
 ## A frame of an object
 
@@ -86,8 +87,8 @@ meet it. No code was found that reads bits 0 and 1.
 **In the air** (`+0C` bit 6) the height grows by the speed less 4, and the speed falls by 8 down to `-$70`. Under water it grows by the speed, which falls by 1. Something above ends the rise: the speed becomes 0.
 The object lands where the ground (`+4E`) is reached.
 
-`python tools/game/objectmoves.py run --maps 50`, then `check`, computes all this again: for 61 heroes and 112 moving objects on 58 maps, 14,187 and 27,064 frames, place, height and speed are those of the RAM to
-the end. Its last line says what is taken from the log and not computed: the starts of movements and jumps by scripts, the way of motions, and what `C9:79C7` leaves of a way.
+`python tools/game/objectmoves.py run --maps 50`, then `check`, computes all this again on 58 maps: for 57 heroes and 107 moving objects, 12,800 and 23,661 frames, place, height and speed are those of the RAM to
+the end. The counts depend a little on the saved state that the runs start from. Its last line says what is taken from the log and not computed: the starts of movements and jumps by scripts, the way of motions, and what `C9:79C7` leaves of a way.
 
 ## Which picture
 
@@ -118,7 +119,7 @@ place in the file. A square that begins more than 8 pixels outside the picture i
 **Colours.** The rows of the objects are 8 to 15 of the palettes; objects with the same row of `E5:3000` share one. On maps with water only four, the other four are the same colours under water. The sprites `$5B`, `$60` and `$80`
 take the row of sprite 0, `$AC` that of `$19`. The list of moving colours of a map (`DD:9CF1`) can also turn a row of the objects, for example that of the save blocks.
 
-`python tools/game/objectcheck.py run --maps 90`, then `pictures`, compares this with the running game at three moments of each map: 986 objects on 115 maps, with 99 sprites. All pictures are those
+`python tools/game/objectcheck.py run --maps 90`, then `pictures`, compares this with the running game at three moments of each map: 969 objects on 113 maps, with 96 sprites, in the last run. All pictures are those
 of the files, all colours too, but for 28 objects whose row the map makes move. The hero was seen on all maps, members 1 to 4 on the maps with room for them
 (`--party 0,1,2 --members` and `--party 0,3,4 --members`). The three pictures it calls "a mould that the file does not have" are those of map `09B`, see [formats/sprites.md](formats/sprites.md#poses).
 

@@ -83,6 +83,16 @@ bit `kept` last until the map is loaded again. `Map_StartChanges` numbers the ke
 `lightState` says how the picture gets dark, light, or of one colour; `dimState` dims the colours, with some rows left out. The bounds of circle, zigzag and star are made by the SA-1 and written
 by HDMA. The waves of layer 3 are tables for HDMA channel 5 that the SA-1 makes (command `$1A`).
 
+## Faults of the original
+
+Found by reading the code; none was looked for in the running game.
+
+| Where | What | When it matters |
+|---|---|---|
+| `Map_StepDownRight`, `Map_StepDownLeft` | One `ldx` where `stx` is meant (C9:A8B7, C9:AC70): the new y of a corner of the body is lost, and the walls are tested with the old one. | Only on maps on which the hero walks around the edge to the other side: five maps, `repeats_x` in the files (`$00E`, `$036`, `$044`, `$095`, `$097`). |
+| `Map_StepUpLeft` | The call of `Map_WrapPlaceX` that the three other slanting ways have is missing at C9:A311: a corner beyond the edge is not brought to the other side. | The same maps |
+| `Map_FindBlock1` to `Map_FindBlock3` | For a layer that is `whole` in the video memory they read its edges with the data bank on work RAM, not on I-RAM where the edges are: a change would be drawn at a wrong place or not at all. | Never: 38 maps have a `whole` layer, and no change of tiles touches one. An edited map can have both. |
+
 ## Bytes that nothing reads
 
 - `DC:F200-F600`: a font. The code reads the tables beside it with fixed lengths.
@@ -98,8 +108,8 @@ by HDMA. The waves of layer 3 are tables for HDMA channel 5 that the SA-1 makes 
 | files | `python tools/formats/map/cli.py verify` | all tables and 710 blocks are as in the ROM |
 | memory after loading | `mapemu.py load` | 511 of 512 maps have the tiles, colours, tile maps, ground and changes of the files. Map `$1FF` has no end in its lists |
 | picture while it runs | `mapemu.py run` | tiles, colours and what the screen shows of three layers: the same in 346 of the 347 maps that ways lead to; map `$04C` never gave control |
-| ground | `mapwalk.py` | height and walls on 40 maps |
-| ways out | `mapwalk.py --ways` | the hero comes out where the file says |
+| ground | `mapwalk.py` | height and walls as in the files on 37 of 40 maps; on the other three the hero could not be led, and nothing was compared |
+| ways out | `mapwalk.py --ways` | 41 ways: 38 led to the place of the file, in front of two stood a thing, one map did not get ready |
 | edited | the same with `--rom` and `--assets` of `maptest.py mod` | the game shows the edited files |
 
 The checks in the emulator are not part of `make check`; they need about a minute each, `run` three.

@@ -40,6 +40,6 @@ meets 7 = for_things  ; objects with bit 5 meet it
 
 # byte 3 bits 0-1: at the ground
 stop 0 = waits  ; a movement that does not get through waits, and goes on when the way is free
-stop 1 = gives_up  ; it goes as far as it can and the rest is lost; one that goes by squares ends its movement in front of the square
+stop 1 = gives_up  ; on the middle of a square as 0, else as 3; one that goes by squares ends its movement in front of a closed square
 stop 2 = waits_2  ; as 0, but its height may follow the ground
 stop 3 = slides  ; it goes as far as it can and the rest is lost

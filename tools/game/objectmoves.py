@@ -311,6 +311,9 @@ def frame(things, lines, number):
         t, have = things[i], after[i]
         if t.gone:
             continue
+        if not have.result & 0x80:                                                          # Actor_TakeWays passes over an object that has ended in this frame
+            t.last = have.outside()
+            continue
         if have.goes & 15 == 11:
             way = [way[j] + s16(WORD(after[4].d, at) - WORD(after[5].d, at)) if j < 2 else way[2] for j, at in enumerate((0x48, 0x4A, 0x4C))]
             t.used["frames on layer 1"] += 1
@@ -323,7 +326,7 @@ def frame(things, lines, number):
         if t.place[2] & 0x8000:
             t.place[2], t.air = 0, t.air & ~0x40
         if have.running & 0x80 or not seen[i]["g"][1].moving & 0xE0:                      # Object_RunMove
-            stays = have.result & 0x20 and (have.ground & 3 in (0, 2) or have.ground & 3 == 1 and not have.ground & 0x80)
+            stays = have.result & 0x20 and (have.ground & 3 in (0, 2) or have.ground & 3 == 1 and have.ground & 0x80)
             if stays:
                 t.used["stands in front of something"] += 1
                 t.speed = s16(WORD(have.d, 0x50)) if t.air & 0x40 else t.speed

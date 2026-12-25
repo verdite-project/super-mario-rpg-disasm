@@ -134,7 +134,7 @@ A map with a `floor` needs a `start`.
 | `lands` | it stands on other objects |
 | `always` | without effect |
 | `meets` | what stops it, with commas between the words: `ground`, `hero`, `party`, `things`; `for_party` and `for_things`: those are stopped by it. No code was found that reads `unread_1` and `unread_2` |
-| `stop` | what becomes of a movement that does not get through: `waits` (the usual one, not written), `gives_up`, `waits_2`, `slides` |
+| `stop` | what becomes of a movement that does not get through. `waits` (the usual one, not written): it is tried again in each frame. `waits_2`: the same, but its height may follow the ground. `slides`: it goes as far as it is free, and the rest is lost. `gives_up`: like `waits` while the object stands on the middle of a cell, else like `slides`; a movement by cells ends in front of a closed one |
 | `event` | the event that starts. For a monster one of `$010` to `$017`: they run the battle and what comes after it |
 | `battle` | only for monsters: the pack of enemies, a line of `packs.txt` ([battle-data.md](battle-data.md)) |
 
