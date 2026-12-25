@@ -4,6 +4,7 @@ The harness is `snesdis.emu` of the toolkit; what it has to know of this game is
 of the ROM and `tools/game/saveslot.py` for saved games. The head of each file has the full list of actions, requirements and commands.
 
 ```sh
+python tools/emu/setup.py                                       # once: fetches the emulator; Windows and the .NET 8 desktop runtime are needed
 python tools/emu/mkstate.py --states build/states/base          # the states control and party, half a minute
 python tools/emu/jobcmp.py lint LIST.jsonl
 python tools/emu/jobcmp.py run LIST.jsonl OUT --states build/states --workers 4
