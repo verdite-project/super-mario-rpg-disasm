@@ -23,7 +23,8 @@ How a battle runs, from the formation to the end, and which part does what. The 
    processor waits for the NMI. It ends with `BATTLE_OVER` in `battleFlags`.
 4. With `nextBattle` set the same begins again with the formation in `battleFormation`: a monster's script can change to another battle.
 5. `Battle_KeepResults` writes HP, FP, coins and variables back into the saved game. When a member has enough experience, `LevelUp_Run` shows the level-up screen, which has a
-   loop of its own. `battleResult` says how it ended: 0 won, 1 lost, 2 got away.
+   loop of its own. `battleResult` says how it ended: 0 won, 1 lost, 2 got away. It is at 7F:7040, in the copy that `Part_KeepMemory` makes of 40:2000-343F for the time of the battle,
+   so the event scripts find it in the flags `f7040.0` and `f7040.1`.
 
 ## A turn
 
@@ -149,9 +150,9 @@ stopped there. How the script comes to start is not known.
   have each monster and each event among them, it read 4,020,506 commands and none that the files do not have, but for formation 158 (see above), where the game leaves the scripts by itself twice.
   11,470 of the 31,575 commands and 183 of the 219 kinds in use ran; the others are read from the code only. The scripts of the parade did not run.
 - 36 battles were played from the start to the end, with a player that presses buttons, in the original and in two builds in which the banks C1, C2, F5, FA and FF were moved
-  (`tools/build.py --shift "shuffle=1,areas=BANK_C1+BANK_C2+BANK_F5+BANK_FA+BANK_FF"`, and `rotate`). In 34 of them the scripts read the same commands in all three to the end, in 25 of these
-  in the same frames and with the same random numbers. The others part in a frame that takes one NMI more or less than in the original: a random number is drawn in each NMI, so what follows is another
-  battle.
+  (`tools/build.py --shift "shuffle=1,areas=BANK_C1+BANK_C2+BANK_F5+BANK_FA+BANK_FF"`, and `rotate`). In 31 of them the scripts read the same commands in all three to the end, in 24 of these
+  in the same frames and with the same random numbers. In four more this holds for one of the two builds, in one for neither. Those that part do so at a frame that ends one command
+  earlier or later than in the original, or behind the last command by the random number alone; a random number is drawn in each NMI, so what follows can be another battle.
 - `tools/emu/audit.py --moved` over 24 battles of 4000 frames, in the build with those five banks rotated: no read reaches another byte than in the original.
 - With all banks moved, by `--shift rotate` and by `--shift shuffle=1`, 19 battles of the job lists were played (`tools/emu/joblists/sample.txt`). All did what their job asks for, but for two:
   formation 158 in the shuffled build (see above), and `run`, whose escape is drawn by a random number: over 24 seeds it failed 7 times in the original and 5 times in each of the two moved builds.
