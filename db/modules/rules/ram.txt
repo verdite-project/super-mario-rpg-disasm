@@ -26,7 +26,7 @@
 7E:FA0C 1 partyFp
 7E:FA0D 1 partyMostFp
 7E:FA0E 2 battleFormation
-7E:FA1F 1 battleBonusFlag        note=bonus 5 of a beaten monster
+7E:FA1F 1 battleBonusFlag   part note=bonus 5 of a beaten monster
 7F:F800 100 memberRecords        note=20 bytes for each member, as Fighter from level to spells
 7F:F864 30 bagEquipment
 7F:F882 30 bagThings
