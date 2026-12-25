@@ -1,0 +1,93 @@
+# A place for an event, seven at 40:2F58
+struct EventPlace size=$18
+  $00 1 flags          note=80 waits for a text, 40 in a call, 20 ends with the map
+  $01 1 object
+  $02 1 bank
+  $03 1 bankInCall
+  $04 2 script
+  $06 2 scriptInCall
+  $08 2 loopCount
+  $0A 2 loopStart
+  $0C 1 objects        note=how many run commands of this event
+  $0D 1 variable70A8
+  $0E 1 variable70A7
+  $10 1 wait           note=EventWaitChecks, 0: none
+  $11 2 waitValue
+  $13 2 waitValue2
+  $15 1 waitValue3
+end
+
+# An object of a map, from 40:2000 on: hero, two members, camera, three layers, then the things
+struct MapObject size=$60
+  $00 2 xPos           note=16 to a pixel
+  $02 2 yPos
+  $04 2 zPos
+  $06 1 moving         note=bits 0-2 speed, 5 own script has ended, 6 stopped by an event
+  $07 1 showing        note=80 shown, 40 feet move, 20 also when it stands, 10 it moved in this frame, bits 0-2 speed of the pictures
+  $08 1 way            note=bits 0-2 direction, 3 and 5 turned to the hero, 4 it turns to the hero, 6-7 in front
+  $09 1 shownWay       note=bit 3 the picture keeps the direction in bits 0-2, 4-6 covered by the map, 7 goes on some squares it could not
+  $0A 1 touches
+  $0B 1 ground         note=bits 0-1 what stops it, 3 height does not follow the ground, 7 stands on a square
+  $0C 1 air            note=80 stands on objects, 40 jumps, 20 and 10 in a medium
+  $0D 1 bits0D         note=80 shadow, 40 other objects do not stop it
+  $0E 1 goesWith       note=bits 0-3 with which object, 7 made in play
+  $0F 1 standsOn       note=80 and number of the object
+  $10 2 poseWanted
+  $12 2 pose
+  $14 1 bits14
+  $1B 1 rows           note=row of colours, twice
+  $26 1 motionX        note=80 and number of the record, 40 rests
+  $27 1 motionY
+  $28 1 motionZ
+  $29 1 move           note=ObjectMoveStarts, 0: none
+  $2A 2 moveValue
+  $2C 2 moveValue2
+  $2E 2 moveValue3
+  $30 1 running        note=80 given script, 40 in a call, 20 own script has ended, 10 not touched, bits 0-2 place of the event
+  $31 1 givenBank
+  $32 2 ownScript
+  $34 2 ownScriptInCall
+  $36 2 givenScript
+  $38 2 jumpSpeed
+  $3A 1 xSquare
+  $3B 1 ySquare
+  $3C 1 result         note=20 it did not get further, 40 keeps its row of colours, 80 active
+  $3D 1 loopCount
+  $3E 2 loopStart
+  $40 1 stepLength
+  $42 2 givenEnd
+  $44 1 moveAside      note=80 and number in the list at 40:2ECC
+  $45 1 cover
+  $46 1 slope
+  $4E 2 groundZ
+  $50 2 jumpSpeedBefore
+  $52 2 event
+  $58 1 kind
+  $59 1 body           note=bits 0-2: 7 a member
+  $5A 2 zOffset
+  $5C 2 xOffset
+  $5E 2 yOffset
+end
+
+# A motion of an object along one axis, 32 bytes from 40:3100 on; C0:EB47
+struct Motion size=$20
+  $00 2 speed          note=256 to a pixel
+  $02 2 speedChange
+  $04 2 swing
+  $06 2 angle
+  $08 2 swingFactor    note=256: stays
+  $0A 2 swingChange
+  $0C 2 angleChange
+  $0E 1 unread0E
+  $0F 1 turnMost
+  $10 2 swingBefore
+  $12 2 mark1          note=nothing reads the marks
+  $14 2 mark2
+  $16 2 mark3
+  $18 2 pull
+  $1A 2 aimAngle
+  $1C 1 aim            note=number of an object, or with bit 4 of the flags a word: the place
+  $1D 1 pullChange
+  $1E 1 flags          note=20 aims, 10 at a place, 08 straight, 80 the swing is a distance
+  $1F 1 unread1F
+end

@@ -507,8 +507,8 @@ C9:743B head $70-$77, $84. SA-1.
 C9:7450 head Lets HDMA channel 1 write the bounds of window 1 from the table at 7F:7E00. 8-bit A, 16-bit index, D = 0, DB
 C9:7450 head = 0; out the same. Clobbers A, X.
 C9:746B head Starts the HDMA of a window for text: in the rows of the window mode 1 with layer 3 in front, its own tiles,
-C9:746B head scroll values, screens and colour arithmetic. In: textWindowKind, textWindowHeight, textWindowPlace. 8-bit
-C9:746B head A, 16-bit index, D = 0, DB = 0; out the same. Clobbers A, X, Y, $70-$73.
+C9:746B head scroll values, screens and colour arithmetic. In: textFrame, textIsTall, textRow. 8-bit A, 16-bit index, D =
+C9:746B head 0, DB = 0; out the same. Clobbers A, X, Y, $70-$73.
 C9:7522 head Sets the HDMA table of the waves of layer 3 so that it leaves out a window for text. 8-bit A, 16-bit index,
 C9:7522 head D = 0; out the same. Clobbers A, X, Y, $70-$71.
 C9:7526 head Table for the bounds of window 1: nothing in the first and last 8 lines, the copies of the registers in
@@ -521,8 +521,8 @@ C9:75B4 head Table of a window for text for the scroll values of layer 2. 8-bit 
 C9:75B4 head same. Clobbers A, X, Y, $70-$71.
 C9:75F8 head Table of a window for text for the scroll values of layer 3. 8-bit A, 16-bit index, D = 0, DB = 0; out the
 C9:75F8 head same. Clobbers A, X, Y, $70-$71.
-C9:7612 head Table for the waves of layer 3 with the rows of the window left out. In: waveHalf, textWindowHeight,
-C9:7612 head textWindowPlace. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X, Y, $70-$71.
+C9:7612 head Table for the waves of layer 3 with the rows of the window left out. In: waveHalf, textIsTall, textRow.
+C9:7612 head 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X, Y, $70-$71.
 C9:76D9 head Table of a window for text for the screens and windows on them. With layer 2 as the window, the first and
 C9:76D9 head last 4 lines have other values than the middle. 8-bit A, 16-bit index, D = 0, DB = 0; out the same. Clobbers
 C9:76D9 head A, X, Y, $70-$73.
@@ -1154,8 +1154,8 @@ DD:A067 head so that the table holds more than a picture. In: scroll values of l
 DD:A067 head 40:7000, waveHalf. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X, Y, $3070-$3071,
 DD:A067 head $3080-$3083.
 DD:A10E head In vblank: lets the HDMA list take the half of the table that is finished, with the rows of a window for
-DD:A10E head text left out. In: waveHalf, textWindowHeight, textWindowPlace. 8-bit A, 16-bit index, D = 0, DB = 0; out
-DD:A10E head the same. Clobbers A, X, Y, $80-$81.
+DD:A10E head text left out. In: waveHalf, textIsTall, textRow. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.
+DD:A10E head Clobbers A, X, Y, $80-$81.
 DD:A185 head On the SA-1: a picture of 64 x 80 pixels in 40:5800 falls apart grain by grain: every second frame one step,
 DD:A185 head until frame 420. In: dissolveFrame. Out: bit 7 of dissolveState: tiles to send. 8-bit A, 16-bit index, D =
 DD:A185 head $3000, DB = 0; out the same. Clobbers A, X, Y, $3070-$3076, $3078-$307B, $3080-$3084, $3089-$308D.

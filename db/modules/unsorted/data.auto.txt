@@ -2,4 +2,3 @@
 # Words/longs inside data or codec ranges that the generator writes as label references.
 D4:8000 +$400 ptr16 bank=D4  # maps: Objects
 E5:1802 +$160 ptr16 bank=E5  # loaded at C3:5936, used as the index of C3:594E
-FA:0000 +$2C ptr16 bank=FA  # loaded at C1:787A, used as the index of C1:7881

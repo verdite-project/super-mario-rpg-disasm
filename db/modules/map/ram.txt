@@ -63,7 +63,6 @@
 00:317A 1 mapHasWaves           scope=field
 00:317B 1 wavePhase             scope=field
 00:317C 1 waveHalf              scope=field note=which of the two tables is shown
-00:3180 1 lightState            scope=field note=0 dark, 1 light, 2 all one colour, 4 gets light, 5 dark, 6 out of one colour, 7 into it, 8 dark with a circle, $0A on: battle and star (docs/map.md)
 00:3181 1 brightness            scope=field note=copy of INIDISP
 00:3182 1 colourProgress        scope=field note=way to plainColour: bits 0-6 what is left of 15 steps; $FD and more: all is that colour
 00:3183 1 plainColour           scope=field note=0 black, 1 blue, 2 red, 3 magenta, 4 green, 5 cyan, 6 yellow, 7 white
@@ -111,27 +110,27 @@
 00:3050 12 groundRecord         in=C9:79C7-C9:CCCE note=the cell that is tested: GroundRecord
 00:3200 16 maskPictures         scope=field note=numbers of the pictures of masks in use
 00:3210 240 masks               scope=field of=Mask
-40:2120 2 cameraX
-40:2122 2 cameraY
-40:2124 2 cameraHeight
-40:2168 2 cameraWayX
-40:216A 2 cameraWayY
-40:2180 2 layer1X
-40:2182 2 layer1Y
-40:2184 2 layer1Height
-40:21E0 2 layer2X
-40:21E2 2 layer2Y
-40:21E4 2 layer2Height
-40:2240 2 layer3X
-40:2242 2 layer3Y
-40:2244 2 layer3Height
-40:2000 2 heroX                 note=place of the hero
-40:2002 2 heroY
-40:2004 2 heroHeight
+40:2120 2 cameraX part
+40:2122 2 cameraY part
+40:2124 2 cameraHeight part
+40:2168 2 cameraWayX part
+40:216A 2 cameraWayY part
+40:2180 2 layer1X part
+40:2182 2 layer1Y part
+40:2184 2 layer1Height part
+40:21E0 2 layer2X part
+40:21E2 2 layer2Y part
+40:21E4 2 layer2Height part
+40:2240 2 layer3X part
+40:2242 2 layer3Y part
+40:2244 2 layer3Height part
+40:2000 2 heroX part note=place of the hero
+40:2002 2 heroY part
+40:2004 2 heroHeight part
 40:3DA0 16 tileChangeStates     note=a bit for each change of tiles of all maps that is kept
 40:3DB0 16 cellChangeStates     note=a bit for each change of cells that is kept
-40:3DF0 136 groundTested        note=quarters of the cells around an object that are done
-40:3E78 136 groundBlocked       note=those that block
+40:3DF0 136 groundTested        scope=field note=quarters of the cells around an object that are done
+40:3E78 136 groundBlocked       scope=field note=those that block
 40:4800 1024 tileChangeIndex    note=number of the first change of tiles of each map
 40:4C00 1024 cellChangeIndex
 40:5800 2560 dissolvingTiles
@@ -143,10 +142,6 @@
 7E:0100 88 movingTiles          of=MovingTiles
 7E:0158 128 movingColours       of=MovingColours
 7E:01D8 16 scriptColours        of=MovingColours
-7E:0210 1 textWindowState
-7E:0217 1 textWindowKind        note=not 0: layer 2 is the window
-7E:0218 1 textWindowHeight      note=0: low, 1: high
-7E:0219 1 textWindowPlace       note=0 above, 1 middle, 2 below
 7E:0240 1 placeCount
 7E:0258 1 scriptScreens         note=not 0: a script has set the screens
 7E:027F 1 shapeHalf
@@ -179,7 +174,6 @@
 7E:03CC 1 mapCells
 7E:03CD 1 previousGroundSet
 7E:03CE 1 groundSet
-7E:03D0 1 placeName             note=text shown on arrival, $7F: none
 7E:03D1 1 mapColours
 7E:03D2 1 battleGround          note=group of battle backgrounds
 7E:03D8 1 mapMainScreen

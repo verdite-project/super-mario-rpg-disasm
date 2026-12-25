@@ -1,0 +1,30 @@
+C2:A2BD-C2:B254 X=Fighter:monster
+C2:B254-C2:B31F X=Fighter
+C2:B31F-C2:B94C X=ptr
+C2:B94C-C2:BB09 X=Fighter
+C2:BB09-C2:BBF5 X=Fighter:monster
+C2:BCCA-C2:C6A6 X=Fighter Y=ptr
+C2:C6A6-C2:C721 X=Fighter:monster
+C2:C721-C2:CBD8 X=Fighter Y=ptr
+C2:CBD8-C2:CC44 X=Fighter:spell
+C2:CC44-C2:CCF7 X=Fighter:spell
+C2:CCF7-C2:CDE1 X=Fighter
+C2:CDE1-C2:CE85 X=Fighter:spell Y=ptr
+C2:CE85-C2:CFDF X=Fighter Y=ptr
+C2:CFDF-C2:D237 X=Fighter:spell Y=ptr
+C2:DD92-C2:E55D X=LevelUp
+C2:C1BA-C2:C1DC X=Fighter:monster
+C2:C477-C2:C48B X=Fighter:monster
+C2:C656-C2:C68C X=Fighter:monster
+# A monster's byte 1D or 1E in code that also has members
+C2:BEE8-C2:BEEC X=Fighter:monster
+C2:BFC1-C2:BFC5 X=Fighter:monster
+C2:C172-C2:C176 X=Fighter:monster
+C2:C670-C2:C674 X=Fighter:monster
+C2:C92A-C2:C92E X=Fighter:monster
+C2:CBA4-C2:CBA8 X=Fighter:monster
+C2:CC37-C2:CC3B X=Fighter:monster
+C2:CE64-C2:CE68 X=Fighter:monster
+C2:CEEA-C2:CEEE X=Fighter:monster
+C2:CFB5-C2:CFB9 X=Fighter:monster
+C2:D044-C2:D048 X=Fighter:monster

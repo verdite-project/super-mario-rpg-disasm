@@ -1,0 +1,10 @@
+# The events and the scripts of objects, rebuilt by tools/formats/script/cli.py from assets/script/ (docs/script.md): a table of words, then the scripts,
+# then room. Words and jumps count from the start of the bank, and C0:B966 counts the bank up from the first to the third: the files are `fixed`, and longer scripts
+# take the room. It is $FF, 174, 8 and 34 bytes of it, and 1,332 bytes behind the scripts of objects, of which the first 20 (E1:BACC-BADF) are ends of scripts of an
+# older version: the last script of the table ends in front of them, and no jump leads there.
+!build {python} tools/formats/script/cli.py build --build-dir {build}
+
+DE:0000  +$10000  {build}/assets/script/bank_de.bin  label=Events_000
+DF:0000  +$10000  {build}/assets/script/bank_df.bin  label=Events_600
+E0:0000  +$E000  {build}/assets/script/bank_e0.bin  label=Events_C00
+E1:0000  +$C000  {build}/assets/script/bank_e1.bin  label=Actions
