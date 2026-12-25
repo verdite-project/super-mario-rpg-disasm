@@ -7,6 +7,7 @@ ptrarg C3:48EE Y bank=C3
 ptrarg C3:6EB6 X bank=C3
 # The words at FE:EF00 count from FE:F000
 ptrimm C3:6511 bank=FE
+ptrimm C3:7622 bank=FE
 # The list EquipValueLabels
 ptrimm C3:2344 bank=C3
 # The scripts of the things that move, one address each. A command 1 in them with the address 0 ends a script.
@@ -15,3 +16,8 @@ ptrfield C3:0ABD ptr16 stride=2 count=6
 unit C3:5E0B-C3:5E2F
 unit C3:5ED6-C3:5EF1
 unit C3:8F31-C3:8F3E
+# The way of the star pieces, put into the records of the figures as a word
+ptrimm C3:5B3E bank=C3
+ptrimm C3:5BE4 bank=C3
+# One of its two ends leaves the flags on the stack; every caller takes out a routine that is in the list
+preserve C3:018A

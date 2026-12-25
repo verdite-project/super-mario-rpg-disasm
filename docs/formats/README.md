@@ -6,6 +6,7 @@ bytes of the ROM. The build uses the files; without a change it gives the origin
 | Codec | Files in `assets/` | Page |
 |---|---|---|
 | `battle` | monsters, formations, attacks, spells, things, members, texts of the battle | [battle-data.md](battle-data.md) |
+| `menu` | texts, windows, world map, colours, tiles and tile maps of pages and scenes | [menu.md](menu.md) |
 | `monster` | scripts of the monsters | [monster-scripts.md](monster-scripts.md) |
 | `packed` | the packed blocks that no other codec has, unpacked | [packing.md](packing.md) |
 | `script` | events and the scripts of objects | [../script.md](../script.md), [script-commands.md](script-commands.md) |

@@ -244,13 +244,11 @@ jumptable C3:5E25-C3:5E27 site=C3:5E0A bank=C3 m8 x16
 jumptable C3:5E29-C3:5E2B site=C3:5E0A bank=C3 m8 x16
 jumptable C3:5E2D-C3:5E2F site=C3:5E0A bank=C3 m8 x16
 code C3:5E2F-C3:5ED6 m8 x16 t1
-code C3:5EF1-C3:5FF0 m8 x16 t1
+code C3:5EF1-C3:603F m8 x16 t1
 immptr C3:5F0A C3:5F11
-code C3:5FF0-C3:6012 m16 x16 t1
 immptr C3:5FF4 C3:604C
 immptr C3:6005 C3:6064
 immptr C3:600B C3:6012
-code C3:6012-C3:603F m8 x16 t1
 code C3:604C-C3:622C m8 x16 t1
 immptr C3:60BC C3:610E cpu=sa1
 immptr C3:60C2 C3:60C9

@@ -19,10 +19,10 @@ C3:9A42 routine Cart_ReadPause
 C3:9ABA routine Cart_DrawMushrooms
 C3:9B04 routine Cart_CheckField
 C3:9B3B data CartMiddleChecks
-C3:9B43 routine Cart_CheckUp
-C3:9B4C routine Cart_CheckLeft
-C3:9B55 routine Cart_CheckDown
-C3:9B5E routine Cart_CheckRight
+C3:9B43 routine Cart_CheckRight
+C3:9B4C routine Cart_CheckDown
+C3:9B55 routine Cart_CheckLeft
+C3:9B5E routine Cart_CheckUp
 C3:9B6A routine Cart_EnterField
 C3:9D05 data RailWays
 C3:9D45 data RailWaysLeft

@@ -181,6 +181,8 @@ def main():
         return menuplay.screens()
     if len(sys.argv) == 3 and sys.argv[1] == "play":
         return menuplay.play(sys.argv[2])
+    if sys.argv[1:2] == ["grab"]:           # the runs of `screens`
+        return menuplay.grab(*sys.argv[2:5])
     raise SystemExit(__doc__)
 
 

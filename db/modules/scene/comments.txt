@@ -9,8 +9,9 @@ C3:97A4 head The ride that plays by itself: takes the buttons out of CartDemoBut
 C3:97A4 head the picture goes dark; 40 frames later the page ends. Called with jsr. Needs 16-bit index; returns with 8-bit A.
 C3:97A4 head Clobbers A, X, $10-$11, $14-$15, $43, $70, $99-$9B; keeps Y. It can also leave the page or the scene, and then
 C3:97A4 head does not come back. On the main processor.
-C3:983B head The buttons of a part on the plane: A jumps, B or Y brakes, X uses up a mushroom for 120 frames of more speed.
-C3:983B head Called with jsr. Any widths; returns with 8-bit A. Clobbers A, $70; keeps X, Y. On the main processor.
+C3:983B head The buttons of a part on the plane: B jumps, A or Y brakes, X uses up a mushroom for 120 frames of more
+C3:983B head speed. Called with jsr. Any widths; returns with 8-bit A. Clobbers A, $70; keeps X, Y. On the main
+C3:983B head processor.
 C3:98B6 head The end of the part when the cart is through, the place of the two figures, and the sparks. When the picture is
 C3:98B6 head dark it goes on with the next part, seen from the side. Called with jsr. Needs 8-bit A and 16-bit index.
 C3:98B6 head Clobbers A, X, Y, $62-$65, $70-$75, $99-$9B, $B0-$B1. It can also leave the page or the scene, and then does not
@@ -31,14 +32,14 @@ C3:9ABA head 16-bit index. Clobbers A, X, $70-$75, $7E, $B0-$B1; keeps Y. On the
 C3:9B04 head When the cart reaches the middle of a field of 16 x 16 dots: the field leads the way on, turns the cart, lets it
 C3:9B04 head jump, or ends the part. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $60-$65,
 C3:9B04 head $70-$77, $7E, $BD-$BE. On the main processor.
-C3:9B43 head Has the cart, on its way up, reached the middle of the field? Called with jsr. Needs 16-bit A and index; returns
-C3:9B43 head with 8-bit A. Clobbers A, X, Y, $62-$65, $70-$73, $7E, $BD-$BE. On the main processor.
-C3:9B4C head The same for direction 1, by its other place. Called with jsr. Needs 16-bit A and index; returns with 8-bit A.
+C3:9B43 head For direction 0, to the right: has the cart reached the middle of the field? Called with jsr. Needs 16-bit
+C3:9B43 head A and index; returns with 8-bit A. Clobbers A, X, Y, $62-$65, $70-$73, $7E, $BD-$BE. On the main processor.
+C3:9B4C head The same for direction 1, down on the map. Called with jsr. Needs 16-bit A and index; returns with 8-bit A.
 C3:9B4C head Clobbers A, X, Y, $62-$65, $70-$73, $7E, $BD-$BE. On the main processor.
-C3:9B55 head The same for direction 2. Called with jsr. Needs 16-bit A and index; returns with 8-bit A. Clobbers A, X, Y,
-C3:9B55 head $62-$65, $70-$73, $7E, $BD-$BE. On the main processor.
-C3:9B5E head The same for direction 3. Called with jsr. Needs 16-bit A and index; returns with 8-bit A. Clobbers A, X, Y,
-C3:9B5E head $62-$65, $70-$73, $7E, $BD-$BE. On the main processor.
+C3:9B55 head The same for direction 2, to the left. Called with jsr. Needs 16-bit A and index; returns with 8-bit A.
+C3:9B55 head Clobbers A, X, Y, $62-$65, $70-$73, $7E, $BD-$BE. On the main processor.
+C3:9B5E head The same for direction 3, up on the map. Called with jsr. Needs 16-bit A and index; returns with 8-bit A.
+C3:9B5E head Clobbers A, X, Y, $62-$65, $70-$73, $7E, $BD-$BE. On the main processor.
 C3:9B6A head The cart stands in the middle of a new field: by the shape of the rails and its direction it goes on; the pad
 C3:9B6A head chooses at a fork; in a curve with too much speed it flies off. Called with jsr. Needs 16-bit A and index;
 C3:9B6A head returns with 8-bit A. Clobbers A, X, Y, $62-$65, $70-$73, $7E, $BD-$BE. On the main processor.
@@ -117,8 +118,8 @@ C3:A843 head Program for the SA-1: clears 32 x 32 dots at 40:5400 and draws the 
 C3:A843 head middle. Called with jsl. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y. On the SA-1.
 C3:A8CF head Prepares a part that is seen from the side and runs it, frame by frame. Reached by a jump; does not come back.
 C3:A8CF head Needs 16-bit index. On the main processor.
-C3:AB2F head The buttons of a part from the side: A jumps, B or Y brakes, X uses up a mushroom. Called with jsr. Any widths;
-C3:AB2F head returns with 8-bit A. Clobbers A, $70; keeps X, Y. On the main processor.
+C3:AB2F head The buttons of a part from the side: B jumps, A or Y brakes, X uses up a mushroom. Called with jsr. Any
+C3:AB2F head widths; returns with 8-bit A. Clobbers A, $70; keeps X, Y. On the main processor.
 C3:ABC4 head Jump and fall of a part from the side: the rails below hold the cart, those above stop it. Behind the end of the
 C3:ABC4 head part the cart jumps off by itself. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y,
 C3:ABC4 head $60-$62, $64-$66, $70-$71. On the main processor.
@@ -195,9 +196,9 @@ C3:BA0F head X, Y. On the main processor.
 C3:BA1B head A button ends the opening: when it runs before the title, or when the word at C0:7FAC is 0. Not while the
 C3:BA1B head picture is dark. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A; keeps X, Y. It can also
 C3:BA1B head leave the page or the scene, and then does not come back. On the main processor.
-C3:BA65 head One frame: counts the frames of the step, takes the next one from the table, and calls its routine; stepIsNew =
-C3:BA65 head 1 in its first frame. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, D and in what
-C3:BA65 head it calls more of the direct page. On the main processor.
+C3:BA65 head One frame: counts the frames of the step, takes the next one from the table, and calls its routine;
+C3:BA65 head sceneStepIsNew = 1 in its first frame. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers
+C3:BA65 head A, X, Y, D and in what it calls more of the direct page. On the main processor.
 C3:BAC9 head Step 1: the clouds drift, nothing else. Called with jsr. Needs 8-bit A. Clobbers A, $C8; keeps X, Y. On the main
 C3:BAC9 head processor.
 C3:BACD head Step 0: the picture moves down to the garden. Called with jsr. Needs 16-bit index; returns with 8-bit A.
@@ -242,9 +243,9 @@ C3:BF47 head X, Y, $70-$72, $A0, $C0-$C8, $CA-$CB. On the main processor.
 C3:BF82 head Step 10: the same, and it gets dark. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $70-$72,
 C3:BF82 head $99-$9B, $A0, $C0-$C8, $CA-$CB. On the main processor.
 C3:BF94 head Step 11: the end of the opening. Reached by a jump out of a routine whose return address it takes from the
-C3:BF94 head stack; ends as Page_Return does. Needs 16-bit index. On the main processor.
-C3:BF99 head Moves the two layers behind with cameraY, slower each. Called with jsr. Needs 16-bit index; returns with 8-bit
-C3:BF99 head A. Clobbers A, X, Y, $70-$72, $A0, $C2-$C3, $C6-$C7, $CA-$CB. On the main processor.
+C3:BF94 head stack; ends as Page_Return does. Needs 8-bit A and 16-bit index. On the main processor.
+C3:BF99 head Moves the two layers behind with sceneY, slower each. Called with jsr. Needs 16-bit index; returns with
+C3:BF99 head 8-bit A. Clobbers A, X, Y, $70-$72, $A0, $C2-$C3, $C6-$C7, $CA-$CB. On the main processor.
 C3:BFC3 head Every fourth frame the clouds move by one pixel. Called with jsr. Needs 8-bit A. Clobbers A, $C8; keeps X, Y. On
 C3:BFC3 head the main processor.
 C3:BFCC head The pictures of the lightning by the list LightningFrames. Called with jsr. Needs 8-bit A and 16-bit index.
@@ -261,7 +262,7 @@ C3:C0C9 head Program for the SA-1: 224 colours between those at 40:7800 and at 4
 C3:C0C9 head Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y. On the SA-1.
 C3:C17E head In: $72, $74 = two parts of a colour, $70 = way from the first to the second, of 64. Out: A = the part between
 C3:C17E head them. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, Y; keeps X. On the SA-1.
-C3:C1A5 head Unpacks one of the blocks IntroScreen. In: X = 2 x its number, Y = where to in bank 7E. All flags come back.
+C3:C1A5 head Unpacks one of the blocks TitleScreen. In: X = 2 x its number, Y = where to in bank 7E. All flags come back.
 C3:C1A5 head Called with jsr. Needs 16-bit index. Clobbers A, X, Y, D, $20-$25, $40 and in what it calls more of the direct
 C3:C1A5 head page. On the main processor.
 C3:C1C6 head The HDMA tables of the opening: 28 shades of the sky at 7E:4000, the mosaic and the row of the sky. Called with
@@ -405,8 +406,9 @@ C3:D379 head 0 of 7034 = which of two sets of pictures. It keeps the most points
 C3:D379 head does not come back. Needs 8-bit A and 16-bit index. On the main processor.
 C3:D5C1 head Has the SA-1 prepare a game. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, Y; keeps X. On the
 C3:D5C1 head main processor.
-C3:D5C8 head Program for the SA-1: 480 frames between the shells, no points, no damage; all 96 records are free but that of
-C3:D5C8 head the player. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB. On the SA-1.
+C3:D5C8 head Program for the SA-1: a shell every 25 frames, 480 frames until they come faster, no points, no damage; all
+C3:D5C8 head 96 records are free but that of the player. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X,
+C3:D5C8 head Y, DB. On the SA-1.
 C3:D60A head Start stops the game until it is pressed again. Called with jsr. Needs 8-bit A. Clobbers A, $90; keeps X, Y. On
 C3:D60A head the main processor.
 C3:D634 head Writes the points and the most points. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $70,
@@ -424,9 +426,9 @@ C3:D6FA head with 8-bit A. Clobbers A, X, Y, $B0-$B1. On the SA-1.
 C3:D70F head Has the SA-1 draw the objects without moving them. Called with jsr. Needs 16-bit index; returns with 8-bit A.
 C3:D70F head Clobbers A, Y, $B0-$B1; keeps X. On the main processor.
 C3:D72A head Program for the SA-1. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $B0-$B1. On the SA-1.
-C3:D737 head After the game: up, down or select go to the other line, A, B, X, Y or start take it: another game, or back to
-C3:D737 head the menu. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A; keeps X, Y. It can also leave
-C3:D737 head the page or the scene, and then does not come back. On the main processor.
+C3:D737 head After the game: up, down or select go to the other line, A, B, Y or start take it: another game, or back to
+C3:D737 head the menu. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A; keeps X, Y. It can also
+C3:D737 head leave the page or the scene, and then does not come back. On the main processor.
 C3:D787 head Makes the picture dark and stops the interrupts. Called with jsr. Needs 8-bit A. Clobbers A, $70, $90, $99-$9B;
 C3:D787 head keeps X, Y. On the main processor.
 C3:D79C head Throws a new shell when it is time. The time between two gets shorter and the shells faster every 480 frames.
@@ -443,9 +445,9 @@ C3:D88E head Kind 1, the player. Called with jsr. Needs 8-bit A and 16-bit index
 C3:D88E head On the SA-1.
 C3:D89A head Step 0: the place, and 120 frames in which nothing hurts. Called with jsr. Needs 8-bit A and 16-bit index.
 C3:D89A head Clobbers A, Y; keeps X. On the SA-1.
-C3:D8B1 head Step 1: left and right, a shot with A, B, X or Y; a shell that touches the player makes kind 5 of the player, an
-C3:D8B1 head object of kind 8 takes damage away. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, Y;
-C3:D8B1 head keeps X. On the SA-1.
+C3:D8B1 head Step 1: left and right, a shot with A, B or Y; a shell that touches the player makes kind 5 of the player,
+C3:D8B1 head an object of kind 8 takes damage away. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers
+C3:D8B1 head A, Y; keeps X. On the SA-1.
 C3:D93B head Out: carry set and Y = an object of this frame's half of the list that touches X. Called with jsr. Needs 8-bit A
 C3:D93B head and 16-bit index. Clobbers A, Y; keeps X. On the SA-1.
 C3:D964 head Kind 2, a shot. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, Y, $70-$75, $BD-$BE; keeps X. On
@@ -476,8 +478,9 @@ C3:DB9F head Step 0: more damage, and the number of presses that it takes to get
 C3:DB9F head A and 16-bit index. Clobbers A, Y; keeps X. On the SA-1.
 C3:DBB8 head Step 1: after 30 frames the count comes. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, Y; keeps
 C3:DBB8 head X. On the SA-1.
-C3:DBDA head Step 2: enough presses within 150 frames bring the player back; else the player breaks into 16 pieces and the
-C3:DBDA head game ends. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, Y; keeps X. On the SA-1.
+C3:DBDA head Step 2: enough presses of A, B or Y within 150 frames bring the player back; else the player breaks into 16
+C3:DBDA head pieces and the game ends. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, Y; keeps
+C3:DBDA head X. On the SA-1.
 C3:DC0D head Kind 6, the points of a shell. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, Y, $70-$75, $BD-$BE;
 C3:DC0D head keeps X. On the SA-1.
 C3:DC19 head Step 0: adds the points by the length of the row; the most points follow. At 10,000 points, and each 70,000 from
@@ -668,14 +671,14 @@ FF:B984 head Way 1: in the second group. Called with jsr. Needs 16-bit A and ind
 FF:B984 head the main processor.
 FF:B98A head Way 2: in the third group. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $60-$61, $DA-$DD. On the
 FF:B98A head main processor.
-FF:B9A3 head Command 9, 6 bytes: goes on elsewhere while x is less than a value. Called with jsr. Needs 16-bit A and index.
-FF:B9A3 head Clobbers A, X, Y, $60-$61. On the main processor.
-FF:B9C5 head Command 10, 4 bytes: waits until x is less than a value. Called with jsr. Needs 16-bit A and index. Clobbers A,
-FF:B9C5 head X, Y, $60-$61. On the main processor.
-FF:B9E0 head Command 11, 4 bytes: waits until x is not less than a value. Called with jsr. Needs 16-bit A and index. Clobbers
-FF:B9E0 head A, X, Y, $60-$61. On the main processor.
-FF:B9FB head Command 12, 4 bytes: waits until y is less than a value. Called with jsr. Needs 16-bit A and index. Clobbers A,
-FF:B9FB head X, Y, $60-$61. On the main processor.
+FF:B9A3 head Command 9, 6 bytes: goes on elsewhere while x is not more than a value. Called with jsr. Needs 16-bit A and
+FF:B9A3 head index. Clobbers A, X, Y, $60-$61. On the main processor.
+FF:B9C5 head Command 10, 4 bytes: waits until x is not more than a value. Called with jsr. Needs 16-bit A and index.
+FF:B9C5 head Clobbers A, X, Y, $60-$61. On the main processor.
+FF:B9E0 head Command 11, 4 bytes: waits until x is more than a value. Called with jsr. Needs 16-bit A and index.
+FF:B9E0 head Clobbers A, X, Y, $60-$61. On the main processor.
+FF:B9FB head Command 12, 4 bytes: waits until y is not more than a value. Called with jsr. Needs 16-bit A and index.
+FF:B9FB head Clobbers A, X, Y, $60-$61. On the main processor.
 FF:BA16 head Command 13, 8 bytes: effect of kind 4. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $60-$61,
 FF:BA16 head $E0-$E1. On the main processor.
 FF:BA44 head Command 14, 4 bytes: effect of kind 5. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $60-$61,
@@ -685,9 +688,9 @@ FF:BA60 head and index. Clobbers A, X, Y, D, $60-$61, $E0-$E1 and in what it cal
 FF:BA60 head processor.
 FF:BAE2 head Command 16, 6 bytes: a block for VRAM: address in the ROM, in VRAM, and pages of 256 bytes. Called with jsr.
 FF:BAE2 head Needs 16-bit A and index. Clobbers A, Y, $60-$61; keeps X. On the main processor.
-FF:BB12 head Command 17, 2 bytes: looks for 180 frames whether B, Y and Up are held together; then the object goes when they
-FF:BB12 head were, else its script goes on. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $60-$61. On the main
-FF:BB12 head processor.
+FF:BB12 head Command 17, 2 bytes: looks for 180 frames whether B, Y and Up are held together. When they were in every
+FF:BB12 head frame, the script goes on; else the object goes. Called with jsr. Needs 16-bit A and index. Clobbers A, X,
+FF:BB12 head Y, $60-$61. On the main processor.
 FF:BB22 head Step 0. Called with jsr. Needs 16-bit A and index. Clobbers A, X, $60-$61; keeps Y. On the main processor.
 FF:BB38 head Step 1. Called with jsr. Needs 16-bit A and index. Clobbers A, X, $60-$61; keeps Y. On the main processor.
 FF:BB7B head Command 18, 7 bytes: effect of kind 6. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $60-$61,

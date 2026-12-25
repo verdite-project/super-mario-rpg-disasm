@@ -121,7 +121,7 @@ C3:1774 routine Menu_ReadPad
 C3:17E4 data DriftOfButtons
 C3:1810 data MenuPrograms
 C3:1822 routine Menu_OpenMap
-C3:1828 routine Menu_OpenStarMap
+C3:1828 routine Menu_OpenArcade
 C3:182E routine Menu_FadeForPicture
 C3:1848 routine Menu_ShowAllMembers
 C3:184E routine Menu_ShowMembers
@@ -323,7 +323,7 @@ C3:4457 routine Name_MoveLetter
 C3:44AD routine Name_SetUpAlphabets
 C3:4509 routine Name_SlideAlphabets
 C3:452A routine Name_ShiftLines
-C3:4577 routine Page_NoSecondPad
+C3:4577 routine Page_MultitapFound
 C3:45ED data PadWindows
 C3:45F2 data PadLabels
 C3:4603 routine Page_CheckPads
@@ -496,7 +496,7 @@ C3:7032 routine Files_Close
 C3:706E routine Window_ShiftLines
 C3:70E2 routine Window_AddLine
 C3:70ED routine Page_ClearTexts
-C3:7114 routine Page_UnusedClearFrames
+C3:7114 routine Page_UnusedClearTexts
 C3:7136 routine Page_LinesOn
 C3:713C routine Page_SetHdma
 C3:7145 routine Frame_SetHdma

@@ -339,7 +339,7 @@ def map_in(path, name, size):
 
 # ------------------------------------------------------------------------------------------------ objects of a scene
 
-HEAD_OBJECTS = """; The objects of a scene (docs/formats/menu.md). [motion N]: `show POSE FRAMES`, repeated from the start when the object has the flag for it;
+HEAD_OBJECTS = """; The objects of a scene (docs/formats/menu.md). [motion N]: `show POSE FRAMES`, repeated from the start, but not when the object has bit 6 of its flags;
 ; `pose N` and its sprites: x and y from the place of the object, number of the tile, row that is added, - h v b (turned), size 8 or 16."""
 
 

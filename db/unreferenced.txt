@@ -113,7 +113,7 @@ C3:4C0E      # UnreadBytes
 C3:777C      # UnreadRts
 C3:7C03      # UnreadBytes7C03
 C3:9A05      # UnreadBytes9A05
-C9:E02E      # UnreadMultitapText: the texts of the check for a multitap, which only counts
+C9:E02E      # UnreadMultitapText: the texts of the check for a multitap; page 12 shows a page of its own instead
 C9:E0AC      # UnreadMultitapText2
 FF:A01D      # UnreadAddresses: a table without a reader
 
