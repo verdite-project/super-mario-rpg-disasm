@@ -655,6 +655,9 @@ C3:DE82 data LessonScripts
 C3:F400 data BattleDigitTiles
 C3:F800 data BattleNumberTiles
 C3:FC00 data BattleNumberColours
+FD:FF00 data LabelColours
+FD:FF20 data LabelColours2
+FD:FF40 data UnreadLabelColoursRest
 FE:EF00 data PageText_Places
 FE:F000 data PageTexts
 FE:F700 data GreatMap_Places

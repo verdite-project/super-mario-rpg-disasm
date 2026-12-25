@@ -1,7 +1,7 @@
 # Operand expressions derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
-C3:92E8 .loword(data_FDFF20)  # mvn source of C3:92F1
-C3:92F1 data_FDFF20,$7E0000  # mvn bank of C3:92F1
+C3:92E8 .loword(LabelColours2)  # mvn source of C3:92F1
+C3:92F1 LabelColours2,$7E0000  # mvn bank of C3:92F1
 C3:92F4 .loword(Packed_MineCartTable+16)  # xptr X holds the address, used as the index of C3:B5F4
 C3:9367 .loword(Packed_MineCartTable+14)  # xptr X holds the address, used as the index of C3:B5F4
 C3:93AB .loword(Packed_MineCartTable+28)  # xptr X holds the address, used as the index of C3:B5F4

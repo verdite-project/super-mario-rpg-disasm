@@ -63,7 +63,7 @@ All of them end in `Sprites_Add`; `Sprites_Build` makes the object table out of 
 | 3 | `Page_Shop` | a shop; parameter: its number |
 | 5 | `Page_ChooseItem` | the bag is full: one thing has to go; parameter: the new thing |
 | 6 | | none |
-| 8 | `Page_StarPiece` | a star piece joins the others; parameter: which. 8 is the end of the story |
+| 8 | `Page_StarPiece` | a star piece joins the others; parameter: which, 1 to 7. 8 is the end of the story |
 | 10, 12 | `Page_LoadLast`, `Page_CheckSlots` | without a picture: load the slot used last after a lost battle; look at the four slots. 12 looks for an adapter for more pads first, and shows a page of its own (`Page_MultitapFound`) while one is plugged in |
 | 9, 11, 13, 14, 15, 16 | | scenes: [scenes.md](scenes.md) |
 
@@ -145,9 +145,11 @@ code for a second alphabet and for a space, but the table of its columns never l
 
 ## Faults of the original
 
-Both are read in the code and were not seen in a run.
+The first two are read in the code and were not seen in a run.
 
 - `Page_RemoveFrameRoutine` (`C3:018A`) pushes the flags and, when the routine is not in the list, returns without pulling them: `rts` then takes a wrong address. All four callers take out a routine that they put in before.
 - `Page_AddFrameRoutine` (`C3:015B`) has four places. When all are taken the routine is lost, and song `$2D` starts, which looks like an alarm for the makers.
+- `Menu_ShowStarPieces` (`C3:5470`) places the pieces in a loop that counts down first: with none found it runs 65,536 times and reads the code behind `StarPiecePlaces` as places. Seen when page 8 is started
+  with parameter 0; the scripts give 1 to 8 only.
 
 The word at `C0:7FAC` (`$1601` in the game) switches help for the makers: with 0, Select skips a part of the mine cart and a button the opening.

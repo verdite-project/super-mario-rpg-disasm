@@ -1,7 +1,7 @@
 # Texts, windows, world map and pictures of the pages and scenes
 
 What bank C3 and the title show, as files below `assets/menu/`. The programs are described in [../menu.md](../menu.md) and [../scenes.md](../scenes.md). `tools/formats/menu/` writes the files and
-builds them back: 63 ranges of the ROM and 102 packed blocks, which it hands to the codec `packed` ([README.md](README.md)).
+builds them back: 64 ranges of the ROM and 102 packed blocks, which it hands to the codec `packed` ([README.md](README.md)).
 
 ```sh
 python tools/formats/menu/cli.py extract
@@ -20,7 +20,7 @@ python tools/formats/menu/selftest.py play build/menu-play     # an edited game 
 | `world.txt`, `names.txt` | areas, points and ways of the world map; names of the points | `FE:F700-FBAF`, `FD00-FF20` |
 | `course.txt` | course of the mine cart | `MineCart014`, `004`, `005` |
 | `letters.txt` | width and picture of the letters of the pages, and of the small ones of the explanations | `E4:9300-9FFF`, `F7:D800` |
-| `colours.txt` | colours of pages and scenes, and of the title's letters (`FF:0000`) | packed blocks |
+| `colours.txt` | colours of pages and scenes; of the title (`FF:0000`), of the second row for letters (`FD:FF20`) | packed blocks |
 | `objects/opening.txt`, `last.txt` | motions and poses of the objects of two scenes | `TitleScreen017`, `Picture000` |
 | `maps/*.txt` | 46 tile maps | packed blocks |
 | `tiles/*.png` | 37 pictures of tiles | packed blocks, `C3:F400`, `F800`, `FF:F800` |

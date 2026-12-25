@@ -25,7 +25,7 @@ RANGES = {
     "battle_digits": (0xC3F400, 0x3C0, "BattleDigitTiles"), "battle_numbers": (0xC3F800, 0x400, "BattleNumberTiles"), "battle_colours": (0xC3FC00, 0x40, "BattleNumberColours"),
     "title_colours": (0xFF0000, 0x248, "TitleColours"), "parade_letters": (0xFFF800, 0x600, "ParadeLetterTiles"),
     "menu_widths": (0xE49300, 0x80, "MenuLetterWidths"), "small_widths": (0xE49380, 0x80, "SmallLetterWidths"), "menu_letters": (0xE49400, 0xC00, "MenuLetterTiles"),
-    "small_letters": (0xF7D800, 0x800, "SmallLetterTiles"),
+    "small_letters": (0xF7D800, 0x800, "SmallLetterTiles"), "label_colours": (0xFDFF20, 0x20, "LabelColours2"),
 }
 # tables of bank C3 in windows.txt: label -> address, bytes, kind, what
 LISTS = {

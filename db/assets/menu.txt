@@ -55,6 +55,7 @@ E4:9300  +$80  {build}/assets/menu/menu_widths.bin  label=MenuLetterWidths
 E4:9380  +$80  {build}/assets/menu/small_widths.bin  label=SmallLetterWidths
 E4:9400  +$C00  {build}/assets/menu/menu_letters.bin  label=MenuLetterTiles
 F7:D800  +$800  {build}/assets/menu/small_letters.bin  label=SmallLetterTiles
+FD:FF20  +$20  {build}/assets/menu/label_colours.bin  label=LabelColours2
 FE:EF00  +$100  {build}/assets/menu/text_places.bin  label=PageText_Places
 FE:F000  +$603  {build}/assets/menu/texts.bin  label=PageTexts
 FE:F700  +$70  {build}/assets/menu/great_places.bin  label=GreatMap_Places

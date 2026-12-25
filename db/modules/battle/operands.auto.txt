@@ -39,8 +39,8 @@ C1:3A0B data_C19564,$7E0000  # mvn bank of C1:3A0B
 C1:438C .loword(data_C14457)  # xcell stored to $3FAC, which indexes C1:43C0
 C1:43C9 .loword(data_C14457)  # xptr X holds the address, used as the index of C1:43C0
 C1:44BE .loword(data_F4D008)  # xptr adc base, then the index of C1:44CA
-C1:522C .loword(data_FDFF00)  # mvn source of C1:5232
-C1:5232 data_FDFF00,$7E0000  # mvn bank of C1:5232
+C1:522C .loword(LabelColours)  # mvn source of C1:5232
+C1:5232 LabelColours,$7E0000  # mvn bank of C1:5232
 C1:5287 .loword(data_FDF000)  # ptr24 low word to C1:5287, used by [$4302]
 C1:528D ^data_FDF000  # ptr24 bank byte of the pointer at C1:5287
 C1:52AB .loword(data_C15943)  # ptr24 low word to C1:52AB, used by [$4302]

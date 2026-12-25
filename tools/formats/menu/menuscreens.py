@@ -27,6 +27,7 @@ COLOURS = {
     "last_objects": ("Picture002", 0, 256, "sprites of the last picture"), "last_picture": ("Picture007", 0, 256, "the last picture"),
     "arcade": ("Picture009", 0, 192, "sprites of the game machine"), "arcade_1": ("Picture014", 0, 128, "its first picture"), "arcade_2": ("Picture015", 0, 128, "its second picture"),
     "title": ("title_colours", 0, 584, "logos, picture and title"), "battle_numbers": ("battle_colours", 0, 64, "the letters and numbers of the battle"),
+    "labels": ("label_colours", 0, 32, "the letters: great map, files and mine cart; only the first six are used. Those of the other pages are the first row of all maps"),
 }
 
 
@@ -140,7 +141,7 @@ MAPS = {
 }
 OBJECTS = {"opening": "TitleScreen017", "last": "Picture000"}
 COURSE = "MineCart014"
-RANGES_HERE = ("title_colours", "battle_colours", "battle_digits", "battle_numbers", "parade_letters")
+RANGES_HERE = ("title_colours", "battle_colours", "battle_digits", "battle_numbers", "parade_letters", "label_colours")
 
 
 def parts():

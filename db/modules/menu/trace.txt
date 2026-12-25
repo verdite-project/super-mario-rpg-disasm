@@ -16,8 +16,14 @@ ptrfield C3:0ABD ptr16 stride=2 count=6
 unit C3:5E0B-C3:5E2F
 unit C3:5ED6-C3:5EF1
 unit C3:8F31-C3:8F3E
+unit FD:FF00-FD:FF40  # a word, the first row of the maps, the second row of the letters: copied from FD:FF00 on
+unit E4:9300-E4:EDD8  # Page_MakeLetters makes 224 letters out of 128: the rest from the widths and the colours of the maps behind them
 # The way of the star pieces, put into the records of the figures as a word
 ptrimm C3:5B3E bank=C3
 ptrimm C3:5BE4 bank=C3
 # One of its two ends leaves the flags on the stack; every caller takes out a routine that is in the list
 preserve C3:018A
+ptrimm C3:3299 bank=FA  # Battle_MemberNamePointer: Name_Get reads it as FA0000,x
+ptrimm C3:32B1 bank=FA  # Battle_MemberNamePointer
+ptrimm C3:79EA bank=FA  # Battle_ThingNamePointer
+ptrimm C3:7A33 bank=FA  # Battle_SpellNamePointer
