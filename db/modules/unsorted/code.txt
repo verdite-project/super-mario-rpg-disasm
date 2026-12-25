@@ -1011,8 +1011,7 @@ code FF:A121-FF:A138 m16 x16 t1
 code FF:A138-FF:A1A3 m16 x16 t1
 code FF:A1A5-FF:A1BC m16 x16 t1
 code FF:A4BB-FF:A4E2 m16 x16 t1
-code FF:A57A-FF:A637 m16 x16 t1
-code FF:A637-FF:A7FA m16 x16 t1
+code FF:A638-FF:A7FA m16 x16 t1
 code FF:A899-FF:A978 m16 x16 t1
 code FF:A98F-FF:ABF5 m16 x16 t1
 jumptable FF:ABF5-FF:ABFB site=FF:ABE8 bank=FF m16 x16 call

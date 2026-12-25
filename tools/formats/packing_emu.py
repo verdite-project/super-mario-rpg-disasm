@@ -109,6 +109,19 @@ def maps_rom(rom, first, count):
     return bytes(out)
 
 
+def move_hooks(labels, rom):
+    """The three places of the unpacker in a build in which the code moved: two from its file of labels, the end from the jump table."""
+    global BY_NUMBER, START, END
+    with open(labels, encoding="utf-8") as f:
+        at = {t[2]: int(t[1], 16) for t in map(str.split, f) if len(t) == 3 and t[0] == "al"}
+    BY_NUMBER, START = at[".Packing_UnpackNumber"], at[".Packing_Unpack"] + 1
+    jump = to_off(START + 0x1B)                                         # jmp (Packing_Commands,x)
+    if rom[jump] != 0x7C:
+        raise SystemExit("packing_emu: no jump at %s" % fa(START + 0x1B))
+    table = to_off((START & 0xFF0000) | int.from_bytes(rom[jump + 1:jump + 3], "little"))
+    END = (START & 0xFF0000) | int.from_bytes(rom[table + 30:table + 32], "little")
+
+
 def run(rom, home, inputs, frames, until=False):
     """The blocks that were unpacked, the frames, and with `until` how many maps were loaded when the run ended."""
     from snesdis.emu import inputs as inp, mesen
@@ -159,6 +172,7 @@ def main(argv=None):
     ap.add_argument("mode", choices=("play", "all", "maps"))
     ap.add_argument("--inputs", default="inputs/power_on.inp")
     ap.add_argument("--rom", help="play: another ROM, for example a changed one")
+    ap.add_argument("--labels", help="play: the file of labels of that ROM, when its data moved (NAME.labels in the build directory)")
     ap.add_argument("--frames", type=int, default=0)
     ap.add_argument("--out", default="build/emu/packing")
     ap.add_argument("--list", action="store_true", help="print each block the game unpacked, in order")
@@ -195,6 +209,9 @@ def main(argv=None):
         path, wanted = args.rom or profile.current().rom_path, None
         with open(path, "rb") as f:
             rom = f.read()
+        if args.labels:
+            packed_list.move_tables(args.labels)
+            move_hooks(args.labels, rom)
         data, frames, _n = run(path, home, os.path.join(ROOT, args.inputs), args.frames)
     known, contents = {b.address: b for b in packed_list.blocks(rom)}, {}
     seen, bad, calls, p = {"main": set(), "sa1": set()}, 0, {"main": 0, "sa1": 0}, 0

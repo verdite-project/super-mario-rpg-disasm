@@ -1,11 +1,13 @@
 """A game with changed blocks: do all tables still lead to the right bytes?
 
     python tools/formats/packed/packedtest.py mod [--build-dir build/packed-mod]
-        change blocks in seven banks, build with --mod and read every block of the new ROM through its table
+        change blocks in eight banks, build with --mod and read every block of the new ROM through its table
     python tools/formats/packed/packedtest.py run [--build-dir build/packed-mod]
         the same, then play the new ROM in the emulator: what the game unpacks must be the bytes of the changed files
+    python tools/formats/packed/packedtest.py moved [--build-dir build/packed-mod]
+        the original blocks in another order (--shift shuffle) in all banks that hold nothing else, and in five that do, then the same run
 
-Four blocks get 1,500 bytes of noise in place of their own, so that they pack much worse than before; the bank of one of them has no room for that, and
+Five blocks get 1,500 bytes of noise in place of their own, so that they pack much worse than before; the bank of one of them has no room for that, and
 others there have to be packed shorter. One block gets 64 bytes more than it had, two get a changed byte.
 """
 import argparse
@@ -24,11 +26,13 @@ for _p in (ROOT, os.path.join(ROOT, "tools"), os.path.dirname(HERE), HERE):
 import packed_list as L         # noqa: E402
 import packedtree as T          # noqa: E402
 import packing as P             # noqa: E402
+import packing_lzss as Z        # noqa: E402
 from snesdis import profile     # noqa: E402
 
-NOISE = ("Tiles137", "Tiles204", "TitleScreen014", "StarScreen001")     # Tiles137: bank CE has 114 bytes of room
+NOISE = ("Tiles137", "Tiles204", "TitleScreen014", "StarScreen001", "Parade001")     # Tiles137: bank CE has 114 bytes of room
 LONGER = ("MineCart001",)
 BYTE = ("MenuScreen000", "IntroScreen000")
+BANKS = "CA CB CC CD CE CF D0 D1 D2 D3 D4 D5 D6 D7 D8 D9 DA DB DC F7 FB FC FD FE".split()
 INPUTS = ("inputs/power_on.inp", "inputs/demo.inp")
 
 
@@ -50,6 +54,13 @@ def change(tree, others):
             f.write(data)
 
 
+def parade_places(build):
+    """The places of the six blocks of the second format, as the labels of the build have them: no table leads to them."""
+    with open(os.path.join(build, profile.current().name + ".labels"), encoding="utf-8") as f:
+        at = {t[2]: int(t[1], 16) for t in map(str.split, f) if len(t) == 3 and t[0] == "al"}
+    return [(at[".Packed_Parade%03d" % n], kind, user) for n, (_a, kind, user) in enumerate(Z.PLACES)]
+
+
 def mod(build):
     game = profile.current()
     old, tree = game.read_rom(), build + "-assets"
@@ -67,6 +78,7 @@ def mod(build):
     with open(os.path.join(build, game.name + ".sfc"), "rb") as f:
         new = f.read()
     wrong, moved, before, after = [], 0, L.blocks(old), L.blocks(new)
+    count = len(after)
     if [b.name for b in before] != [b.name for b in after]:
         wrong.append("the tables have other lengths")
     for a, b in zip(before, after):
@@ -74,8 +86,12 @@ def mod(build):
         name = T.key(a)
         if P.unpack(new, b.off)[0] != new_files.get(name, P.unpack(old, a.off)[0]):
             wrong.append("%s at %06X unpacks to other bytes" % (name, b.address))
+    before, after = Z.blocks(old), Z.blocks(new, parade_places(build))
+    for a, b in zip(before, after):
+        if Z.unpack(new, b.off)[0] != new_files.get(T.key(a), Z.unpack(old, a.off)[0]):
+            wrong.append("%s at %06X unpacks to other bytes" % (T.key(a), b.address))
     print("\n".join(wrong[:20]))
-    print("packedtest mod: %d blocks changed, %d of %d at another address, %d wrong" % (len(new_files), moved, len(after), len(wrong)))
+    print("packedtest mod: %d blocks changed, %d of %d in tables at another address, %d wrong" % (len(new_files), moved, count, len(wrong)))
     return int(bool(wrong) or not moved or len(new) != len(old))
 
 
@@ -95,12 +111,25 @@ def run(build):
     return int(bool(bad) or len(seen) < 4)
 
 
+def moved(build):
+    areas = "+".join("BANK_" + b for b in BANKS)
+    for command in ([sys.executable, "tools/build.py", "--build-dir", build, "--map", "--shift", "shuffle=1,areas=" + areas],
+                    [sys.executable, "tools/formats/packing_emu.py", "play", "--rom", os.path.join(build, profile.current().name + ".sfc"),
+                     "--labels", os.path.join(build, profile.current().name + ".labels"), "--inputs", INPUTS[1], "--out", build + "-run"]):
+        r = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
+        print("\n".join(line for line in r.stdout.splitlines() if line.startswith(("SHIFTED", "packing_emu", "BAD"))))
+        if r.returncode:
+            print(r.stderr[-1000:])
+            return 1
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=("mod", "run"))
+    ap.add_argument("command", choices=("mod", "run", "moved"))
     ap.add_argument("--build-dir", default="build/packed-mod")
     a = ap.parse_args()
-    return {"mod": mod, "run": run}[a.command](os.path.join(ROOT, a.build_dir))
+    return {"mod": mod, "run": run, "moved": moved}[a.command](os.path.join(ROOT, a.build_dir))
 
 
 if __name__ == "__main__":

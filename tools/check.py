@@ -29,6 +29,7 @@ def parts(build):
     yield "shiftcheck", [py, "tools/dis/shiftcheck.py", "selftest"]
     yield "build", [py, "tools/build.py", "--build-dir", build, "--strict-assets"]
     yield "packing", [py, "tools/formats/packing.py", "verify", "--jobs", "2"]
+    yield "packing_lzss", [py, "tools/formats/packing_lzss.py", "verify"]
     yield "packed", [py, "tools/formats/packed/cli.py", "verify", "--build-dir", build + "-packed"]
     yield "packed-mod", [py, "tools/formats/packed/packedtest.py", "mod", "--build-dir", build + "-packed-mod"]
     for name in test_classes():

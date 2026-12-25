@@ -238,20 +238,20 @@ FF:A6A0 .loword(data_FFA239)  # xptr Y holds the address, used as the index of F
 FF:A6A9 .loword(data_FFA2B6)  # xptr Y holds the address, used as the index of FF:A127
 FF:A740 .loword(data_FFBBFF)  # ptr24 low word to FF:A740, used by [$00EA]
 FF:A745 ^data_FFBBFF  # ptr24 bank byte of the pointer at FF:A740
-FF:A98F .loword(data_F80000)  # ptr24 low word to FF:A98F, used by [$00A0]
-FF:A994 ^data_F80000  # ptr24 bank byte of the pointer at FF:A98F
-FF:AA3C .loword(data_F85800)  # ptr24 low word to FF:AA3C, used by [$00A0]
-FF:AA41 ^data_F85800  # ptr24 bank byte of the pointer at FF:AA3C
+FF:A98F .loword(Packed_Parade000)  # ptr24 low word to FF:A98F, used by [$00A0]
+FF:A994 ^Packed_Parade000  # ptr24 bank byte of the pointer at FF:A98F
+FF:AA3C .loword(Packed_Parade002)  # ptr24 low word to FF:AA3C, used by [$00A0]
+FF:AA41 ^Packed_Parade002  # ptr24 bank byte of the pointer at FF:AA3C
 FF:AA7D .loword(data_F852E0)  # mvn source of FF:AA87
 FF:AA87 data_F852E0,$400000  # mvn bank of FF:AA87
-FF:AA8B .loword(data_F87A00)  # ptr24 low word to FF:AA8B, used by [$00A0]
-FF:AA90 ^data_F87A00  # ptr24 bank byte of the pointer at FF:AA8B
-FF:AAA2 .loword(data_F87400)  # ptr24 low word to FF:AAA2, used by [$00A0]
-FF:AAA7 ^data_F87400  # ptr24 bank byte of the pointer at FF:AAA2
-FF:AAB9 .loword(data_F84800)  # ptr24 low word to FF:AAB9, used by [$00A0]
-FF:AABE ^data_F84800  # ptr24 bank byte of the pointer at FF:AAB9
-FF:AAD0 .loword(data_F86000)  # ptr24 low word to FF:AAD0, used by [$00A0]
-FF:AAD5 ^data_F86000  # ptr24 bank byte of the pointer at FF:AAD0
+FF:AA8B .loword(Packed_Parade005)  # ptr24 low word to FF:AA8B, used by [$00A0]
+FF:AA90 ^Packed_Parade005  # ptr24 bank byte of the pointer at FF:AA8B
+FF:AAA2 .loword(Packed_Parade004)  # ptr24 low word to FF:AAA2, used by [$00A0]
+FF:AAA7 ^Packed_Parade004  # ptr24 bank byte of the pointer at FF:AAA2
+FF:AAB9 .loword(Packed_Parade001)  # ptr24 low word to FF:AAB9, used by [$00A0]
+FF:AABE ^Packed_Parade001  # ptr24 bank byte of the pointer at FF:AAB9
+FF:AAD0 .loword(Packed_Parade003)  # ptr24 low word to FF:AAD0, used by [$00A0]
+FF:AAD5 ^Packed_Parade003  # ptr24 bank byte of the pointer at FF:AAD0
 FF:AB35 .loword(data_FFF800)  # ptr24 low word to FF:AB35, used by [$4302]
 FF:AB3B ^data_FFF800  # ptr24 bank byte of the pointer at FF:AB35
 FF:AB77 .loword(data_F852C0)  # mvn source of FF:AB81

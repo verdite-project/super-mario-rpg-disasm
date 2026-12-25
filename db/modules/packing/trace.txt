@@ -95,3 +95,17 @@ filler FF:9C39-FF:A000
 # What an older, longer version of the bank left behind the last block. The loader C3:6D4E takes blocks of the table alone; every other operand with
 # this bank is FE:EF00 or above, and the words at FE:EF00 count from FE:F000.
 filler FE:E03B-FE:EF00
+
+# The jump at Packing_NextCommand: the number of the command is masked with $0F
+tablelen C0:F7C8 16
+# Behind the table to the end of the bank: pieces of older builds. The code of the game stands elsewhere, most of it $28E bytes lower.
+notcode C0:FBEC-C1:0000
+filler C0:FBEC-C1:0000
+
+# The blocks of the parade: zeros between them and what follows. Constants name them, no table does.
+filler F8:467A-F8:4800
+filler F8:4DC9-F8:5000
+filler F8:5D98-F8:6000
+filler F8:7215-F8:7400
+filler F8:78EC-F8:7A00
+filler F8:7CA8-F8:8000

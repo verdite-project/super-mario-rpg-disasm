@@ -6,6 +6,8 @@ A block that another codec has among its own files has none here (hook packed_bl
 the ROM. A changed one is packed as the packer of the original does it. The room behind the blocks of a bank comes first; when it is not
 enough, blocks of the same bank are packed as short as possible, the changed ones first.
 
+Six blocks of bank F8, Parade000 to Parade005, have another format (packing_lzss.py) and no table: constants name them, and each is a range.
+
 Two kinds of tables:
   - at the start of a bank: words that are addresses. Each block is a range of its own, and db/modules/packing/trace.txt names the words, so the
     linker finds the blocks wherever they come to lie in the bank.
@@ -26,6 +28,7 @@ for _p in (os.path.dirname(HERE), HERE):
 
 import packed_list as L         # noqa: E402
 import packing as P             # noqa: E402
+import packing_lzss as Z        # noqa: E402
 from snesdis import profile     # noqa: E402
 from snesdis.c816 import fa, to_off      # noqa: E402
 
@@ -58,7 +61,16 @@ def own_blocks(rom):
         if os.path.basename(path) != os.path.basename(MANIFEST):
             with open(path, encoding="utf-8") as f:
                 taken.update(int(m[1] + m[2], 16) for m in re.finditer(r"^([0-9A-F]{2}):([0-9A-F]{4})\b", f.read(), re.M))
-    return [b for b in L.blocks(rom) if b.address not in taken]
+    return [b for b in L.blocks(rom) + Z.blocks(rom) if b.address not in taken]
+
+
+def is_lzss(block):
+    return isinstance(block, Z.Block)
+
+
+def content(rom, block):
+    """The unpacked bytes of a block"""
+    return (Z if is_lzss(block) else P).unpack(rom, block.off)[0]
 
 
 def given(top):
@@ -94,7 +106,7 @@ def extract(top):
     others = given(os.path.join(top, "none", "none"))       # only the names: the other codecs may be writing their files just now
     for b in own_blocks(rom):
         if key(b) not in others:
-            _write(os.path.join(top, key(b) + ".bin"), P.unpack(rom, b.off)[0])
+            _write(os.path.join(top, key(b) + ".bin"), content(rom, b))
 
 
 def _pack_some(job):
@@ -117,7 +129,7 @@ def read_tree(top, rom):
         if name not in names:
             raise TreeError("%s: the hook packed_blocks names a block that does not exist" % name)
     for b in lst:
-        path, was = os.path.join(top, key(b) + ".bin"), P.unpack(rom, b.off)[0]
+        path, was = os.path.join(top, key(b) + ".bin"), content(rom, b)
         if key(b) in others:
             if os.path.exists(path) and _read(path) != was:
                 raise TreeError("%s: this block comes from the files of another codec; remove it" % path)
@@ -157,10 +169,17 @@ def build(top, out):
     rom = profile.current().read_rom()
     lst, new, notes = own_blocks(rom), read_tree(top, rom), []
     packed = {key(b): rom[b.off:b.end] for b in lst}
+    second = {key(b): b for b in Z.blocks(rom)}
     try:
-        packed.update(pack_all([(n, d, False) for n, d in new.items()]))
+        packed.update(pack_all([(n, d, False) for n, d in new.items() if n not in second]))
     except P.PackError as e:
         raise TreeError(str(e))
+    for name, b in second.items():
+        if name in new:
+            packed[name] = Z.pack(new[name])
+            notes.append("%s: %s now %d bytes (%+d)" % (fa(b.address), name, len(packed[name]), len(packed[name]) - b.size))
+        if name in packed:
+            _emit(out, name, packed[name])
     for table in L.TABLES:
         mine = [b for b in L.blocks(rom) if b.table is table]
         for b in mine:
@@ -191,7 +210,7 @@ def _emit(out, name, data):
 def ranges():
     """[(address, length, name of the built file, label)]"""
     rom = profile.current().read_rom()
-    out = [(b.address, b.size, key(b), b.name) for b in own_blocks(rom) if not b.table.relative]
+    out = [(b.address, b.size, key(b), b.name) for b in own_blocks(rom) if is_lzss(b) or not b.table.relative]
     for table in L.TABLES:
         if table.relative:
             mine = [b for b in L.blocks(rom) if b.table is table]

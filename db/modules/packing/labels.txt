@@ -65,3 +65,17 @@ C0:FB91 routine Packing_CopyNear
 C0:FBBA local byte
 C0:FBCA routine Packing_End
 C0:FBCC table Packing_Commands
+
+# The second unpacker, bank FF
+FF:A57A routine Packing_UnpackParade
+FF:A5A6 local nextFlags
+FF:A5B3 local flags
+FF:A5B7 local item
+FF:A5C5 local byte
+FF:A5D3 local copy
+FF:A5DA local distance
+FF:A5E8 local length
+FF:A60C local copyByte
+FF:A626 local nextItem
+FF:A631 local flagsDone
+FF:A634 local done

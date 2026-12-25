@@ -65,7 +65,7 @@ F5:0000-F6:0000  unsorted  unsorted/bank_f5.s
 F6:0000-F7:0000  unsorted  unsorted/bank_f6.s
 F7:0000-F7:A000  packing  packing/bank_f7.s
 F7:A000-F8:0000  unsorted  unsorted/bank_f7_end.s
-F8:0000-F8:8000  unsorted  unsorted/bank_f8.s
+F8:0000-F8:8000  packing  packing/bank_f8.s
 F8:8000-F9:0000  packing  packing/bank_f8_end.s  fixed
 F9:0000-FA:0000  unsorted  unsorted/bank_f9.s
 FA:0000-FB:0000  unsorted  unsorted/bank_fa.s
@@ -77,4 +77,6 @@ FE:0000-FE:EF00  packing  packing/bank_fe.s
 FE:EF00-FF:0000  unsorted  unsorted/bank_fe_end.s
 FF:0000-FF:0248  unsorted  unsorted/bank_ff.s
 FF:0248-FF:A000  packing  packing/bank_ff_packed.s
-FF:A000-100:0000  unsorted  unsorted/bank_ff_end.s
+FF:A000-FF:A57A  unsorted  unsorted/bank_ff_code.s
+FF:A57A-FF:A638  packing  packing/unpack_parade.s
+FF:A638-100:0000  unsorted  unsorted/bank_ff_end.s

@@ -65,6 +65,18 @@ TABLES += [Table(r.first, r.label) for r in RUNS.values() if r.first & 0xFFFF]
 for _t in TABLES:
     _t.kinds = SCREENS.get(_t.address)
 TABLES.sort(key=lambda t: t.address)
+
+
+def move_tables(labels):
+    """The tables of a build in which the data moved: the addresses from its file of labels (NAME.labels)."""
+    with open(labels, encoding="utf-8") as f:
+        at = {t[2]: int(t[1], 16) for t in map(str.split, f) if len(t) == 3 and t[0] == "al"}
+    for t in TABLES:
+        if t.relative:
+            t.address = at[".Packed_%sTable" % t.run]
+            t.base = t.address & 0xFFFF
+
+
 RUN_KIND = {"Tiles": TILES, "BattleTilemap": MAP, "MapTilemap": MAP, "MapCells": OTHER, "MapMetatiles": MAP}
 
 
@@ -104,7 +116,7 @@ def numbered(bank, number, rom=None):
     """The block Packing_UnpackNumber takes: the numbers run on through the tables of the banks from `bank` on."""
     lst = blocks(rom)
     while True:
-        mine = [b for b in lst if b.table.address == bank << 16]
+        mine = sorted((b for b in lst if b.table.address == bank << 16), key=lambda b: b.index)
         if not mine:
             raise P.PackError("bank $%02X has no table of blocks" % bank)
         if number < len(mine):

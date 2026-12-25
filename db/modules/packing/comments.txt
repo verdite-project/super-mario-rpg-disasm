@@ -54,3 +54,12 @@ DB:0000 pre Cells of the maps, numbers from 0: DB and DC. Each word of a block i
 F7:0000 pre Blocks of program 14 (the title), named by constants.
 FB:0000 pre Metatiles of the maps, numbers from 0: FB to FD.
 FE:0000 pre Blocks of the menu programs, named by constants.
+FF:A57A head Unpacks a block of the second format (docs/formats/packing.md), used for the parade at the end only. Called with jsr from FF:A98F on, main
+FF:A57A head processor. In: $A0-$A2 = address of the block, $A3-$A5 = where to; any width, any D and DB. Out: $A6-$A7 = number of bytes written. The
+FF:A57A head block and the target must each stay in their bank. Clobbers A, X, Y, $A8-$AF, and $A0-$A1 are 8 higher; keeps $A2-$A5, D, DB, the widths and
+FF:A57A head all flags. The SA-1 has no call of it.
+FF:A58F eol the packed length, high byte first; the unpacked one in front of it is not read
+FF:A5A8 eol items left for this byte of flags
+FF:A5BA eol bit 0: the next item
+FF:A5C5 pre 1: a byte as it is
+FF:A5D3 pre 0: a copy. Distance in 12 bits, length - 3 in the low nibble of the second byte. It goes byte by byte, so it may reach into itself.
