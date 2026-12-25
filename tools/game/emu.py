@@ -29,7 +29,7 @@ Parts of an action; they are done in this order, each when the player has contro
                                      another one or an event was cut off, the hero goes back to the square of "warp" first (so "warp" and "at" are needed). A battle ends after
                                      300 frames, as if it were won
 
-**Input profiles**: `walk`, `visit`, `fight`, `keys` (the functions profile_...). They read the RAM and press buttons, nothing else.
+**Input profiles**: `walk`, `visit`, `scene`, `fight`, `keys` (the functions profile_...). They read the RAM and press buttons, nothing else.
 
 **Requirements** beside the generic ones:
 
@@ -60,10 +60,9 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import romdata
 
-from snesdis.emu import mesen
 from snesdis.emu.game import EmuGame, Requirement
+from snesdis.emu.ram import get, put
 
-MEM_BWRAM, MEM_IRAM = mesen.MEM_SRAM, 27                # memory types of the emulator's core
 W, IRAM, BWRAM = 0x7E0000, 0x3000, 0x400000
 
 # ---- work RAM
@@ -93,44 +92,6 @@ PARTS = ("poke", "party", "level", "spells", "wear", "bag", "coins", "frogs", "f
          "warp", "at", "z", "face", "half", "map event", "battle", "formation", "ground", "shop", "menu", "world", "event", "events", "each")
 SPELLS = {0: "3F000000", 1: "C00F0000", 2: "00F00000", 3: "00001F00", 4: "0000E007"}      # the numbers of FA:0020, six for the first three members and so on
 FULL = {"party": [0, 4, 3, 2, 1], "level": {"all": 20}, "spells": "all", "coins": 999, "frogs": 99, "flower": 99}
-
-
-class Memory(bytes):
-    """The work RAM at a frame end, with what the two processors share: iram (2 KB, 00:3000) and bwram (32 KB, 40:0000)"""
-    iram = bytes(0x800)
-    bwram = bytes(0x8000)
-
-
-def _both(wram):
-    """The harness shows a game its work RAM only; here most of the state is in the memory of the second processor. The same bytes, and the two others with them."""
-    def shown(m):
-        w = Memory(wram(m))
-        w.iram, w.bwram = bytes(m.view(MEM_IRAM)), bytes(m.view(MEM_BWRAM))
-        return w
-    shown.both = True
-    return shown
-
-
-for _name in ("wram", "ram"):
-    if not hasattr(getattr(mesen.Mesen, _name), "both"):
-        setattr(mesen.Mesen, _name, _both(getattr(mesen.Mesen, _name)))
-
-
-def get(w, a, n=1):
-    """The number at an address as the script or the processor sees it"""
-    if a >= W:
-        return int.from_bytes(w[a - W:a - W + n], "little")
-    if a >= BWRAM:
-        return int.from_bytes(w.bwram[a - BWRAM:a - BWRAM + n], "little")
-    if 0x3000 <= a < 0x3800:
-        return int.from_bytes(w.iram[a - IRAM:a - IRAM + n], "little")
-    raise ValueError("no RAM at %06X" % a)
-
-
-def put(m, a, data):
-    kind, a = (mesen.MEM_SNES, a) if a >= W else (MEM_BWRAM, a - BWRAM) if a >= BWRAM else (MEM_IRAM, a - IRAM)
-    for i, v in enumerate(data):
-        m.write(a + i, v, kind)
 
 
 def le(v, n=2):
@@ -265,7 +226,7 @@ def walk_to(m, x, y, near=0x40, frames=400, buttons=""):
     from snesdis.emu.inputs import parse_buttons
     last, stuck = None, 0
     for _ in range(frames):
-        w = m.wram()
+        w = m.ram()
         if not GAME.ready(w):
             return
         hx, hy, _ = here = hero(w)
@@ -288,8 +249,8 @@ def profile_walk(rng, ctx, opt):
     from snesdis.emu.inputs import _hold, parse_buttons
     m = ctx.m
     for goal in opt["to"]:
-        while not GAME.ready(m.wram()):
-            yield from (fight(rng, m, {}) if fighting(m.wram()) else press("A"))
+        while not GAME.ready(m.ram()):
+            yield from (fight(rng, m, {}) if fighting(m.ram()) else press("A"))
         if goal[0] == "press":
             for b in goal[1].split():
                 yield from press(b, 4, int(goal[2]))
@@ -307,7 +268,7 @@ def profile_visit(rng, ctx, opt):
     from snesdis.emu.inputs import _hold, parse_buttons
     m, places, on = ctx.m, [], None
     while True:
-        w = m.wram()
+        w = m.ram()
         if fighting(w):
             yield from fight(rng, m, opt)
         elif not GAME.ready(w):
@@ -337,7 +298,7 @@ def fight(rng, m, opt):
     """One step of a battle: a command when a member has the choice, else presses by chance (blows and blocks that are timed). opt["choices"]: the commands in turn, "attack",
     "special", "item", "defend" or "run"; without it by chance"""
     from snesdis.emu.inputs import _hold
-    if not chooses(m.wram()):
+    if not chooses(m.ram()):
         yield from _hold(0, rng.randrange(1, 30))
         b = "A" if "mash" not in opt or rng.random() < 0.6 else rng.choice(opt["mash"].split())
         yield from press(b, rng.choice((3, 3, 12)), 5)
@@ -345,7 +306,7 @@ def fight(rng, m, opt):
     if opt.get("aim"):
         yield from press("A", 4, 24)
         for b in ("Right", "Right", "Up", "Up", "Left", "Left", "Down", "Down"):
-            w = m.wram()
+            w = m.ram()
             at = int.from_bytes(w[TARGET:TARGET + 2], "little")
             if at not in FOES or w[at + 1] == int(opt["aim"], 16):
                 break
@@ -359,7 +320,7 @@ def fight(rng, m, opt):
         kind = "attack"
     else:
         kind = rng.choices(("attack", "special", "item", "defend"), (55, 25, 12, 8))[0]
-    if any(m.wram()[TARGET:TARGET + 2]) and not opt.get("aim"):    # a press by chance has opened the aim already
+    if any(m.ram()[TARGET:TARGET + 2]) and not opt.get("aim"):    # a press by chance has opened the aim already
         yield from press("B", 4, 20)
     if kind == "attack":
         yield from press("A", 4, 30)
@@ -379,11 +340,11 @@ def fight(rng, m, opt):
         if rng.random() < 0.25:
             yield from press(rng.choice(("Up", "Down", "Left", "Right")), 4, 12)
         for _ in range(3):
-            if not chooses(m.wram()):
+            if not chooses(m.ram()):
                 break
             yield from press(CHOICES[kind], 4, 24)
     for _ in range(3):                                  # an empty list, or no points: out of it
-        if not chooses(m.wram()):
+        if not chooses(m.ram()):
             return
         yield from press("B", 4, 24)
         yield from press("A", 4, 30)
@@ -394,10 +355,25 @@ def profile_fight(rng, ctx, opt):
     """Fights to the end; opt["attack"]: only with blows; opt["choices"], opt["mash"], opt["first"] (always the first entry of a list): see
     fight; opt["aim"]: only at the monster with this number. Behind the battle A."""
     while True:
-        if fighting(ctx.m.wram()):
+        if fighting(ctx.m.ram()):
             yield from fight(rng, ctx.m, opt)
         else:
             yield from press("A", 3, 9)
+
+
+def profile_scene(rng, ctx, opt):
+    """Through whatever an event brings: talk with A, the answers and pages by chance and out of them with B, fights as in `fight`, steps where the player has control"""
+    from snesdis.emu.inputs import _hold, parse_buttons
+    while True:
+        w = ctx.m.ram()
+        if fighting(w):
+            yield from fight(rng, ctx.m, opt)
+        elif part(w) == MENU:
+            yield from press(rng.choice(("A", "A", "B", "B", "B", "Down", "Right")), 4, 24)
+        elif GAME.ready(w):
+            yield from _hold(parse_buttons(rng.choice(("Up", "Down", "Left", "Right", "Up+Right", "Down+Left"))), rng.randrange(4, 20))
+        else:
+            yield from press(rng.choice(("A", "A", "A", "A", "B", "Down", "Up", "Left", "Right")), 3, 7)
 
 
 def profile_keys(rng, ctx, opt):
@@ -587,8 +563,8 @@ class Runs(Requirement):
 
 
 class MarioRpg(EmuGame):
-    profiles = {"walk": profile_walk, "fight": profile_fight, "keys": profile_keys, "visit": profile_visit}
-    reactive = ("walk", "fight", "keys", "visit")
+    profiles = {"walk": profile_walk, "fight": profile_fight, "keys": profile_keys, "visit": profile_visit, "scene": profile_scene}
+    reactive = ("walk", "fight", "keys", "visit", "scene")
     boot = (("inputs/start.inp", ("control",)),)
     confirm = ("",)
     recipes = (("party", "control", ("do:" + json.dumps(FULL, sort_keys=True), "frames:30")),)
@@ -609,7 +585,7 @@ class MarioRpg(EmuGame):
         self.image = shift_map.image if shift_map else lambda a: a & 0x3FFFFF
 
     def room(self, w):
-        return int.from_bytes(w.iram[0x30:0x32], "little") if isinstance(w, Memory) else 0
+        return int.from_bytes(w.iram[0x30:0x32], "little")
 
     def ready(self, w):
         """No event runs, the picture is lit, and the hero stands or walks as the pad says."""
@@ -627,7 +603,7 @@ class MarioRpg(EmuGame):
         self.since = 0
         while self.stages:
             s = self.stages.pop(0)
-            w = m.wram()
+            w = m.ram()
             if s[0] == "ram":
                 for a, b in s[1]:
                     put(m, a, b)
@@ -699,7 +675,7 @@ class MarioRpg(EmuGame):
         """The first of the seven places for scripts, set as C0:B8E6 does it"""
         put(m, PLACE0, bytes((0, 0, at >> 16, 0)) + le(at & 0xFFFF) + bytes(PLACE_SIZE - 6))
         put(m, EVENT, le(number))
-        put(m, SCRIPTS_ON, bytes((m.wram().iram[SCRIPTS_ON - IRAM] | 1,)))
+        put(m, SCRIPTS_ON, bytes((m.ram().iram[SCRIPTS_ON - IRAM] | 1,)))
 
     def advance(self, m, w):
         """Every frame after start(): the next part of the action when the player has control again."""

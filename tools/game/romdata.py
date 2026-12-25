@@ -117,6 +117,22 @@ def events(r):
     return out
 
 
+def monster_scripts(r):
+    """Where the scripts of the 256 monsters begin (C2: the word at F9:0010 leads to their table)"""
+    at = table(r, 0xF90010)
+    return [(at & 0xFF0000) + word(r, at + 2 * n) for n in range(256)]
+
+
+def script_end(r, a):
+    """The end of a script behind which no other begins: the next table for a monster, else where the filling of the bank begins"""
+    if a >> 16 == 0x39:
+        return table(r, 0xF90012)
+    end = (a | 0xFFFF) + 1
+    while r[end - 1] == 0xFF:
+        end -= 1
+    return end + 1
+
+
 def sent(r):
     """{map: [(x, y, height, half, direction)]}: squares that command 68 of an event goes to, the frequent ones first. The commands are not read one by one: every byte 68
     counts that has a map and a square behind it, so some of the places are none."""

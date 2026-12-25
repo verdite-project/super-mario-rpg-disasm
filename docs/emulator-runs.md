@@ -51,7 +51,7 @@ at `00:6000-7FFF`, because it sets BMAPS to 1). The battle keeps it in work RAM.
 | `7E:0730` | the fighters aimed at, addresses of records, 0 behind the last | seen while the cursor moved between two |
 | `7E:FA0E` | the formation | C2:9130, C2:9325 |
 | `7E:FA80`, `FB00`, `FB80`; `FC00` to `FF80` | three members, eight monsters, `$80` bytes each: +0 bits 6-7 not there or beaten, +1 number, +11 life, +13 most life (words) | C2:0127, C2:012D; seen in fights |
-| `7E:0BA0-1CFF` | not used: no instruction names it but the clearing at the start, and it stayed 0 in all runs | the plug-in puts its scripts at `7E:1000` |
+| `7F:9800-AFFF` | nothing wrote there on any map, in 17 battles, in the shop and in the menus, each watched every 10 to 12 frames | the plug-in puts its scripts at `7F:A000`. `7E:1000` was no such place: the event of map 177 writes from `7E:0C20` on |
 
 **The player has control** when the field part runs, bits 0-3 of `316C` are 0, nothing waits in `3115`, `316D`, `3174`, `3178`, and `3180` is 1 (`MarioRpg.ready`).
 

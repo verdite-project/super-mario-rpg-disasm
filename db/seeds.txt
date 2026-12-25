@@ -5,7 +5,7 @@
 seed 00:82BE m16 x16 t1      # Cop, Brk, EmulationCop
 seed 00:FF90 m8 x8 t1      # Reset
 # The second processor (SA-1): its reset stub beside the one of the main processor
-seed 00:FFA0 m8 x8 t1      # SA-1 reset
+seed 00:FFA0 m8 x8 t1 cpu=sa1      # SA-1 reset
 # C3:0044 is the way out of a whole programme of bank C3 (plp, rtl to the caller of C3:0000), and some routines take it from inside. Their own callers go on
 # only after their `rts`, which leaves these widths.
 returns C3:2E8E m16 x16
@@ -25,33 +25,42 @@ setmx C3:488C m8 x16      # C3:48D2 comes back with a 16-bit A only when the car
 # Whoever stores one of these addresses stores his own bank behind it (C2, C3 and FF with and/ora).
 hook $0009 ptr16 m16 x16
 hook $000D ptr16 m16 x16
-hook $3005 ptr16 m8 x16
-immslot C1:0262-C1:02A0 $3005 m8 x16      # the old address is put back behind it
-hook $3009 ptr16 m16 x16
-hook $300D ptr16 m16 x16
+hook $3005 ptr16 m8 x16 cpu=sa1
+immslot C1:0262-C1:02A0 $3005 m8 x16 cpu=sa1      # the old address is put back behind it
+hook $3009 ptr16 m16 x16 cpu=sa1
+hook $300D ptr16 m16 x16 cpu=sa1
 # Handlers behind the ones in C2:0656-06E9 and FF:A4E2-A575, called with pea and jmp (cell) in 16 bits
-hook $306E ptr16 m16 x16      # program of the SA-1 (C2:06A3, FF:A52F)
+hook $306E ptr16 m16 x16 cpu=sa1      # program of the SA-1 (C2:06A3, FF:A52F)
 hook $3070 ptr16 m16 x16      # NMI (C2:0668, FF:A4F4)
 hook $3072 ptr16 m16 x16      # IRQ from the SA-1 (C2:0686, FF:A512)
-hook $3074 ptr16 m16 x16      # NMI of the SA-1 (C2:06C0, FF:A54C): nobody sets it
-hook $3076 ptr16 m16 x16      # IRQ of the SA-1 (C2:06DE, FF:A56A)
+hook $3074 ptr16 m16 x16 cpu=sa1      # NMI of the SA-1 (C2:06C0, FF:A54C): nobody sets it
+hook $3076 ptr16 m16 x16 cpu=sa1      # IRQ of the SA-1 (C2:06DE, FF:A56A)
+ijump C2:06A3 slot=$306E
+ijump FF:A52F slot=$306E
+ijump C2:0668 slot=$3070
+ijump FF:A4F4 slot=$3070
+ijump C2:0686 slot=$3072
+ijump FF:A512 slot=$3072
+ijump C2:06DE slot=$3076
+ijump FF:A56A slot=$3076
 # Y = the program in bank C3 that the SA-1 runs with command 1; the main processor waits at 7E:FA00
-immarg C3:0651 Y m8 x16
+immarg C3:0651 Y m8 x16 cpu=sa1
 
 # Programs copied to RAM as they are: loops in which the main processor waits for the SA-1
 overlay 7F:F760 copy150 C0:09F2      # mvn in C0:09DF
 overlay 00:0460 copy7 C0:B8AF      # mvn in C0:B88B
 overlay 00:04F0 copy9 C1:009D      # mvn in C1:008C, which copies a tenth byte
 overlay 7E:FA00 copy7 C3:0681      # mvn in C3:0670
-overlay 00:0800 copy10 C2:8F51      # word by word at C2:8CCA; the same ten bytes are copied from C2:9C9F and FF:A88F
+overlay 00:0800 copy10 C2:8F51 C2:9C9F FF:A88F      # word by word at C2:8CCA, and the same from the two other places
 
 # Four bytes that the SA-1 builds in its I-RAM: C2:7E8F writes `mvn` and `rtl`, C2:86F7 and its three likes put in the two banks. C2:8757, 87B9, 881B and 887D call it
 skipcall 00:3062
 
 # Command 1 of the SA-1 calls the program whose address the main processor has put behind the `jml` in I-RAM (`hook $3005`, `immarg C3:0651`)
 ijump C0:8188 C2:0692 FF:A51E C1:02A0 C3:0597 C3:06FA C3:0DA1 C3:0E78 C3:10E3 C3:13BF C3:143E C3:1484 C3:5833 C3:5B8E C3:5C84 C3:610E C3:68DD C3:8354 C3:8B08 C3:8B82 C3:9FF8 C3:A0C8 C3:A0DD C3:A209 C3:A843 C3:C0C9 C3:CC94 C3:D5C8 C3:D6FA C3:D72A
-hook $3098 ptr16 m16 x16      # C1:0262 has the SA-1 call C1:02A0, which jumps here: the routine in A at C1:0262
-immarg C1:0262 A m16 x16
+hook $3098 ptr16 m16 x16 cpu=sa1      # C1:0262 has the SA-1 call C1:02A0, which jumps here: the routine in A at C1:0262
+immarg C1:0262 A slot=$3098 m16 x16 cpu=sa1
+ijump C1:02C0 slot=$3098
 # Loop over the records of a battle: $68 is the place where it goes on, one for each of two ways to pass over a record
 ptrimm C2:0BF9 bank=C2
 ptrimm C2:0C16 bank=C2
@@ -105,7 +114,7 @@ codetable C3:D092-C3:D0BC m8 x16 stride=10 site=C3:145A
 codetable C3:BBF7-C3:BBF9 m8 x16 stride=10 site=C3:145A
 codetable C3:BF3B-C3:BF47 m8 x16 stride=10 site=C3:145A
 seed C2:D2C6 m16 x16 t1      # put into $306E at C2:E631, which runs, and at C2:A188, which is dead
-seed C0:818C m8 x16 t1 entry      # the called program comes back here (`rtl`): C0:8184 pushes C0 and $818B
+seed C0:818C m8 x16 t1 entry cpu=sa1      # the called program comes back here (`rtl`): C0:8184 pushes C0 and $818B
 
 # Buttons in the menus of C1: C1:0DDA takes a table in X and the pressed buttons in A, and counts from bit 15 to the first one that is set. The first of the 13
 # words is for no button; $0000 means the same as the first. Every `jmp $0DDA` has the `ldx` of its table in front of it.
@@ -145,36 +154,12 @@ tablelen C1:814B 11      # rep #$30 at C1:8164
 tablelen C1:06E4 15      # rep #$30 at C1:0705
 setmx C1:074E m16 x16      # an entry of that table, entered with 8 bits: C1:AFCF, which it calls first, returns with 16
 
-# Two stores to the same cell in one stretch of straight code; the trace keeps the last.
-immslot C2:8DE9-C2:8DEF $306E m16 x16
-immslot C2:9ADF-C2:9AE5 $306E m16 x16
-immslot C2:9B44-C2:9B4A $306E m16 x16
-immslot C2:9DF9-C2:9DFF $3076 m16 x16
-immslot C2:A188-C2:A18E $306E m16 x16
-immslot FF:A403-FF:A409 $306E m16 x16
-immslot FF:A770-FF:A776 $306E m16 x16
-
 # What follows a call that the trace sees no return of
-ptrimm C3:5F25 bank=C3
+returns C3:4030 m8 x16      # a loop; C3:43D6 drops a return address and goes back to its caller
+returns C3:5259 m8 x16      # the same, by C3:52A2
+returns C3:BA65 m8 x16      # comes back by C3:BA98
 seed C3:5F30 m8 x16 t1 entry      # C3:5F28 puts it into the list at $A0
-seed C1:02B7 m16 x16 t1 entry      # C1:02C0 is jmp ($3098), a routine that ends with rts
-seed C1:9FF8 m16 x16 t1 entry      # these nine calls end in C1:0DDA, which jumps to a routine of its table
-seed C1:A0F9 m16 x16 t1 entry
-seed C1:A1E2 m16 x16 t1 entry
-seed C1:A44E m16 x16 t1 entry
-seed C1:A567 m16 x16 t1 entry
-seed C1:A65F m16 x16 t1 entry
-seed C1:A74E m16 x16 t1 entry
-seed C1:A8AE m16 x16 t1 entry
-seed C1:A9A6 m16 x16 t1 entry
-seed C3:486C m8 x16 t1 entry      # C3:4030 is a loop; C3:43D6 drops a return address and goes back to its caller
-seed C3:5211 m8 x16 t1 entry      # C3:5259 the same, by C3:52A2
-seed C3:BA98 m8 x16 t1 entry      # after jsr ($BA99,x)
-seed C3:B9FE m8 x16 t1 entry      # C3:BA65 comes back by C3:BA98
-
-# Two programs in ROM with the ten bytes of C2:8F51, copied to 00:0800 like that one (`mvn` at C2:9A3D and FF:A698): an overlay names one source
-notcode C2:9C9F-C2:9CA9
-notcode FF:A88F-FF:A899
+ptrimm C3:5F25 bank=C3
 
 # Dead code. No instruction of the traced code (jump, call, branch, address constant) and no jump table names the first address of any of these, nor the
 # address minus 1, and nothing falls into them: each starts behind a return, a jump or a table. What they call is reached only from here where no other line says so.

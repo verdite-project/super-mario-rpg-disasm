@@ -4,7 +4,7 @@
 
 OUT is a folder of `jobcmp.py run`, or a folder with such folders in it. Printed is, for all of them together, how many bytes of the code map (`code` lines of
 db/modules/*/code.txt) were executed, in all, per bank and for the processors, and how many executed bytes the code map does not have. The log is of the ROM and
-does not say who executed a byte; which code the SA-1 runs is taken from tools/game/processors.txt.
+does not say who executed a byte; which code the SA-1 runs is taken from `snesdis.py cpu`.
 --each adds a line for every folder: what it ran, and what no other folder ran. --missing prints the executed ranges that the code map does not have.
 --routines lists every routine (code from one label to the next) of which no byte ran, in the order of the ROM, to FILE when one is given; --ranges joins neighbours.
 No trace is needed: the original alone plays the jobs. Which instruction ran with which register widths only a trace says (batch.py, coverage.py).
@@ -14,6 +14,7 @@ import bisect
 import glob
 import os
 import re
+import subprocess
 import sys
 
 import numpy as np
@@ -47,10 +48,10 @@ def code_map(size):
 def second(size):
     """The code the SA-1 can reach: 1 alone, 2 like the main processor"""
     out = np.zeros(size, np.uint8)
-    with open(os.path.join(ROOT, "tools", "game", "processors.txt"), encoding="utf-8") as s:
-        for *g, who in re.findall("^" + RANGE + " (sa1|both)", s.read(), re.M):
-            a, b = span(*g)
-            out[a:b] = 1 if who == "sa1" else 2
+    text = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "snesdis.py"), "cpu"], capture_output=True, text=True, check=True).stdout
+    for *g, who in re.findall("^" + RANGE + " (sa1|both)", text, re.M):
+        a, b = span(*g)
+        out[a:b] = 1 if who == "sa1" else 2
     return out
 
 

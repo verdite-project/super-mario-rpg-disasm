@@ -3,6 +3,7 @@
     python tools/emu/joblists/outcome.py OUT...                  numbers, and every job that did not do what it says
     python tools/emu/joblists/outcome.py OUT... --events [FILE]  every event of the event jobs: how many frames it took, or that it was cut off, on which map
     python tools/emu/joblists/outcome.py OUT... --maps [FILE]    every map job: when the player had control, which maps came
+    python tools/emu/joblists/outcome.py OUT... --scripts [FILE] how much of every event's script and of every monster's script the game read, from the code/data log
     python tools/emu/joblists/outcome.py OUT... --lengths        writes lengths.json here: the frames each battle and event job needs, for make.py
 
 OUT is a folder of `jobcmp.py run`, or a folder with such folders in it.
@@ -12,6 +13,9 @@ import collections
 import glob
 import json
 import os
+import sys
+
+import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LENGTHS = os.path.join(HERE, "lengths.json")
@@ -31,6 +35,27 @@ def results(folders):
     return out
 
 
+def scripts(folders):
+    """[(kind, number, bytes of the script, bytes read)]: a script that several numbers share stands under the first of them"""
+    sys.path.insert(0, os.path.join(HERE, "..", "..", "game"))
+    import romdata
+    d = romdata.rom()
+    read = np.zeros(len(d), bool)
+    for f in sum((glob.glob(os.path.join(x, "**", "cdl_base_*.bin"), recursive=True) for x in folders), []):
+        read |= (np.fromfile(f, np.uint8) & 2).astype(bool)
+    out = []
+    for kind, starts in (("event", [a for a, _ in romdata.events(d)]), ("monster", romdata.monster_scripts(d))):
+        first = {}
+        for n, a in enumerate(starts):
+            first.setdefault(a, n)
+        order = sorted(first)
+        for a, b in zip(order, order[1:] + [None]):
+            b = b if b and b >> 16 == a >> 16 else romdata.script_end(d, a)
+            if b - a > 1:
+                out.append((kind, first[a], b - a, int(read[a:b].sum())))
+    return out
+
+
 def show(lines, path):
     if path == "-":
         print("\n".join(lines))
@@ -44,6 +69,7 @@ def main():
     ap.add_argument("out", nargs="+")
     ap.add_argument("--events", nargs="?", const="-", metavar="FILE")
     ap.add_argument("--maps", nargs="?", const="-", metavar="FILE")
+    ap.add_argument("--scripts", nargs="?", const="-", metavar="FILE")
     ap.add_argument("--lengths", action="store_true")
     a = ap.parse_args()
     res = results(a.out)
@@ -68,6 +94,13 @@ def main():
         show(["%s %-8s %s" % (e, "cut" if n < 0 else n, i) for e, (n, i) in sorted(done.items())], a.events)
     if a.maps:
         show(["%s ready in %d frames, maps %s" % (i, r["ready_frames"], " ".join(r["maps"][1:9])) for i, r in sorted(res.items()) if i.startswith(("map_", "still_"))], a.maps)
+    if a.scripts:
+        rows = scripts(a.out)
+        for kind in ("event", "monster"):
+            k = [r for r in rows if r[0] == kind]
+            print("%s scripts: %d, begun %d, read to the end or nearly %d, bytes read %d of %d" % (
+                kind, len(k), sum(r[3] > 0 for r in k), sum(r[3] >= 0.95 * r[2] for r in k), sum(r[3] for r in k), sum(r[2] for r in k)))
+        show(["%s %03X %5d of %5d bytes read" % (k, n, got, size) for k, n, size, got in sorted(rows)], a.scripts)
     if a.lengths:
         old = {}
         if os.path.exists(LENGTHS):
