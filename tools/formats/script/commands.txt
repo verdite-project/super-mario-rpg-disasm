@@ -51,7 +51,7 @@
 58  flowers_get  ; result = the points for spells
 5B  wait_page  ; waits while the menu is wanted that the player opens with X (00:3178)
 5C  if_saved  to:label  ; jumps when 40:0FFE is not 0
-5D  touch_ground  ; 00:3177 = the object the hero stands on: it is not touched again
+5D  touch_ground  ; 00:3177 = the object the hero stands on: its event for landing starts once more
 5E  window_letters  ; starts the third window of the title (00:3197 = 1)
 5F  window_outline  ; makes an outline of the picture of the title in work RAM (00:3198 = 1)
 60/1@23  say  [3] text:text@0-12 close:n@13-14? wait:bit@15 who:obj@16-21 tall:bit@22  ; a text in a window with a frame, above or below, where the object is not; tall: three lines, else one; close: 0 the window stays, 1 it goes away at the end, 2 or 3 after 90 frames; wait: the event waits until the text ends
@@ -332,7 +332,7 @@ FF  drop_step  ; the movement in which it is ends at once
 0F  row_add_result  ; the row of colours goes on by `result`
 10  speed  [1] n:n@0-2 walk:bit@6 steps:bit@7  ; the speed of the movement (walk), of the pictures (steps), or of both; bits 3 to 5 have no use
 11  bits_0d  n:x  ; the low four bits of +0D; nothing in the field reads them
-12  ground_mode  n:n  ; +0B bits 0-1: 0 stops at the ground, 1 gives up a movement that is stopped, 3 goes through
+12  ground_mode  n:n  ; +0B bits 0-1: 0 stops at the ground, 1 waits like 0 only in the middle of a square, else goes on like 3, 3 goes through
 13  in_front  n:n  ; +08 bits 6-7, from 0 to 3: which of two objects is in front
 14  goes_with  n:n  ; +0E bits 0-3: 0 alone; to 10 the object so many places before it; 11 the first layer; 12 to 14 the members; 15 the object in 70AB
 15  bits_0c  n:x  ; the low three bits of +0C; nothing in the field reads them
@@ -529,8 +529,8 @@ FD04  bit_0e_4_on  ; +0E bit 4; nothing in the field reads it
 FD05  bit_0e_4_off  ; +0E bit 4 clear
 FD06  bit_0e_5_on  ; +0E bit 5; nothing in the field reads it
 FD07  bit_0e_5_off  ; +0E bit 5 clear
-FD08  bit_09_7_on  ; +09 bit 7: squares of some kinds do not stop it (C9:B83C)
-FD09  bit_09_7_off  ; +09 bit 7 clear: these squares stop it
+FD08  bit_09_7_on  ; +09 bit 7: squares for the party only (`only_party`) stop it, too (C9:B838)
+FD09  bit_09_7_off  ; +09 bit 7 clear: these squares do not stop it
 FD0A  turns_on  ; it looks at the hero when the hero speaks to it (+08 bit 4)
 FD0B  turns_off  ; it does not look at the hero when the hero speaks to it (+08 bits 3 and 4 clear)
 FD0C  touch_on  ; the hero can touch it (+30 bit 4 clear)
