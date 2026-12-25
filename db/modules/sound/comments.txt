@@ -312,3 +312,6 @@ C4:0CAF head not 0: only goes past the list; 8-bit A, 16-bit index, D = $1D00, D
 C4:0CAF head the list. Clobbers A, X, Y.
 C4:0CFE head Command $90: makes a task that loads an instrument. In: soundParam1 = instrument, soundParam2 = volume,
 C4:0CFE head soundParam3 = kept; 8-bit A, 16-bit index, D = $1D00, DB = 0; out the same. Clobbers A, X.
+C4:0003 head A nop that fills the jump up to four bytes. Nothing runs it.
+C4:0007 head A nop that fills the jump up to four bytes. Nothing runs it.
+C4:000B head Five nops in front of the first routine. Nothing runs them.

@@ -1,0 +1,3 @@
+00:04F0 routine Wait_UntilCommandDone
+00:0800 routine Wait_UntilAnswerIs
+7E:FA00 routine Wait_UntilHalfway

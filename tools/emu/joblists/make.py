@@ -205,7 +205,7 @@ def end_jobs(r):
         if n == 5:                      # the first of the three bonuses, which the other jobs do not come to
             yield job("level_attack", {"party": order(team), "level": {"all": n}, "formation": EASY}, 2400, [{"level": [0, n + 1]}], profile="fight",
                       profile_opt={"choices": "attack", "mash": "A Left A Left A"}, late_pokes=[[20, a, h] for a, h in short.items()], seed=31)
-    yield job("run", {"formation": EASY}, 900, [{"command": 1}, {"control": True}], profile="fight", profile_opt={"choices": "run"})
+    yield job("run", {"formation": EASY}, 2400, [{"command": 1}, {"control": True}], profile="fight", profile_opt={"choices": "run"})
     yield job("lost", {"poke": {"%06X" % (0x7FF801 + 20 * n): "0100" for n in range(5)}, "formation": "0D2"}, 1500, [{"lost": True}], profile="fight", profile_opt={"choices": "defend"})
     yield job("revive", {"party": order((0, 1, 2)), "poke": {"7FF815": "0100", "7FF829": "0100"}, "bag": ["66", "66", "66", "66"], "formation": "0D2"}, 2500, [{"revived": True}],
               profile="fight", profile_opt={"choices": "defend item item", "first": 1})

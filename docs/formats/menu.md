@@ -100,8 +100,8 @@ A motion in `objects/` is a list `show POSE FRAMES`; a pose is a list of sprites
 
 ## Unread
 
-No instruction has an address in these ranges and no table leads there; `filler` lines in `db/seeds.txt` give them up as room: `C3:E257-F3FF`, `F7C0-F7FF`, `FC40-FFFF`, `FD:FF40-FFFF`, `FE:F603-F6FF`,
-`F770-F7FF`, `FBB0-FCFF`, `FF21-FFFF`. `FD:FF40` begins with the rest of a list whose start serves as the last ten colours of the row `labels`; the others hold `$00` or `$FF`, `FE:FBB0` and `FF21` also 81 other bytes.
+No instruction has an address in these ranges and no table leads there; `filler` lines in `db/seeds.txt` give them up as room: `C3:E257-F3FF`, `F7C0-F7FF`, `FC40-FFFF`, `FD:FF58-FFFF`, `FE:F603-F6FF`,
+`F770-F7FF`, `FBB0-FCFF`, `FF21-FFFF`. `FD:FF58` begins with the rest of a list: its start serves as the last ten colours of the row `labels`, and the arrow for the button (`C0:68A5`) takes three colours for each of its eight pictures from `FD:FF28-FF57`; the others hold `$00` or `$FF`, `FE:FBB0` and `FF21` also 81 other bytes.
 
 ## Limits
 

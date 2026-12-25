@@ -122,7 +122,7 @@ FF:A01D      # UnreadAddresses: a table without a reader
 C2:A274  typed  UnusedScripts
 C3:3E62      # UnreadBagWindow: a copy of BagWindow behind the windows for selling; the page uses BagWindow
 FE:FBB0      # UnreadWorldRest: room behind the points of the world map
-FD:FF40      # UnreadLabelColoursRest: rest of the list that begins inside the second row
+FD:FF58      # UnreadLabelColoursRest: rest of the list behind the colours of the arrows
 FE:FF21      # UnreadNamesRest: behind the last name
 
 # Data of the battle that nothing reads: no routine names the address, and the tables in front of them end by their readers' counts

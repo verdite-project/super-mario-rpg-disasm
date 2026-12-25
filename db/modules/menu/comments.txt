@@ -1342,8 +1342,10 @@ FD:FF00 head The row of colours for the letters of the pages, the world map and 
 FD:FF00 head Map_ColourRow0, the first row of all maps.
 FD:FF20 head The same for the great map, the files and the mine cart: assets/menu/colours.txt, [labels]. The last ten are the
 FD:FF20 head beginning of a list of numbers that nothing reads.
-FD:FF40 head The rest of that list, then zeros. Nothing reads it: the copies take 9, 32 or 33 bytes from FD:FF00 and 9 or 32
-FD:FF40 head from FD:FF20.
+FD:FF40 head Three colours for each of the last four pictures of the arrow for the button: those of the first four are
+FD:FF40 head the end of the row in front (from FD:FF28 on, C0:68D0).
+FD:FF58 head The rest of that list, then zeros. Nothing reads it: the copies take 9, 32 or 33 bytes from FD:FF00 and 9 or 32
+FD:FF58 head from FD:FF20, the arrow 48 from FD:FF28.
 FE:EF00 head A word for each of the 128 numbers of a text: its place, counted from PageTexts. $FFFF is no text.
 FE:F000 head The texts of the pages; 0 ends each. assets/menu/texts.txt.
 FE:F700 head x and y of each point of the world map on the great map of the flight, in units of two points.
