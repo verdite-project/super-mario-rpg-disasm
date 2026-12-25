@@ -2,3 +2,12 @@
 ptrfield E5:1802 ptr16 bank=E5 stride=4 count=338      # colours of a set of pictures; the word in front is its address in a form of its own (docs/formats/sprites.md)
 ptrfield E5:2000 ptr24 stride=3 count=444      # poses
 ptrfield E5:2C00 ptr24 stride=3 count=64      # effects behind the fighters
+# Room behind the tables, the colours, the poses and the effects: 0, and no number or address leads there.
+filler E5:1200-E5:1800
+filler E5:8A1E-E5:9000
+filler E5:FCED-E6:0000
+filler E6:FD10-E7:0000
+filler E7:FD97-E8:0000
+filler F3:FF89-F4:0000
+filler F4:C944-F4:D000
+filler F6:F170-F7:0000

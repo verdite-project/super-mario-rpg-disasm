@@ -599,7 +599,7 @@ C0:B87B head Rest of a test of the distance to the camera. Nothing calls it.
 C0:B886 head Sets carry and returns. Nothing calls it.
 C0:B889 head Clears carry and returns. Only the rests in front of it use it.
 C0:B88A head The end of the rests.
-DD:B000 head What the map makes while it runs, 16 records of 5 bytes (struct ObjectKind): the kinds 0 to 7 are coins and
+DD:B000 head What the map makes while it runs, 80 records of 5 bytes (struct ObjectKind): the kinds 0 to 7 are coins and
 DD:B000 head the like from the common set, the others have a room of their own. $FF up to DD:B800.
 DD:B800 head How persons, things and monsters of the maps look: 512 records of 7 bytes (struct Figure). The groups of
 DD:B800 head objects at D4:8000 name them. $FF up to DD:DE00.

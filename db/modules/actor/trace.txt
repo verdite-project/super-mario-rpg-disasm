@@ -1,3 +1,4 @@
-# Room: the readers count from the tables in front, and no record of the maps goes further than their length.
-filler DD:B050-DD:B800
+# Room: the readers count from the tables in front, and no record of the maps and no command of a script goes further than their length.
+filler DD:B190-DD:B800
 filler DD:C600-DD:DE00
+filler DD:DFE0-DD:E000
