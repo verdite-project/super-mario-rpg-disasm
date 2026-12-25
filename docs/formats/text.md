@@ -67,7 +67,7 @@ numbers. 2,677 texts serve the 4,096 numbers; 886 numbers have no text: their of
 | `1C 00` | `{result}` | the word `result` of the event, up to three digits |
 | `1C 01` | `{number}` | the word `w7024`, up to three digits |
 | `1C 02` | `{time}` | the word `result` in 60ths of a second: minutes, seconds, hundredths |
-| `1C 03` | `{given_name}` | up to eight letters from `7F:F8B5` |
+| `1C 03` | `{given_name}` | the eight letters at `7F:F8B5`, which the page for a name fills; a short name has spaces behind it |
 | `1C 04-09` | `{insert n}` | nothing |
 | `1C 0A-0F` | | would jump through the bytes behind the table `C0:693F`: the tool refuses them |
 | `1C 10-7F` | `{word n}` | a word of `words.txt` |
@@ -85,9 +85,9 @@ words for packing do best with a space in front or behind.
 
 - The state is in `7E:0210-023F` (`db/modules/text/ram.txt`). Bits 0 to 2 of `7E:0210`: 0 none, 1 has closed (30 frames), 2 opens, 3 letters, 4 closes after 90 frames, 5 closes. `C0:5CC2` runs one
   frame: one letter, or a pause, a scrolled pixel, the button.
-- An event that waits for its text has bit 7 of its flags set; `C0:5ED6` clears it. `wait_button` and `wait_new_page` wait for the bits 0 and 1 of `7E:0213`.
+- An event that waits for its text has bit 7 of its flags set; `C0:5ED6` clears it. `wait_button` and `wait_new_page` set the bits 0 and 1 of `7E:0213` and wait until the button and the new page have cleared them.
 - `result`, `w7024` and `b70A7` are copied when the text begins. The choice is in `7E:0225`.
-- A letter is drawn into `7E:2C00` (`C9:D0AE` gives it a dark edge and moves it to its pixel) and sent in the NMI by `C0:676E` to the tiles from `$2700` on; the map of the letters is `7E:2A00`.
+- A letter is drawn into `7E:2C00` (`C9:D0AE` gives it a dark edge and moves it to its pixel) and sent in the vblank by `C0:676E` to the tiles from `$2700` on; the map of the letters is `7E:2A00`.
   The letters of the three lines are kept at `7F:7C00`, `7C80`, `7D00`: after a page or a battle `C0:59EF` draws them again.
 - The frame: pictures `FD:F000`, map made by `C0:6595`, its shape by `C9:746B` and `C9:7522`. Arrows: `FD:FA00` for answers, `FD:FAE0` for the button, colours `FD:FF28`. Colours of the
   window: `FD:FF02` with a frame, `FD:FF22` without.
