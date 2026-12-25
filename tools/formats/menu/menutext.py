@@ -6,6 +6,7 @@ from menufile import Lines, MenuError, letters, signed, u16, unletters, word
 # codes of the texts that come letter by letter; a text that stands on the page at once has letters alone
 CODES = {0x02: "button_clear", 0x03: "button_clear2", 0x04: "clear", 0x05: "button"}
 NONE = 0xFFFF
+NAME_WIDTH = 128        # Place_DrawName: 16 columns of tiles are sent
 
 
 # ------------------------------------------------------------------------------------------------ a list of strings and a table of their places
@@ -68,7 +69,7 @@ def head_of(numbers, inside, form):
 
 HEAD_TEXTS = """; The texts of the pages (docs/formats/menu.md). [number] or, when several numbers show the same text, [number number]; hexadecimal.
 ; A new line of the text is a new line here. Codes for the lessons: {button} waits for a button; {clear} goes on in an empty line;
-; {button_clear} does both. Every other byte that is no letter is {XX}. `none` at the end: numbers without a text."""
+; {button_clear} does both. A letter that has no sign here is {XX}, 20 to 9F. `none` at the end: numbers without a text."""
 
 
 def texts_out(data):
@@ -103,11 +104,13 @@ def texts_in(path):
     missing = [n for n, o in enumerate(table) if o is None]
     if missing:
         f.fail("no text for %s; what has none belongs into [none]" % " ".join("%02X" % n for n in missing))
+    if len(pool) > 0xFFFF:
+        f.fail("the texts have %d bytes; a bank has 65536" % len(pool))
     return {"text_places": b"".join(map(word, table)), "texts": pool}
 
 
 HEAD_NAMES = """; The names of the points of the world map (docs/formats/menu.md): [numbers of the points that show it], decimal, as in world.txt; `[8 end of 2]`: it shows only
-; the end of that name. A space is 3 points wide; {01} to {03} move the next letter by so many points.
+; the end of that name. A space is 3 points wide; there is room for 128 points.
 ; [unread]: nothing shows this one."""
 
 
@@ -119,7 +122,8 @@ def names_out(data):
     return out
 
 
-def names_in(path):
+def names_in(path, widths):
+    """widths: a byte for each letter from 20 on (module text)"""
     f = Lines(path)
     parts = []
     for head, line, body in f.sections(raw=True):
@@ -128,11 +132,32 @@ def names_in(path):
         if len(body) > 1:
             f.fail("a name has one line")
         f.number = body[0][0] if body else line
-        parts.append((line, (unletters(f, body[0][1]) if body else b"") + b"\x06", *numbers_of(f, head, 10, "the number of a point")))
+        name = unletters(f, body[0][1]) if body else b""
+        wide = sum(3 if c == 0x20 else widths[c - 0x20] + 1 for c in name)
+        if wide > NAME_WIDTH:
+            f.fail("the name is %d points wide; there is room for %d" % (wide, NAME_WIDTH))
+        parts.append((line, name + b"\x06", *numbers_of(f, head, 10, "the number of a point")))
     table, pool = pool_bytes(f, parts, 64, "point")
     if None in table:
         f.fail("no name for the points %s" % " ".join(str(n) for n, o in enumerate(table) if o is None))
     return {"place_name_places": b"".join(map(word, table)), "place_names": pool}
+
+
+def texts_by_number(built):
+    """[bytes without the end, or None] of what texts_in gives"""
+    at = [u16(built["text_places"], i) for i in range(0, 256, 2)]
+    return [None if o == NONE else built["texts"][o:built["texts"].index(0, o)] for o in at]
+
+
+def label_text(f, n, column=0):
+    """A label is drawn at once, letter by letter in one line (Text_DrawLabel): it needs a text without codes that ends before the edge of the map"""
+    text = f.texts[n]
+    if text is None:
+        f.fail("text %02X is in [none] of texts.txt" % n)
+    if any(c < 0x20 for c in text):
+        f.fail("text %02X has several lines or a code; a label is one line of letters" % n)
+    if column + len(text) > 32:
+        f.fail("text %02X has %d letters; from column %d there is room for %d" % (n, len(text), column, 32 - column))
 
 
 # ------------------------------------------------------------------------------------------------ windows, labels, cursors
@@ -169,7 +194,13 @@ def windows_in(f, rows):
     out = bytearray((len(rows),))
     for f.number, text in rows:
         m = f.match(r"window +(\w+) +(\S+) +size +(\d+)x(\d+)", text, "window MAP COLUMN,ROW size WIDTHxHEIGHT")
-        out += word(place_in(f, m[1], m[2])) + bytes((f.num(m[3], 2, 32, "the width"), f.num(m[4], 2, 64, "the height")))
+        at, w, h = place_in(f, m[1], m[2]), f.num(m[3], 2, 32, "the width"), f.num(m[4], 2, 64, "the height")
+        if m[1] != "box":
+            column, row = (at - MAPS[m[1]]) % 64 // 2, (at - MAPS[m[1]]) // 64
+            if column + w > 32:
+                f.fail("the window reaches over the right edge: column %d and width %d; a map has 32 columns" % (column, w))
+            place_in(f, m[1], "0,%d" % (row + h - 1))
+        out += word(at) + bytes((w, h))
     return bytes(out)
 
 
@@ -183,7 +214,9 @@ def labels_in(f, rows):
     out = bytearray((len(rows),))
     for f.number, text in rows:
         m = f.match(r"label +(\w+) +(\S+) +text +([0-9A-Fa-f]+)(?: +colour +(\d+))?", text, "label MAP COLUMN,ROW text NUMBER [colour NUMBER]")
-        out += word(place_in(f, m[1], m[2])) + bytes((f.num(m[4] or "0", 0, 7, "the colour"), f.num(m[3], 0, 127, "the text", 16)))
+        at, n = place_in(f, m[1], m[2]), f.num(m[3], 0, 127, "the text", 16)
+        label_text(f, n, 0 if m[1] == "box" else at % 64 // 2)
+        out += word(at) + bytes((f.num(m[4] or "0", 0, 7, "the colour"), n))
     return bytes(out)
 
 
@@ -217,7 +250,10 @@ def hexes_out(d, _texts):
 def hexes_in(f, rows):
     out = bytearray()
     for f.number, text in rows:
-        out += bytes(f.num(t, 0, 255, "a text", 16) for t in text.split())
+        for t in text.split():
+            out.append(255 if t == "FF" else f.num(t, 0, 127, "a text", 16))
+            if t != "FF":
+                label_text(f, out[-1])
     return bytes(out)
 
 
@@ -281,8 +317,10 @@ def lists_out(data, table):
     return out
 
 
-def lists_in(path, table, sizes):
+def lists_in(path, table, sizes, texts):
+    """texts: texts_by_number"""
     f, out = Lines(path), {}
+    f.texts = texts
     for name, line, rows in f.sections():
         f.number = line
         if name not in table:
@@ -304,9 +342,9 @@ def lists_in(path, table, sizes):
 # ------------------------------------------------------------------------------------------------ the lessons
 
 BUTTONS = {0x8000: "b", 0x4000: "y", 0x2000: "select", 0x1000: "start", 0x0800: "up", 0x0400: "down", 0x0200: "left", 0x0100: "right", 0x0080: "a", 0x0040: "x", 0x0020: "l", 0x0010: "r"}
-# number -> name, parameters: u a number, s a signed one, h a byte in hexadecimal, t a text, k buttons (a word)
+# number -> name, parameters: u a number, s a signed one, h a byte in hexadecimal, t a text, l a line of the menu, k buttons (a word)
 LESSON = [("open_window", "u"), ("close_window", ""), ("await_and_press", "k"), ("await", "k"), ("press", "k"), ("pause", "u"), ("text", "t"), ("hide_figure", ""),
-          ("show_figure", "uuuuh"), ("move_figure", "uss"), ("set_flags", "h"), ("clear_flags", "h"), ("await_text", ""), ("await_text_or_button", ""), ("end", ""), ("line", "u")]
+          ("show_figure", "uuuuh"), ("move_figure", "uss"), ("set_flags", "h"), ("clear_flags", "h"), ("await_text", ""), ("await_text_and_button", ""), ("end", ""), ("line", "l")]
 LESSON_NUMBER = {n: i for i, (n, _p) in enumerate(LESSON)}
 HEAD_LESSON = """; The lessons of the menu (docs/formats/menu.md): scripts that press the buttons and explain. `lesson` says where each of the five begins.
 ; A label is a name with a colon. Commands: %s.""" % ", ".join(n for n, _p in LESSON)
@@ -340,7 +378,7 @@ def lessons_out(data):
                 words.append("%02X" % d[at])
                 note = "   ; " + texts.get(d[at], "").replace("\n", " / ")
             else:
-                words.append({"u": "%d", "s": "%d", "h": "%02X"}[c] % (signed(d[at]) if c == "s" else d[at]))
+                words.append({"u": "%d", "l": "%d", "s": "%d", "h": "%02X"}[c] % (signed(d[at]) if c == "s" else d[at]))
             at += 1
         out.append("    " + " ".join(words) + note)
     if names or at != len(d):
@@ -348,9 +386,20 @@ def lessons_out(data):
     return out
 
 
-def lessons_in(path, base):
+def lesson_texts(scripts):
+    """The numbers of the texts that the lessons show"""
+    at, out, size = 0, set(), {"k": 2}
+    while at < len(scripts):
+        form = LESSON[scripts[at]][1]
+        if form == "t":
+            out.add(scripts[at + 1])
+        at += 1 + sum(size.get(c, 1) for c in form)
+    return out
+
+
+def lessons_in(path, base, texts):
     f, starts, labels, out = Lines(path), {}, {}, bytearray()
-    seen = {name: rows for name, _line, rows in f.sections()}
+    seen = {name: rows for name, _line, rows in f.once()}
     if set(seen) != {"lessons", "scripts"}:
         f.fail("the file has the sections [lessons] and [scripts]")
     last = None
@@ -379,8 +428,14 @@ def lessons_in(path, base):
                 out += word(v)
             elif c == "s":
                 out.append(f.num(w, -128, 127) & 0xFF)
+            elif c == "t":
+                out.append(f.num(w, 0, 127, "the text", 16))
+                if texts[out[-1]] is None:
+                    f.fail("text %02X is in [none] of texts.txt" % out[-1])
+            elif c == "l":
+                out.append(f.num(w, 0, 8, "the line of the menu"))
             else:
-                out.append(f.num(w, 0, 127 if c == "t" else 255, "the text" if c == "t" else "a number", 16 if c in "th" else 10))
+                out.append(f.num(w, 0, 255, "a number", 16 if c == "h" else 10))
     if last != "end":
         f.fail("the scripts must end with `end`")
     for f.number, text in seen["lessons"]:

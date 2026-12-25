@@ -40,3 +40,9 @@ C3:61EF .sizeof(PageFigure)+PageFigure::yPos
 C3:0B9C Sprites
 C3:0BA5 Sprites+2
 C3:0BAD Sprites+1
+# X or Y is the whole address
+C3:2770 $0100
+C3:2807 $0100
+C3:6A02 $0100
+C3:6A09 $0140
+C3:6129 $00

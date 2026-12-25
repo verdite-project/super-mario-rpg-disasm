@@ -1,15 +1,11 @@
 # The kernel of bank C3 and its pages. D = 0. Most cells are free for the next page, and the field and the battle use the same ones: each name is for a part of the bank.
 # Cells of the running page
-7E:0009 1 pageNmiJump            in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=a jml for the interrupt at vblank; the address behind it
-7E:000A 3 pageNmiVector          in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
-7E:000D 1 pageIrqJump            in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=the same for the interrupt of the picture lines
-7E:000E 2 pageIrqVector          in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=its bank is the byte behind it
 7E:0010 2 pagePad1Held               in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=the buttons of the first pad, as $4218 gives them
 7E:0012 2 pagePad2Held               in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=those of the second pad
 7E:0014 2 pagePad1Pressed            in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=those that were not held in the frame before
-7E:0016 2 pagePad2Pressed            in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
+7E:0016 2 pagePad2Pressed        in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=in a lesson the buttons that the player pressed on the first pad; the menu sees those of the lesson
 7E:0018 2 pagePad1Repeated           in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=pagePad1Pressed, and a direction that is held comes again: after 22 frames, then every 6
-7E:001A 2 pagePad2PressedToo         in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=the same as pagePad2Pressed
+7E:001A 2 pagePad2Repeated       in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=pagePad2Pressed, with repeats as pagePad1Repeated; read by nothing
 7E:0040 1 pageService            in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=number of the service of Packing_Call
 7E:0041 1 pageServiceValue       in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
 7E:0042 1 attractMode            in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=not 0: the scenes in front of the title, which a button ends
@@ -45,7 +41,7 @@
 7E:0096 1 map2Pages              in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
 7E:0097 1 map3Pages              in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
 7E:0098 1 pageBrightness         in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
-7E:0099 1 fadeWay                in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=0 none, 1 up, $80 down
+7E:0099 1 fadeWay                in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=0 none, 1 up, bit 7 set down
 7E:009A 1 fadeFrames             in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=frames for each step
 7E:009B 1 fadeCounter            in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78
 7E:009D 1 textIsGrey             in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=what is written gets the other colours
@@ -82,18 +78,19 @@
 7E:0926 1 membersInFront         in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03
 7E:0927 1 goodsCount             in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03
 7E:0928 1 menuLine               in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03 note=the line with the hand, counted from 0
-7E:0929 1 listRow                in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03 note=the row of the cursor in the left list
-7E:092A 1 bagRow                 in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03 note=and in the bag
-7E:092B 1 listAnswer             in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03 note=the member, line or slot chosen before
+7E:0929 1 listRow                in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03 note=the row of the cursor in the left list; in the choice of a name the place in the name
+7E:092A 1 bagRow                 in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03 note=and in the bag; in the choice of a name the column of letters
+7E:092B 1 listAnswer             in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03 note=the member, line or slot chosen before; in the choice of a name the row of letters
 7E:092C 1 otherAnswer            in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03
 7E:092D 1 spellCount             in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03
 7E:092E 1 firstRow               in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03
 7E:092F 1 blinkFrames            in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03
 7E:0931 1 pageList               in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03 note=which list of the page has the cursor; for the files: 0 loading, 1 saving, 2 checking
-7E:0932 1 shopMode               in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03 note=0 no shop, 1 buying, 2 selling
+7E:0932 1 thingFromBag           in=C3:1568-C3:3789 note=page of the equipment: 1 the thing in the hand comes from the bag, 0 it was worn
+7E:0932 1 shopMode               in=C3:3789-C3:7ABE,C3:7B4C-C3:7C03 note=buying: 0 coins, 1 frog coins and each thing once, 2 frog coins; selling: 0 things to use, 1 what can be worn
 7E:0933 1 backgroundDriftX       in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03
 7E:0934 1 backgroundDriftY       in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03
-7E:0935 1 bagColumn              in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03
+7E:0935 1 bagColumn              in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03 note=0 left, 1 right; in the choice of a name the alphabet
 7E:0936 1 bagColumnShown         in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03
 7E:0937 1 bagSlide               in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03 note=columns of tiles that the bag is moved
 7E:0939 1 membersFirst           in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03 note=first member on the picture
@@ -107,11 +104,12 @@
 7E:0944 1 bagCount               in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03
 7E:0945 1 kindWanted             in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03 note=weapon, armor or accessory
 7E:0946 1 thingAtCursor          in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03
-7E:0947 1 thingKind              in=C3:28BE-C3:32C2
+7E:0947 1 thingRestores          in=C3:28BE-C3:32C2 note=bit 7 life, bit 6 points for spells, 0 something else
 7E:0947 1 spellCost              in=C3:32C2-C3:3789
 7E:0947 2 thingPrice             in=C3:3789-C3:4030
 7E:0948 1 thingTargets           in=C3:28BE-C3:3789
-7E:0949 1 bagColumnEmpty         in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03
+7E:0949 1 bagColumnEmpty         in=C3:1568-C3:3789,C3:4030-C3:7ABE,C3:7B4C-C3:7C03 note=1: nothing below the cursor can be chosen
+7E:0949 2 goodSoldBit            in=C3:3789-C3:4030 note=bit of the thing at the cursor in the word 704A, for a thing that is sold once
 7E:094B 2 moneyShown             in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03
 7E:094D 1 redrawInfo             in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03
 7E:094E 1 redrawMembers          in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03
@@ -123,7 +121,7 @@
 7E:0957 2 infoPixel              in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03
 7E:0959 1 infoRow                in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03
 7E:095B 2 chosenThing            in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03
-7E:095D 2 slideFrames            in=C3:1568-C3:542E,C3:6170-C3:7C03
+7E:095D 2 memberInHand           in=C3:1568-C3:542E,C3:6170-C3:7C03 note=record of the member from whom the thing in the hand comes; 0: it comes from the bag
 7E:095D 2 finaleFrames           in=C3:542E-C3:6170
 7E:095F 2 takenFrom              in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03 note=address of the place from which the thing in the hand comes
 7E:0961 2 putTo                  in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03
@@ -146,7 +144,7 @@
 7E:0994 1 nameLength             in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03
 7E:0995 16 nameLetters           in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03
 7E:09A5 1 redrawLists            in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03 note=bit 0 the left list, bit 1 the bag, bit 2 the frame
-7E:09A6 3 cheerStates            in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03 note=for each member on the picture: 1 it is to cheer, 2 it does
+7E:09A6 3 cheerStates            in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03 note=for each member on the picture: 1 it is to cheer, 2 and more it does, counted to 20
 7E:09A9 1 cheerMember            in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03 note=the one whose turn it is in this frame
 7E:09AA 1 lessonRuns             in=C3:1568-C3:542E,C3:6170-C3:7C03
 7E:09AB 2 lessonPlace            in=C3:1568-C3:542E,C3:6170-C3:7C03
@@ -170,10 +168,10 @@
 7E:2600 $300 pieceColours        in=C3:542E-C3:6170 note=the colours of the star pieces from dark to light
 7E:2640 6 lessonWindowTable      in=C3:73CF-C3:7ABE
 7E:2900 30 wornPlaces            in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03 note=addresses of the three things that each of the five members wears
-7E:2940 30 bagCopy               in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03
+7E:2940 30 bagCopy               in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03 note=numbers of the 30 things; on the page of the spells those of the first six spells
 7E:2960 $80 memberCopy           in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03 note=a member with another thing on
 7E:29E0 15 wornMarks             in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03 note=not 0: cannot be chosen
-7E:29F0 4 valueMarks             in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03 note=5 worse, 7 better, 0 the same
+7E:29F0 4 valueMarks             in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03 note=5 better, 7 worse, 0 the same; on the page of the spells what each of the six costs
 7E:2A00 30 bagMarks              in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03 note=not 0: cannot be chosen
 7E:2A20 $5A goods                in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03 of=ShopThing
 7E:3400 368 things               in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 of=Thing
@@ -186,6 +184,10 @@
 7E:7800 $800 membersFrameMap     in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03
 7E:E800 $400 lessonLetters       in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03
 7E:F000 $4E0 infoLetters         in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03
+40:7600 480 starLightShape      in=C3:542E-C3:6170 note=half the width of the light in 240 lines, a word each
+40:7800 448 starLightWindow1    in=C3:542E-C3:6170,C3:C6F1-C3:D123 note=left and right edge for 224 lines, for HDMA
+40:7A00 448 starLightWindow2    in=C3:542E-C3:6170 note=the same for the other window
+7E:F400 480 starShapeDrawn      in=C3:542E-C3:6170 note=the shape as the routine for polygons gives it
 7E:F500 128 nameTiles            in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03 note=letters of the name in the hand as tiles of the layers
 7E:F580 128 flyingLetters        in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03 note=and as sprites
 7F:F8CF 1 backgroundDrift        in=C3:1568-C3:7ABE,C3:7B4C-C3:7C03 note=in the saved game: the way the background of the menu moves
@@ -210,22 +212,23 @@
 7E:09DA 1 windowCloses           in=C3:7C03-C3:92DB
 7E:09DB 2 windowSize             in=C3:7C03-C3:92DB
 7E:09DD 2 flightFrames           in=C3:7C03-C3:92DB
-7E:09DF 2 windowMiddleX          in=C3:7C03-C3:92DB
-7E:09E1 2 windowMiddleY          in=C3:7C03-C3:92DB
+7E:09DF 2 windowOpensAt          in=C3:7C03-C3:92DB note=where the round window opens: x, y
+7E:09E1 2 windowClosesAt         in=C3:7C03-C3:92DB note=where it closes: x, y
 7E:09E3 1 walkFrames             in=C3:7C03-C3:92DB
 7E:09E4 1 worldAreaBefore        in=C3:7C03-C3:92DB
 7E:09E5 1 worldPoint             in=C3:7C03-C3:92DB note=counted through all areas
 7E:09E6 1 worldArea              in=C3:7C03-C3:92DB
 7E:09E7 1 areaFirstPoint         in=C3:7C03-C3:92DB
 7E:09E8 1 worldCell09E8          in=C3:7C03-C3:92DB
-7E:09E9 4 worldWays              in=C3:7C03-C3:92DB note=the points to the right, down, left, up; $FF none
+7E:09E9 4 worldWays              in=C3:7C03-C3:86EF note=the points to the right, down, left, up; $FF none
+7E:09E9 2 overviewIdleFrames     in=C3:86EF-C3:92DB note=frames without a direction; at 600 the map goes back to the hero
 7E:09ED 1 areaPoint              in=C3:7C03-C3:92DB note=counted in the area
 7E:09EE 1 areaPointCount         in=C3:7C03-C3:92DB
 7E:09EF 1 placeNameWidth         in=C3:7C03-C3:92DB
 7E:09F0 1 areaPointBefore        in=C3:7C03-C3:92DB
 7E:09F1 8 overviewHdma1          in=C3:7C03-C3:92DB
 7E:09F9 8 overviewHdma2          in=C3:7C03-C3:92DB
-7E:2200 $200 worldNameLetters    in=C3:7C03-C3:92DB
+7E:2200 $200 overviewShades      in=C3:86EF-C3:92DB note=brightness of the fixed colour for each line
 7E:2800 32 areaPointsX           in=C3:7C03-C3:92DB
 7E:2820 32 areaPointsY           in=C3:7C03-C3:92DB
 7E:C000 $2000 overviewTiles      in=C3:7C03-C3:92DB
@@ -262,7 +265,7 @@
 00:3400 32 pageFigureOrder           in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=the figures sorted by depth
 00:3440 64 letterPicture         in=C3:6700-C3:6A00
 00:3480 64 letterOutline         in=C3:6700-C3:6A00
-00:3500 32 fadedColours          in=C3:7C03-C3:92DB
+00:3500 32 turnedColours         in=C3:86EF-C3:92DB note=a row of 16 colours that goes around
 40:3000 256 eventCells           in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=the words and flags of the events, 7000-70FF for the scripts
 40:35E0 $220 spriteList          in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=as it goes to OAM
 40:3800 $300 newSprites          in=C3:0000-C3:7ABE,C3:7B4C-C3:DE78 note=the sprites that are added in this frame: x, y, tile and the rest

@@ -53,6 +53,7 @@ LISTS = {
     "OrderLabels": (0x622C, 9, "labels", "order of the members"),
     "ArcadeLabels": (0xD5AB, 9, "labels", "game machine: while it runs"), "ArcadeEndLabels": (0xD5B4, 13, "labels", "game machine: at the end"),
 }
+LETTER_WIDTHS = 0xE49280     # TextLetterWidths, of the module text
 TABLE = {n: (k, w) for n, (_a, _s, k, w) in LISTS.items()}
 ALL = {**RANGES, **{n: (0xC30000 + a, s, n) for n, (a, s, _k, _w) in LISTS.items()}}
 TEXT_FILES = ("texts.txt", "names.txt", "world.txt", "lessons.txt", "windows.txt", "colours.txt", "course.txt", "letters.txt")
@@ -167,14 +168,19 @@ def build(rom, top):
     """{range: bytes}"""
     was, out = original(rom), {}
     out.update(T.texts_in(os.path.join(top, "texts.txt")))
-    out.update(T.names_in(os.path.join(top, "names.txt")))
+    texts = T.texts_by_number(out)
+    out.update(T.names_in(os.path.join(top, "names.txt"), rom[LETTER_WIDTHS - 0xC00000:][:0x80]))
     out.update(W.world_in(os.path.join(top, "world.txt")))
     if len(out["world_points"]) // 16 > 56:
         named = [u16(out["place_name_places"], 2 * n) for n in range(56, len(out["world_points"]) // 16)]
         if len(set(named)) != len(named):
             raise MenuError("%s: a new point needs a name of its own in names.txt" % os.path.join(top, "world.txt"))
-    out.update(T.lessons_in(os.path.join(top, "lessons.txt"), RANGES["lesson_scripts"][0] & 0xFFFF))
-    out.update(T.lists_in(os.path.join(top, "windows.txt"), TABLE, {n: len(was[n]) for n in TABLE}))
+    out.update(T.lessons_in(os.path.join(top, "lessons.txt"), RANGES["lesson_scripts"][0] & 0xFFFF, texts))
+    shown = T.lesson_texts(out["lesson_scripts"])
+    for n, text in enumerate(texts):
+        if n not in shown and text and any(c in T.CODES for c in text):
+            raise MenuError("%s: text %02X has a code like {button}, but only a text that a lesson shows can have one" % (os.path.join(top, "texts.txt"), n))
+    out.update(T.lists_in(os.path.join(top, "windows.txt"), TABLE, {n: len(was[n]) for n in TABLE}, texts))
     out.update(F.letters_in(os.path.join(top, "letters.txt")))
     colours = S.colours_in(os.path.join(top, "colours.txt"))
     for block in S.RANGES_HERE:

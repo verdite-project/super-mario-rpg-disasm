@@ -280,7 +280,7 @@ notcode FE:E140-FE:E200
 filler C3:E257-C3:F400      # zeros, then $FF
 filler C3:F7C0-C3:F800      # zeros behind the ten digits
 filler C3:FC40-C4:0000      # $FF
-filler FD:FF58-FE:0000      # rest of the list behind the colours, then zeros
+filler FD:FF58-FE:0000      # zeros behind the colours of the arrows
 filler FE:F603-FE:F700      # zeros behind the texts of the pages
 filler FE:F770-FE:F800      # $FF behind the places on the great map
 filler FE:FBB0-FE:FD00      # behind the last point of the world map
