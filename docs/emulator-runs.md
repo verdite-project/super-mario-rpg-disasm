@@ -68,6 +68,16 @@ their places. Formations 12D and 130 change monsters in their first frames, so t
 
 Some maps stay dark, because their event makes the picture light only at another point of the story. After 60 dark frames without a script the plug-in runs command `70`.
 
+## What the original reads by chance
+
+At two places the original takes something from an address it does not mean, and what is there is another thing in a moved ROM. The plug-in (`even_out`) sets both right in every ROM
+it plays, the original too, so that a comparison judges all the rest of the picture:
+
+- the first colour of a battlefield ([battle.md](battle.md#backgrounds)): the operand at C1:2227 becomes `$F40000`, as in the instruction that reads the other 90 colours;
+- the end of the changes of map 1FE: the last words of the tables at `7E:3800` and `7E:3C00` are never set, so the count of changes is what was there before. The plug-in makes it 0.
+
+A run of `run.py` or `compare.py` with an input script has neither. `audit.py` names C1:2226 among the "reads that reach another byte": it looks at the operand before the change.
+
 ## The battery file
 
 Four slots of `$800` bytes from `40:0000`; the head of `saveslot.py` has every field. `prove` has the game save and compares all 2,046 bytes with the memory they come from, then
