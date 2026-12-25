@@ -7,7 +7,7 @@ says what is special in this game. The jobs: [emulator-runs.md](emulator-runs.md
 python tools/build.py --build-dir build/x --moved                                     two moved ROMs, checked without an emulator
 python tools/game/tablecheck.py --rom build/x-pad/smrpg.sfc                           every pointer of every table, followed
 make sample                                                                           59 jobs on two moved ROMs, a few minutes
-make proof                                                                            258 jobs that run all code any job runs, 15 minutes
+make proof                                                                            258 jobs that run all code any job runs, 20 minutes
 ```
 
 ## The layouts
@@ -75,6 +75,10 @@ The usual form in this game is a constant that is added to a number: `asl a` som
 - `C3:79BB` (`Name_Get`) always copies 14 letters. Behind the last name of a table with shorter names it takes what comes next.
 - `C0:429B` in `event_C91`: the event names an object that is not there. Its number, `$F0`, gives `00:BA00`, which is ROM; the address is the same number in both ROMs.
 - `long_A66`, as it was then: started on a map without its object, it sent an object to a script that is not there. It plays on the right map now.
+
+On `even`, over 48 jobs of `sample.txt`, one thing differs: `C1:5BC8` (`MessageBox_CopyLists`) copies 207 bytes as words, so it takes one byte of what comes next, which nothing uses.
+
+As a test of the tool itself, the address of the names of the things (`C3:79EA`) was set back to the old one in the moved ROM: it was named at once, `C3:799A`. The colours of `C0:56D5` go out by DMA, and there only the picture tells.
 
 `audit.py` lists more than 300 places as "addresses with no origin", "words in data used as addresses" or "reads that reach another byte". They are addresses made of a number and a table (the scripts DE-E1, the texts E2-E4, the
 poses in E5-E7 and F6, the packed blocks). Nearly all of these instructions ran in the jobs above and read the same places. What it lists as "sent to the PPU" are the bytes left over in hidden sprites.

@@ -108,7 +108,7 @@ Which layouts, why these, and what none of them moves: [relocation.md](relocatio
 
 | job list | `pad` | `even` |
 | --- | --- | --- |
-| `sample.txt`, 59 jobs, 55,000 frames | the same picture and sound in all; 57 identical in every channel | 59 identical in every channel |
+| `sample.txt`, 59 jobs, 56,000 frames | the same picture and sound in all; 57 identical in every channel | 59 identical in every channel |
 | `proof.txt`, 258 jobs, 311,000 frames | the same picture in all; 237 identical in every channel | the same picture in all; 257 identical in every channel |
 
 **A picture that differs is a fault**, of the build or of the original. The proof list found five addresses that the database had taken for numbers, which no job of the sample meets: the arrow of the answers (`C0:689D`), the colours of
@@ -163,8 +163,8 @@ A result of the original is stored: the next run of the same job takes no time a
 
 | what to run | jobs | frames | time with 4 processes | code bytes run |
 | --- | --- | --- | --- | --- |
-| `sample.txt` (`make sample` plays it on the original and on moved ROMs) | 59 | 55,000 | 2 to 3 minutes for each ROM | 68 % |
-| `proof.txt` (`make proof`): the fewest jobs that run every byte of code the lists run, chosen by `proof.py` | 258 | 311,000 | 15 minutes for both moved ROMs with 6 processes, 4 more when the original has to be played | 85.9 % |
+| `sample.txt` (`make sample` plays it on the original and on moved ROMs) | 59 | 56,000 | 2 to 3 minutes for each ROM | 68 % |
+| `proof.txt` (`make proof`): the fewest jobs that run every byte of code the lists run, chosen by `proof.py` | 258 | 311,000 | 15 to 20 minutes for both moved ROMs with 6 processes, 5 more when the original has to be played | 85.9 % |
 | all lists | 1901 | 1,712,000 | 70 minutes | 85.9 % |
 
 All 1901 jobs do what they say. They run 84 % of the code of the main processor, 89 % of that of the SA-1 and 93 % of what both run. Of the 4401 pieces of code with a label of their

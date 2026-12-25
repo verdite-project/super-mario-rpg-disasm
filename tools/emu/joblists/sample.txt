@@ -1,5 +1,5 @@
 # Sample for everyday changes: `jobcmp.py run --sample`. Lines: LIST ID  # what the job was chosen for.
-# Chosen by `jobcmp.py sample` (docs/emulator.md, "The sample"). 59 jobs, 54780 frames per ROM; without `group_158`, where the original runs data as code.
+# Chosen by `jobcmp.py sample` (docs/emulator.md, "The sample"). 59 jobs, 56280 frames per ROM; without `group_158`, where the original runs data as code.
 events_f.jsonl event_04F  # action at+each+events+face+map event+warp+z, coverage set forced, group event of events_f.jsonl, input scene, option choices of scene, port 2 none, requires runs, requires started, state party
 events_e.jsonl event_8F5  # group event of events_e.jsonl
 events_c.jsonl event_6C8  # group event of events_c.jsonl
