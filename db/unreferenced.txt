@@ -2,7 +2,6 @@
 # <address> <kind: code / typed / table / codec / raw> <label name (for the reader; the address counts)>
 
 # Target of the unused vectors, which the header gives as 00:82BE
-C0:02BE  code   Vector_Cop
 
 # Dead code (tier 2 in db/seeds.txt)
 C0:02C2  code   sub_C002C2

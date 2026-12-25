@@ -1,0 +1,192 @@
+# Code that the SA-1 runs: alone (sa1), or as well as the main processor (both). All other code belongs to the main processor or is dead.
+# Written by tools/game/processors.py, which holds the starts and follows the code from there. Behind each range: how the SA-1 comes to it.
+C0:0002-C0:0004 sa1  # jsl at C3:CC94
+C0:006D-C0:0088 sa1  # bra at C0:0002
+C0:0765-C0:0772 sa1  # jsr at C0:99E1
+C0:0ABC-C0:0B43 sa1  # jsr at C0:81D8
+C0:0D68-C0:1110 sa1  # jsr at C0:82BC
+C0:1128-C0:118B sa1  # jsr at C0:0E22
+C0:118C-C0:1AC0 sa1  # bpl at C0:112C
+C0:2950-C0:2A14 sa1  # jsr at C0:8318
+C0:2CF0-C0:2DF9 sa1  # jsr at C0:830B
+C0:37E6-C0:38F1 sa1  # jsr at C0:82A0
+C0:3B47-C0:3BB5 sa1  # jsr at C0:831E
+C0:5770-C0:5794 sa1  # jsl at C9:80A1
+C0:5794-C0:5798 both  # jsl at C9:4B7D
+C0:6B16-C0:6B8B sa1  # jsr at C0:8E6F
+C0:6C32-C0:6C5C both  # jsr at C0:E6C4
+C0:6C87-C0:70BD sa1  # jsr at C0:74A6
+C0:7460-C0:7793 sa1  # jsr at C0:8269
+C0:7FA0-C0:7FA8 sa1  # C0:7FA0: reset vector of the SA-1, $2203 (C0:0208)
+C0:8002-C0:80C7 sa1  # jml at C0:7FA4
+C0:8167-C0:8376 sa1  # brl at C0:8038
+C0:83CE-C0:86CB sa1  # jsr at C0:81F6
+C0:8818-C0:9613 sa1  # jsr at C0:823C
+C0:9725-C0:9958 sa1  # jsr at C0:E379
+C0:99AB-C0:99B0 sa1  # jsr at C0:E27E
+C0:99B3-C0:99C6 both  # bra at C0:99AE
+C0:99C6-C0:99EA sa1  # jsr at C0:99AB
+C0:99FE-C0:9A1D both  # bra at C0:99E8
+C0:9A1D-C0:9A22 sa1  # jsr at C0:E2A4
+C0:9A25-C0:9A38 both  # bra at C0:9A20
+C0:9A38-C0:9A57 sa1  # jsr at C0:9A1D
+C0:9A66-C0:9AE8 both  # bra at C0:9A55
+C0:9AE8-C0:A3BD sa1  # jsr at C0:8E4A
+C0:A3BE-C0:B65C sa1  # beq at C0:A38A
+C0:B6A7-C0:B720 sa1  # jsr at C0:832A
+C0:B720-C0:B77D both  # jmp at C0:F7C8
+C0:B7EC-C0:B87B sa1  # jsr at C0:84DB
+C0:B88B-C0:B8AF sa1  # jsr at C0:8263
+C0:B8BA-C0:B8E6 sa1  # jsl at C9:CE34
+C0:B8E6-C0:B97A both  # sta at C0:B8E4
+C0:BC26-C0:BC4A sa1  # jsr at C0:81DB
+C0:BC4A-C0:BCC6 both  # jsr at C0:BD65, at C0:BC6D
+C0:BCD5-C0:BD71 both  # jsr at C0:DF32
+C0:BD87-C0:BD92 both  # bra at C0:BDA8
+C0:BD92-C0:BDAA sa1  # jsr at C0:DF86
+C0:BDAA-C0:C0DA both  # jsr at C0:DF92
+C0:C118-C0:C16F sa1  # jsr at C0:E081
+C0:C16F-C0:C1E9 both  # jsr at C0:E107
+C0:CA45-C0:E3AD sa1  # jsr at C0:1060
+C0:E3BC-C0:E3DB sa1  # jsr at C0:E02F
+C0:E3F4-C0:E45A both  # jsr at C0:E2B2
+C0:E45A-C0:E478 sa1  # jsr at C0:930C
+C0:E490-C0:E4DD sa1  # jsr at C0:E25E
+C0:E4DD-C0:E4F5 both  # jsr at C0:D9F2
+C0:E546-C0:E627 sa1  # jsr at C0:E8DF
+C0:E627-C0:E762 both  # jsr at C0:D857
+C0:E762-C0:E7E6 sa1  # jsr at C0:D806
+C0:E87D-C0:EE35 sa1  # jsr at C0:DC1E
+C0:F5C0-C0:F62E sa1  # jsr at C0:17C0
+C0:F62E-C0:F71C both  # jsr at C0:8E62
+C0:F71C-C0:F75A sa1  # jsl at C9:72BE
+C0:F782-C0:FBCC both  # jsr at C0:81B2
+C1:02A0-C1:02C3 sa1  # jml at C0:8188
+C1:0A0C-C1:0ACE sa1  # arg C1:0262: puts A into this cell
+C1:25D0-C1:2622 sa1  # arg C1:0262: puts A into this cell
+C1:3BCD-C1:3CEF sa1  # arg C1:0262: puts A into this cell
+C1:57E1-C1:5911 sa1  # arg C1:0262: puts A into this cell
+C1:6A53-C1:6BAF sa1  # arg C1:0262: puts A into this cell
+C1:800E-C1:8144 sa1  # arg C1:0262: puts A into this cell
+C1:82A3-C1:82FC sa1  # arg C1:0262: puts A into this cell
+C1:832D-C1:8434 sa1  # arg C1:0262: puts A into this cell
+C1:8668-C1:8779 sa1  # arg C1:0262: puts A into this cell
+C1:8BE8-C1:8C2B sa1  # arg C1:0262: puts A into this cell
+C1:8CEC-C1:8EC3 sa1  # arg C1:0262: puts A into this cell
+C1:8EE6-C1:8FFC sa1  # arg C1:0262: puts A into this cell
+C1:90BB-C1:91B5 sa1  # arg C1:0262: puts A into this cell
+C1:AAEF-C1:ABF7 sa1  # arg C1:0262: puts A into this cell
+C1:ACED-C1:AD5B sa1  # arg C1:0262: puts A into this cell
+C2:0556-C2:05EB sa1  # cell $306E: called by the programs C2:0692 and FF:A51E of command 1
+C2:0692-C2:06AE sa1  # jml at C0:8188
+C2:06CC-C2:06EA sa1  # cell $300D: IRQ vector of the SA-1, $2207, leads to `jml` at 00:000C of its I-RAM
+C2:08FE-C2:0BEB sa1  # cell $306E: called by the programs C2:0692 and FF:A51E of command 1
+C2:1861-C2:1B37 sa1  # cell $306E: called by the programs C2:0692 and FF:A51E of command 1
+C2:6DB6-C2:6DE5 sa1  # jsr at C2:9DBB
+C2:6F98-C2:706C sa1  # jsr at C2:9DCA
+C2:706C-C2:70BA both  # C2:706C: the other constant for this cell: C2:73CD, stored behind the `bra`
+C2:7400-C2:76D6 sa1  # jsr at C2:9DC4
+C2:76EE-C2:77B0 sa1  # jmp at C2:76D3
+C2:77F0-C2:7E0F sa1  # jmp at C2:77AD
+C2:7E8F-C2:8056 sa1  # jsr at C2:9DC7
+C2:8076-C2:89F2 sa1  # jmp at C2:804E, at C2:8080
+C2:8F5B-C2:8F74 sa1  # cell $306E: called by the programs C2:0692 and FF:A51E of command 1
+C2:907C-C2:9092 sa1  # cell $3076: called by the IRQ handlers C2:06CC and FF:A558 of the SA-1
+C2:9D8E-C2:9DEA sa1  # cell $306E: called by the programs C2:0692 and FF:A51E of command 1
+C2:9E89-C2:9EA5 sa1  # cell $3076: called by the IRQ handlers C2:06CC and FF:A558 of the SA-1
+C2:D237-C2:D30C sa1  # cell $306E: called by the programs C2:0692 and FF:A51E of command 1
+C2:D324-C2:D3A5 sa1  # bpl at C2:D305
+C2:D3D2-C2:D4FE sa1  # jmp at C2:D309
+C2:D6B0-C2:D6D0 sa1  # jsr at C2:D4E2
+C2:D6D6-C2:D6F2 sa1  # jmp at C2:D6CD
+C2:D6FC-C2:D763 sa1  # jmp at C2:D6CD
+C2:D769-C2:DC49 sa1  # jsr at C2:D748
+C3:0322-C3:0331 both  # jsr at C3:DD6B
+C3:0407-C3:042B both  # jsr at C3:A0E6
+C3:0565-C3:0586 both  # jsr at C3:128A
+C3:0597-C3:0651 sa1  # jml at C0:8188
+C3:0688-C3:06D1 sa1  # brl at C3:06FD
+C3:06FA-C3:0700 sa1  # jml at C0:8188
+C3:0700-C3:0721 both  # jsr at C3:C652
+C3:0DA1-C3:0E11 sa1  # jml at C0:8188
+C3:0E78-C3:0FF0 sa1  # jml at C0:8188
+C3:1042-C3:10C0 sa1  # jsr at C3:0FC4
+C3:10E3-C3:12DC sa1  # jml at C0:8188
+C3:12E2-C3:1353 sa1  # jsr at C3:10E5
+C3:13BF-C3:1437 sa1  # jml at C0:8188
+C3:143E-C3:146D sa1  # jml at C0:8188
+C3:1484-C3:1568 sa1  # jml at C0:8188
+C3:5833-C3:5927 sa1  # jml at C0:8188
+C3:5B8E-C3:5BB0 sa1  # jml at C0:8188
+C3:5C84-C3:5D80 sa1  # jml at C0:8188
+C3:5D8E-C3:5DDD sa1  # jsr at C3:5B95
+C3:610E-C3:6170 sa1  # jml at C0:8188
+C3:68DD-C3:699B sa1  # jml at C0:8188
+C3:8354-C3:8416 sa1  # jml at C0:8188
+C3:8B08-C3:8B4E sa1  # jml at C0:8188
+C3:8B82-C3:8BD6 sa1  # jml at C0:8188
+C3:9FF8-C3:A02C sa1  # jml at C0:8188
+C3:A0C8-C3:A180 sa1  # jml at C0:8188
+C3:A209-C3:A3D8 sa1  # jml at C0:8188
+C3:A813-C3:A81D sa1  # jsr at C3:A894
+C3:A81D-C3:A836 both  # jsr at C3:A8A7
+C3:A843-C3:A8CF sa1  # jml at C0:8188
+C3:C0C9-C3:C1A5 sa1  # jml at C0:8188
+C3:C3BD-C3:C3C3 sa1  # rts at C3:145A
+C3:C3C9-C3:C427 sa1  # rts at C3:C631
+C3:C42D-C3:C45F sa1  # rts at C3:C631
+C3:C465-C3:C499 sa1  # rts at C3:C631
+C3:C49F-C3:C4D3 sa1  # rts at C3:C631
+C3:C4D7-C3:C539 sa1  # rts at C3:C631
+C3:C54B-C3:C551 sa1  # rts at C3:145A
+C3:C557-C3:C56E sa1  # rts at C3:C631
+C3:C57C-C3:C65E sa1  # jmp at C3:C3C0, at C3:C61E
+C3:C69E-C3:C6B4 sa1  # jsr at C3:D0F4
+C3:CC94-C3:CC9B sa1  # jml at C0:8188
+C3:D0BC-C3:D0C2 sa1  # rts at C3:145A
+C3:D0CA-C3:D0FF sa1  # rts at C3:C631
+C3:D5C8-C3:D60A sa1  # jml at C0:8188
+C3:D6FA-C3:D70F sa1  # jml at C0:8188
+C3:D72A-C3:D737 sa1  # jml at C0:8188
+C3:D79C-C3:D81D sa1  # jsr at C3:D703
+C3:D829-C3:D869 sa1  # jsr at C3:D706
+C3:D879-C3:D894 sa1  # jmp at C3:DAC0
+C3:D89A-C3:D96A sa1  # rts at C3:D88D
+C3:D970-C3:D99D sa1  # rts at C3:D88D
+C3:D9A3-C3:DAC3 sa1  # rts at C3:D88D
+C3:DAC9-C3:DB97 sa1  # rts at C3:D88D
+C3:DB9F-C3:DC13 sa1  # rts at C3:D88D
+C3:DC19-C3:DCB5 sa1  # rts at C3:D88D
+C3:DCF1-C3:DCF7 sa1  # rts at C3:D858
+C3:DCFF-C3:DD59 sa1  # rts at C3:D88D
+C3:DD61-C3:DE78 sa1  # rts at C3:D88D
+C9:4000-C9:4CF9 sa1  # jsl at C0:0EAD
+C9:4D0C-C9:4E34 sa1  # jsl at C0:81EC
+C9:4E34-C9:4E9F both  # lda at C9:4E30
+C9:4ED2-C9:4EFA sa1  # jsr at C9:4DE0
+C9:4EFA-C9:4F18 both  # lda at C9:4EF6
+C9:7062-C9:7450 sa1  # jsl at C0:8295
+C9:79C7-C9:8472 sa1  # jsl at C0:10A2
+C9:8474-C9:B263 sa1  # bne at C9:8460
+C9:B265-C9:B694 sa1  # bra at C9:B201
+C9:B696-C9:B704 sa1  # bra at C9:B636
+C9:B706-C9:C052 sa1  # jsr at C9:B6AB
+C9:C054-C9:C401 sa1  # jsr at C9:BEEF
+C9:C405-C9:D0AE sa1  # jsr at C9:7EF8
+C9:D62E-C9:E02E sa1  # jsl at C0:82DA
+DD:A067-DD:A10E sa1  # jsl at C0:8344
+DD:A185-DD:A376 sa1  # jsl at C0:82F1
+DD:A37A-DD:AB46 sa1  # bra at DD:A374, at DD:A37E
+FF:A51E-FF:A53A sa1  # jml at C0:8188
+FF:A558-FF:A576 sa1  # cell $300D: IRQ vector of the SA-1, $2207, leads to `jml` at 00:000C of its I-RAM
+FF:A979-FF:A98F sa1  # cell $3076: called by the IRQ handlers C2:06CC and FF:A558 of the SA-1
+FF:AECE-FF:AFE6 sa1  # jsr at FF:B6D8
+FF:AFF4-FF:B002 sa1  # jmp at FF:AFDB
+FF:B006-FF:B12B sa1  # jmp at FF:AFFF
+FF:B12F-FF:B208 sa1  # jmp at FF:B128
+FF:B20C-FF:B2F6 sa1  # jmp at FF:B205
+FF:B2FA-FF:B3AE sa1  # jmp at FF:B2F3
+FF:B3B2-FF:B47E sa1  # jmp at FF:B3AB
+FF:B482-FF:B5E3 sa1  # jmp at FF:B47B
+FF:B6D1-FF:B6F8 sa1  # cell $306E: called by the programs C2:0692 and FF:A51E of command 1
+00:0460-00:0467 sa1  # jsl at C0:AAB9
