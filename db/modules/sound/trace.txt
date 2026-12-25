@@ -6,3 +6,8 @@ ptrimm C4:0758 bank=@C4:075D      # stored to soundParam1-3, which SndCmd_LoadIn
 ptrimm C4:078F bank=@C4:0794      # the same registers, given back to the caller
 seed C4:036A m8 x16 t2      # a lone rts behind a jmp; nothing refers to it
 seed C4:05CB m8 x16 t2      # lda f:$C40920 / sta $01 in front of an rts: the same as C4:05DC; nothing refers to it
+# The objects of the sound lie one behind the other, over the bank edges, and the codec lays them out anew in this range
+unit C4:2826-C9:4000      # sets of effects, priorities, songs, samples
+unit D4:6000-D4:8000      # samples
+unit DC:8000-DC:EA00      # samples
+notptr C4:2748-C4:274B      # entry 0 of the songs: song 0 is none, and at C1:8010 is code

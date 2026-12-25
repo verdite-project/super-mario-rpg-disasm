@@ -143,6 +143,7 @@ C4:0347 routine SndCmd_StopAll
 C4:034F routine SndCmd_RestartSong
 C4:035C local start
 C4:0365 routine SndCmd_SetLoopKey
+C4:036A routine Sound_UnusedReturn
 C4:036B routine SndCmd_ReadSongState
 C4:0370 routine SndCmd_SetMono
 C4:037E routine SndCmd_SetPriorityMask
@@ -177,6 +178,7 @@ C4:0541 local nextTriple
 C4:056F routine SndCmd_LoadEffects
 C4:057B entry SoundEffects_Load
 C4:05A5 local sendNow
+C4:05CB routine SoundEffects_UnusedReadCount
 C4:05D1 entry SoundEffects_AreLoaded
 C4:05D2 routine SndCmd_LoadEffectsAlways
 C4:05DC entry SoundEffects_ReadCount
@@ -220,8 +222,6 @@ C4:0893 table Sound_Commands
 C4:08F3 table Sound_HigherCommands
 C4:0915 data Instruments_Common
 C4:0920 data SoundEffects_SetCount
-C4:0921 table SoundEffects_Sets
-C4:092A table SoundEffects_Priorities
 C4:0933 data Sound_DriverName
 C4:0939 routine Sound_RunTask
 C4:095B local free
@@ -272,14 +272,4 @@ C4:0CF0 local skipOnly
 C4:0CF2 local findEnd
 C4:0CFA local found
 C4:0CFE routine SndCmd_QueueInstrument
-C4:0D0D data Sound_Program
-C4:2333 table Sample_Table
-C4:248F table Sample_LoopOffsets
-C4:2577 table Sample_Envelopes
-C4:265F table Sample_Tunings
 C4:2747 data Song_Count
-C4:2748 table Song_Table
-C4:2826 data SoundEffects_Field
-C4:3E26 data SoundEffects_Battle
-C4:5426 data SoundPriorities_Field
-C4:54A6 data SoundPriorities_Battle
