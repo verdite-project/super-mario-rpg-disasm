@@ -72,6 +72,8 @@ def parse(path, kinds, first={}):
                 raise BattleError("%s: there are the numbers %d to %d of '%s', not %d" % (where, first.get(kind, 0), many - 1, kind, number))
             if number in out[kind]:
                 raise BattleError("%s: '%s' stands there twice" % (where, line))
+            if symbol == "none":
+                raise BattleError("%s: 'none' stands for nothing in all files; this needs another word" % where)
             if symbol and not WORD.match(symbol):
                 raise BattleError("%s: '%s' is no word of small letters, digits and _" % (where, symbol))
             now = out[kind][number] = Section(where, kind, number, symbol)
@@ -130,11 +132,12 @@ class Names:
 
 
 class Field:
-    """A number of `bits` bits from bit `shift` of the byte or word at `at` on. size: bytes that are read. times: the file has the number times this."""
+    """A number of `bits` bits from bit `shift` of the byte or word at `at` on. size: bytes that are read. times: the file has the number times this. last: the greatest number that makes
+    sense, when the bits have room for more."""
 
-    def __init__(self, name, at, text, size=1, shift=0, bits=None, signed=False, usual=0, times=1):
+    def __init__(self, name, at, text, size=1, shift=0, bits=None, signed=False, usual=0, times=1, last=None):
         self.name, self.at, self.text, self.size, self.shift, self.signed, self.usual, self.times = name, at, text, size, shift, signed, usual, times
-        self.bits = 8 * size if bits is None else bits
+        self.bits, self.last = 8 * size if bits is None else bits, last
 
     def mask(self):
         return ((1 << self.bits) - 1) << self.shift
@@ -151,7 +154,7 @@ class Field:
         return str(v * self.times)
 
     def read(self, text, where, names):
-        low, high = (-(1 << self.bits - 1), (1 << self.bits - 1) - 1) if self.signed else (0, (1 << self.bits) - 1)
+        low, high = (-(1 << self.bits - 1), (1 << self.bits - 1) - 1) if self.signed else (0, (1 << self.bits) - 1 if self.last is None else self.last)
         v = number(text, where, low * self.times, high * self.times)
         if v % self.times:
             raise BattleError("%s: a multiple of %d, not %d" % (where, self.times, v))
@@ -183,7 +186,7 @@ class Flags(Field):
 
 
 class Choice(Field):
-    """words: {value: word}; another value is a number."""
+    """words: {value: word}; another value is a number. Where a word is a number itself (10 per cent), only the words count."""
 
     def __init__(self, name, at, text, words, size=1, shift=0, bits=None, usual=0):
         super().__init__(name, at, text, size, shift, bits, usual=usual)
@@ -196,7 +199,7 @@ class Choice(Field):
         for v, w in self.words.items():
             if w == text:
                 return v
-        if re.match(r"[-$\d]", text):
+        if re.match(r"[-$\d]", text) and not any(w.isdigit() for w in self.words.values()):
             return super().read(text, where, names)
         raise BattleError("%s: not one of %s: '%s'" % (where, ", ".join(self.words.values()), text))
 

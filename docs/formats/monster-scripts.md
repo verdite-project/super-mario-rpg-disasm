@@ -36,7 +36,7 @@ Both must be true for attack 5; when one is not, the line behind `else` runs. An
 the script, so the codec refuses it.
 
 Numbers can stand for all words. `none` in `random_attack`, `random_thing` and `random_spell` is a place that does nothing (`$FB`): the
-monster then has no action. `bytes $F5` writes any command that has no form of its own.
+monster then has no action. `bytes $F5` writes any command that has no form of its own; its numbers are taken as they are.
 
 ## Commands
 

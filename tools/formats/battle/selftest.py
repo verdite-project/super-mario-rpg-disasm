@@ -34,7 +34,13 @@ BAD = [
     ("monsters.txt", r"^  speed = \d+$", "  speed = 4\n  speed = 5", r"speed stands there twice"),
     ("monsters.txt", r"^  height = \d+$", "  height = 17", r"height: a multiple of 16"),
     ("monsters.txt", r"^  nullElements = .*$", "  nullElements = water", r"not one of ice, thunder, fire, jump: 'water'"),
-    ("monsters.txt", r"^  capture = .*$", "  capture = 60", r"capture: 60 is not in 0 to 3"),
+    ("monsters.txt", r"^  capture = .*$", "  capture = 60", r"capture: not one of 0, 10, 50, 100: '60'"),
+    ("monsters.txt", r"^  capture = .*$", "  capture = 1", r"not one of 0, 10, 50, 100"),
+    ("monsters.txt", r"^  evade = \d+$", "  evade = 101", r"101 is not in 0 to 100"),
+    ("monsters.txt", r"^monster 5 \w+$", "monster 5 none", r"'none' stands for nothing"),
+    ("monsters.txt", r"^monster 5 \w+$", "monster 5 terrapin", r"monster 0 and 5 have the same word terrapin"),
+    ("monsters.txt", r"^  nullElements = .*$", "  nullElements = ice,", r"not one of ice, thunder, fire, jump: ''"),
+    ("monsters.txt", r'^  name = ".*"$', '  name = "A[$100]"', r"no word \[\$100\]"),
     ("monsters.txt", r"^  bonusChance = .*$", "  bonusChance = 11", r"bonusChance is 0 to 10"),
     ("monsters.txt", r"^  becomes = .*$", "  becomes = no_such_thing", r"no thing 'no_such_thing'"),
     ("monsters.txt", r'^  name = ".*"$', '  name = "FOURTEENLETTER"', r"name: 14 letters, there is room for 13"),
@@ -50,15 +56,23 @@ BAD = [
     ("monsters.txt", r"^  records = 0, 1,", "  records = 0, 0,", r"every number from 0 to 255 once"),
     ("attacks.txt", r"^  strength = \d$", "  strength = 8", r"strength: 8 is not in 0 to 7"),
     ("attacks.txt", r"^attack 200 (\w+)$", r"attack 200 \1\n  chance = 5", r"attack has no field chance"),
+    ("attacks.txt", r"^  states = .*$", "  states = asleep, dead", r"not one of silent, .*: 'dead'"),
     ("packs.txt", r"^  formations = .*$", "  formations = 1, 2", r"three numbers"),
     ("packs.txt", r"^  formations = .*$", "  formations = 1, 2, 512", r"512 is not in 0 to 511"),
     ("formations.txt", r"^  place1 = .*$", "  place1 = no_such_monster, 1, 2", r"no monster 'no_such_monster'"),
     ("formations.txt", r"^  place1 = (.*)$", r"  place1 = \1, asleep", r"and perhaps 'hidden'"),
+    ("formations.txt", r"^  place1 = .*$", "  place1 = terrapin, 256, 2", r"256 is not in 0 to 255"),
+    ("formations.txt", r"^  place1 = .*$", "  place1 = terrapin, 25, 2\n  free1 = terrapin, 3, 3", r"free1: the place is taken"),
+    ("formations.txt", r"^  escape = .*$", "  escape = 2", r"not one of 80, 50, 20, no: '2'"),
     ("formations.txt", r"^  song = .*$", "  song = song_01", r"a formation can have song_\d\d, "),
     ("things.txt", r"^  window = .*$", "  window = 9, 8, 14, 22", r"none smaller than the one before"),
     ("things.txt", r"^  attack = .*$", "  attack = 128", r"attack: 128 is not in -128 to 127"),
     ("things.txt", r"^  wearers = .*$", "  wearers = nobody", r"not one of"),
     ("things.txt", r"^  special = .*$", "  special = magic", r"not one of none, capture"),
+    ("things.txt", r"^thing 41 (\w+)$", r"thing 41 \1\n  window = 1, 2, 3, 4", r"thing has no field window"),
+    ("things.txt", r'^  description = ".*"$', '  description = "one[next]"', r"no word \[next\]"),
+    ("spells.txt", r"^spell 27 (\w+)$", r'spell 27 \1\n  description = "x"', r"spell has no field description"),
+    ("spells.txt", r"^  chance = \d+$", "  chance = 200", r"200 is not in 0 to 100"),
     ("spells.txt", r"^  element = .*$", "  element = fire, fire", r"fire twice"),
     ("members.txt", r"^  things = .*$", "  things = " + ", ".join(["none"] * 31), r"30 places"),
     ("levels.txt", r"^  growth_mario = .*$", "  growth_mario = 5, 16, 2, 2, 2", r"16 is not in 0 to 15"),
@@ -189,7 +203,7 @@ def play(build):
         place = 0xC00000 + f.read().index(text)
     jobs = os.path.join(ROOT, build, "jobs.jsonl")
     with open(jobs, "w", encoding="utf-8", newline="\n") as f:
-        f.write(json.dumps({"id": "edited", "state": "build/states/base/party.mss", "frames": 7000, "seed": 3, "profile": "fight",
+        f.write(json.dumps({"id": "edited", "state": "build/states/base/party.mss", "frames": 14000, "seed": 3, "profile": "fight",
                             "action": {"party": [0, 1, 2], "level": {"all": 8}, "formation": "%03X" % FORMATION}}) + "\n")
     logs = {}
     procs = []
@@ -212,10 +226,14 @@ def play(build):
 
     new, original = M.Rules(rom, tree), M.Rules(rom)
     done, casts, wrong_new, wrong_old = [], 0, 0, 0
+    able = True                                             # until the monster is silent or has no FP for the spell: then its spells hit nobody
     for event in C.events(logs["b"]):
+        if event[0] == "turn" and able:
+            me = M.Fighter(M.State(event[3]), 0xFC00)
+            able = not me.states & M.STATE_SILENT and me.fp >= 4
         what, differences = C.compare(new, event)
         wrong_new += bool(differences)
-        if what in ("monster's attack", "monster's spell"):
+        if able and what in ("monster's attack", "monster's spell"):
             done.append(("attack" if what == "monster's attack" else what, M.State(event[3]).cell("actionNumber") & 0xFF))
         if what == "monster's spell":
             casts += 1
