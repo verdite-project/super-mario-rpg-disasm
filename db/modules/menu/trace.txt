@@ -1,7 +1,11 @@
-# Texts of the pages: words that hand over an address
+# Lists of lines that the pages draw: a count, then records of four bytes. The address goes through $60 as a number of bank C3.
 ptrarg C3:6A15 $60 bank=C3
 ptrarg C3:6F0A $60 bank=C3
+# Steps of a movement: a duration and two distances, ended by a duration of zero. The routine keeps the address at 7E:095F.
 ptrarg C3:48EE Y bank=C3
+# Corners and edges of a frame, four words of the tile map each
 ptrarg C3:6EB6 X bank=C3
+# The words at FE:EF00 count from FE:F000
 ptrimm C3:6511 bank=FE
+# The list EquipValueLabels
 ptrimm C3:2344 bank=C3

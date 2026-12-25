@@ -548,7 +548,7 @@ C3:7770 routine Lesson_SendEmptyPlanes
 C3:777C data UnreadRts
 C3:777D routine Lesson_DrawText
 C3:77CE routine Member_GetBit
-C3:77DC data MemberBits
+C3:77DC data MenuMemberBits
 C3:77E2 routine Item_GetRecord
 C3:77F7 routine Member_GetSaved
 C3:7803 routine Item_GetKind

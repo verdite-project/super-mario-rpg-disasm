@@ -11,7 +11,7 @@ C3:1702 MenuLines,$7E0000  # mvn bank of C3:1702
 C3:183C .loword(Frame_MoveBackground)  # ptrarg Y of the call at C3:183F
 C3:19B1 .loword(EquipWindow)  # ptrarg $60 of the call at C3:19B6
 C3:19C4 .loword(BagWindow)  # ptrarg $60 of the call at C3:19C9
-C3:2344 .loword(EquipValueLabels)  # ptrimm, trace.txt:7
+C3:2344 .loword(EquipValueLabels)  # ptrimm, trace.txt:11
 C3:28D6 .loword(ItemsWindows)  # ptrarg $60 of the call at C3:28DB
 C3:28E6 .loword(BagWindow)  # ptrarg $60 of the call at C3:28EB
 C3:2E46 .loword(StatusLabels)  # ptrarg $60 of the call at C3:2E50
@@ -50,12 +50,12 @@ C3:5659 .loword(PathHopIn)  # ptrarg Y of the call at C3:565C
 C3:5929 .loword(data_E50148)  # xptr X holds the address, used as the index of C3:592C
 C3:5CA7 .loword(StarRing)  # ptr24 low word to C3:5CA7, used by [$0062]
 C3:5CAC ^StarRing  # ptr24 bank byte of the pointer at C3:5CA7
-C3:5F25 .loword(Frame_SendFinalePictures)  # ptrimm, seeds.txt:162
+C3:5F25 .loword(Frame_SendFinalePictures)  # ptrimm, seeds.txt:161
 C3:5FEA .loword(Frame_MoveBackground)  # ptrarg Y of the call at C3:5FED
 C3:602E .loword(FinaleWindow)  # ptr24 low word to C3:602E, used by [$4372]
 C3:6034 ^FinaleWindow  # ptr24 bank byte of the pointer at C3:602E
 C3:61B7 .loword(OrderLabels)  # ptrarg $60 of the call at C3:61C1
-C3:6511 .loword(data_FEF000)  # ptrimm, trace.txt:6
+C3:6511 .loword(data_FEF000)  # ptrimm, trace.txt:9
 C3:6C1C .loword(data_FDFF00)  # mvn source of C3:6C25
 C3:6C25 data_FDFF00,$7E0000  # mvn bank of C3:6C25
 C3:6DC9 ^data_E49300  # ptr24 bank byte of the pointer at C3:6DCD

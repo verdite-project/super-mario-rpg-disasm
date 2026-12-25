@@ -1,0 +1,44 @@
+# The tables of the battle, rebuilt by tools/formats/battle/cli.py from assets/battle/: docs/formats/battle-data.md.
+# Written by `python tools/formats/battle/cli.py manifest`.
+!build {python} tools/formats/battle/cli.py build --build-dir {build}
+
+F9:0026  +$200  {build}/assets/battle/monster_addresses.bin  label=Monster_Addresses
+F9:0226  +$1000  {build}/assets/battle/monster_records.bin  label=Monster_Records
+F9:1226  +$204  {build}/assets/battle/attack_records.bin  label=Attack_Records
+F9:142A  +$200  {build}/assets/battle/reward_addresses.bin  label=Reward_Addresses
+F9:162A  +$600  {build}/assets/battle/reward_records.bin  label=Reward_Records
+F9:222A  +$800  {build}/assets/battle/pack_records.bin  label=Pack_Records
+F9:2AAA  +$600  {build}/assets/battle/formation_records.bin  label=Formation_Records
+F9:59F4  +$B60  {build}/assets/battle/attack_names.bin  label=Attack_Names
+F9:6554  +$200  {build}/assets/battle/speech_addresses.bin  label=Speech_Addresses
+F9:6754  +$2B7D  {build}/assets/battle/speech_texts.bin  label=Speech_Texts
+F9:92D1  +$D00  {build}/assets/battle/monster_names.bin  label=Monster_Names
+F9:9FD1  +$200  {build}/assets/battle/thought_addresses.bin  label=Thought_Addresses
+F9:A1D1  +$1473  {build}/assets/battle/thought_texts.bin  label=Thought_Texts
+F9:B644  +$200  {build}/assets/battle/backdrop_records.bin  label=Backdrop_Records
+F9:B844  +$100  {build}/assets/battle/backdrop_events.bin  label=Backdrop_Events
+F9:B944  +$100  {build}/assets/battle/monster_sizes.bin  label=Monster_Sizes
+F9:BA44  +$100  {build}/assets/battle/map_backdrops.bin  label=Map_Backdrops
+F9:BB44  +$100  {build}/assets/battle/monster_bonuses.bin  label=Monster_Bonuses
+F9:BC44  +$14  {build}/assets/battle/field_experience.bin  label=Field_Experience
+F9:C000  +$3400  {build}/assets/battle/formation_places.bin  label=Formation_Places
+FA:002C  +$B5  {build}/assets/battle/new_game.bin  label=NewGame_State
+FA:014D  +$1200  {build}/assets/battle/thing_records.bin  label=Thing_Records
+FA:134D  +$32  {build}/assets/battle/member_names.bin  label=Member_Names
+FA:137F  +$780  {build}/assets/battle/spell_names.bin  label=Spell_Names
+FA:1AFF  +$3A  {build}/assets/battle/level_experience.bin  label=Level_Experience
+FA:1B39  +$1B3  {build}/assets/battle/level_growth.bin  label=Level_Growth
+FA:1CEC  +$1B3  {build}/assets/battle/level_bonuses.bin  label=Level_Bonuses
+FA:20F1  +$600  {build}/assets/battle/spell_records.bin  label=Spell_Records
+FA:26F1  +$5C  {build}/assets/battle/notice_addresses.bin  label=Notice_Addresses
+FA:274D  +$2B3  {build}/assets/battle/notice_texts.bin  label=Notice_Texts
+FA:2B80  +$36  {build}/assets/battle/spell_text_addresses.bin  label=SpellText_Addresses
+FA:2BB6  +$36A  {build}/assets/battle/spell_texts.bin  label=SpellText_Texts
+FA:2F20  +$200  {build}/assets/battle/thing_text_addresses.bin  label=ThingText_Addresses
+FA:3120  +$FD2  {build}/assets/battle/thing_texts.bin  label=ThingText_Texts
+FA:40F2  +$200  {build}/assets/battle/thing_prices.bin  label=Thing_Prices
+FA:42F5  +$91  {build}/assets/battle/level_spells.bin  label=Level_Spells
+FA:438A  +$A0  {build}/assets/battle/weapon_timing.bin  label=Weapon_Timing
+FA:442A  +$B5  {build}/assets/battle/demo_state.bin  label=Demo_State
+FA:44DF  +$210  {build}/assets/battle/shop_records.bin  label=Shop_Records
+FA:46EF  +$F00  {build}/assets/battle/thing_names.bin  label=Thing_Names

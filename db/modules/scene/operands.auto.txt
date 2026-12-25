@@ -35,7 +35,7 @@ C3:C86E .loword(Packed_StarScreenTable+4)  # xptr X holds the address, used as t
 C3:C8F6 .loword(Packed_StarScreenTable+14)  # xptr X holds the address, used as the index of C3:CD1C
 C3:C8FF .loword(Packed_StarScreenTable+12)  # xptr X holds the address, used as the index of C3:CD1C
 C3:C908 .loword(Packed_StarScreenTable+12)  # xptr X holds the address, used as the index of C3:CD1C
-C3:C971 .loword(StarFlashes)  # ptrimm, trace.txt:7
+C3:C971 .loword(StarFlashes)  # ptrimm, trace.txt:8
 C3:C978 .loword(StarNoFlashes)  # xcell stored to $0A7A, which indexes C3:C9CC
 C3:C9DC .loword(GlitterFast)  # xcell stored to $0A7A, which indexes C3:C9CC
 C3:C9EC .loword(GlitterSlow)  # xcell stored to $0A7A, which indexes C3:C9CC
@@ -82,7 +82,7 @@ FF:A6A0 .loword(ParadePictureRegisters)  # xptr Y holds the address, used as the
 FF:A6A9 .loword(ParadeCpuRegisters)  # xptr Y holds the address, used as the index of FF:A127
 FF:A740 .loword(data_FFBBFF)  # ptr24 low word to FF:A740, used by [$00EA]
 FF:A745 ^data_FFBBFF  # ptr24 bank byte of the pointer at FF:A740
-FF:A85E .loword(UnusedCycleList)  # ptrimm, trace.txt:8
+FF:A85E .loword(UnusedCycleList)  # ptrimm, trace.txt:9
 FF:A98F .loword(Packed_Parade000)  # ptr24 low word to FF:A98F, used by [$00A0]
 FF:A994 ^Packed_Parade000  # ptr24 bank byte of the pointer at FF:A98F
 FF:AA3C .loword(Packed_Parade002)  # ptr24 low word to FF:AA3C, used by [$00A0]
