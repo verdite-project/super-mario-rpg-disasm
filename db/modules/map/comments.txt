@@ -42,7 +42,7 @@ C0:2682 head One step of several work records. In: X = address of the first, $80
 C0:2682 head 0; out the same. Clobbers A, X, Y, $80, $82-$85.
 C0:26E5 head A step of a row that fades from one picture to the next: the SA-1 mixes the two rows (command $14). When a
 C0:26E5 head fade is over, the next goal is fetched, and the row stays as it is in this frame. In: X = address of the
-C0:26E5 head work record. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X, Y, $82-$83.
+C0:26E5 head work record. 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, Y, $82-$83.
 C0:27A5 head Puts the row as it is and the first picture into the two buffers of a fade and goes on to the next picture.
 C0:27A5 head In: X = address of the work record. Out: as Map_NextColourPicture. 8-bit A, 16-bit index; out the same.
 C0:27A5 head Clobbers A, Y.
