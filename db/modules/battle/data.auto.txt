@@ -1,5 +1,18 @@
 # Pointer fields derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
 # Words/longs inside data or codec ranges that the generator writes as label references.
+C1:5912 +$2 ptr16 bank=C1  # ptrfield, trace.txt:13
+C1:5915 +$2 ptr16 bank=C1  # ptrfield, trace.txt:14
+C1:5918 +$2 ptr16 bank=C1  # ptrfield, trace.txt:15
+C1:591C +$2 ptr16 bank=C1  # ptrfield, trace.txt:16
+C1:591F +$2 ptr16 bank=C1  # ptrfield, trace.txt:17
+C1:5922 +$2 ptr16 bank=C1  # ptrfield, trace.txt:18
+C1:5926 +$2 ptr16 bank=C1  # ptrfield, trace.txt:19
+C1:5929 +$2 ptr16 bank=C1  # ptrfield, trace.txt:20
+C1:592C +$2 ptr16 bank=C1  # ptrfield, trace.txt:21
+C1:592F +$2 ptr16 bank=C1  # ptrfield, trace.txt:22
+C1:5933 +$2 ptr16 bank=C1  # ptrfield, trace.txt:23
+C1:5936 +$2 ptr16 bank=C1  # ptrfield, trace.txt:24
+C1:5939 +$2 ptr16 bank=C1  # ptrfield, trace.txt:25
+C1:593C +$2 ptr16 bank=C1  # ptrfield, trace.txt:26
 C1:7E1F +$24 ptr16 bank=C1  # loaded at C1:7DC2, used as the index of C1:7DEC
-C2:D3A5 +$A ptr16 bank=C2  # loaded at C2:D381 into pointer $00E4
-C2:D4FE +$24 ptr16 bank=C2  # loaded at C2:D2E0 into pointer $00E8
+C1:7E23 +$20 ptr16 bank=C1  # ptrfield, trace.txt:12
