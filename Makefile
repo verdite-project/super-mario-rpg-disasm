@@ -2,7 +2,7 @@
 PYTHON ?= python
 BUILD  ?= build/default
 
-.PHONY: all setup build check trace lint moved sample clean
+.PHONY: all setup build check trace lint moved sample proof clean
 
 all: build
 
@@ -29,9 +29,16 @@ check:
 moved:
 	$(PYTHON) tools/build.py --build-dir $(BUILD) --moved
 
+# the two layouts that keep the clocks of the SA-1 (docs/relocation.md)
+LAYOUTS = --layout pad=pad=16,data=16 --layout even=shuffle=1,keep=2
+
 # the jobs of [emulator] sample in game.toml, on the original and on both moved ROMs
 sample:
-	$(PYTHON) tools/emu/movedcheck.py $(BUILD)-moved --sample
+	$(PYTHON) tools/emu/movedcheck.py $(BUILD)-moved --sample $(LAYOUTS)
+
+# the jobs that together run all code that any job runs
+proof:
+	$(PYTHON) tools/emu/movedcheck.py $(BUILD)-moved --list tools/emu/joblists/proof.txt $(LAYOUTS)
 
 clean:
 	$(PYTHON) tools/build.py --build-dir $(BUILD) --clean -q
