@@ -5,7 +5,7 @@
 seed 00:82BE m16 x16 t1      # Cop, Brk, EmulationCop
 seed 00:FF90 m8 x8 t1      # Reset
 # The second processor (SA-1): its reset stub beside the one of the main processor
-seed 00:FFA0 m8 x8 t1      # SA-1 reset
+seed 00:FFA0 m8 x8 t1 cpu=sa1      # SA-1 reset
 # C3:0044 is the way out of a whole programme of bank C3 (plp, rtl to the caller of C3:0000), and some routines take it from inside. Their own callers go on
 # only after their `rts`, which leaves these widths.
 returns C3:2E8E m16 x16
@@ -25,18 +25,18 @@ setmx C3:488C m8 x16      # C3:48D2 comes back with a 16-bit A only when the car
 # Whoever stores one of these addresses stores his own bank behind it (C2, C3 and FF with and/ora).
 hook $0009 ptr16 m16 x16
 hook $000D ptr16 m16 x16
-hook $3005 ptr16 m8 x16
-immslot C1:0262-C1:02A0 $3005 m8 x16      # the old address is put back behind it
-hook $3009 ptr16 m16 x16
-hook $300D ptr16 m16 x16
+hook $3005 ptr16 m8 x16 cpu=sa1
+immslot C1:0262-C1:02A0 $3005 m8 x16 cpu=sa1      # the old address is put back behind it
+hook $3009 ptr16 m16 x16 cpu=sa1
+hook $300D ptr16 m16 x16 cpu=sa1
 # Handlers behind the ones in C2:0656-06E9 and FF:A4E2-A575, called with pea and jmp (cell) in 16 bits
-hook $306E ptr16 m16 x16      # program of the SA-1 (C2:06A3, FF:A52F)
+hook $306E ptr16 m16 x16 cpu=sa1      # program of the SA-1 (C2:06A3, FF:A52F)
 hook $3070 ptr16 m16 x16      # NMI (C2:0668, FF:A4F4)
 hook $3072 ptr16 m16 x16      # IRQ from the SA-1 (C2:0686, FF:A512)
-hook $3074 ptr16 m16 x16      # NMI of the SA-1 (C2:06C0, FF:A54C): nobody sets it
-hook $3076 ptr16 m16 x16      # IRQ of the SA-1 (C2:06DE, FF:A56A)
+hook $3074 ptr16 m16 x16 cpu=sa1      # NMI of the SA-1 (C2:06C0, FF:A54C): nobody sets it
+hook $3076 ptr16 m16 x16 cpu=sa1      # IRQ of the SA-1 (C2:06DE, FF:A56A)
 # Y = the program in bank C3 that the SA-1 runs with command 1; the main processor waits at 7E:FA00
-immarg C3:0651 Y m8 x16
+immarg C3:0651 Y m8 x16 cpu=sa1
 
 # Programs copied to RAM as they are: loops in which the main processor waits for the SA-1
 overlay 7F:F760 copy150 C0:09F2      # mvn in C0:09DF
@@ -49,9 +49,9 @@ overlay 00:0800 copy10 C2:8F51 C2:9C9F FF:A88F      # word by word at C2:8CCA, a
 skipcall 00:3062
 
 # Command 1 of the SA-1 calls the program whose address the main processor has put behind the `jml` in I-RAM (`hook $3005`, `immarg C3:0651`)
-ijump C0:8188 C2:0692 FF:A51E C1:02A0 C3:0597 C3:06FA C3:0DA1 C3:0E78 C3:10E3 C3:13BF C3:143E C3:1484 C3:5833 C3:5B8E C3:5C84 C3:68DD C3:8354 C3:8B08 C3:8B82 C3:9FF8 C3:A0C8 C3:A0DD C3:A209 C3:A843 C3:D5C8 C3:D6FA C3:D72A
-hook $3098 ptr16 m16 x16      # C1:0262 has the SA-1 call C1:02A0, which jumps here: the routine in A at C1:0262
-immarg C1:0262 A slot=$3098 m16 x16
+ijump C0:8188 C2:0692 FF:A51E C1:02A0 C3:0597 C3:06FA C3:0DA1 C3:0E78 C3:10E3 C3:13BF C3:143E C3:1484 C3:5833 C3:5B8E C3:5C84 C3:610E C3:68DD C3:8354 C3:8B08 C3:8B82 C3:9FF8 C3:A0C8 C3:A0DD C3:A209 C3:A843 C3:C0C9 C3:CC94 C3:D5C8 C3:D6FA C3:D72A
+hook $3098 ptr16 m16 x16 cpu=sa1      # C1:0262 has the SA-1 call C1:02A0, which jumps here: the routine in A at C1:0262
+immarg C1:0262 A slot=$3098 m16 x16 cpu=sa1
 ijump C1:02C0 slot=$3098
 # Loop over the records of a battle: $68 is the place where it goes on, one for each of two ways to pass over a record
 ptrimm C2:0BF9 bank=C2
@@ -61,7 +61,7 @@ ijump C2:0D11 C2:0C01 C2:0C1E
 # Bank C3. Four cells from $A0 hold routines that the NMI handler calls each frame (C3:013E, by `rts`); C3:015B puts Y into a free one, C3:018A takes it out
 immarg C3:015B Y m8 x16
 ptrarg C3:018A Y bank=C3
-ijump C3:0152 C3:0287 C3:02B5 C3:0CFF C3:0FF0 C3:1F63 C3:4B38 C3:5964 C3:5981 C3:59BF C3:59CD C3:5A6E C3:5ADD C3:5F11 C3:5F30 C3:6012 C3:604C C3:6064 C3:60C9 C3:610E C3:6607 C3:668A C3:6D12 C3:7145 C3:770B C3:8022 C3:8416 C3:861E C3:8B4E C3:8BD6 C3:9FCB C3:AF91 C3:B09D C3:B51E C3:B53E C3:BB13 C3:BB7B C3:BBD2 C3:BC15 C3:BCD6 C3:BD28 C3:BE20 C3:BE74 C3:BFFE C3:C08B C3:C0C9 C3:C35E C3:CA10 C3:CAE6 C3:CB71 C3:CC7D C3:CC94 C3:D001 C3:D04D C3:D2FF C3:D64D
+ijump C3:0152 C3:0287 C3:02B5 C3:0CFF C3:0FF0 C3:1F63 C3:4B38 C3:5964 C3:5981 C3:59BF C3:59CD C3:5A6E C3:5ADD C3:5F11 C3:5F30 C3:6012 C3:604C C3:6064 C3:60C9 C3:6607 C3:668A C3:6D12 C3:7145 C3:770B C3:8022 C3:8416 C3:861E C3:8B4E C3:8BD6 C3:9FCB C3:AF91 C3:B09D C3:B51E C3:B53E C3:BB13 C3:BB7B C3:BBD2 C3:BC15 C3:BCD6 C3:BD28 C3:BE20 C3:BE74 C3:BFFE C3:C08B C3:C35E C3:CA10 C3:CAE6 C3:CB71 C3:CC7D C3:D001 C3:D04D C3:D2FF C3:D64D
 # States of an object of bank C3: a word for each value of its byte 1, counted from -1; C3:D879 jumps to it (`rts`)
 codetable C3:D894-C3:D89A m8 x16 site=C3:D88D
 ptrimm C3:D88E bank=C3
@@ -105,7 +105,7 @@ codetable C3:C6BD-C3:C6F1 m8 x16 stride=10 site=C3:145A
 codetable C3:D092-C3:D0BC m8 x16 stride=10 site=C3:145A
 codetable C3:BBF7-C3:BBF9 m8 x16 stride=10 site=C3:145A
 codetable C3:BF3B-C3:BF47 m8 x16 stride=10 site=C3:145A
-seed C0:818C m8 x16 t1 entry      # the called program comes back here (`rtl`): C0:8184 pushes C0 and $818B
+seed C0:818C m8 x16 t1 entry cpu=sa1      # the called program comes back here (`rtl`): C0:8184 pushes C0 and $818B
 
 # Buttons in the menus of C1: C1:0DDA takes a table in X and the pressed buttons in A, and counts from bit 15 to the first one that is set. The first of the 13
 # words is for no button; $0000 means the same as the first. Every `jmp $0DDA` has the `ldx` of its table in front of it.
