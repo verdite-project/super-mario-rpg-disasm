@@ -1,0 +1,7 @@
+# States of a scene: a duration and a routine each. C3:BA7F reads the duration and C3:BA95 calls the routine, both from the start of the table.
+unit C3:BA99-C3:BAC9
+# Lists for C3:C65E: a count, then records of ten bytes that are read with an index from the count on
+unit C3:BBEE-C3:BBF9
+unit C3:BF32-C3:BF47
+unit C3:C6B4-C3:C6F1
+unit C3:D089-C3:D0BC

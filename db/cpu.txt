@@ -1,4 +1,3 @@
 # Which processor runs which code, where the way from the starts (`cpu=sa1` in seeds.txt) does not tell it: python tools/snesdis.py cpu
 C1:2592-C1:25D0 main      # the SA-1's program C1:25D0 has a `bpl` to it at C1:260E, taken with a step above 0 ($3FA4): the main processor's part, which gives command 1
-C2:706C-C2:7093 both      # put into $306E at C2:73CD, stored behind the `bra`
 window main $01

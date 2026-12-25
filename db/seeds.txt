@@ -113,7 +113,6 @@ codetable C3:C6BD-C3:C6F1 m8 x16 stride=10 site=C3:145A
 codetable C3:D092-C3:D0BC m8 x16 stride=10 site=C3:145A
 codetable C3:BBF7-C3:BBF9 m8 x16 stride=10 site=C3:145A
 codetable C3:BF3B-C3:BF47 m8 x16 stride=10 site=C3:145A
-seed C2:D2C6 m16 x16 t1      # put into $306E at C2:E631, which runs, and at C2:A188, which is dead
 seed C0:818C m8 x16 t1 entry cpu=sa1      # the called program comes back here (`rtl`): C0:8184 pushes C0 and $818B
 
 # Buttons in the menus of C1: C1:0DDA takes a table in X and the pressed buttons in A, and counts from bit 15 to the first one that is set. The first of the 13

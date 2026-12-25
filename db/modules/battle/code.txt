@@ -16,9 +16,8 @@ code C1:015A-C1:0160 m16 x16 t1
 code C1:0160-C1:02A0 m8 x16 t1
 immptr C1:0276 C1:02A0 cpu=sa1
 immptr C1:0276 C1:02A0 cpu=sa1
-code C1:02A0-C1:02B7 m8 x16 t1
-code C1:02B7-C1:02BF m16 x16 t2
-code C1:02BF-C1:02C0 m8 x16 t2
+code C1:02A0-C1:02BF m8 x16 t1
+code C1:02BF-C1:02C0 m8 x16 t1
 code C1:02C0-C1:03A5 m16 x16 t1
 immptr C1:036E C1:0374 slot=$0408 minus1 entry D=$0400 DB=$7E
 immptr C1:0387 C1:038D slot=$0408 minus1 entry D=$0400 DB=$7E
@@ -71,13 +70,13 @@ immptr C1:0CAE C1:0CB4 slot=$0408 minus1 entry D=$0400 DB=$7E
 immptr C1:0CB4 C1:0CBA slot=$0408 minus1 entry D=$0400 DB=$7E
 immptr C1:0CF4 C1:0CFA slot=$0408 minus1 entry D=$0400 DB=$7E
 code C1:0D6C-C1:0E70 m16 x16 t1
-code C1:0E70-C1:0F48 m16 x16 t2
+code C1:0E70-C1:0EDF m16 x16 t2
 immptr C1:0E7D C1:0E83 slot=$0408 minus1 entry D=$0400 DB=$7E
 immptr C1:0EA2 C1:0EA8 slot=$0408 minus1 entry D=$0400 DB=$7E
-code C1:0F48-C1:0FD4 m16 x16 t1
+code C1:0EDF-C1:0FD4 m16 x16 t1
 code C1:0FD4-C1:0FDB m8 x16 t1
-code C1:0FDB-C1:1028 m16 x16 t2
-code C1:1028-C1:1055 m8 x16 t1
+code C1:0FDB-C1:0FEA m16 x16 t2
+code C1:0FEA-C1:1055 m16 x16 t1
 code C1:1055-C1:1058 m8 x16 t1
 code C1:1058-C1:10B8 m16 x16 t1
 code C1:10B8-C1:10C6 m8 x16 t1
@@ -346,13 +345,11 @@ immptr C1:7FF0 C1:800E slot=$3098 cpu=sa1
 jumptable C1:814E-C1:8164 site=C1:814B bank=C1 m16 x16
 code C1:8164-C1:816D m16 x16 t1
 jumptable C1:816D-C1:8183 site=C1:816A bank=C1 m16 x16
-code C1:8183-C1:89BD m16 x16 t1
+code C1:8183-C1:92C4 m16 x16 t1
 immptr C1:8290 C1:82A3 slot=$3098 cpu=sa1
 immptr C1:8318 C1:832D slot=$3098 cpu=sa1
 immptr C1:8653 C1:8668 slot=$3098 cpu=sa1
-code C1:89BD-C1:89D5 m16 x16 t2
 immptr C1:89C7 C1:89CD slot=$0408 minus1 entry D=$0400 DB=$7E
-code C1:89D5-C1:92C4 m16 x16 t1
 immptr C1:8B09 C1:8B0F slot=$0408 minus1 entry D=$0400 DB=$7E
 immptr C1:8B19 C1:8BE8 slot=$3098 cpu=sa1
 immptr C1:8BDE C1:8EE6 slot=$3098 cpu=sa1
@@ -376,50 +373,37 @@ immptr C1:9FFC C1:A002 slot=$0408 minus1 entry D=$0400 DB=$7E
 code C1:A02F-C1:A03C m16 x16 t2
 jumptable C1:A03C-C1:A056 site=C1:0DFF bank=C1 m16 x16
 code C1:A056-C1:A0B9 m16 x16 t1
-code C1:A0B9-C1:A0F9 m8 x8 t1
+code C1:A0B9-C1:A112 m8 x8 t1
 immptr C1:A0E1 C1:A0E7 slot=$0408 minus1 entry D=$0400 DB=$7E
 immptr C1:A0F0 C1:A0F6 slot=$0408 minus1 entry D=$0400 DB=$7E
-code C1:A0F9-C1:A112 m16 x16 t2
 code C1:A129-C1:A138 m16 x16 t1
 jumptable C1:A138-C1:A152 site=C1:0DFF bank=C1 m16 x16
 code C1:A152-C1:A1AD m16 x16 t1
-code C1:A1AD-C1:A1E2 m8 x8 t1
+code C1:A1AD-C1:A209 m8 x8 t1
 immptr C1:A1BB C1:A1C1 slot=$0408 minus1 entry D=$0400 DB=$7E
 immptr C1:A1D9 C1:A1DF slot=$0408 minus1 entry D=$0400 DB=$7E
-code C1:A1E2-C1:A209 m16 x16 t2
 immptr C1:A202 C1:A208 slot=$0408 minus1 entry D=$0400 DB=$7E
 code C1:A254-C1:A280 m16 x16 t2
 code C1:A280-C1:A28C m16 x16 t2
 code C1:A28C-C1:A299 m16 x16 t1
 jumptable C1:A299-C1:A2B3 site=C1:0DFF bank=C1 m16 x16
 code C1:A2B3-C1:A3EE m16 x16 t1
-code C1:A3EE-C1:A422 m8 x16 t1
-code C1:A422-C1:A43C m16 x16 t2
+code C1:A3EE-C1:A492 m8 x16 t1
 immptr C1:A425 C1:A42B slot=$0408 minus1 entry D=$0400 DB=$7E
-code C1:A43C-C1:A44E m16 x16 t1
 immptr C1:A43C C1:A442 slot=$0408 minus1 entry D=$0400 DB=$7E
-code C1:A44E-C1:A46E m16 x16 t2
-code C1:A46E-C1:A492 m16 x16 t1
 code C1:A4AC-C1:A4BB m16 x16 t1
 jumptable C1:A4BB-C1:A4D5 site=C1:0DFF bank=C1 m16 x16
-code C1:A4D5-C1:A567 m16 x16 t1
+code C1:A4D5-C1:A589 m16 x16 t1
 immptr C1:A55E C1:A564 slot=$0408 minus1 entry D=$0400 DB=$7E
-code C1:A567-C1:A589 m16 x16 t2
 code C1:A5A3-C1:A5B0 m16 x16 t1
 jumptable C1:A5B0-C1:A5CA site=C1:0DFF bank=C1 m16 x16
-code C1:A5CA-C1:A637 m16 x16 t1
-code C1:A637-C1:A64D m16 x16 t2
-code C1:A64D-C1:A65F m16 x16 t1
+code C1:A5CA-C1:A66D m16 x16 t1
 immptr C1:A64D C1:A653 slot=$0408 minus1 entry D=$0400 DB=$7E
-code C1:A65F-C1:A66D m16 x16 t2
 immptr C1:A663 C1:A669 slot=$0408 minus1 entry D=$0400 DB=$7E
 code C1:A68A-C1:A697 m16 x16 t1
 jumptable C1:A697-C1:A6B1 site=C1:0DFF bank=C1 m16 x16
-code C1:A6B1-C1:A726 m16 x16 t1
-code C1:A726-C1:A73C m16 x16 t2
-code C1:A73C-C1:A74E m16 x16 t1
+code C1:A6B1-C1:A75C m16 x16 t1
 immptr C1:A73C C1:A742 slot=$0408 minus1 entry D=$0400 DB=$7E
-code C1:A74E-C1:A75C m16 x16 t2
 immptr C1:A752 C1:A758 slot=$0408 minus1 entry D=$0400 DB=$7E
 code C1:A78F-C1:A79C m16 x16 t1
 jumptable C1:A79C-C1:A7B6 site=C1:0DFF bank=C1 m16 x16
@@ -652,6 +636,7 @@ code C2:6E5E-C2:6E68 m16 x16 t2
 code C2:6E68-C2:6F09 m16 x16 t1
 code C2:6F09-C2:6F40 m8 x16 t2
 code C2:6F40-C2:73F0 m16 x16 t1
+immptr C2:73CD C2:706C cpu=sa1
 immptr C2:73D2 C2:7093 cpu=sa1
 code C2:7400-C2:7437 m16 x16 t1
 code C2:7437-C2:7461 m8 x16 t1
