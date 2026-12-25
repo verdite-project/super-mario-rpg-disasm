@@ -93,6 +93,10 @@ def errors(where):
         edit_layer(top, c, "ground", "ground", 40, 2)
         edit_layer(top, d, "ground", "ground", 40, 3)
     some = "maps/%03X.txt" % next(m for m in range(L.MAPS) if "\nway to" in text(top, "maps/%03X.txt" % m))
+
+    def map_with(pattern):
+        return next(name for name in ("maps/%03X.txt" % m for m in range(L.MAPS)) if re.search(pattern, text(top, name), re.M))
+    thing, chest, monster = map_with(r"^group kind=thing .*start=\S+ .*meets=(?!.* stop=)"), map_with("^group kind=chest"), map_with("^group kind=monster")
     tables, blocks = "tables", "blocks"
     cases = [
         ("one tile map drawn in two ways", blocks, "one block", (two_layers, "sets/%03d/layers.tmx" % b), "sets/%03d/layers.tmx" % a),
@@ -113,6 +117,33 @@ def errors(where):
         ("a change of the picture that is too small", tables, "numbers", swap("maps/%03X.txt" % next(m for m in range(L.MAPS) if "\ntiles" in text(top, "maps/%03X.txt" % m)),
                                                                                 r"^(tiles .*) width=\d+", r"\1 width=30")),
         ("a kept change behind one that is not", tables, "in front of", swap("maps/1FE.txt", r"\Z", "".join("cells x=3 y=5%s width=1 height=1\n  ground 1\n" % k for k in ("", " kept")))),
+        ("a word in front of the parts", tables, "not understood", swap(thing, r"^group ", "group 5 ")),
+        ("a group without its kind", tables, "needs one kind=", swap(thing, r"^group kind=thing", "group")),
+        ("a kind that does not exist", tables, "no word person", swap(thing, r"^group kind=thing", "group kind=person")),
+        ("a figure with the word of another one", tables, "with this number it is", swap(thing, r"^(group .*)figure=\w+?_(\d+) ", r"\1figure=nobody_\2 ")),
+        ("a figure that the table does not have", tables, "goes from 0 to 511", swap(thing, r"^(group .*)figure=\S+", r"\1figure=512")),
+        ("a script that does not exist", tables, "list.py scripts", swap(thing, r"^(group .*)script=\S+", r"\1script=walks")),
+        ("a start that does not exist", tables, "one of press", swap(thing, r"^(group .*)start=\S+", r"\1start=jump")),
+        ("a start that the game does not know", tables, "goes from 0 to 12", swap(thing, r"^(group .*)start=\S+", r"\1start=13")),
+        ("a word twice", tables, "stands there twice", swap(thing, r"^(group .*)meets=\S+", r"\1meets=hero,hero")),
+        ("a number for words", tables, "words with commas", swap(thing, r"^(group .*)meets=\S+", r"\1meets=8")),
+        ("a stop that does not exist", tables, "one of waits", swap(thing, r"^(group kind=thing .*)", r"\1 stop=never")),
+        ("bits that have a word, as `other`", tables, "belong to no part", swap(thing, r"^(group kind=thing .*)", r"\1 other=$F")),
+        ("seventeen objects in a group", tables, "1 to 16 objects", swap(thing, r"^(  object .*\n)", r"\1" * 17)),
+        ("a battle for a thing", tables, "knows no part battle", swap(thing, r"^(  object .*)", r"\1 battle+=1")),
+        ("a chest without its content", tables, "holds is missing", swap(chest, r"^(  object .*) holds=\d+", r"\1")),
+        ("a chest with `script+`", tables, "knows no part script+", swap(chest, r"^(  object .*)", r"\1 script+=1")),
+        ("a monster without its battle", tables, "battle is missing", swap(monster, r"^(group kind=monster .*) battle=\d+", r"\1")),
+        ("a monster with the event of a thing", tables, "goes from $010 to $017", swap(monster, r"^(group kind=monster .*) event=\S+", r"\1 event=$050")),
+        ("a graphics set that does not exist", tables, "goes from 0 to 155", swap(some, r"^map graphics=\d+", "map graphics=156")),
+        ("a list of colours that does not exist", tables, "goes from 0 to 126", swap(some, r"^(look .*)$", r"\1 moving_tiles=127")),
+        ("a map whose right edge is left of the left one", tables, "less than left", swap(some, r"^edges left=\d+ top=(\d+) right=\d+", r"edges left=9 top=\1 right=8")),
+        ("twenty-nine objects on a map", tables, "room for 28", swap(thing, r"^group ", "".join("group kind=thing figure=0 script=0\n" + "  object x=1 y=1 level=0\n" * n for n in (16, 13)) + "group ")),
+        ("a mask too many", tables, "room for 24", swap(some, r"\Z", "mask kind=1 x=1 y=1 level=1\n" * 25)),
+        ("more pictures of masks than the game keeps", tables, "room for 16", swap("maps/1FE.txt", r"\Z", "".join("mask kind=%d x=1 y=1 level=1\n" % k for k in range(20)))),
+        ("more cells with ways than the game keeps", tables, "room for 128", swap(some, r"^(way .*?)( cells=\d+ goes=\w+)?$", r"\1 cells=128 goes=up\n\1 cells=2 goes=up")),
+        ("a list of moving colours without lines", tables, "is empty", swap(some, r"^look .*$", "look screens=0 moving_colours=90")),
+        ("seven tiles that move at once", tables, "at most 6 lines", swap("moving_tiles.txt", r"^(  tiles .*\n)", r"\1" * 7)),
         ("a kind of ground that is missing", tables, "is missing", swap("ground0.txt", r"^ground 7 .*$", "")),
         ("a colour that does not exist", tables, "no colour", swap("colours.txt", r"^  row 1 \S+", "  row 1 32/0/0")),
     ]
@@ -145,6 +176,7 @@ def errors(where):
 def change(top):
     """Edits in all kinds of files. The lists get longer than the room behind them in their place, the blocks pack worse"""
     dice, last = random.Random(5), None
+    figures = [w for n, w in sorted(R.object_words("figure").items()) if n < 200]
     for m in range(L.MAPS - 1):
         name = "maps/%03X.txt" % m
         t = text(top, name)
@@ -160,13 +192,16 @@ def change(top):
             new.append(row)
             if m % 16 == 0 and row.startswith(("way ", "mask ", "floor ")):
                 new.append(row)
+            if m % 16 == 3 and row.startswith("group kind=thing"):          # words of all kinds
+                new[-1] = re.sub(r"figure=\S+", "figure=" + dice.choice(figures), re.sub(r" (start|stop)=\S+", "", row)) + " start=any stop=slides"
         if m % 40 == 1:
             new += ["tiles x=3 y=4 width=9 height=2", "  layer1 " + " / ".join(" ".join(str(dice.randrange(512)) for _ in range(9)) for _ in range(2)),
                     "cells x=3 y=5 width=5 height=1", "  ground " + " ".join(str(dice.randrange(1024)) for _ in range(5))]
         if new != rows:
             put(top, name, "\n".join(new) + "\n")
     t = text(top, "moving_tiles.txt")
-    put(top, "moving_tiles.txt", re.sub(r"^(  tiles .*)$", r"\1\n\1", t, count=3, flags=re.M))
+    lists = [x + x.split("\n", 1)[1] if 1 <= x.count("  tiles ") <= 3 and i < 9 else x for i, x in enumerate(re.split(r"^(?=list )", t, flags=re.M))]     # twice as long
+    put(top, "moving_tiles.txt", "".join(lists))
     t = text(top, "moving_colours.txt")
     put(top, "moving_colours.txt", t + "list 40\n  turn speed=3 row=2 first=1 last=6\n")
     for n in (3, 17):

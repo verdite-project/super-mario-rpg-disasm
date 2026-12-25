@@ -44,8 +44,8 @@ C1:3A0B Empty2Kb,$7E0000  # mvn bank of C1:3A0B
 C1:438C .loword(LayerFx02_BurstSizes)  # xcell stored to $3FAC, which indexes C1:43C0
 C1:43C9 .loword(LayerFx02_BurstSizes)  # xptr X holds the address, used as the index of C1:43C0
 C1:44BE .loword(data_F4D008)  # xptr adc base, then the index of C1:44CA
-C1:522C .loword(data_FDFF00)  # mvn source of C1:5232
-C1:5232 data_FDFF00,$7E0000  # mvn bank of C1:5232
+C1:522C .loword(LabelColours)  # mvn source of C1:5232
+C1:5232 LabelColours,$7E0000  # mvn bank of C1:5232
 C1:5287 .loword(data_FDF000)  # ptr24 low word to C1:5287, used by [$4302]
 C1:528D ^data_FDF000  # ptr24 bank byte of the pointer at C1:5287
 C1:52AB .loword(MessageBox_Frame1)  # ptr24 low word to C1:52AB, used by [$4302]
@@ -153,22 +153,22 @@ C2:06BD .loword(BattleSa1_LeaveNmi-1)  # retaddr pushed for RTS/RTL, $06C2+1 is 
 C2:06DB .loword(BattleSa1_LeaveIrq-1)  # retaddr pushed for RTS/RTL, $06E0+1 is the instruction after the jump
 C2:0BF9 .loword(BattleObject_NextOfAll)  # ptrimm, seeds.txt:65
 C2:0C16 .loword(BattleObject_NextNotFrozen)  # ptrimm, seeds.txt:66
-C2:248B .loword(data_C3FC02)  # mvn source of C2:2495
-C2:2495 data_C3FC02,$000000  # mvn bank of C2:2495
-C2:2F57 .loword(data_C3FC02)  # mvn source of C2:2F61
-C2:2F61 data_C3FC02,$000000  # mvn bank of C2:2F61
+C2:248B .loword(BattleNumberColours+2)  # mvn source of C2:2495
+C2:2495 BattleNumberColours+2,$000000  # mvn bank of C2:2495
+C2:2F57 .loword(BattleNumberColours+2)  # mvn source of C2:2F61
+C2:2F61 BattleNumberColours+2,$000000  # mvn bank of C2:2F61
 C2:3DE1 .loword(MemberSlots)  # ptr24 low word to C2:3DE1, used by [$00E8]
 C2:3DE6 ^MemberSlots  # ptr24 bank byte of the pointer at C2:3DE1
 C2:3DF7 .loword(MonsterSlots)  # ptr24 low word to C2:3DF7, used by [$00E8]
 C2:3DFC ^MonsterSlots  # ptr24 bank byte of the pointer at C2:3DF7
-C2:4E7F .loword(data_C3FC02)  # mvn source of C2:4E89
-C2:4E89 data_C3FC02,$000000  # mvn bank of C2:4E89
-C2:6B4E .loword(data_C3FC22)  # mvn source of C2:6B57
-C2:6B57 data_C3FC22,$000000  # mvn bank of C2:6B57
-C2:6F27 .loword(data_C3F800)  # ptr24 low word to C2:6F27, used by [$4302]
-C2:6F2D ^data_C3F800  # ptr24 bank byte of the pointer at C2:6F27
-C2:6F52 .loword(data_C3F800)  # ptr24 low word to C2:6F52, used by [$4302]
-C2:6F58 ^data_C3F800  # ptr24 bank byte of the pointer at C2:6F52
+C2:4E7F .loword(BattleNumberColours+2)  # mvn source of C2:4E89
+C2:4E89 BattleNumberColours+2,$000000  # mvn bank of C2:4E89
+C2:6B4E .loword(BattleNumberColours+34)  # mvn source of C2:6B57
+C2:6B57 BattleNumberColours+34,$000000  # mvn bank of C2:6B57
+C2:6F27 .loword(BattleNumberTiles)  # ptr24 low word to C2:6F27, used by [$4302]
+C2:6F2D ^BattleNumberTiles  # ptr24 bank byte of the pointer at C2:6F27
+C2:6F52 .loword(BattleNumberTiles)  # ptr24 low word to C2:6F52, used by [$4302]
+C2:6F58 ^BattleNumberTiles  # ptr24 bank byte of the pointer at C2:6F52
 C2:73CD .loword(BattleSprite_LeaveBack)  # ptrimm, trace.txt:2
 C2:8CF0 .loword(data_C20369)  # xptr Y holds the address, used as the index of C2:0231
 C2:8CF9 .loword(data_C203E6)  # xptr Y holds the address, used as the index of C2:0231

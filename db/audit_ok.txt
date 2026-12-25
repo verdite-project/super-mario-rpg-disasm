@@ -1,0 +1,6 @@
+# What tools/emu/audit.py finds in the pages and scenes, looked at: it needs nothing.
+C3:0053 Cart_SetUpLight switches a table of the HDMA on in the middle of a frame: until the next one the channel sends the direct page
+C3:005C the same
+C3:9FC4 the same
+C3:B4E7 the same
+C3:79BB Name_Get takes 14 letters also of names that are shorter; nameLength ends what is shown

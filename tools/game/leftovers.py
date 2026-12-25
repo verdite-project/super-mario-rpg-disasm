@@ -1,11 +1,11 @@
-"""Proof for the leftovers of older builds in the ROM (`filler` lines of db/seeds.txt).
+"""Proof for the leftovers of older builds in the ROM (`filler` lines of the database).
 
     python tools/game/leftovers.py
 
 At the end of some banks, and behind the last table of one, stands what an older build of the same bank had there: the same
 code a few hundred bytes further down than its place today. For each range this prints which share of its bytes stands, in
 runs of six bytes or more, somewhere else in the ROM, and at which distance most of them do. Addresses inside the code differ
-between the two builds, so the share cannot be whole.
+between the two builds, so the share cannot be whole. A small share, or none: no leftover, but data that nothing reads.
 """
 import collections
 import os
@@ -45,6 +45,9 @@ def main():
         if end - start <= RUN:
             continue
         same, distances = twins(rom, start, end)
+        if not distances:
+            print("%06X-%06X %4d bytes: nothing of it stands elsewhere" % (first, first + end - start, end - start))
+            continue
         (distance, runs), = distances.most_common(1)
         print("%06X-%06X %4d bytes: %d%% stand elsewhere too, %d runs at %+d" % (first, first + end - start, end - start, 100 * same // (end - start), runs, distance))
 

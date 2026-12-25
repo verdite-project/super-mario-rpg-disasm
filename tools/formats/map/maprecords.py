@@ -3,6 +3,8 @@
 decode(rom) -> {path below assets/map: [rows]};  encode(top) -> {name of a range: bytes}
 """
 import collections
+import functools
+import importlib.util
 import os
 import re
 
@@ -29,13 +31,13 @@ def _layer(word, shift, repeat, whole, follow, speed, stays, bits, *more):
 
 
 MAP_LINES = [
-    Record("map", 18, [F("graphics", 0, 9, always=True), F("name", 9, 7, none=127)], _mask((0, 16))),
+    Record("map", 18, [F("graphics", 0, 9, always=True, last=L.SETS - 1), F("name", 9, 7, none=127)], _mask((0, 16))),
     Record("edges", 18, [F("left", 16, 7, always=True), F("top", 24, 7, always=True), F("right", 32, 7, always=True), F("bottom", 40, 7, always=True),
                          F("camera_inside", 23)], _mask((16, 48))),
     Record("layer1", 18, [F("repeats_x", 80), F("repeats_y", 81), F("whole", 82)], _mask((80, 83))),
     _layer("layer2", 48, 83, 85, 88, 96, 110, _mask((48, 64), (83, 86), (88, 92), (96, 104), (110, 111)), F("unread", 103)),
     _layer("layer3", 64, 86, 79, 92, 104, 111, _mask((64, 80), (86, 88), (92, 96), (104, 110), (111, 112))),
-    Record("look", 18, [F("screens", 112, 4, always=True), F("waves", 116, 4), F("moving_tiles", 120, 8), F("moving_colours", 128, 8)], _mask((112, 144))),
+    Record("look", 18, [F("screens", 112, 4, always=True), F("waves", 116, 4), F("moving_tiles", 120, 8, last=126), F("moving_colours", 128, 8, last=126)], _mask((112, 144))),
 ]
 GRAPHICS = [
     Record("graphics", 15, [F("tilemap1", 56, 8, plus=64, always=True), F("tilemap2", 64, 8, plus=64, always=True), F("tilemap3", 104, 6, always=True), F("shape", 110, 2, SHAPES, always=True),
@@ -44,7 +46,7 @@ GRAPHICS = [
            _mask((40, 56), (96, 104))),
     Record("tiles", 15, [F("a", 0, 8, plus=72, none=255), F("b", 8, 8, plus=72, none=255), F("c", 16, 8, plus=72, none=255), F("d", 24, 8, plus=72, none=255), F("e", 32, 8, plus=72, none=255),
                          F("layer3", 88, 8, none=255)], _mask((0, 40), (88, 96))),
-    Record("other_parts", 15, [F("colours", 80, 7, always=True), F("battles", 112, 8, always=True)], _mask((80, 87), (112, 120))),
+    Record("other_parts", 15, [F("colours", 80, 7, always=True, last=L.PALETTES - 1), F("battles", 112, 8, always=True)], _mask((80, 87), (112, 120))),
 ]
 # ---- the lists of a map ---------------------------------------------------------------------------------------------------
 _PLACE = [F("x", 16, 7, always=True), F("y", 24, 7, always=True), F("level", 32, 5, low=31, always=True), F("levels", 37, 3, always=True), F("beside", 23)]
@@ -54,16 +56,41 @@ WAY = Record("way", 8, [F("to", 0, 9, "x", always=True)] + _PLACE +
 WORLD = Record("way_to_world", 5, [F("point", 0, 12, always=True)] + _PLACE + [F("bit12", 12)], (1 << 40) - 1 - (1 << 15), 1 << 14)
 FLOOR = Record("floor", 5, [F("event", 0, 12, "x", always=True)] + _PLACE + [F("bit12", 12)], (1 << 40) - 1 - (1 << 15))
 CELLS = [F("cells", 0, 7, plus=1, always=True), F("goes", 7, 1, ("up", "down"), always=True)]
-MASK = Record("mask", 4, [F("kind", 24, 8, always=True), F("x", 0, 7, always=True), F("y", 8, 7, always=True), F("level", 16, 5, low=15, always=True), F("tall", 7)])
+MASK = Record("mask", 4, [F("kind", 24, 8, always=True, last=L.MASK_KINDS - 1), F("x", 0, 7, always=True), F("y", 8, 7, always=True), F("level", 16, 5, low=15, always=True), F("tall", 7)])
 CHANGE_AT = [F("x", 0, 7, always=True), F("y", 8, 7, always=True), F("kept", 7)]
-OBJECTS = Record("objects", 1, [F("sprites", 0, 8, always=True)])
-_GROUP = [F("kind", 4, 2, always=True), F("figure", 26, 10, always=True), F("script", 36, 10, always=True), F("speed", 8, 3), F("bits", 11, 5, "x"), F("flags", 16, 8, "x"),
-          F("slides", 24, 2), F("touch", 60, 4)]
+OBJECTS = Record("objects", 1, [F("sprites", 0, 8, always=True, last=119)])
+THING, CHEST, MONSTER, KIND3 = range(4)
+
+
+@functools.lru_cache(None)
+def object_words(what):
+    """{number: word} for the parts of the objects. Kinds, starts and the like are those of tools/formats/objects/names.txt. Figures and scripts have a word
+    from the ROM of the game with the number behind it: toad_102, walks_05b; an edit of figures or scripts does not change these words"""
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "objects", "list.py")
+    spec = importlib.util.spec_from_file_location("object_list", path)
+    objects = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(objects)
+    if what == "figure":
+        return {n: "%s_%d" % (w, n) for n, (_sprite, w) in enumerate(objects.figures(L.rom()))}
+    if what == "script":
+        return {n: w for n, (_at, w) in enumerate(objects.scripts(L.rom()))}
+    return objects.words()[what]
+
+
+def _named(name, at, bits, more=None, none=None, last=None):
+    return T.Named(name, at, bits, lambda: object_words(name), more, none, last)
+
+
+_LIST = "`python tools/formats/objects/list.py %s`"
+_GROUP = [_named("kind", 4, 2), _named("figure", 26, 10, more=_LIST % "figures", last=511), _named("script", 36, 10, more=_LIST % "scripts"), F("speed", 8, 3), _named("start", 60, 4, none=0, last=12),
+          *(F(w, 8 + i) for i, w in sorted(object_words("bit").items())), T.Several("meets", 16, 8, lambda: object_words("meets")), _named("stop", 24, 2, none=0)]
 GROUPS = {k: Record("group", 8, _GROUP + tail, (1 << 64) - 16, 3 << 46) for k, tail in {
-    0: [F("event", 48, 12, "x")], 1: [F("event", 48, 12, "x")], 2: [F("battle", 48, 9), F("end", 57, 3)], 3: [F("event", 48, 12, "x")]}.items()}
+    THING: [F("event", 48, 12, "x")], CHEST: [F("event", 48, 12, "x")], MONSTER: [F("battle", 48, 9, always=True), F("event", 57, 3, "x", plus=0x10, digits=3, always=True)],
+    KIND3: [F("event", 48, 12, "x")]}.items()}
 _OBJECT = [F("x", 8, 7, always=True), F("y", 16, 7, always=True), F("level", 24, 5, low=23, always=True), F("facing", 29, 3), F("there", 15)]
 MEMBERS = {k: Record("object", 4, _OBJECT + own) for k, own in {
-    0: [F("figure+", 0, 3), F("script+", 3, 2), F("event+", 5, 3)], 1: [F("script+", 0, 8)], 2: [F("script+", 0, 4), F("battle+", 4, 4)], 3: [F("own", 0, 8, "x")]}.items()}
+    THING: [F("figure+", 0, 3), F("script+", 3, 2), F("event+", 5, 3)], CHEST: [F("holds", 0, 8, always=True)], MONSTER: [F("script+", 0, 4), F("battle+", 4, 4)],
+    KIND3: [F("own", 0, 8, "x")]}.items()}
 # ---- tables that maps share -------------------------------------------------------------------------------------------------
 SCREENS = Record("screens", 3, [F("main", 0, 8, "x", always=True), F("sub", 8, 8, "x", always=True), F("math", 16, 8, "x", always=True)])
 MOVING_TILES = Record("tiles", 5, [F("from", 0, 8, always=True), F("to", 8, 10, always=True), F("frames", 18, 5, always=True), F("count", 24, 7, plus=1, always=True),
@@ -112,7 +139,7 @@ def word(data, at):
 def starts(data, name, count):
     """Offsets in the range of the lists of a table that starts with words; the last one is the end"""
     base = L.bank_offset(name)
-    out = [word(data, 2 * i) - base for i in range(count)]
+    out = [word(data, 2 * i) - base & 0xFFFF for i in range(count)]
     return out + ([len(data)] if out[0] == 2 * count else [])
 
 
@@ -230,6 +257,14 @@ def read_cell_changes(data, a, end):
     return rows
 
 
+def _own_words(data, a, kind, first):
+    """A comment with the figure and the script of an object that adds something to those of its group at `a`"""
+    v = int.from_bytes(data[a:a + 8], "little")
+    more = {THING: (first & 7, first >> 3 & 3), MONSTER: (0, first & 15)}.get(kind, (0, 0))
+    out = [object_words(what).get(n + (v >> at & 0x3FF), "none") for what, at, n in (("figure", 26, more[0]), ("script", 36, more[1])) if n]
+    return "   # " + ", ".join(out) if out else ""
+
+
 def read_objects(data, a, end):
     if a == end:
         return []
@@ -237,7 +272,7 @@ def read_objects(data, a, end):
     while a < end:
         kind, count = data[a] >> 4 & 3, (data[a] & 15) + 1
         rows.append(GROUPS[kind].read(data, a))
-        rows += ["  " + MEMBERS[kind].read(data, a + 8 + 4 * i) for i in range(count)]
+        rows += ["  " + MEMBERS[kind].read(data, a + 8 + 4 * i) + _own_words(data, a, kind, data[a + 8 + 4 * i]) for i in range(count)]
         a += 8 + 4 * count
     _at_end(a, end)
     return rows
@@ -448,10 +483,10 @@ def put_objects(line, below):
     counts = {}
     for b in below:
         if b.word == "group":
-            kind = [T.number(v or "", b.where + ": ") for n, v in b.parts if n == "kind"]
-            if len(kind) != 1 or kind[0] not in GROUPS:
-                raise TextError("%s: a group needs kind=0 to 3" % b.where)
-            group, kind = len(out), kind[0]
+            kinds = [_GROUP[0].value(v, b.where) >> 4 for n, v in b.parts if n == "kind"]
+            if len(kinds) != 1:
+                raise TextError("%s: a group needs one kind=, such as %s" % (b.where, ", ".join(object_words("kind").values())))
+            group, kind = len(out), kinds[0]
             out += GROUPS[kind].bytes(b.parts, b.where)
             counts[group] = (0, b.where)
         elif group is None:
@@ -484,8 +519,13 @@ def read_map(path):
             below.append(todo[i])
             i += 1
         w = line.word
+        for b in below:
+            if b.plain and w == "objects":
+                raise TextError("%s: %s is not understood" % (b.where, b.plain[0]))
         if w in missing:
             record |= missing.pop(w).value(line.parts, line.where)
+            if w == "edges" and (record >> 16 & 127 > record >> 32 & 127 or record >> 24 & 127 > record >> 40 & 127):
+                raise TextError("%s: right is not less than left, and bottom not less than top" % line.where)
         elif w == "way":
             out["Ways"] += _place(WAY, line)
         elif w == "way_to_world":
@@ -533,17 +573,73 @@ def _count_kept(top, name, lists, room):
         raise TextError("%s: %d changes with `kept`; the game has room for the state of %d" % (_path(top, "maps"), total, room))
 
 
+# What the game has memory for when it loads a map: (what, how many)
+ROOM_OBJECTS, ROOM_MASKS, ROOM_CELLS, ROOM_PICTURES = 28, 24, 128, 16         # 40:22A0 to 40:2D20, 00:3210, 7F:F400, 00:3200
+ROOM_TILES, ROOM_COLOURS = 6, 8                                               # 7E:0100, 7E:0158
+ROOM_ALL_OBJECTS, ROOM_ALL_CHESTS = 8 * 428, 8 * 32                           # a bit each, 40:2D20 and 40:3D80
+
+
+def _cells_of(data, size):
+    """How many cells the ways (size 8) or the floors (size 5) of a map cover"""
+    a, count = 0 if size == 8 else 3, 0
+    while a < len(data):
+        record = 5 if size == 5 or data[a + 1] & 0x40 else 8
+        long = data[a + 1] >> 7
+        count += (data[a + record] & 0x7F) + 1 if long else 1
+        a += record + long
+    return count
+
+
+def _objects_of(data):
+    """(objects, chests) of a map"""
+    a, count = 1, [0, 0]
+    while a < len(data):
+        n = (data[a] & 15) + 1
+        count[0] += n
+        count[1] += n if data[a] >> 4 & 3 == CHEST else 0
+        a += 8 + 4 * n
+    return count
+
+
+def _check_room(top, maps, out):
+    def refuse(n, *what):
+        raise TextError("%s: %d %s; the game has room for %d" % ((_path(top, map_path(n)),) + what))
+    everything = [0, 0]
+    for n, m in enumerate(maps):
+        objects, cells = _objects_of(m["Objects"]), _cells_of(m["Ways"], 8) + _cells_of(m["Floors"], 5)
+        everything = [a + b for a, b in zip(everything, objects)]
+        kinds = {m["Masks"][i] for i in range(3, len(m["Masks"]), 4)}
+        pictures = {p for k in kinds for p in out["MaskKinds"][5 * k:5 * k + 4] if p}
+        for count, what, room in ((objects[0], "objects", ROOM_OBJECTS), (len(m["Masks"]) // 4, "masks", ROOM_MASKS), (cells, "cells with a way out or a floor", ROOM_CELLS),
+                                  (len(pictures), "different pictures in the masks", ROOM_PICTURES)):
+            if count > room:
+                refuse(n, count, what, room)
+        for at, name, size in ((15, "MovingTiles", 1), (16, "MovingColours", 0)):
+            k = m["Records"][at]
+            if k and starts(out[name], name, 127)[k] - starts(out[name], name, 127)[k - 1] <= size:
+                raise TextError("%s: list %d of %s is empty or does not exist, and the game would run past its end" % (
+                    _path(top, map_path(n)), k, "moving_tiles.txt" if size else "moving_colours.txt"))
+    for count, what, room in zip(everything, ("objects in all maps", "chests in all maps"), (ROOM_ALL_OBJECTS, ROOM_ALL_CHESTS)):
+        if count > room:
+            raise TextError("%s: %d %s; the game keeps a bit for each and has room for %d" % (_path(top, "maps"), count, what, room))
+
+
+TABLE_WORDS = {"Ways": "ways", "Floors": "starts and floors", "Objects": "objects", "Masks": "masks", "TileChanges": "`tiles` changes", "CellChanges": "`cells` changes",
+               "MovingTiles": "moving_tiles.txt", "MovingColours": "moving_colours.txt"}
+
+
 def _table(name, parts, end_word):
-    """Words with the places of the parts, and the parts"""
+    """Words with the places of the parts, and the parts. The words are those of the place where the table lies in the original; the build
+    moves a table that no longer fits there. So they may go past the end of the bank here, and are counted modulo 64 KB."""
     at = L.bank_offset(name) + 2 * (len(parts) + end_word)
     head = bytearray()
     for p in parts:
-        head += at.to_bytes(2, "little")
+        head += (at & 0xFFFF).to_bytes(2, "little")
         at += len(p)
-        if at > 0x10000:
-            raise TextError("%s: %d bytes too long for the bank" % (name, at - 0x10000))
+        if at - L.bank_offset(name) > 0xFFFF:
+            raise TextError("%s: the lists of all maps have more than the 65535 bytes that one bank holds" % TABLE_WORDS.get(name, name))
     if end_word:
-        head += at.to_bytes(2, "little")
+        head += (at & 0xFFFF).to_bytes(2, "little")
     return bytes(head) + b"".join(parts)
 
 
@@ -591,8 +687,8 @@ def read_graphics(top):
     return [found[n].to_bytes(15, "little") for n in range(L.SETS)]
 
 
-def _read_lists(path, kinds, count, head):
-    lists, now = {}, None
+def _read_lists(path, kinds, count, head, room):
+    lists, now, lines_of = {}, None, {}
     for line in T.lines(path):
         if line.word == "list":
             n = T.number(line.plain[0], line.where + ": ") if len(line.plain) == 1 else 0
@@ -604,6 +700,9 @@ def _read_lists(path, kinds, count, head):
             raise TextError("%s: %s does not belong there" % (line.where, line.word))
         else:
             r = kinds[line.word]
+            lines_of[now] = lines_of.get(now, 0) + 1
+            if lines_of[now] > room:
+                raise TextError("%s: a list has at most %d lines; the game has room for no more" % (line.where, room))
             lists[now] += (r.value(line.parts, line.where) | KIND_OF.get(line.word, 0) << 5).to_bytes(r.size, "little")
     return [lists.get(n, b"") for n in range(1, count + 1)]
 
@@ -702,11 +801,12 @@ def encode(top):
         _count_kept(top, name, [m[name] for m in maps], room)
     out["GraphicsSets"] = b"".join(read_graphics(top))
     out["Screens"] = b"".join(SCREENS.bytes(x.parts, x.where) for x in _numbered(_path(top, "screens.txt"), "screens", 16))
-    out["MovingTiles"] = _table("MovingTiles", _read_lists(_path(top, "moving_tiles.txt"), {"tiles": MOVING_TILES}, 126, _source) + [b""], False)
-    out["MovingColours"] = _table("MovingColours", _read_lists(_path(top, "moving_colours.txt"), {r.word: r for r in MOVING_COLOURS.values()}, 126, _no_head) + [b""], False)
+    out["MovingTiles"] = _table("MovingTiles", _read_lists(_path(top, "moving_tiles.txt"), {"tiles": MOVING_TILES}, 126, _source, ROOM_TILES) + [b""], False)
+    out["MovingColours"] = _table("MovingColours", _read_lists(_path(top, "moving_colours.txt"), {r.word: r for r in MOVING_COLOURS.values()}, 126, _no_head, ROOM_COLOURS) + [b""], False)
     out["ColourRows"] = b"".join(_words(x, 15) for x in _numbered(_path(top, "colour_rows.txt"), "row", L.ROW_COUNT))
     out["Colours"], out["ColourRow0"] = _read_colours(_path(top, "colours.txt"))
     out["MaskKinds"] = _read_kinds(_path(top, "masks.txt"))
+    _check_room(top, maps, out)
     out["Ground0"], out["Ground1"] = read_ground(top, 0), read_ground(top, 1)
     out["CellQuarters"], out["Slopes"] = _read_cell(_path(top, "cell.txt"))
     return out

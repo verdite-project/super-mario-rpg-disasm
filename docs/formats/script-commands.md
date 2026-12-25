@@ -77,7 +77,7 @@ An event gives commands to an object with one of these heads; the lines behind i
 | 58 | `flowers_get` | `C0:4734` | - | result = the points for spells |
 | 5B | `wait_page` | `C0:47D0` | 20 | waits while the menu is wanted that the player opens with X (00:3178) |
 | 5C | `if_saved` to (label) | `C0:47D9` | 1 | jumps when 40:0FFE is not 0 |
-| 5D | `touch_ground` | `C0:47EB` | 14 | 00:3177 = the object the hero stands on: it is not touched again |
+| 5D | `touch_ground` | `C0:47EB` | 14 | 00:3177 = the object the hero stands on: its event for landing starts once more |
 | 5E | `window_letters` | `C0:47FA` | 1 | starts the third window of the title (00:3197 = 1) |
 | 5F | `window_outline` | `C0:4808` | 1 | makes an outline of the picture of the title in work RAM (00:3198 = 1) |
 | 60, bit 23 = 0 | `say_at` text (text, bits 0-12), [close=n, bits 13-14], [wait: bit 15], row (n, bits 16-17), [frame: bit 21], [tall: bit 22], [rest12=x, bits 18-20] | `C0:481F` | 1450 | the same with the window above (row 0), in the middle (1) or below (2), and with or without a frame |
@@ -373,7 +373,7 @@ No command, the event ends: `35-3C`, `5F`, `63`, `68-87`, `9B`, `A7`, `AB`, `AD-
 | 0F | `row_add_result` | `C0:CF21` | - | the row of colours goes on by `result` |
 | 10 | `speed` n (n, bits 0-2), [walk: bit 6], [steps: bit 7] | `C0:CF37` | 5495 | the speed of the movement (walk), of the pictures (steps), or of both; bits 3 to 5 have no use |
 | 11 | `bits_0d` n (x) | `C0:CF63` | - | the low four bits of +0D; nothing in the field reads them |
-| 12 | `ground_mode` n (n) | `C0:CF72` | 58 | +0B bits 0-1: 0 stops at the ground, 1 gives up a movement that is stopped, 3 goes through |
+| 12 | `ground_mode` n (n) | `C0:CF72` | 58 | +0B bits 0-1: 0 stops at the ground, 1 waits like 0 only in the middle of a square, else goes on like 3, 3 goes through |
 | 13 | `in_front` n (n) | `C0:CF81` | 375 | +08 bits 6-7, from 0 to 3: which of two objects is in front |
 | 14 | `goes_with` n (n) | `C0:CF99` | 109 | +0E bits 0-3: 0 alone; to 10 the object so many places before it; 11 the first layer; 12 to 14 the members; 15 the object in 70AB |
 | 15 | `bits_0c` n (x) | `C0:CFA8` | 4 | the low three bits of +0C; nothing in the field reads them |
@@ -577,8 +577,8 @@ No command, the script ends: `16-1F`, `38-39`, `49`, `4C-4F`, `5E-5F`, `6E-6F`, 
 | FD 05 | `bit_0e_4_off` | `C0:CFF7` | - | +0E bit 4 clear |
 | FD 06 | `bit_0e_5_on` | `C0:CFFF` | - | +0E bit 5; nothing in the field reads it |
 | FD 07 | `bit_0e_5_off` | `C0:D007` | - | +0E bit 5 clear |
-| FD 08 | `bit_09_7_on` | `C0:D00F` | 6 | +09 bit 7: squares of some kinds do not stop it (C9:B83C) |
-| FD 09 | `bit_09_7_off` | `C0:D01A` | 1 | +09 bit 7 clear: these squares stop it |
+| FD 08 | `bit_09_7_on` | `C0:D00F` | 6 | +09 bit 7: squares for the party only (`only_party`) stop it, too (C9:B838) |
+| FD 09 | `bit_09_7_off` | `C0:D01A` | 1 | +09 bit 7 clear: these squares do not stop it |
 | FD 0A | `turns_on` | `C0:D022` | 2 | it looks at the hero when the hero speaks to it (+08 bit 4) |
 | FD 0B | `turns_off` | `C0:D02D` | 14 | it does not look at the hero when the hero speaks to it (+08 bits 3 and 4 clear) |
 | FD 0C | `touch_on` | `C0:D035` | 145 | the hero can touch it (+30 bit 4 clear) |

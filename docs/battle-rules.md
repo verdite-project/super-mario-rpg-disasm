@@ -44,8 +44,8 @@ record 0-4 with the member's number counts as one. Elements and boosts of the th
 
 `Action_HitTargets` does this for one target after the other:
 
-1. **Hit or miss** (`Hit_Roll`). An attack that defeats at once misses whoever is protected from it. A chance of 100 hits.
-   Else a monster first evades with its own chance (one for physical, one for magic hits), and then the chance of the hit
+1. **Hit or miss** (`Hit_Roll`). A chance of 100 always hits. Else an attack that defeats at once misses whoever is protected from it,
+   a monster evades with its own chance (one for physical, one for magic hits), and then the chance of the hit
    decides. Both draw from 0-99. A member has no evasion.
    A member's weapon has 99 %, a thing 100 %, a spell and a monster's attack what their records say.
 2. A fighter with `STATE_UNTOUCHABLE` or `PROTECT_ALL` is passed over, unless the hit heals.
@@ -55,7 +55,7 @@ record 0-4 with the member's number counts as one. Elements and boosts of the th
 6. At 0 HP the target is beaten (`Fighter_Defeat`), but not a monster with bit 0 of `traits`. A member's weapon may then
    bring the **bonus** of the monster.
 
-An attack that defeats at once and misses still does the usual damage of its values.
+A spell that defeats at once and misses still does the usual damage of its values. Such an attack of a monster does nothing when it misses.
 
 ### Damage
 
@@ -75,11 +75,11 @@ An attack that defeats at once and misses still does the usual damage of its val
 | Elements | below | below | `Damage_ByElement` |
 | Limit | 9,999 | 9,999 | `Damage_Compute` |
 
-- *v* is the spread in the record of the weapon. An attack of 0 stays 0: only then can a hit take nothing.
+- *v* is the spread in the record of the weapon. An attack that is 0 behind the spread stays 0: only then, and by the elements, can a hit take nothing.
 - The power of a monster's magic attack is the number of its strength, 0-7. So a magic attack of strength 0 takes nothing, and strength
   3 adds 3 to the magic attack and then multiplies the difference by 4.
 - The two steps "half" and "half more" do not count for healing, all others do.
-- A thing has the flags "fixed" and "no defence": its damage or healing is its power, changed only by states and elements.
+- A thing has the flags "fixed" and "no defence": its damage is its power, changed only by states and elements. Things that heal have a special routine (below).
 - A physical hit ends `STATE_ASLEEP`.
 
 **Elements** (`Damage_ByElement`). The bits are $10-$80, and a hit can have several. When *all* of them are among the elements that
@@ -118,7 +118,7 @@ Spells (`SpellSpecialTable`) and things (`ThingSpecialTable`) can name a routine
 | 1 | nothing | 1 | brings back with all HP |
 | 2 | the monster leaves, without reward | 2 | FP |
 | 3 | brings back with half of the HP | 3 | raises the five values for good |
-| 4 | adds 7E:E010 to the magic attack | 4 | HP by the power, for all targets, and cures |
+| 4 | adds variable 16 of the scripts (7E:E010) to the magic attack | 4 | HP by the power, for all targets, and cures |
 | | | 5 | all HP of those that stand, all FP |
 | | | 6 | raises the most FP, up to 99 |
 | | | 7 | as 0 for all monsters, without a thing |
@@ -146,7 +146,7 @@ In a demonstration (`pressAlwaysGood`) every press is good.
 | Weapon (`Timing_Weapon`) | `windowStart` to `windowEnd` of the weapon, frames from the start of the attack | damage + half | damage + all of it |
 | Defence (`Timing_Defence`) | one press alone in the last 62 frames before the hit; 4 to 24 frames back, better 12 to 16 | half of the damage back | all of it back |
 
-The defence works on what the hit has already done: it gives HP back, and a member that fell stands up again with its states. With an
+The defence works on what the hit has already done: it gives HP back, and a member that fell stands up again with its states and boosts. With an
 attack that defeats at once the good press leaves 1 HP.
 
 **Spells** (`TimingSpellTable`, a routine for each of the 32 numbers). `Timing_PrepareSpell` first puts a part of the damage of the spell itself aside,
@@ -197,8 +197,8 @@ python tools/game/battlecheck.py run      # four emulators, six minutes
 python tools/game/battlecheck.py check
 ```
 
-In these 20 battles the model and the game agree on all 563 calls, with 228 targets hit, healed or missed: 54 attacks with a weapon and 79 of monsters, 25 spells of members and 25 of
-monsters, 9 things; no byte differs.
+In these 20 battles the model and the game agree on all calls. The last run had 544 of them, with 247 targets hit, healed or missed: 37 attacks with a weapon and 76 of monsters, 44 spells of members and
+26 of monsters, 16 things; no byte differs. How many there are changes with the saved states that the battles start from, because the numbers by chance do.
 
 Not in the model: what a press adds to a spell (`Timing_Spell`), and the levels.
 
@@ -207,23 +207,24 @@ power and a text another length, and all four are seen in the battle.
 
 ## Faults of the original
 
-Proved by the code. None was seen in the running game: most need a script or a number of things that the game does not have.
+All are proved by the code. The game itself has no script and no thing that sets most of them off, so the last column says what was needed to
+see one in the emulator: the game as it is, or a game that was built with an edited table or script. A dash: not tried.
 
-| Where | What |
-|---|---|
-| `Target_Attacker` | The choice "who hit me last" reads that fighter and then stores the monster itself as the target. No script asks for this choice. |
-| `MonsterCondition_LevelBelow`, `MonsterCondition_LevelFrom` | They compare a word at `Fighter::level`, whose upper byte is the low byte of the HP; the second counts every target in both cases. No script has them. |
-| `MonsterCommand_Stuck` | Command $EE does not step forward: the game hangs. No script has it. |
-| `Timing_AddCharge` | Stores $0100 at `hitDamage` where the other routines set `targetIsMember` and `attackerIsMember`. The spell itself has left the values of its last target there, a monster, so that `Fighter_Defeat` still takes the right way. |
-| `Member_AddThing` | Magic defence has no lower limit, as the four other values have. No thing that can be worn takes any away. |
-| `ThingSpecial_AddValues` | The lasting values are bytes that are added without a limit: above 255 they start from 0. |
-| `Bag_AddSpecial`, `Bag_RemoveSpecial` | They look at 30 places, but only 15 belong to the bag: behind them are the coins (7F:F8AF), the FP and the lasting variables of the monsters' scripts. A 16th special thing would be written there as soon as one of these bytes is $FF. |
-| `Rules_Chance` with 100 | A certain capture fails once in 101 times. |
-| `MonsterScript_Start` | Finds the second part of a script behind the first byte `$FF`, also when this byte is a parameter. No script has such a one. |
+| Where | What | Seen |
+|---|---|---|
+| `Rules_Chance` with 100 | Draws from 0 to 100 and asks for less than 100: a certain capture fails once in 101 times. | The game as it is: a terrapin (capture 100) and thing 109. From one saved state, with the buttons pressed one frame later each time, 330 throws: the capture failed in the 4 that drew 100, and in no other. |
+| `Target_Attacker` | The choice `attacker`, "who hit me last", reads that fighter and then stores the monster itself as the target. No script asks for this choice. | Edited script: the monster that was hit attacks itself. When nobody has hit it yet, it takes a member at random. |
+| `MonsterCondition_LevelBelow`, `MonsterCondition_LevelFrom` | They compare a word at `Fighter::level`, whose upper byte is the low byte of the HP. The second counts every target in both cases. No script has them. | Edited script, members of level 20: the compared words were $9D14, $8914 and $9F14. `level_from all_members, 99` is true, and `level_below all_members, 30` too, because these words are negative. |
+| `MonsterCommand_Stuck` | Command $EE does not step forward: the game hangs. No script has it. | Edited script: from the first turn of the monster on the processor does not leave `MonsterScript_NextCommand`. |
+| `Member_AddThing` | Magic defence has no lower limit, as the four other values have. No thing that can be worn takes any away. | Edited accessory with magic defence -100: a member with 50 fights with -50 ($FFCE). |
+| `ThingSpecial_AddValues` | The lasting values are bytes that are added without a limit: above 255 they start from 0. No thing has this routine (`addValues`). | Edited thing with 20 for the magic attack: 250 becomes 14. |
+| `Timing_AddCharge` | Stores $0100 at `hitDamage` where the other routines set `targetIsMember` and `attackerIsMember`. The spell itself has left the values of its last target there, a monster, so that `Fighter_Defeat` still takes the right way. | - |
+| `Bag_AddSpecial`, `Bag_RemoveSpecial` | They look at 30 places, but only 15 belong to the bag: behind them are the coins (7F:F8AF), the FP and the lasting variables of the monsters' scripts. A 16th special thing would be written there as soon as one of these bytes is $FF. The field gives things with a routine of its own, `Script_GiveThing`, which looks at 15. | - |
+| `MonsterScript_Start` | Finds the second part of a script behind the first byte `$FF`, also when this byte is a parameter. No script has such a one, and the build refuses it. | - |
 
 ## Work of the SA-1
 
-C2:D237-DC49 runs on the SA-1, with its direct page at $3000 (`python tools/snesdis.py cpu` lists the ranges): `Timing_JudgePress` and
+C2:D237-DC49 runs on the SA-1, whose direct page is the I-RAM that the main processor has at $3000 (`python tools/snesdis.py cpu` lists the ranges): `Timing_JudgePress` and
 `Timing_CountRecent`, `BattleText_Build` (makes `battleTextQueue`, 40:7E00, out of a message: letter, font and place, 4 bytes each) and `BattleText_Draw`
 (draws some of them in each frame into `battleTextPicture`, 40:6800, through its view with one byte for each point, 61:A000). The main
 processor puts the address into `$306E`, clears `$3060`, sets bit 0 of `$3000` and waits in RAM until `$3060` is 1.

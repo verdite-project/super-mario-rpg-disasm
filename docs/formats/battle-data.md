@@ -38,11 +38,11 @@ monster 1 spikey          ; what it is, its number, its word
 - The top of each file explains its fields. A field that is not there has its usual value: 0, nothing or nobody.
 - **Words.** The third word of a section stands for the number in all other files, also in the scripts of the monsters: things in shops, spells of the levels, monsters of
   formations. It comes from the name in the ROM; a second one of the same name has its number behind it. It can be changed, in all files that
-  use it. A number is always accepted too.
+  use it. A number is always accepted too, except where the words are numbers themselves: `capture` and `escape`.
 - `;` begins a remark. Numbers are decimal, or `$1F`.
 - `unread0D = bit0`: bits that are set in the ROM but that nothing reads. They are kept.
 - `order` in `monsters.txt`: the order of the records in the ROM, which is not that of the numbers.
-- Refused, with file, line and field: numbers out of range, unknown words and fields, names that are too long, letters that the font does not have, sections that are missing or doubled.
+- Refused, with file, line and field: numbers out of range, per cent above 100, unknown words and fields, names that are too long, letters that the font does not have, sections that are missing or doubled.
 
 ## Text
 
@@ -126,7 +126,7 @@ size of a record, with the number of entries given here. The unused ranges are n
 ## Fields that need a word more
 
 - **Things, `does`.** `immune`: the states are those that the thing keeps off. `boosts`, `cures`: what it does when used. `party`, `fp` and `hp` tell the menu whom it is for and what it fills up.
-- **`targets`** of things and spells (C1:924D, `Target_ForRecord`): `choose`: the cursor can go to another; without `foes` it begins on the own side; `sideFixed` keeps it there.
+- **`targets`** of things and spells (C1:924D, `Target_ForRecord`): `choose`: the cursor can go to another; without `foes` it begins on the own side; `sideFixed` keeps it there. `beaten`: those that are beaten can be chosen too.
 - **Shops:** bit 0 `once` sells each thing once. Bit 1 is set in one shop, and the code of the shops (C3:3CC1) does not test it.
 - **Attacks:** the power of a magic attack is its strength ([battle-rules.md](../battle-rules.md#damage)).
 - **Levels:** `growth_x` and `bonus_x` have five values: HP, attack, defence, magic attack, magic defence. All but the HP are 0 to 15.

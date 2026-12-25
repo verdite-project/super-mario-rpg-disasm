@@ -61,7 +61,7 @@
 7E:0B82 2 nextBattle               in=C1:0000-C2:A000   note=not 0: the battle goes on with battleFormation
 7E:0B84 18 windowArgs               in=C1:0000-C2:A000   note=nine words, their meaning is that of the order
 7E:0B9E 2 orderObject              in=C1:0000-C2:A000   note=object that gave the order
-7F:7040 2 battleResult part        note=kept copy of 40:3040, the flags f7040.0-2 of the event scripts; bits 0-1: 0 won, 1 lost, 2 got away; bit 2: the song of the field goes on
+7F:7040 2 battleResult             note=kept copy of 40:3040, the flags f7040.0-2 of the event scripts; bits 0-1: 0 won, 1 lost, 2 got away; bit 2: the song of the field goes on
 7E:FA10 2 battleBackdrop             note=number of the background
 7E:FA1C 1 lastTargetPlace          note=place in turnOrder of the monster that the cursor showed last
 

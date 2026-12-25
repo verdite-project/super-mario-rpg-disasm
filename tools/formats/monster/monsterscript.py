@@ -26,21 +26,21 @@ COMMANDS_OF_MEMBERS = {0: "attack", 1: "special", 2: "thing"}
 class Byte:
     size = 1
 
-    def __init__(self, high=0xFF):
-        self.high = high
+    def __init__(self, high=0xFF, low=0):
+        self.high, self.low = high, low
 
     def show(self, v, names):
         return str(v)
 
     def read(self, text, where, names):
-        return number(text, where, 0, self.high)
+        return number(text, where, self.low, self.high)
 
 
 class Word(Byte):
     size = 2
 
-    def __init__(self):
-        super().__init__(0xFFFF)
+    def __init__(self, high=0xFFFF):
+        super().__init__(high)
 
 
 class Hex(Byte):
@@ -84,7 +84,7 @@ class Choice(OneOf):
     """Who: a member by its name, or a place."""
 
     def __init__(self):
-        super().__init__(CHOICES)
+        super().__init__(CHOICES, high=max(CHOICES))
 
     def show(self, v, names):
         return names.tables["member"][v] if v < len(names.tables["member"]) else super().show(v, names)
@@ -117,7 +117,7 @@ class Bits(Byte):
 
 
 ATTACK, SPELL, THING = Of("attack", high=0xDF), Of("spell", high=0x7F), Of("thing")
-ANY_ATTACK, ANY_SPELL, ANY_THING = Of("attack", 0xFB), Of("spell", 0xFB), Of("thing", 0xFB)
+ANY_ATTACK, ANY_SPELL, ANY_THING = Of("attack", 0xFB, 0xDF), Of("spell", 0xFB, 0x7F), Of("thing", 0xFB)
 CHOICE, VARIABLE, PLACE = Choice(), OneOf(VARIABLES, "v", 31), OneOf({0: "self"}, "place", 8)
 B, W, BITS = Byte(), Word(), Bits({})
 # name: (first byte, what is behind it: a number that has to stand there, or a field, what it does)
@@ -140,7 +140,7 @@ COMMANDS = {
     "protect": (0xEB, (0, CHOICE), "nothing hurts it"),
     "unprotect": (0xEB, (1, CHOICE), "the end of this"),
     "end_battle": (0xEC, (), ""),
-    "random": (0xED, (B,), "a number from 0 up to one less than this into the variable random"),
+    "random": (0xED, (Byte(low=1),), "a number from 0 up to one less than this into the variable random"),
     "stuck": (0xEE, (), "the game hangs"),
     "cast": (0xEF, (SPELL,), "a spell; its record says on whom"),
     "random_spell": (0xF0, (ANY_SPELL,) * 3, "one of three spells"),
@@ -149,7 +149,7 @@ COMMANDS = {
     "show": (0xF2, (1, PLACE), "in it again"),
     "allow": (0xF3, (0, Bits(COMMANDS_OF_MEMBERS)), "commands for the members again"),
     "forbid": (0xF3, (1, Bits(COMMANDS_OF_MEMBERS)), "commands that the members do not have now"),
-    "special": (0xF4, (B, B, B), "special job 0 (the bag; 0 takes it, 1 gives it back) or 1 (HP)"),
+    "special": (0xF4, (Byte(31), B, B), "special job 0 (the bag; 0 takes it, 1 gives it back) or 1 (HP)"),
     "end_turn": (0xFD, (), "goes on here in the next turn"),
     "else": (ELSE, (), "ends what stands under an 'if'; who comes from there leaves the part, a false 'if' goes on behind it"),
 }
@@ -174,7 +174,7 @@ CONDITIONS = {
     "beaten": (0x10, (1, CHOICE), "one of them is beaten"),
     "any_set": (0x11, (VARIABLE, BITS), "one of these bits of a variable is set"),
     "none_set": (0x12, (VARIABLE, BITS), "none of them is"),
-    "formation": (0x13, (W,), "the battle has this formation"),
+    "formation": (0x13, (Word(511),), "the battle has this formation"),
     "alone": (0x14, (0, 0), "no other monster stands"),
 }
 
@@ -196,7 +196,7 @@ def unpack(fields, data, names):
             i += 1
             continue
         v = int.from_bytes(data[i:i + f.size], "little")
-        if v > f.high and v != getattr(f, "none", None):
+        if not f.low <= v <= f.high and v != getattr(f, "none", None):
             return None
         out.append(f.show(v, names))
         i += f.size

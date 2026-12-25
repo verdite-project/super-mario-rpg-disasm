@@ -289,6 +289,8 @@ def parse(lines):
             continue
         m = re.match(r"(blocks|second)\s+(\S+)$", text)
         if m:
+            if m[1] == "blocks" and m[2] not in ("8", "16", "24", "32"):
+                raise PoseError("blocks is 8, 16, 24 or 32, not %s" % m[2], n)
             setattr(s, m[1], _int(m[2], 0, 0xFFFF, m[1], n))
             continue
         m = re.match(r"(sequence|mould)\s+(\S+)\s*:\s*(.*)$", text)
