@@ -94,7 +94,7 @@ E4:0000-E4:9280  text  text/texts_e4.s fixed
 E4:9280-E4:9300  text  text/widths.s
 E4:9300-E4:A000  menu  menu/letters.s
 E4:A000-E5:0000  map  map/colours.s
-E5:0000-E5:3000  sprites  sprites/tables.s  fixed
+E5:0000-E5:3000  sprites  sprites/tables.s
 E5:3000-E5:9000  sprites  sprites/colours.s
 E5:9000-E6:0000  sprites  sprites/poses_e5.s
 E6:0000-E7:0000  sprites  sprites/poses_e6.s
