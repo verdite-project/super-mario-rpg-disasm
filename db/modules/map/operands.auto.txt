@@ -1,10 +1,13 @@
 # Operand expressions derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
-C0:2E72 .loword(data_FDC000)  # mvn source of C0:2E7C
-C0:2E7C data_FDC000,$7E0000  # mvn bank of C0:2E7C
-C0:3BBB .loword(data_FDFF02)  # mvn source of C0:3BC4
-C0:3BC4 data_FDFF02,$7E0000  # mvn bank of C0:3BC4
-C9:4C7C .loword(data_DDE000)  # mvn source of C9:4C86
-C9:4C86 data_DDE000,$400000  # mvn bank of C9:4C86
+C0:2466 .loword(Map_ColourRows)  # ptrimm, trace.txt:4
+C0:2C09 .loword(Map_Colours)  # ptrimm, trace.txt:5
+C0:2E72 .loword(Map_Ground0)  # mvn source of C0:2E7C
+C0:2E7C Map_Ground0,$7E0000  # mvn bank of C0:2E7C
+C0:3BBB .loword(Map_ColourRow0)  # mvn source of C0:3BC4
+C0:3BC4 Map_ColourRow0,$7E0000  # mvn bank of C0:3BC4
+C9:4C7C .loword(Map_MaskPictures)  # mvn source of C9:4C86
+C9:4C86 Map_MaskPictures,$400000  # mvn bank of C9:4C86
+C9:CE70 .loword(Map_Ground0)  # ptrimm, trace.txt:6
 C9:D18B .loword(data_F7C000)  # mvn source of C9:D195
 C9:D195 data_F7C000,$7E0000  # mvn bank of C9:D195

@@ -309,10 +309,11 @@ C9:4C6D head Makes a tile of 16 x 16 in one colour, 15, from a picture with one 
 C9:4C6D head number, Y = target in bank $40. 8-bit A, 16-bit index, D = $3000; out the same. Clobbers A, Y, $3080. SA-1.
 C9:4CF9 head Copies the list of the masks from I-RAM to 40:7B00, where the drawing of the figures reads it. 8-bit A,
 C9:4CF9 head 16-bit index; out the same. Clobbers A, X, Y.
-C9:4D0C head On the SA-1 at the start of a game: gives each change of tiles and of cells the state that its record names,
-C9:4D0C head and makes the tables that hold the number of the first change of each map: 40:4800 tiles, 40:4C00 cells.
-C9:4D0C head Out: tileChangeStates, cellChangeStates. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A,
-C9:4D0C head X, Y, $3060-$3067, $306C-$3070, $3080-$3081, $3085-$3087, $80-$87.
+C9:4D0C head On the SA-1 at the start of a game: clears the states of the changes of tiles and of cells, and makes the
+C9:4D0C head tables that hold the number of the first change of each map: 40:4800 tiles, 40:4C00 cells. Only a change
+C9:4D0C head with bit 7 in its first byte has a state; the others last until the map is loaded again. Out:
+C9:4D0C head tileChangeStates, cellChangeStates. 8-bit A, 16-bit index, D = $3000, DB = 0; out the same. Clobbers A, X,
+C9:4D0C head Y, $3060-$3067, $306C-$3070, $3080-$3081, $3085-$3087, $80-$87.
 C9:4E02 head Goes to the next record of a list of changes of tiles; on the SA-1. In: Y = the record. Out: Y = the next
 C9:4E02 head one. 8-bit A, 16-bit index, D = $3000, DB = $DD; out the same. Clobbers A, Y, $3085-$3087, $80-$87.
 C9:4E34 head The rest of it for a change of a rectangle. In: A = width x height, $85 = layers in bits 5-7, $86 = not 0
@@ -381,9 +382,9 @@ C9:56E0 head Ends an entry of the list for the vblank: sets its size and counts 
 C9:56E0 head 8-bit A, 16-bit index, DB = $7E; out the same. Clobbers A, X.
 C9:570D head For a layer that stays whole in VRAM: sets sizes and leaves. Nothing is redrawn then. 8-bit A, 16-bit index,
 C9:570D head D = 0; out the same. Clobbers A (low byte), Y, $83, $85.
-C9:571B head For scripts: sets the state of a change of tiles, and makes it at once when its map is the one that is
-C9:571B head shown. In: $70 = number of the change in the list of the map, $72 = map, $74 bit 7 = the state. 8-bit A,
-C9:571B head 16-bit index, D = 0; out the same. Clobbers A, X, $70-$71, $76-$79, $80-$8D, $80-$87.
+C9:571B head For scripts: sets the state of a change of tiles, if it has one, and makes it at once when its map is the
+C9:571B head one that is shown. In: $70 = number of the change in the list of the map, $72 = map, $74 bit 7 = the state.
+C9:571B head 8-bit A, 16-bit index, D = 0; out the same. Clobbers A, X, $70-$71, $76-$79, $80-$8D, $80-$87.
 C9:576D head Makes a change of tiles in the map that is shown. In: as Map_SetTileChange. 8-bit A, 16-bit index, D = 0;
 C9:576D head out the same. Clobbers A, X, $70, $76-$79, $80-$8D, $80-$87.
 C9:579D head For scripts: sets the state of a change of cells, and makes it at once when its map is the one that is shown
@@ -1140,6 +1141,9 @@ C9:DFC5 head The same for the table at 40:7E00: x between 0 and 255, y less than
 C9:DFC5 head $40; out the same. Clobbers A, X. SA-1.
 C9:DFF8 head The same as Map_AddPoint with four bytes for a line. In: $306A = the table. 16-bit A and index, D = $3000,
 C9:DFF8 head DB = $40; out the same. Clobbers A, X. SA-1.
+DC:F200 head A font of 8 x 8 pixels with 4 colours, 16 bytes a letter, for the codes $20 to $5F as ASCII has them.
+DC:F200 head Nothing reads it: no instruction names an address between DC:EF00 and DC:F600 and no pointer leads there.
+DD:0030 head The addresses of the tables in this bank. The game reads all of them through these words.
 DD:A000 head When the map wants waves in layer 3: lets the SA-1 make the table (command $1A) and starts the HDMA for it,
 DD:A000 head unless a window for text of another kind is there. 8-bit A, 16-bit index, D = 0, DB = 0; out the same.
 DD:A000 head Clobbers A, X.

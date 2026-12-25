@@ -128,8 +128,8 @@
 40:2000 2 heroX                 note=place of the hero
 40:2002 2 heroY
 40:2004 2 heroHeight
-40:3DA0 16 tileChangeStates     note=a bit for each change of tiles of all maps
-40:3DB0 64 cellChangeStates     note=a bit for each change of cells
+40:3DA0 16 tileChangeStates     note=a bit for each change of tiles of all maps that is kept
+40:3DB0 16 cellChangeStates     note=a bit for each change of cells that is kept
 40:3DF0 136 groundTested        note=quarters of the cells around an object that are done
 40:3E78 136 groundBlocked       note=those that block
 40:4800 1024 tileChangeIndex    note=number of the first change of tiles of each map

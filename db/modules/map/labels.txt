@@ -229,11 +229,11 @@ C9:4CF9 routine Map_CopyMasks
 C9:4D0C routine Map_StartChanges
 C9:4D36 local nextTileList
 C9:4D4C local nextTileChange
-C9:4D6A local notSet
+C9:4D6A local notKept
 C9:4D73 local tileListRead
 C9:4DAC local nextCellList
 C9:4DC2 local nextCellChange
-C9:4DE0 local cellNotSet
+C9:4DE0 local cellNotKept
 C9:4DE9 local cellListRead
 C9:4E02 routine Map_SkipTileChangeSa1
 C9:4E34 entry Map_SkipTileBlock
@@ -498,7 +498,7 @@ C9:83AD local rides
 C9:840A local vertical
 C9:842F local hitsHead
 C9:845C local rises
-C9:8472 entry unref_C98472
+C9:8472 entry Map_Unreached1
 C9:8474 entry Map_MoveFree
 C9:8488 entry Map_Fall
 C9:849D local onGround
@@ -614,7 +614,7 @@ C9:B1F2 local firstKnown
 C9:B22C local nextCell
 C9:B261 entry Map_RightCellsFree
 C9:B262 entry Map_RightCellsReturn
-C9:B263 entry unref_C9B263
+C9:B263 entry Map_Unreached2
 C9:B265 entry Map_TestRightCorners
 C9:B2A3 local nextCells
 C9:B2D7 routine Map_TestRightPair
@@ -628,9 +628,9 @@ C9:B5F1 routine Map_TestLeftCells
 C9:B65F local nextCell
 C9:B692 entry Map_LeftCellsFree
 C9:B693 entry Map_LeftCellsReturn
-C9:B694 entry unref_C9B694
+C9:B694 entry Map_Unreached3
 C9:B696 entry Map_TestLeftCorners
-C9:B704 entry unref_C9B704
+C9:B704 entry Map_Unreached4
 C9:B706 routine Map_TestLeftPair
 C9:B72B routine Map_TestCellAt
 C9:B732 routine Map_TestCell
@@ -699,7 +699,7 @@ C9:C016 entry Map_RaiseOverSlope
 C9:C01B entry Map_RaiseBesideSlope
 C9:C026 entry Map_SameAsSlope
 C9:C02A entry Map_RaiseByStep
-C9:C052 entry unref_C9C052
+C9:C052 entry Map_Unreached5
 C9:C054 routine Map_RaiseGroundSlope
 C9:C0BC entry Map_TestStepRecord
 C9:C15C routine Map_SlopeHeight
@@ -728,7 +728,7 @@ C9:C322 local middle
 C9:C328 local cellKnown
 C9:C346 local quarterKnown
 C9:C392 routine Map_FindCellOnly
-C9:C401 entry unref_C9C401
+C9:C401 entry Map_Unreached6
 C9:C405 routine Map_WrapPlace
 C9:C423 entry Map_WrapReturn
 C9:C424 routine Map_WrapPlaceX
@@ -867,6 +867,15 @@ C9:DE69 routine Map_DrawLineStar
 C9:DF8F routine Map_AddPoint
 C9:DFC5 routine Map_AddPointWhole
 C9:DFF8 routine Map_AddPointStar
+DC:F200 data Map_UnreadFont
+DD:0030 data Map_RecordsAt
+DD:0032 data Map_GraphicsSetsAt
+DD:0034 data Map_WaysAt
+DD:0036 data Map_MasksAt
+DD:0038 data Map_TileChangesAt
+DD:003A data Map_CellChangesAt
+DD:003C data Map_MovingTilesAt
+DD:003E data Map_MovingColoursAt
 DD:A000 routine Map_StartWaves
 DD:A01E routine Map_StartWavesHdma
 DD:A067 routine Map_MakeWaves

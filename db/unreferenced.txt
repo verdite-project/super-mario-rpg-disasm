@@ -138,3 +138,4 @@ C0:F4E8      # FieldSound_Command16: the same
 C2:9F73      # BattleSound_WaitForSong: no jsr, jsl or table has its address
 C4:036A      # Sound_UnusedReturn: an rts behind a jmp; no branch or table leads to it
 C4:05CB      # SoundEffects_UnusedReadCount: behind an rts; its twin at C4:05DC is the one that is entered
+DC:F200      # Map_UnreadFont: letters of 16 bytes; no instruction names an address of bank DC below F600 but the kinds of masks

@@ -34,12 +34,15 @@ def parts(build):
     yield "packing_lzss", [py, "tools/formats/packing_lzss.py", "verify"]
     yield "packed", [py, "tools/formats/packed/cli.py", "verify", "--build-dir", build + "-packed"]
     yield "packed-mod", [py, "tools/formats/packed/packedtest.py", "mod", "--build-dir", build + "-packed-mod"]
+    yield "map", [py, "tools/formats/map/cli.py", "verify", "--build-dir", build + "-map"]
+    yield "map-errors", [py, "tools/formats/map/maptest.py", "errors", "--build-dir", build + "-map-errors"]
+    yield "map-mod", [py, "tools/formats/map/maptest.py", "mod", "--build-dir", build + "-map-mod"]
     for name in test_classes():
         yield "unit-" + name.split(".tests.")[-1], [py, "-m", "unittest", name]
 
 
 # These read or copy assets/, which the build writes in a fresh clone or after a codec changed: they wait for its end.
-AFTER_BUILD = {"sound-edits", "packed-mod"}
+AFTER_BUILD = {"sound-edits", "packed-mod", "map-mod"}
 
 
 def test_classes():
