@@ -8,7 +8,7 @@ Two processors run code of this ROM at the same time: the main processor of the 
 | Question | Command |
 |---|---|
 | Is the code map complete, does anything else look like code? | `python tools/dis/trace.py --check`, `python tools/dis/dispatch.py --untraced` |
-| Which processor runs an instruction, and how does it come there? | `python tools/game/processors.py --why C0:6DA1`; all ranges of the SA-1 are in `tools/game/processors.txt` |
+| Which processor runs an instruction, and how does it come there? | `python tools/snesdis.py cpu --why C0:6DA1`; without `--why` it prints all ranges of the SA-1 |
 | Who calls a routine, who uses a cell? | `python tools/show.py C0:3E93` |
 | What are the stretches behind the last routine of a bank? | `python tools/game/leftovers.py` |
 
@@ -173,14 +173,13 @@ the main processor alone. While both read the ROM, each slows the other, so the 
 | `7F:F7A5` | for the next vblank |
 | `7F:F7B2` | like the first, but fetching cells |
 
-**What runs where.** `tools/game/processors.py` follows the code from the starts of each processor, its interrupts, the 28 commands and the handler cells:
+**What runs where.** `python tools/snesdis.py cpu` follows the code from the starts of each processor, its interrupts, the 28 commands and the handler cells:
 
-| | Instructions | Bytes |
-|---|---|---|
-| main only | 76,014 | 177,840 |
-| SA-1 only | 40,219 | 82,116 |
-| both | 2,022 | 3,849 |
-| neither (dead) | 1,449 | 3,234 |
+| | Instructions |
+|---|---|
+| SA-1 only | 40,282 |
+| both | 2,022 |
+| main only, with about 1,400 that nothing reaches | 77,400 |
 
 Both run the unpackers, the tests of map cells, the flags and words of the scripts (`C0:BC4A-C2EF`), and the list and record routines of the pages (`C3:0565`, `C3:0700`).
 
@@ -285,7 +284,7 @@ part with `jsl`, and puts handlers (`088E`) and memory (`0997`, `09B4`) back.
 | 16 | `86EF` | the flight between two islands |
 
 Everything that moves on a page is an entry in the list `$A0-$A6` of the NMI, or a record of ten bytes with the address of its routine.
-A program of its own for the SA-1 is started by `C3:0651` with its address in Y (`tools/game/processors.txt` names the starts).
+A program of its own for the SA-1 is started by `C3:0651` with its address in Y (`python tools/snesdis.py cpu --why` names the start).
 
 ## The battle
 
