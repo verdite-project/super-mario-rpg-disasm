@@ -188,5 +188,5 @@ of the bank are behind it. So it is not held. A changed game does better to test
 - `tools/emu/audit.py --moved` over 24 battles of 4000 frames, in the build with those five banks rotated: no read reaches another byte than in the original.
 - With all banks moved, by `--shift rotate` and by `--shift shuffle=1`, 19 battles of the job lists were played (`tools/emu/joblists/sample.txt`). All did what their job asks for, but for two:
   formation 158 in the shuffled build (see above), and `run`, whose escape is drawn by a random number: with the seeds 0 to 23 the party had not got away after the 900 frames of the job in 13 cases, in the original and in the shuffled build alike.
-- The edited and the two longer scripts of `playedit.py` run in the game also when all banks are moved (`--mod --shift shuffle=2`). Such a build has no `shift-map.tsv`; for this run it was made from the
-  labels.
+- The edited and the two longer scripts of `playedit.py` run in the game also when all banks are moved (`--mod --shift shuffle=2`). The build writes the
+  `shift-map.tsv` that the plug-in needs; an edited range is one piece in it.
