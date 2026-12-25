@@ -134,13 +134,26 @@ The parade at the end of the game (FF:A000) uses the engine of the objects throu
 of the layer and the number of its colours. The colours are in `GroundColours` (F4:D000), 182 bytes for each of 47 sets.
 
 The original has a mistake here: `BattleGround_LoadColours` adds the address of `GroundColours` twice when it reads the first of the 91 colours. It takes this one, the colour behind all layers, from
-F5:A000 + 182 n, in the middle of the scripts. Layer 1 covers it in the backgrounds that were looked at. When the scripts there change, it changes too.
+F5:A000 + 182 n, in the middle of the scripts. When the scripts there change, it changes too. In which backgrounds it can be seen was not checked.
+
+## A choice that was taken back
+
+`actionNumber` is $FFFF while nothing is chosen. In formation 158, with a special move taken back and the list of things opened, a script of a special move starts all the same (`F5:B581` in the
+original) and has the rules prepare the press (`judge_prepare`). `Timing_PrepareSpell` (C2:D053) then jumps through the word in front of its table, which is the operand of the jump itself: the processor
+runs the table as code. In the original the first words are `txy` and a `bne` to an `rts`, so nothing happens. Where the table has moved its words are others: one moved build went on, another one
+stopped there. How the script comes to start is not known.
 
 ## Checked
 
-- `objplay.py` (see [formats/battle-scripts.md](formats/battle-scripts.md#proof)) compares what the interpreter reads in the emulator with the script files.
+- `objplay.py` (see [formats/battle-scripts.md](formats/battle-scripts.md#proof)) compares what the interpreter reads in the emulator with the script files. In 118 battles, which
+  have each monster and each event among them, it read 4,020,506 commands and none that the files do not have, but for formation 158 (see above), where the game leaves the scripts by itself twice.
+  11,470 of the 31,575 commands and 183 of the 219 kinds in use ran; the others are read from the code only. The scripts of the parade did not run.
 - 36 battles were played from the start to the end, with a player that presses buttons, in the original and in two builds in which the banks C1, C2, F5, FA and FF were moved
   (`tools/build.py --shift "shuffle=1,areas=BANK_C1+BANK_C2+BANK_F5+BANK_FA+BANK_FF"`, and `rotate`). In 34 of them the scripts read the same commands in all three to the end, in 25 of these
   in the same frames and with the same random numbers. The others part in a frame that takes one NMI more or less than in the original: a random number is drawn in each NMI, so what follows is another
   battle.
-- `tools/emu/audit.py --moved` over 24 battles of 4000 frames: no read reaches another byte than in the original.
+- `tools/emu/audit.py --moved` over 24 battles of 4000 frames, in the build with those five banks rotated: no read reaches another byte than in the original.
+- With all banks moved, by `--shift rotate` and by `--shift shuffle=1`, 19 battles of the job lists were played (`tools/emu/joblists/sample.txt`). All did what their job asks for, but for two:
+  formation 158 in the shuffled build (see above), and `run`, whose escape is drawn by a random number: over 24 seeds it failed 7 times in the original and 5 times in each of the two moved builds.
+- The edited and the two longer scripts of `playedit.py` run in the game also when all banks are moved (`--mod --shift shuffle=2`). Such a build has no `shift-map.tsv`; for this run it was made from the
+  labels.
