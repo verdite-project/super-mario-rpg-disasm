@@ -9,6 +9,7 @@ python tools/formats/menu/cli.py verify        # there and back in a fresh direc
 python tools/formats/menu/cli.py stats         # every range and block with address, size and file
 python tools/formats/menu/selftest.py errors   # mistakes that are refused
 python tools/formats/menu/selftest.py screens  # pictures made from the files, against the video memory of the running game
+python tools/formats/menu/selftest.py explanations   # the small letters: all 283 explanations of things and spells, as the running game writes them
 python tools/formats/menu/selftest.py play build/menu-play     # an edited game against the edited files
 ```
 
@@ -23,18 +24,20 @@ python tools/formats/menu/selftest.py play build/menu-play     # an edited game 
 | `colours.txt` | colours of pages and scenes; of the title (`FF:0000`), of the second row for letters (`FD:FF20`) | packed blocks |
 | `objects/opening.txt`, `last.txt` | motions and poses of the objects of two scenes | `TitleScreen017`, `Picture000` |
 | `maps/*.txt` | 46 tile maps | packed blocks |
-| `tiles/*.png` | 37 pictures of tiles | packed blocks, `C3:F400`, `F800`, `FF:F800` |
+| `tiles/*.png` | 36 pictures of tiles | packed blocks, `C3:F400`, `F800`, `FF:F800` |
 
 The head of each file explains it. `;` begins a remark; an error names file and line. A longer text moves what follows it, also in the ROM; the build says so when a bank is full.
 Descriptions of things and spells, names, and the goods of the shops are in the tables of the battle ([battle-data.md](battle-data.md)).
 
 ## Texts
 
-`[4C]` is a number of a text, hexadecimal; `[number number]` a text that several numbers show. A new line is a new line in the window. In the lessons `{button}` waits for a button, `{clear}` goes on in an
-empty line, `{button_clear}` does both. `{XX}` is any other byte. The labels have the letters of the pages (`letters.txt`, `menu`), the lessons those of the texts of the field ([text.md](text.md)).
+`[4C]` is a number of a text, hexadecimal; `[number number]` a text that several numbers show. A label is one line and must end before the edge of its map. Only the lessons show texts of several
+lines: a new line in the file is a new line in the window, `{button}` waits for a button, `{clear}` goes on in an empty line, `{button_clear}` does both. `{XX}`, `{20}` to `{9F}`, is a letter that has no
+sign in the file; other numbers are refused, because the game takes them for codes and goes wrong. The labels have the letters of the pages (`letters.txt`, `menu`), the lessons those of the texts of
+the field ([text.md](text.md)).
 
-Names of the world map in `names.txt` have the numbers of the points that show them: `[8]`. `[8 end of 2]` shows only the end of another name; the ROM does this where one name ends like another. When the first of
-them is changed, write the second one as a text of its own. A space is 3 points wide, `{01}` to `{03}` move the next letter.
+Names of the world map in `names.txt` have the numbers of the points that show them: `[8]`. `[8 end of 2]` shows only the end of another name; the ROM does this where one name ends like another. When
+the first of them is changed, write the second one as a text of its own. A space is 3 points wide, every other letter one point more than its width in `assets/text/`. There is room for 128 points.
 
 ## Letters
 
@@ -65,7 +68,8 @@ or lines for the hand, in points. A table keeps its number of entries: the code 
 | `press KEYS` | the menu gets them at once |
 | `pause N` | frames |
 | `show_figure`, `move_figure`, `hide_figure`, `set_flags`, `clear_flags` | a figure in front of the menu |
-| `await_text`, `await_text_or_button` | until the text is written |
+| `await_text` | waits until the text is written |
+| `await_text_and_button` | the same, and then until A, B or Y is pressed |
 | `line N` | puts the hand of the menu on a line |
 | `end` | the player has the menu |
 
@@ -101,7 +105,9 @@ A motion in `objects/` is a list `show POSE FRAMES`; a pose is a list of sprites
 ## Unread
 
 No instruction has an address in these ranges and no table leads there; `filler` lines in `db/seeds.txt` give them up as room: `C3:E257-F3FF`, `F7C0-F7FF`, `FC40-FFFF`, `FD:FF58-FFFF`, `FE:F603-F6FF`,
-`F770-F7FF`, `FBB0-FCFF`, `FF21-FFFF`. `FD:FF58` begins with the rest of a list: its start serves as the last ten colours of the row `labels`, and the arrow for the button (`C0:68A5`) takes three colours for each of its eight pictures from `FD:FF28-FF57`; the others hold `$00` or `$FF`, `FE:FBB0` and `FF21` also 81 other bytes.
+`F770-F7FF`, `FBB0-FCFF`, `FF21-FFFF`. They hold `$00` or `$FF`; `FE:FBB0` and `FF21` also 81 other bytes.
+
+In front of `FD:FF58` stands something that is read, though no instruction has its address: the arrow for the button (`C0:68A5`) takes three colours for each of its eight pictures from `FD:FF28-FF57`, by an index. The first twelve of these 24 colours are the end of the row `labels` in `colours.txt`.
 
 ## Limits
 

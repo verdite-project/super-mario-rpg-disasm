@@ -2,6 +2,7 @@
 
     python tools/formats/menu/selftest.py errors      edits that must be refused, and some that must not
     python tools/formats/menu/selftest.py screens     draws screens from the files and compares them with the video memory of the running game (a minute, four emulators)
+    python tools/formats/menu/selftest.py explanations   every explanation of a thing or spell in small letters, against the running game (a minute)
     python tools/formats/menu/selftest.py play DIR    builds an edited game in the directory below the repository and looks for the edits in the running game (two minutes)
 
 Every edit is made in a copy of the ROM's own tree, below a temporary directory or DIR; assets/ is not touched.
@@ -31,7 +32,14 @@ BAD = [
     ("texts.txt", r"^(\[05\]\n).*", r"\1Tab\there", r"have no '\\t'"),
     ("texts.txt", r"^(\[05\]\n).*", r"\1{nothing}", r"no code \{nothing\}"),
     ("texts.txt", r"^\[none\]\n", "[none]\n05 ", r"text 05 has a text and stands in \[none\]"),
+    ("texts.txt", r"^(\[05\]\n).*", r"\1Ma{00}p", r"no code \{00\}"),
+    ("texts.txt", r"^(\[40\]\n).*", r"\1Ma{06}p", r"no code \{06\}"),
+    ("texts.txt", r"^(\[05\]\n).*", r"\1Map{button}", r"only a text that a lesson shows"),
+    ("texts.txt", r"^\[05\]$", "[]", r"no '\['"),
     ("names.txt", r"^\[3\]$", "[2]", r"point 2 is there twice"),
+    ("names.txt", r"^(\[3\]\n).*", r"\1A{06}B", r"no code \{06\}"),
+    ("names.txt", r"^(\[3\]\n).*", r"\1" + "W" * 40, r"there is room for 128"),
+    ("names.txt", r"^(\[3\]\n).*", r"\1A\nB", r"a name has one line"),
     ("names.txt", r"^\[8 end of 0\]\n.*", "[8 end of 0]\nElsewhere", r"not the end of the text of point 0"),
     ("names.txt", r"^\[8 end of 0\]", "[8 end of 63]", r"must stand in front"),
     ("names.txt", r"^\[3\]\n.*\n", "", r"no name for the points 3"),
@@ -44,20 +52,34 @@ BAD = [
     ("world.txt", r"^great .*\n", "great 1,1\ncolour 3\n", r"not colour"),
     ("world.txt", r"^(area 0 .*) points \d+", r"\1 points 8", r"57 points together, but there are 56"),
     ("world.txt", r"^\[point 1\]", "[point 2]", r"here comes 1"),
+    ("world.txt", r"^area 1 ", "area 0 ", r"area 0 is there twice"),
+    ("world.txt", r"^area 1  map 1", "area 1  map 7", r"map 7 is the letters"),
+    ("world.txt", r"^event \w+", "event 1000", r"only 0 to FFF"),
     ("lessons.txt", r"^    close_window$", "    close_door", r"no command 'close_door'"),
     ("lessons.txt", r"^    press up$", "    press upwards", r"no button 'upwards'"),
     ("lessons.txt", r"^    press up$", "    press", r"press has 1 values, not 0"),
     ("lessons.txt", r"^    end$", "", r"must end with `end`"),
     ("lessons.txt", r"^lesson 1 \w+", "lesson 1 nowhere", r"no label nowhere"),
+    ("lessons.txt", r"\Z", "\n[scripts]\nlesson_0:\n    end\n", r"\[scripts\] is there twice"),
+    ("lessons.txt", r"^    text \w+", "    text 7F", r"text 7F is in \[none\]"),
+    ("lessons.txt", r"^    pause \d+$", "    pause 256", r"a number is 256"),
+    ("lessons.txt", r"^    pause \d+$", "    line 9", r"the line of the menu is 9"),
     ("windows.txt", r"^window frame 18,16  size 12x11", "window frame 18,16  size 40x11", r"the width is 40"),
     ("windows.txt", r"^window frame 18,16", "window frame 33,16", r"the column is 33"),
     ("windows.txt", r"^window frame 18,16", "window wall 18,16", r"no map 'wall'"),
     ("windows.txt", r"^window frame 18,16", "window back 18,40", r"row 40 is not in the map back"),
+    ("windows.txt", r"^window frame 18,16", "window frame 28,16", r"over the right edge"),
+    ("windows.txt", r"^window frame 18,16", "window frame 18,30", r"row 40 is not in the map frame"),
+    ("windows.txt", r"^\[MenuWindows\]", "[MenuLabels]", r"MenuLabels is there twice"),
     ("windows.txt", r"^label page 19,22  text 37", "label page 19,22  text 80", r"the text is 80"),
+    ("windows.txt", r"^label page 19,22  text 37", "label page 19,22  text 7F", r"text 7F is in \[none\]"),
+    ("windows.txt", r"^label page 19,22  text 37", "label page 31,22  text 37", r"there is room for 1"),
     ("windows.txt", r"^(\[MemberRows\].*\n)24 ", r"\g<1>", r"MemberRows has 3 bytes, but the code reads 4"),
     ("windows.txt", r"^\[MemberRows\]", "[MemberLines]", r"no table 'MemberLines'"),
     ("colours.txt", r"#[0-9A-F]{6}", "#12345", r"is not like: #RRGGBB"),
     ("colours.txt", r"#[0-9A-F]{6}", "", r"255 colours, not 256"),
+    ("colours.txt", r"^\[world\]", "[menu]", r"no colours 'menu', or twice"),
+    ("colours.txt", r"^\[labels\](.*\n)+", "", r"missing: labels"),
     ("course.txt", r"^end [0-9A-F]{4}$", "end 1B00\n2000 coin 1 height 9", r"in the order of their places"),
     ("course.txt", r"^[0-9A-F]{4} coin", "0140 stone", r"PLACE coin\|mushroom"),
     ("course.txt", r"^0,0$|^\d+,\d+$", "64,1", r"the column is 64"),
@@ -71,12 +93,14 @@ BAD = [
     ("maps/files.txt", r"^[0-9A-F]{4}[-hvb][-!] ", "4000-- ", r"is no cell"),
     ("maps/files.txt", r"^[0-9A-F]{4}[-hvb].*\n", "", r"31 rows; 32 are needed"),
     ("objects/last.txt", r"^show 0 4$", "show 31 4", r"there is no pose 31"),
+    ("objects/last.txt", r"^show 0 4$", "show 0 0", r"the frames is 0"),
+    ("objects/last.txt", r"^show 0 4$", "\n".join(["show 0 4"] * 32), r"a motion has 1 to 31 steps"),
     ("objects/last.txt", r"^pose 1$", "pose 2", r"here comes pose 1"),
     ("objects/last.txt", r"size 8$", "size 32", r"is not like: X,Y tile"),
 ]
 # (file, pattern, new text, the ranges and blocks that change)
 GOOD = [
-    ("texts.txt", r"^(\[05\]\n).*", r"\1A longer text than the one that was here", {"texts", "text_places"}),
+    ("texts.txt", r"^(\[05\]\n).*", r"\1A longer text for the map", {"texts", "text_places"}),
     ("texts.txt", r"^\[none\]\n(\w\w) ", r"[\1]\nA new one\n\n[none]\n", {"texts", "text_places"}),
     ("names.txt", r"^\[8 end of 0\]\n.*", "[8]\nA name of its own", {"place_names", "place_name_places"}),
     ("world.txt", r"^at \d+,\d+$", "at 100,100", {"world_points"}),
@@ -186,6 +210,8 @@ def main():
     import menuplay
     if sys.argv[1:] == ["screens"]:
         return menuplay.screens()
+    if sys.argv[1:] == ["explanations"]:
+        return menuplay.explanations()
     if len(sys.argv) == 3 and sys.argv[1] == "play":
         return menuplay.play(sys.argv[2])
     if sys.argv[1:2] == ["grab"]:           # the runs of `screens`

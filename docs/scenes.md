@@ -1,6 +1,7 @@
 # Scenes: logos, title, opening, star pictures, mine cart, game machine, parade
 
-Pictures with a program of their own. The kernel they share with the pages, its records and its interrupt are in [menu.md](menu.md), the files in [formats/menu.md](formats/menu.md).
+Pictures with a program of their own. Three words of the console come often: **mode 7** is one map that can be turned, shrunk and enlarged; **HDMA** changes a register of the picture between two
+lines, for shades and curved edges; **vblank** is the pause between two pictures, when the video memory can be written. The kernel they share with the pages, its records and its interrupt are in [menu.md](menu.md), the files in [formats/menu.md](formats/menu.md).
 
 | Scene | Started by | Code | Blocks |
 |---|---|---|---|
@@ -53,11 +54,11 @@ last picture follows.
 
 Four parts. 1 and 3 lie on a plane in mode 7, 2 and 4 are seen from the side.
 
-**On the plane** the rails are a map of 64 x 64 fields. When the cart reaches the middle of a field, `Cart_EnterField` reads its number: straight, curve, fork (the pad chooses), jump, end. With too much speed the cart flies off in a curve,
-turns by itself and comes back. The matrix for 160 lines comes from the SA-1 (`Cart_MakeMatrixOnSa1`). The mushrooms are drawn in 16 sizes that `Cart_MakeThingTiles` makes from the largest one at the start.
+**On the plane** the rails are a map of 64 x 64 fields. When the cart reaches the middle of a field, `Cart_EnterField` reads its number: straight, curve, fork (left and right choose, else chance), obstacle, end. In a curve that is taken too fast, and at an
+obstacle that the cart does not jump over, it flies off the rails, turns by itself and comes back. The matrix for 160 lines comes from the SA-1 (`Cart_MakeMatrixOnSa1`). The mushrooms are drawn in 16 sizes that `Cart_MakeThingTiles` makes from the largest one at the start. They hang in the air: only a cart that jumps takes one (`Cart_TakeMushroom`).
 
 **From the side** the picture is a list of screens of 16 x 16 fields. The fields 0-15 and 80-95 hold the cart, others stop it from below (`Cart_IsRail`). Things come from a list by the place of the cart: a row has a number of coins or mushrooms,
-one each 32 dots, and two rows can run at once. In part 4 the rails go up and down, and the light fades.
+one each 32 dots, and two rows can run at once. In part 2 the cart has a light, a triangle in front of it. In part 4 the rails go up and down, and the light fades.
 
 | Button | |
 |---|---|
@@ -67,14 +68,14 @@ one each 32 dots, and two rows can run at once. In part 4 the rails go up and do
 | L, R | horn |
 | Start | stops the ride |
 
-Page 11 is part 1 with the buttons of the list `CartDemoButtons`, 330 frames. The time stands in minutes, seconds and hundredths at the end.
+Page 11 is part 3 with the buttons of the list `CartDemoButtons`, 330 frames. The time stands in minutes, seconds and hundredths at the end.
 
 ## The game machine
 
 A shooting game in the menu, once it was found. 96 records `ArcadeObject` at `40:2000`, all moved and drawn by the SA-1; each has a kind with a routine and a table of steps: player, shot, shell, piece of a shell, hurt player, points, count, heart.
 
 - Shells come every 25 frames at first; every 480 frames this time gets shorter by one, down to 6, and the shells get faster.
-- A shell that is hit breaks into four pieces that break others; each hit of a row gives twice as much as the one before (`ArcadePointsValues`).
+- A shell that is hit breaks into four pieces (three while 16 pieces fly) that break others; each hit of a row gives twice as much as the one before (`ArcadePointsValues`).
 - A, B and Y shoot. A hit player has 150 frames to press them `damage + 4` times. Every touch adds damage, a heart takes three points of it away. Hearts come at 10,000 points and then each 70,000.
 - Bit 0 of `7034` chooses one of two sets of pictures. The most points stay in the saved game.
 
@@ -83,8 +84,7 @@ A shooting game in the menu, once it was found. 96 records `ArcadeObject` at `40
 `FF:A000` is a program without the kernel of the pages. It copies parts of the engine of the battle: the same kind of objects, their scripts (`FF:BBFF` on, [../db/modules.txt](../db/modules.txt)), and the interrupts by way of
 `$306E-$3077`. Its own part is the ground that moves through (`Parade_StepGround`, pieces of ten columns), effects on colours and the letters.
 
-The scripts call it with command `$E3` (`Parade_CommandFar`): 20 commands in the table `ParadeCommands`, among them new objects, a piece of ground, the colours of the sky, and texts. An effect is a record `ParadeEffect`, eight for colours at
-`40:3A00` and eight for texts at `40:3B00`, with seven kinds (`ParadeEffectKinds`): blend colours, move whole rows in a circle, rotate colours in a row, blend an object's, blend the sky's, copy colours, write a text. The show ends when bit 0 of `7E:0700` is set; with bit 1, too, it starts again. Command 17 looks at the pad for 180 frames: only when B, Y and Up are held in all of them its script goes on, else the object goes.
+The scripts call it with command `$E3` (`Parade_CommandFar`): 20 commands in the table `ParadeCommands`, among them new objects, a piece of ground, the colours of the sky, and texts. An effect is a record `ParadeEffect`, eight at `40:3A00` for colours and eight at `40:3B00` for texts (an effect on colours takes one of these, too, when the first eight are in use), with seven kinds (`ParadeEffectKinds`): blend colours, move whole rows in a circle, rotate colours in a row, blend an object's, blend the sky's, copy colours, write a text. The show ends when bit 0 of `7E:0700` is set; with bit 1, too, it starts again. Command 17 looks at the pad for 180 frames: only when B, Y and Up are held in all of them its script goes on, else the object goes.
 
 ## Leftovers
 
@@ -101,3 +101,5 @@ No instruction has an address in one of these ranges, and no table leads there.
 ## Faults of the original
 
 `RotateColours_Turn` (`FF:B25C`, the instruction at `FF:B2C4`) takes a wrong pointer when it turns the colours backwards. No script of the parade asks for that way, so it is not seen; it is read in the code only.
+
+`ArcadePoints_Add` (`C3:DC19`) means to put a new heart of the game machine at the place 0,0, but stores A, which is 8, where it cleared X. The heart starts 8 lines lower, and `ArcadeHeart_Start` chooses the column anyway. Read in the code only.

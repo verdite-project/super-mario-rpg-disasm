@@ -104,7 +104,7 @@ Which blocks the packed banks hold, by number, and who loads them: [formats/pack
 | F8 | packed blocks; `5400` for the parade | the unpackers, `FF:AD22` |
 | F9 | the battle, 19 addresses at the start (below) | see below |
 | FA | things, spells, members, 22 addresses at the start (below) | see below |
-| FB, FC, FD | packed blocks, head; FB through `C0:2D08`; `FD:C000`, `FD:FF22-FF2D` addresses of texts and colours | the unpackers, `C9:CE80`, `C0:68DA` |
+| FB, FC, FD | packed blocks, head; FB through `C0:2D08`; `FD:C000` addresses of texts, `FD:FF00-FF57` colours of the letters and of the button arrow | the unpackers, `C9:CE80`, `C0:68DA` |
 | FE | packed blocks, head; `EF00-FD80` tables of the pages and of the world map | `C3:6D55`, `C3:788A`, `C3:7F93` |
 | FF | `0000` colours of the title, `0248` packed blocks, head; `A000-BBFF` code; `BBFF` tables and scripts of battle objects | `C0:7350`, `C2:0C4F` |
 
@@ -286,14 +286,14 @@ part with `jsl`, and puts handlers (`088E`) and memory (`0997`, `09B4`) back.
 | 8 | `542E` | the star pieces, on the background of the menu; `$59` which |
 | 9 | `92DB` | the ride in the mine cart |
 | 10 | `7B4C` | no picture: loads the slot used last |
-| 11 | `92DB` | the program of 9 with a fixed start; it clears `$43` (`C3:93C3`), so it belongs to the demo; seen only black, back after 130 frames |
+| 11 | `92DB` | the program of 9 for the show of the game: part 3 of the ride with buttons out of a list, 330 frames ([scenes.md](scenes.md#the-mine-cart)) |
 | 12 | `4BBF` | no picture: looks at the four save slots |
 | 13 | `C6F1` | the picture of the stars |
 | 14 | `B61D` | the opening scene |
 | 15 | `D123` | figures that fall and whirl |
 | 16 | `86EF` | the flight between two islands |
 
-Everything that moves on a page is an entry in the list `$A0-$A6` of the NMI, or a record of ten bytes with the address of its routine.
+The NMI calls the routines in the list `$A0-$A7`; what moves is a record, `PageFigure` or `Thing` ([menu.md](menu.md#how-a-page-runs)).
 A program of its own for the SA-1 is started by `C3:0651` with its address in Y (`python tools/snesdis.py cpu --why` names the start).
 
 ## The battle
@@ -425,7 +425,6 @@ some hundred bytes: `C0:7797-7F90`, `C0:FBEC-FFFF`, `C9:FA83-FF72` (`tools/game/
 
 ## What is not known
 
-- Page 11: what it shows when the demo calls it. One event has the command for it (`python tools/formats/script/cli.py uses page_11`).
 - The commands of the scripts beyond those named above, and which test menus a cable or a button could once open.
 - The commands `1B` and `1C`, the message `8` and the entry `C2:0006` do nothing or are never used; what they once did cannot be seen.
 - The marks in the tables of BW-RAM and work RAM leave gaps: cells that only one part of the program uses are not listed.

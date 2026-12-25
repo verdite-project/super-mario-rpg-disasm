@@ -23,7 +23,7 @@
 7E:0A1D 1 cartBrakeSoundFrames   in=C3:92DB-C3:B61D
 7E:0A1E 1 cartSparkPicture       in=C3:92DB-C3:B61D
 7E:0A1F 1 cartRailSoundCount     in=C3:92DB-C3:B61D
-7E:0A20 2 planeMiddleX           in=C3:92DB-C3:B61D
+7E:0A20 2 planeMiddleX           in=C3:92DB-C3:B61D note=the point the picture turns about, for M7X; the place of the cart
 7E:0A22 2 planeMiddleY           in=C3:92DB-C3:B61D
 7E:0A24 2 planeHeight            in=C3:92DB-C3:B61D
 7E:0A26 2 planeHeightBase        in=C3:92DB-C3:B61D
@@ -38,26 +38,26 @@
 7E:0A33 1 cartLeanWay            in=C3:92DB-C3:B61D
 7E:0A34 1 cartLean               in=C3:92DB-C3:B61D
 7E:0A35 1 cartLeanFrames         in=C3:92DB-C3:B61D
-7E:0A36 2 cartHeight             in=C3:92DB-C3:B61D note=above the rails, with a byte of fraction
+7E:0A36 2 cartHeight             in=C3:92DB-C3:B61D note=above the rails, with a byte of fraction; from the side that of the rails
 7E:0A38 2 cartHeightSpeed        in=C3:92DB-C3:B61D
 7E:0A3A 1 cartInAir              in=C3:92DB-C3:B61D
 7E:0A3B 1 cartLandingFrames      in=C3:92DB-C3:B61D
 7E:0A3C 2 cartGravity            in=C3:92DB-C3:B61D
 7E:0A3E 1 cartWayBack            in=C3:92DB-C3:B61D note=not 0: after a wrong turn; the speed of the way back
 7E:0A3F 1 cartTurnPhase          in=C3:92DB-C3:B61D note=also the phase of a fade
-7E:0A40 1 cartRampUsed           in=C3:92DB-C3:B61D note=also frames of a fade
+7E:0A40 1 cartObstacleHit        in=C3:92DB-C3:B61D note=1: it has just run into an obstacle; also frames of a fade
 7E:0A41 1 cartDirectionKept      in=C3:92DB-C3:B61D note=also the strength of a fade
 7E:0A42 2 cartTurnX              in=C3:92DB-C3:B61D note=where the turn began
 7E:0A44 2 cartTurnY              in=C3:92DB-C3:B61D
-7E:0A46 1 cartTurnFrames         in=C3:92DB-C3:B61D
+7E:0A46 1 cartTurnFrames         in=C3:92DB-C3:B61D note=frames of a turn; from the side a count for the coins
 7E:0A47 1 cartJumpPause          in=C3:92DB-C3:B61D
-7E:0A4C 2 planeScrollX           in=C3:92DB-C3:B61D
-7E:0A4E 2 planeHorizon           in=C3:92DB-C3:B61D
-7E:0A50 2 planeHdmaScrollX       in=C3:92DB-C3:B61D
-7E:0A52 2 planeHdmaScrollY       in=C3:92DB-C3:B61D
-7E:0A54 2 planeHdmaCentreY       in=C3:92DB-C3:B61D
-7E:0A56 2 planeCentreX           in=C3:92DB-C3:B61D
-7E:0A58 2 planeCentreY           in=C3:92DB-C3:B61D
+7E:0A4C 2 skyWay                 in=C3:92DB-C3:B61D note=with a byte of fraction; its upper byte becomes skyScrollY
+7E:0A4E 2 skyScrollX             in=C3:92DB-C3:B61D note=the sky above the plane: turns with the cart
+7E:0A50 2 skyScrollY             in=C3:92DB-C3:B61D
+7E:0A52 2 planeNextScrollX       in=C3:92DB-C3:B61D note=x of the cart less 128
+7E:0A54 2 planeNextScrollY       in=C3:92DB-C3:B61D note=y of the cart less 180, and planeShiftY
+7E:0A56 2 planeScrollX           in=C3:92DB-C3:B61D note=for the HDMA by CartScrollTable, as skyScrollX
+7E:0A58 2 planeScrollY           in=C3:92DB-C3:B61D
 7E:0A5A 2 planeShiftY            in=C3:92DB-C3:B61D
 7E:0A5C 1 wayDonePart            in=C3:92DB-C3:B61D note=the fraction of wayDone
 7E:0A5D 2 wayDone                in=C3:92DB-C3:B61D note=from the side: how far the part is driven
@@ -75,6 +75,10 @@
 7E:0A72 4 rowDistances           in=C3:92DB-C3:B61D note=way to the next thing
 7E:0A76 4 rowRecords             in=C3:92DB-C3:B61D
 7E:2000 $3C0 cartHdmaTables      in=C3:92DB-C3:B61D
+40:6F00 160 cartShades          in=C3:92DB-C3:B61D note=brightness of the 160 lines of the plane
+40:6FA0 64 cartSkyShades       in=C3:92DB-C3:B61D note=and of the 64 lines above it
+40:7000 640 cartMatrixAB        in=C3:92DB-C3:B61D note=M7A and M7B for 160 lines; the HDMA reads the copy at 40:7500
+40:7280 640 cartMatrixCD        in=C3:92DB-C3:B61D note=M7C and M7D, with the copy at 40:7780
 7E:5C00 $400 planeMap            in=C3:92DB-C3:B61D note=the 64 by 64 fields as the tiles of layer 2 would be
 7E:6000 $1000 courseScreens      in=C3:92DB-C3:B61D note=16 by 16 fields each
 7E:7000 $1000 courseFields       in=C3:92DB-C3:B61D note=four tiles for each kind of field
@@ -97,6 +101,9 @@
 7E:0A8D 2 craftScale             in=C3:B61D-C3:C6F1
 7E:0A8D 2 starLightSize          in=C3:C6F1-C3:CD34
 7E:0A8F 1 screwPicture           in=C3:B61D-C3:C6F1
+40:7800 448 openingColours1     in=C3:B61D-C3:C6F1 note=224 colours between which the opening mixes
+40:7A00 448 openingColours2     in=C3:B61D-C3:C6F1
+40:7C00 448 openingColoursMixed in=C3:B61D-C3:C6F1
 7E:0A90 2 circleSizes            in=C3:CD34-C3:D123 note=place in the list of its sizes
 7E:0A92 2 circleFrames           in=C3:CD34-C3:D123
 7E:0A94 2 craftSpeedX            in=C3:B61D-C3:C6F1
@@ -138,18 +145,18 @@
 7E:C000 $2000 planeTiles         in=C3:92DB-C3:B61D
 
 # The parade (bank FF). D = 0 for the main processor, page 0 of the SA-1 is I-RAM. Cells $E0-$EE are values handed over.
-00:3040 2 paradeServices         in=FF:A000-FF:BC00 note=bits: what the SA-1 is to do in this frame
-00:3042 2 paradeSa1State         in=FF:A000-FF:BC00
-00:3044 2 paradeSa1Count         in=FF:A000-FF:BC00
+00:3040 2 paradeFrames           in=FF:A000-FF:BC00 note=counts the frames
+00:3042 2 paradeFrameWait        in=FF:A000-FF:BC00 note=counted down in each vblank; Parade_WaitFrame waits for 0
+00:3044 2 paradeBlockSent        in=FF:A000-FF:BC00 note=0: a block waits for the vblank, $6161: it is sent
 00:3048 2 paradeSends            in=FF:A000-FF:BC00 note=for the vblank: bit 1 a column, 2 the colours of the sky, 3 a block, 4 letters
 00:306E 2 paradeSa1Program       in=FF:A000-FF:BC00
 00:3070 2 paradeNmiRoutine       in=FF:A000-FF:BC00
 00:3072 2 paradeIrqRoutine       in=FF:A000-FF:BC00
 00:3076 2 paradeSa1IrqRoutine    in=FF:A000-FF:BC00
-00:3084 2 blockTarget            in=FF:A000-FF:BC00
-00:3088 2 blockSource            in=FF:A000-FF:BC00
-00:308A 2 blockSourceBank        in=FF:A000-FF:BC00
-00:308C 2 blockSize              in=FF:A000-FF:BC00
+00:3084 2 paradeHdmaChannels     in=FF:A000-FF:BC00 note=a bit for each channel, written to $420C in each vblank
+00:3088 2 paradeBlockSource      in=FF:A000-FF:BC00 note=upper and middle byte of its address in the ROM
+00:308A 2 paradeBlockVram        in=FF:A000-FF:BC00 note=where it goes in VRAM
+00:308C 2 paradeBlockSize        in=FF:A000-FF:BC00
 00:30A0 2 effectsLeft            in=FF:A000-FF:BC00
 00:30A2 2 effectRecord           in=FF:A000-FF:BC00
 00:30B0 2 mixDone                in=FF:A000-FF:BC00
@@ -171,15 +178,15 @@
 00:30EA 2 paradeArg6             in=FF:A000-FF:BC00
 00:30EC 2 paradeArg7             in=FF:A000-FF:BC00
 00:30EE 2 paradeArg8             in=FF:A000-FF:BC00
-00:330A 2 newGroundAt            in=FF:A000-FF:BC00
-00:330C 2 newGroundNumber        in=FF:A000-FF:BC00
-00:330E 2 newGroundColumns       in=FF:A000-FF:BC00
-00:3310 2 groundMode             in=FF:A000-FF:BC00 note=twice the place in ParadeGroundModes
+00:330A 2 newGroundAt            in=FF:A000-FF:BC00 note=shift of layer 1 at which the next column is due
+00:330C 2 groundColumnVram       in=FF:A000-FF:BC00 note=where the next column goes
+00:330E 2 groundColumnSource     in=FF:A000-FF:BC00 note=its tiles: groundColumnTiles, or $3400 for an empty one
+00:3310 2 groundMode             in=FF:A000-FF:BC00 note=place in ParadeGroundModes
 00:3312 2 groundColumn           in=FF:A000-FF:BC00 note=next column of the piece, 0 to 9
-00:3314 2 groundPiece            in=FF:A000-FF:BC00
-00:3316 2 groundVram             in=FF:A000-FF:BC00
-00:3318 2 groundPlace            in=FF:A000-FF:BC00
-00:331A 2 groundPlaceBefore      in=FF:A000-FF:BC00
+00:3314 2 groundPiece            in=FF:A000-FF:BC00 note=number of the piece of ground
+00:3316 2 groundTileBits         in=FF:A000-FF:BC00 note=upper byte: the bits of each word of the map, with its row of colours; lower byte: number of the colours in ParadeColours
+00:3318 2 groundPlace            in=FF:A000-FF:BC00 note=x at which the piece begins
+00:331A 2 groundColumnWait       in=FF:A000-FF:BC00 note=frames to the next column in mode 2
 00:3320 2 layerObject1           in=FF:A000-FF:BC00 note=address of the object that layer 1 follows, $FFFF none
 00:3322 2 paradeScroll1X         in=FF:A000-FF:BC00
 00:3324 2 paradeScroll1Y         in=FF:A000-FF:BC00

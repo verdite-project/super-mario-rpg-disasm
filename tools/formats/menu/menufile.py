@@ -60,6 +60,14 @@ class Lines:
                 self.fail("this line stands in front of the first [section]")
         return out
 
+    def once(self, raw=False):
+        """sections(), but the same name must not come twice"""
+        out = self.sections(raw)
+        for i, (name, self.number, _rows) in enumerate(out):
+            if name in [n for n, _l, _r in out[:i]]:
+                self.fail("[%s] is there twice" % name)
+        return out
+
     def num(self, text, low=0, high=0xFF, what="a number", base=10):
         try:
             v = int(text, base)
@@ -82,15 +90,16 @@ def letters(data, codes=None):
 
 
 def unletters(f, text, codes=None):
+    """Text as bytes. {XX} is a letter without a sign here, 20 to 9F: there are no pictures for more, and below 20 only `codes` mean something."""
     names, out = {v: k for k, v in (codes or {}).items()}, bytearray()
     for m in re.finditer(r"\{([^{}]*)\}|(.)", text):
         if m[1] is not None:
             if m[1] in names:
                 out.append(names[m[1]])
-            elif re.fullmatch(r"[0-9A-F]{2}", m[1]):
+            elif re.fullmatch(r"[2-9][0-9A-F]", m[1]):
                 out.append(int(m[1], 16))
             else:
-                f.fail("no code {%s}; there are %s, and two digits of a hexadecimal number" % (m[1], ", ".join("{%s}" % n for n in names) or "none with a name"))
+                f.fail("no code {%s}; possible are %sthe number of a letter, {20} to {9F}" % (m[1], "".join("{%s}, " % n for n in names)))
         elif m[2] in CODE:
             out.append(CODE[m[2]])
         else:

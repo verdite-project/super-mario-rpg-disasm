@@ -1,9 +1,9 @@
-"""The files of this codec against the running game (selftest.py screens, selftest.py play).
+"""The files of this codec against the running game (selftest.py screens, explanations, play).
 
 `screens`: each page and scene of SCREENS runs in the emulator; at one frame the video memory is kept. Then the same screen is drawn here, from nothing but the files:
 the pictures of the tiles, the maps, the colours, and the windows and labels of windows.txt with the words of texts.txt. Every word that the files say must stand
 in the video memory at its place, and each map is drawn twice, once with the tiles, cells and colours of the files, once with those of the console, and the points compared.
-The letters of the pages, and one explanation in small letters, are drawn as the game does it, with the edge.
+The letters of the pages, and one explanation in small letters, are drawn as the game does it, with the edge. `explanations` does this for all of them.
 What is not from these files is left out: names, numbers, sprites.
 """
 import json
@@ -122,13 +122,59 @@ class Files:
         return self.lists["texts"][at:self.lists["texts"].index(0, at)]
 
 
-SHOPS, TEXTS = 0x3A44DF, 0x3A001A        # the goods of the shops; the word that leads to the list of the explanations
+SHOPS, TEXTS, SPELL_TEXTS = 0x3A44DF, 0x3A001A, 0x3A0018        # the goods of the shops; the words that lead to the lists of the explanations of things and of spells
 
 
 def thing_text(rom, number):
     """The explanation of a thing, without its end"""
     at = 0x3A0000 + u16(rom, 0x3A0000 + u16(rom, TEXTS) + 2 * number)
     return rom[at:rom.index(0, at)]
+
+
+def explanations():
+    """Every explanation of a thing or a spell, written by the game in the list of a shop, against the small letters of letters.txt"""
+    from snesdis.emu import mesen
+    from snesdis.emu.game import GAME
+    path, home = os.path.join(ROOT, "baserom.sfc"), os.path.join(ROOT, "build", "menu-explanations")
+    os.makedirs(home, exist_ok=True)
+    rom = profile.current().read_rom()
+    lists, count, wrong = M.original(rom), 0, 0
+    GAME.use_rom(path, None)
+    m = mesen.Mesen(home)
+    m.load(path)
+    m.load_state(os.path.join(ROOT, STATE))
+    m.run(lambda m, f: m.set_input([]), 5)
+    GAME.start(m, GAME.compile_action({"bag": BAG, "shop": "00"}))
+
+    def frame(m, f):
+        GAME.advance(m, m.ram())
+        m.set_input(["A"] if 150 <= f < 154 else [])
+
+    def put(address, data):
+        for i, v in enumerate(data):
+            m.write(address + i, v)
+    m.run(frame, 420)
+    letters, size = 0x7EF000, 2 * 6 * 13 * 8                       # infoLetters; the tiles from word 5F00 on show it
+    for what, pointer, number in (("thing", TEXTS, 256), ("spell", SPELL_TEXTS, 27)):
+        for n in range(number):
+            at = 0x3A0000 + u16(rom, 0x3A0000 + u16(rom, pointer) + 2 * n)
+            text = rom[at:rom.index(0, at)]
+            want = b"".join(v.to_bytes(2, "little") for v in L.explanation(lists, text))
+            put(0x7E0950, [0])                                      # infoRuns
+            put(letters, bytes(size))
+            for i in range(size):
+                m.write(2 * 0x5F00 + i, 0, mesen.MEM_VRAM)
+            put(0x7E0957, [0, 0, 0])                                # infoPixel, infoRow
+            put(0x7E0951, [0, at & 0xFF, at >> 8 & 0xFF, 0xFA])     # infoPause, infoPlace
+            put(0x7E0950, [1])
+            m.run(lambda m, f: None, len(text) + 8)
+            count += 1
+            if m.read(0x7E0950) or bytes(m.read_range(letters, size)) != want or bytes(m.mem(mesen.MEM_VRAM))[2 * 0x5F00:2 * 0x5F00 + size] != want:
+                wrong += 1
+                print("%s %02X: the game writes it in another way" % (what, n))
+    m.close()
+    print("menu: %d explanations compared with the running game, %d wrong" % (count, wrong))
+    return int(wrong > 0)
 
 
 def cells_of(files, kind, name, frame):

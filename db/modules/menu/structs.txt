@@ -57,7 +57,7 @@ struct ShopThing size=6
   $04 2 soldBit            # for a thing that is sold once
 end
 
-# A saved game, four at 40:0000. All but the checksum and the last cells is the memory 7F:F800-FFFB as it was.
+# A saved game, four at 40:0000. Up to the checksum it is the memory 7F:F800-FFFB as it was.
 struct SavedMember size=20
   $00 1 level              # of the first member: $FF the slot is empty
   $01 2 hp
@@ -78,19 +78,19 @@ struct SavedPlace size=$30
   $00 2 map
   $02 1 memberCount
   $03 5 members            # numbers in their order
-  $08 1 cell3176
-  $09 1 cell0330
-  $0A 1 cell0334
-  $0B 1 cell0335
-  $0C 1 cell0336
-  $0D 1 cell0333
-  $0E 1 cell0E
+  $08 1 touchMode          # this cell and the next five are those of the same name in the modules script and sound
+  $09 1 fieldSong
+  $0A 1 locationSongOff
+  $0B 1 replacedSong
+  $0C 1 replacingSong
+  $0D 1 fieldSongVolume
+  $0E 1 unused1
   $0F 1 direction
   $10 2 xPos               # 16 to a pixel, as the next two
   $12 2 yPos
   $14 2 zPos
-  $16 2 cell16
-  $18 24 camera
+  $16 2 unused2
+  $18 24 camera             # x, y and height, a word each for the camera and the three layers
 end
 struct SavedGame size=$800
   $000 100 members         of=SavedMember
@@ -103,13 +103,14 @@ struct SavedGame size=$800
   $0B3 2 frogCoins
   $0B5 8 name
   $0BD 16 scriptVariables  # the last 16 variables of the monsters' scripts
-  $0CF 1 backgroundDrift
+  $0CD 2 bestCartTime       # in frames, $FFFF at the start
+  $0CF 1 backgroundDrift    # bits 0-2: one of the eight ways in DriftSteps; $FF at the start
   $3C0 $30 place           of=SavedPlace
   $3F0 $100 events         # 7000-70FF of the scripts
   $4F0 $1AC objectsThere   # a bit for each object of all maps
-  $69C 32 objectsTouchable
-  $6BC 16 groundChanges1
-  $6CC 16 groundChanges2
+  $69C 32 objectsFilled     # a bit for each object of kind 1: it has something inside
+  $6BC 16 tileChanges       # a bit for each change of tiles that is kept
+  $6CC 16 cellChanges       # the same for changes of cells
   $7FC 2 checksum          # of the bytes before it, all bits turned round
   $7FE 1 lastSlot          # in the first slot alone: the one used last, $FF none
   $7FF 1 soundMode         # in the first slot alone: 0 or 1

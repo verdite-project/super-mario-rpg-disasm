@@ -3,7 +3,7 @@ from menufile import Lines, MenuError, signed, u16, word
 
 AREAS, WAYS, FLAGS = 10, ("right", "down", "left", "up"), 0x7045
 KINDS = {1: "coin", 2: "mushroom"}
-HEAD_WORLD = """; The world map (docs/formats/menu.md). `area`: its tile map (map_area_N.txt), how far the picture is moved, and how many of the points below are its own, in order.
+HEAD_WORLD = """; The world map (docs/formats/menu.md). `area`: its tile map (maps/world_area_N.txt; 8 is maps/world_unread.txt, which no area has), how far the picture is moved, and how many of the points below are its own, in order.
 ; A point: `at` on the picture; `shown` when this flag is set; either `event`, the script that a button starts, or `leads`, the point of another area to go to,
 ; by a flag; the ways: a point of the same area `if` a flag is set; `great`: where it is on the great map of the flight."""
 
@@ -64,6 +64,8 @@ def world_in(path):
                     f.fail("the areas 0 to %d have a map, the others have none" % (AREAS - 1))
                 counts[n] = f.num(m[5], 0, 16, "the points")
                 if n < AREAS:
+                    if m[2] == "7":
+                        f.fail("map 7 is the letters and the frame; the land of an area is 0 to 6, or 8, the one without use")
                     areas[n] = bytes((f.num(m[2], 0, 8, "the map"), f.num(m[3], -128, 127, "the shift") & 0xFF, f.num(m[4], -128, 127, "the shift") & 0xFF))
             continue
         m = f.match(r"point +(\d+)", name, "[areas] or [point NUMBER]")
@@ -152,7 +154,7 @@ def course_out(d):
 
 def course_in(path):
     f = Lines(path)
-    got = {name: (line, rows) for name, line, rows in f.sections()}
+    got = {name: (line, rows) for name, line, rows in f.once()}
     want = ["mushrooms 1", "mushrooms 3", "things 2", "things 4", *PARTS]
     if sorted(got) != sorted(want):
         f.fail("the file has the sections %s" % ", ".join("[%s]" % n for n in want))
