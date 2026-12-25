@@ -182,11 +182,32 @@ attack that defeats at once the good press leaves 1 HP.
 growth of the level (HP, and four values up to 255), `LevelUp_AddSpell` the spell, `LevelUp_Confirm` the bonus that the player chooses: attack
 and defence, HP, or magic attack and magic defence. The HP become the most HP.
 
-Outside a battle `Rules_AddFieldExperience` gives the experience of an entry of F9:[$24]; the programme of the levels is not shown, and `$4F` tells who has risen.
+Outside a battle `Rules_AddFieldExperience` gives the experience of an entry of F9:[$24]. The field calls it once with `memberLevels` = 0, which only notes the members and
+their levels (C0:07E2), and then for each amount (C0:07D8); `$4F` tells who has risen.
+
+## Proof
+
+`tools/game/battlemodel.py` holds these rules in Python: every attack, spell and thing with all special routines, the start of a turn, the presses for weapon and defence, and
+what a battle brings. `tools/game/battlecheck.py` plays the battles of `inputs/battles.jsonl` in the emulator. At each call of `Action_Attack`, `Action_Spell`, `Action_Thing`,
+`Turn_Start`, `Timing_Weapon`, `Timing_Defence` and `Rewards_Collect` it writes down the RAM of the battle before and after, and the random numbers in between. The model gets the
+RAM before and these numbers; every byte that it leaves is compared with the RAM after.
+
+```sh
+python tools/game/battlecheck.py run      # four emulators, six minutes
+python tools/game/battlecheck.py check
+```
+
+In these 20 battles the model and the game agree on all 563 calls, with 228 targets hit, healed or missed: 54 attacks with a weapon and 79 of monsters, 25 spells of members and 25 of
+monsters, 9 things; no byte differs.
+
+Not in the model: what a press adds to a spell (`Timing_Spell`), and the levels.
+
+`python tools/formats/battle/selftest.py play build/edit` proves the way from the tables to the battle: in an edited game a monster has other HP and a longer script, a spell another
+power and a text another length, and all four are seen in the battle.
 
 ## Faults of the original
 
-Proved by the code; whether they show in the game is said for each.
+Proved by the code. None was seen in the running game: most need a script or a number of things that the game does not have.
 
 | Where | What |
 |---|---|
@@ -194,10 +215,11 @@ Proved by the code; whether they show in the game is said for each.
 | `MonsterCondition_LevelBelow`, `MonsterCondition_LevelFrom` | They compare a word at `Fighter::level`, whose upper byte is the low byte of the HP; the second counts every target in both cases. No script has them. |
 | `MonsterCommand_Stuck` | Command $EE does not step forward: the game hangs. No script has it. |
 | `Timing_AddCharge` | Stores $0100 at `hitDamage` where the other routines set `targetIsMember` and `attackerIsMember`. The spell itself has left the values of its last target there, a monster, so that `Fighter_Defeat` still takes the right way. |
-| `Member_AddThing` | Magic defence has no lower limit, as the four other values have. |
+| `Member_AddThing` | Magic defence has no lower limit, as the four other values have. No thing that can be worn takes any away. |
 | `ThingSpecial_AddValues` | The lasting values are bytes that are added without a limit: above 255 they start from 0. |
 | `Bag_AddSpecial`, `Bag_RemoveSpecial` | They look at 30 places, but only 15 belong to the bag: behind them are the coins (7F:F8AF), the FP and the lasting variables of the monsters' scripts. A 16th special thing would be written there as soon as one of these bytes is $FF. |
 | `Rules_Chance` with 100 | A certain capture fails once in 101 times. |
+| `MonsterScript_Start` | Finds the second part of a script behind the first byte `$FF`, also when this byte is a parameter. No script has such a one. |
 
 ## Work of the SA-1
 

@@ -300,6 +300,8 @@ def read_script(lines, name, names):
     for part in PARTS:
         open_if = None
         for where, code, is_if in out[part]:
+            if part == "turn" and END in code:
+                raise BattleError("%s: a value 255 cannot stand in 'turn': the game takes the first byte $FF for the end of this part" % where)
             open_if = where if is_if else None if code[0] == ELSE else open_if
             data += code
         if open_if:

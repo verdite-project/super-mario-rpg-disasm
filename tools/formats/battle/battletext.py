@@ -21,6 +21,8 @@ TEXT = {**PLAIN, **SIGNS, 0x21: "!", 0x22: "\u201c", 0x23: "\u201d", 0x24: "\u26
 NAME = {**PLAIN, **SIGNS, 0x2A: "\u00b7", 0x2C: ",", 0x2F: "/", 0x3A: "~", 0x3F: "?", 0x7B: "!", 0x7C: "#", 0x7D: "-", 0x7E: "'", 0x80: ":", 0x81: "."}
 for _c in (0x8E, 0x93):                     # the two signs that this font has twice
     del NAME[_c]
+# the small font of the descriptions, F7:D800; it has - and ' twice, and the texts use the second ones
+SMALL = {**{c: t for c, t in TEXT.items() if c < 0x80 and c not in (0x27, 0x2D)}, 0x7D: "-", 0x7E: "'", 0x9C: "&"}
 NAME_WORDS = {0x21: "fist", 0x22: "hammer", 0x23: "shell", 0x24: "heart", 0x25: "note", 0x26: "fan", 0x27: "chain", 0x28: "stick", 0x29: "fork",
               0x2D: "bottle", 0x2E: "square", 0x3B: "bomb", 0x3C: "shirt", 0x3D: "ring", 0x3E: "can", 0x40: "star", 0x7F: "blank"}
 # what a text can do: in a battle (C1:55C8), and in the descriptions of the menus
@@ -81,7 +83,7 @@ class Letters:
 NAMES = Letters(NAME, NAME_WORDS)
 ATTACK_NAMES = Letters(TEXT, {})                    # shown with the font of the texts
 BATTLE = Letters(TEXT, BATTLE_WORDS, True)
-MENU = Letters(TEXT, MENU_WORDS)
+MENU = Letters(SMALL, MENU_WORDS)
 
 
 def symbol(data):

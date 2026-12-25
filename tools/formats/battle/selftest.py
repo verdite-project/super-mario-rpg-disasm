@@ -1,15 +1,22 @@
 """Checks of the codec of the battle's tables beyond the round trip.
 
     python tools/formats/battle/selftest.py errors      edits that must be refused, and some that must not
+    python tools/formats/battle/selftest.py play DIR    builds an edited game in the directory below the repository, plays a battle with it and with the ROM (two minutes, two
+                                                        emulators) and looks for the edits: HP of a monster, power of a spell, a longer script, a longer text
 
 Every edit is made in a copy of the ROM's own tree, below a temporary directory; assets/ is not touched.
 """
+import itertools
+import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 for _p in (os.path.dirname(os.path.dirname(HERE)), HERE):
     if _p not in sys.path:
         sys.path.append(_p)
@@ -17,7 +24,7 @@ for _p in (os.path.dirname(os.path.dirname(HERE)), HERE):
 from snesdis import profile             # noqa: E402
 import battletables as T                # noqa: E402
 import battletree as B                  # noqa: E402
-from battletext import BattleError      # noqa: E402
+from battletext import BATTLE, BattleError     # noqa: E402
 
 # (file, pattern, new text, what the message must have)
 BAD = [
@@ -122,7 +129,115 @@ def errors():
     return int(wrong > 0)
 
 
+# ---------------------------------------------------------------------------------- in the emulator
+MONSTER, FORMATION, HP, SPELL, POWER, TEXT_NUMBER = 18, 28, 9999, 67, 130, 7
+NEW_TEXT = '" This text is longer[key][next] than the one of the game was,[key][next] and it has three parts.[key]"'
+TURN = """turn:
+  say %d
+  attack attack_012
+  cast %d
+  end_turn
+  random_attack attack_001, attack_001, attack_001
+  end_turn
+  if none_set own, bit7
+    set own, bit7
+    target all_members
+    attack attack_012
+    end_turn
+  else
+  cast %d
+  end_turn
+""" % (TEXT_NUMBER, SPELL, SPELL)
+# what the script above does, by turns: in the first round the first three; `else` behind the third leaves the script, so all later rounds have the last one in its place
+TURNS = [[("attack", 12), ("monster's spell", SPELL)], [("attack", 1)], [("attack", 12)], [("monster's spell", SPELL)]]
+
+
+def edits(tree):
+    """The edits of `play` in a tree (a folder with battle and monster)"""
+    battle, scripts = os.path.join(tree, "battle"), os.path.join(tree, "monster")
+    edited(battle, "monsters.txt", r"(?<=^monster %d )(\w+\n(?:  .*\n)*?  hp = )\d+$" % MONSTER, r"\g<1>%d" % HP)
+    edited(battle, "spells.txt", r"(?<=^spell %d )(\w+\n(?:  .*\n)*?  power = )\d+$" % SPELL, r"\g<1>%d" % POWER)
+    edited(battle, "speech.txt", r"^%d = .*$" % TEXT_NUMBER, "%d = %s" % (TEXT_NUMBER, NEW_TEXT))
+    name = next(n for n in os.listdir(scripts) if n.startswith("%03d_" % MONSTER))
+    edited(scripts, name, r"^turn:\n(.*\n)*?(?=reaction:)", TURN + "\n")
+
+
+def run(*args):
+    r = subprocess.run([sys.executable, *args], cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
+    if r.returncode:
+        raise SystemExit("%s failed:\n%s" % (" ".join(args), r.stdout[-3000:]))
+    return r.stdout
+
+
+def play(build):
+    """An edited game is built in the directory and plays one battle beside the original; what the edits say must be seen in it."""
+    sys.path.insert(0, os.path.join(ROOT, "tools", "game"))
+    import battlecheck as C
+    import battlemodel as M
+    rom = profile.current().read_rom()
+    tree = os.path.join(ROOT, build, "tree")
+    shutil.rmtree(tree, ignore_errors=True)
+    shutil.copytree(os.path.join(ROOT, "assets"), tree)
+    for name in ("battle", "monster"):
+        shutil.rmtree(os.path.join(tree, name), ignore_errors=True)
+        run("tools/formats/%s/cli.py" % name, "--assets", os.path.join(tree, name), "extract")
+    edits(tree)
+    log = run("tools/build.py", "--build-dir", build, "--mod", "--assets", tree)
+    print("\n".join(x for x in log.splitlines() if x.startswith("MOD BUILD")))
+    text = BATTLE.read(NEW_TEXT, "text") + b"\0"
+    with open(os.path.join(ROOT, build, "%s.sfc" % profile.current().name), "rb") as f:
+        place = 0xC00000 + f.read().index(text)
+    jobs = os.path.join(ROOT, build, "jobs.jsonl")
+    with open(jobs, "w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps({"id": "edited", "state": "build/states/base/party.mss", "frames": 7000, "seed": 3, "profile": "fight",
+                            "action": {"party": [0, 1, 2], "level": {"all": 8}, "formation": "%03X" % FORMATION}}) + "\n")
+    logs = {}
+    procs = []
+    for kind, game in (("a", "baserom.sfc"), ("b", build + "/%s.sfc" % profile.current().name)):
+        logs[kind] = os.path.join(ROOT, build, "emu-" + kind)
+        shutil.rmtree(logs[kind], ignore_errors=True)
+        procs.append(subprocess.Popen([sys.executable, "tools/game/battlecheck.py", "run", "--jobs", jobs, "--rom", game, "--out", logs[kind], "--shots", "60", "--watch", "%X:%X" % (place, len(text))], cwd=ROOT,
+                                      stdout=subprocess.DEVNULL))
+    if any([p.wait() for p in procs]):
+        raise SystemExit("selftest: a battle was not played")
+    logs = {k: os.path.join(v, "edited", "log.txt") for k, v in logs.items()}
+    good = []
+
+    def said(ok, text):
+        good.append(ok)
+        print("%-5s %s" % ("ok" if ok else "WRONG", text))
+
+    old_hp, new_hp = [next(f.maxHp for f in (M.Fighter(M.State(e[3]), 0xFC00) for e in C.events(logs[k])) if f.number & 0xFF == MONSTER) for k in "ab"]
+    said(new_hp == HP != old_hp, "monster %d has %d HP in its record, not %d" % (MONSTER, new_hp, old_hp))
+
+    new, original = M.Rules(rom, tree), M.Rules(rom)
+    done, casts, wrong_new, wrong_old = [], 0, 0, 0
+    for event in C.events(logs["b"]):
+        what, differences = C.compare(new, event)
+        wrong_new += bool(differences)
+        if what in ("monster's attack", "monster's spell"):
+            done.append(("attack" if what == "monster's attack" else what, M.State(event[3]).cell("actionNumber") & 0xFF))
+        if what == "monster's spell":
+            casts += 1
+            wrong_old += bool(C.compare(original, event)[1])
+    said(casts > 1 and not wrong_new and wrong_old, "spell %d: its %d hits are those of the model with the edited tables; %d of them are not those of the tables of the ROM" % (SPELL, casts, wrong_old))
+    want = [a for turn in TURNS[:3] for a in turn]
+    while len(want) < len(done):
+        want += [a for i in (0, 1, 3) for a in TURNS[i]]
+    said(len(done) > 6 and done == want[:len(done)], "the longer script: %d actions of the monster in the order of its lines" % len(done))
+
+    seen = [at for at, _again in itertools.groupby(at for _frame, at in C.reads(logs["b"]))]
+    once = list(range(len(text)))
+    first = next((i for i in range(len(seen)) if seen[i:i + len(once)] == once), None)
+    said(rom.find(text) < 0 and first is not None, "text %d: the game reads its %d bytes one after the other, up to the 0 at its end" % (TEXT_NUMBER, len(text)))
+    print("pictures: %s" % build + "/emu-b/edited")
+    print("PROVED" if all(good) else "NOT PROVED")
+    return int(not all(good))
+
+
 if __name__ == "__main__":
-    if sys.argv[1:] != ["errors"]:
-        raise SystemExit(__doc__)
-    sys.exit(errors())
+    if sys.argv[1:] == ["errors"]:
+        sys.exit(errors())
+    if len(sys.argv) == 3 and sys.argv[1] == "play":
+        sys.exit(play(sys.argv[2]))
+    raise SystemExit(__doc__)

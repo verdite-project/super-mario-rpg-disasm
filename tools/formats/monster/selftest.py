@@ -39,6 +39,7 @@ BAD = [
     ("  bytes $E3", r"a command \$E3 has 2 bytes"),
     ("  bytes $FF", r"the end of a part is written by itself"),
     ("  bytes $FC, 20, 0, 0", r"no 'else' behind this 'if'"),
+    ("  if hp 255\n    attack 1\n  else", r"a value 255 cannot stand in 'turn'"),
     ("later:\n", r"'turn:' and 'reaction:' once each"),
 ]
 GOOD = [
@@ -48,11 +49,12 @@ GOOD = [
     ("  bytes $E6, 2, 3", "E60203"),
     ("  random_attack 1, none, 2", "E001FB02"),
     ("  bring_back beaten_monster_2", "EA010029"),
+    ("  attack 1\nreaction:\n  say 255\n  attack 2", "01FFE3FF02"),
 ]
 
 
 def script(text, names):
-    lines = [("script:%d" % (n + 1), x.split(";")[0]) for n, x in enumerate(("turn:\n" + text + "\nreaction:").split("\n"))]
+    lines = [("script:%d" % (n + 1), x.split(";")[0]) for n, x in enumerate(("turn:\n" + text + ("" if "reaction:" in text else "\nreaction:")).split("\n"))]
     return S.read_script([x for x in lines if x[1].strip()], "script", names)
 
 
@@ -69,7 +71,7 @@ def errors():
             print("WRONG %s: %s" % (text.strip(), got))
     for text, want in GOOD:
         got = script(text, names).hex().upper()
-        if got != want + "FFFF":
+        if got != want + ("FF" if "reaction:" in text else "FFFF"):
             wrong += 1
             print("WRONG %s: %s" % (text.strip(), got))
     draw, there = random.Random(1), 0                         # every first byte with other bytes behind it

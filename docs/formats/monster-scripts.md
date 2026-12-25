@@ -107,6 +107,9 @@ own, copied from its record before the script and back; `random` (5) is what `ra
 
 ## Longer scripts
 
+`MonsterScript_Start` finds the second part behind the first *byte* `$FF`, not behind the first command `$FF`. So no parameter in `turn:` can be 255 (`if hp 255`, all eight bits
+of a variable, `say 255`); the codec refuses it. In `reaction:` it can.
+
 `build` calculates all addresses. A script can be longer or shorter; what stands behind it moves. The room comes from the unused bytes at the end of bank F9. `order.txt` has the order of the
 scripts in the ROM, which is not that of their numbers.
 

@@ -47,7 +47,7 @@ monster 1 spikey          ; what it is, its number, its word
 ## Text
 
 A letter stands for itself; `[$8E]` is any byte. The names have a font of their own (E4:9400), where some bytes are pictures: `[fist]`, `[hammer]`, `[shell]`, `[heart]`, `[note]`, `[fan]`, `[chain]`, `[stick]`,
-`[fork]`, `[bottle]`, `[square]`, `[bomb]`, `[shirt]`, `[ring]`, `[can]`, `[star]`, `[blank]`. The other texts have the font at F7:C000.
+`[fork]`, `[bottle]`, `[square]`, `[bomb]`, `[shirt]`, `[ring]`, `[can]`, `[star]`, `[blank]`. The texts of the battle have the font at F7:C000.
 
 | Word | Byte | In `speech.txt`, `notices.txt` and `thought` (C1:5598) |
 |---|---|---|
@@ -58,8 +58,8 @@ A letter stands for itself; `[$8E]` is any byte. The names have a font of their 
 | `[pause N]` | `0D N` | N * 10 frames |
 | `[experience]` `[thing]` `[coins]` `[member]` `[value]` `[spell]` | `1C`, `30`-`37` | puts in a number or a name |
 
-In the descriptions of the menu `[line]` (`01`) is a new line. Several of them use the bytes `7B`, `7D` and `7E`, which are !, - and ' in the names.
-The font of the descriptions has no picture there, so the game shows nothing in their place: `[$7E]` in the files, best replaced by `'`.
+In the descriptions of the menu `[line]` (`01`) is a new line. They have the small font at F7:D800, 16 bytes for each letter from `$20` on, widths at E4:9380 (C3:686D); it knows
+fewer signs, and - and ' are `$7D` and `$7E` there.
 
 Names have a fixed length: 13 letters for monsters and attacks, 15 for things and spells (the first is the picture), 10 for members. All other texts can have any length; their addresses
 are calculated.
