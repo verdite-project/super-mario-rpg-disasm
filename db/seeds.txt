@@ -35,6 +35,14 @@ hook $3070 ptr16 m16 x16      # NMI (C2:0668, FF:A4F4)
 hook $3072 ptr16 m16 x16      # IRQ from the SA-1 (C2:0686, FF:A512)
 hook $3074 ptr16 m16 x16 cpu=sa1      # NMI of the SA-1 (C2:06C0, FF:A54C): nobody sets it
 hook $3076 ptr16 m16 x16 cpu=sa1      # IRQ of the SA-1 (C2:06DE, FF:A56A)
+ijump C2:06A3 slot=$306E
+ijump FF:A52F slot=$306E
+ijump C2:0668 slot=$3070
+ijump FF:A4F4 slot=$3070
+ijump C2:0686 slot=$3072
+ijump FF:A512 slot=$3072
+ijump C2:06DE slot=$3076
+ijump FF:A56A slot=$3076
 # Y = the program in bank C3 that the SA-1 runs with command 1; the main processor waits at 7E:FA00
 immarg C3:0651 Y m8 x16 cpu=sa1
 
